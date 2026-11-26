@@ -10,6 +10,7 @@
 import { createHouse, isMadeUp, solarHistory, PLANT_RANGE } from './house.js';
 import { ICONS as HC_ICONS, svg as hcSvg } from './hc-icons.js';
 import { mountWeatherBento } from './weather-bento.js';
+import { wbSmoothIcon } from './weather-bento-art.js';
 import { createCoverArt, coverKind } from './cover-art.js';
 import { PushButton, Rocker, Fader, Dial, Rotary, Guarded, Toggle, LightDial } from './physical/controls.js';
 import { M, EASE, smoothD, gridLines, drawLine, stretchTo, closeDialog, toastBody, toastIn, toaster, springStep, squash, reduced } from './motion.js';
@@ -1854,12 +1855,43 @@ export function mountTestFocus(root, { config, getHass }) {
      home's name */
   const welcomeOn = () => prefs.home?.welcome ?? true;
   const myName = () => { const user = getHass()?.user; return user?.name || Object.values(states).find((st) => st.entity_id.startsWith('person.') && user?.id && st.attributes?.user_id === user.id)?.attributes.friendly_name || ''; };
+  // Home's time and date, kept current
+  const wxClock = () => {
+    const now = new Date(), lang = getHass()?.locale?.language || undefined;
+    return now.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) + '  ' + now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+  setInterval(() => { grid?.querySelectorAll('[data-wx-clock]').forEach((c) => { const t = wxClock(); if (c.textContent !== t) c.textContent = t; }); }, 10000);
+  const WX_WORDS = { sunny: 'Sunny', 'clear-night': 'Clear', partlycloudy: 'Partly cloudy', cloudy: 'Cloudy', fog: 'Fog', rainy: 'Rain', pouring: 'Heavy rain', snowy: 'Snow',
+    'snowy-rainy': 'Sleet', hail: 'Hail', lightning: 'Thunder', 'lightning-rainy': 'Thunderstorms', windy: 'Windy', 'windy-variant': 'Windy', exceptional: 'Unsettled' };
+  // the weather on Home's head, no background: the weather card's own icon as a 40 button that opens the Weather page,
+  // what it's doing, then the temperature
+  function homeWxTile() {
+    const id = weatherId(), st = id && states[id];
+    if (!st) return '';
+    const t = st.attributes?.temperature, unit = st.attributes?.temperature_unit || '';
+    const art = wbSmoothIcon(st.state, false, st.state === 'clear-night', 'homewx'), kind = 'wb' + art.k[0].toUpperCase() + art.k.slice(1) + (art.night ? ' wbNight' : '');
+    return '<span class="hcHomeWx"><button class="hcHomeWxIcon" type="button" data-hc-home-wx aria-label="Open the Weather page" title="Weather">' +
+      '<span class="wbWx ' + kind + '" aria-hidden="true">' + art.svg + '</span></button>' +
+      '<span class="hcHomeWxWords">' + esc(WX_WORDS[st.state] || st.state) + '</span>' + (t != null ? '<span class="hcHomeWxTemp">' + esc(Math.round(t) + unit) + '</span>' : '') + '</span>';
+  }
+  // the time and date (and the weather above them) end where the summaries end
+  function alignHomeClock() {
+    const title = grid?.querySelector('.tfDashTitle'), bar = grid?.querySelector('.tfDashBarRow > *');
+    if (!overview || !title || !bar) return;
+    title.style.setProperty('--sums-end', Math.max(0, Math.round(title.getBoundingClientRect().right - bar.getBoundingClientRect().right)) + 'px');
+    const clock = title.querySelector('.hcHomeClock');
+    if (clock) title.style.setProperty('--wx-above', Math.round(title.getBoundingClientRect().bottom - clock.getBoundingClientRect().top + 8) + 'px');
+  }
   const greeting = () => { const h = new Date().getHours(), name = myName(); return (h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 18 ? 'Good afternoon' : 'Good evening') + (name ? ', ' + name : ''); };
   const dashWrap = (cls, key, label, titled) => (inner) => '<section class="card tfCard tfDashCard ' + cls + '" data-tf data-k="' + key + '" aria-label="' + label + '">' +
     (titled ? '<div class="activityHeader">' + (key === 'favs' ? '<button class="activityTitle tfTitleBtn" type="button" data-more="favourites" aria-label="Favourites. More info">' + label + '</button>' : '<div class="activityTitle">' + label + '</div>') + '</div>' : '') + '<div class="activityRows">' + inner + '</div></section>';
   function dashboard(out, sums) {
     out.dash = true;
-    out.push({ key: 'dash:title', html: '<h1 class="settingsTitle tfDashTitle" data-tf data-k="dash:title">' + ((overview ? welcomeOn() : dashPrefs().welcome) ? '<span class="tfGreeting">' + esc(greeting()) + '</span>' : '') + esc(getHass()?.config?.location_name || 'Home') + '</h1>' });
+    // Home's head, as HomeCore Labs has it (26 Nov): the greeting, then the name with the time and date on its line, ending
+    // where the summaries end, and the weather (its icon, what it's doing, the temperature) just above the time and date
+    const home = esc(getHass()?.config?.location_name || 'Home');
+    out.push({ key: 'dash:title', html: '<h1 class="settingsTitle tfDashTitle" data-tf data-k="dash:title">' + ((overview ? welcomeOn() : dashPrefs().welcome) ? '<span class="tfGreeting">' + esc(greeting()) + '</span>' : '') +
+      (overview ? '<span class="hcTitleLine"><span>' + home + '</span><span class="hcHomeClock" data-wx-clock>' + esc(wxClock()) + '</span></span>' + homeWxTile() : home) + '</h1>' });
     // the summaries: a row of their own, the bar only as wide as its tiles
     if (sums.length) out.push({ key: 'sums', wrap: (inner) => '<div class="tfDashBarRow" data-tf data-k="sums">' + dashWrap('tfDash-bar', 'sums-bar', 'Summaries', false)(inner).replace(' data-tf', '') + '</div>', tiles: sums.map((s) => ({ key: 'sum:' + s.key, html: summaryRow(s) })) });
     if (!overview && areasShown().length) out.push({ key: 'areas', html: areasHtml(0) });
@@ -2110,7 +2142,7 @@ export function mountTestFocus(root, { config, getHass }) {
       renderTray();
       return;
     }
-    if (overview) { layoutHome(items, W, phone); return; }
+    if (overview) { layoutHome(items, W, phone); alignHomeClock(); requestAnimationFrame(alignHomeClock); return; }
     grid.style.setProperty('--peg-w', w + 'px');
     // a card being dragged out of the edit tray shows where it would land
     const hidden = new Set(dashPrefs().hidden), pitch = w + PEG_GAP;
@@ -4973,6 +5005,7 @@ export function mountTestFocus(root, { config, getHass }) {
     grid.addEventListener('pointerdown', boardDown);
     grid.addEventListener('pointerdown', homeDown);
     grid.addEventListener('click', (ev) => { if (overview && homeEditing && ev.target.closest('.tfBoardItem')) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+    grid.addEventListener('click', (ev) => { if (ev.target.closest('[data-hc-home-wx]') && !homeEditing) openArea('weather'); });
     grid.addEventListener('scroll', (ev) => { if (ev.target.classList?.contains('hcFadeList')) fadeMore(ev.target); }, true);
     // the dashboard's bottom row holds as many tiles as fit, and its rows are measured again as the page changes size
     new ResizeObserver(() => { if (app.classList.contains('tfDash') && dashCols() !== dashColsSeen) refresh(); else queueFit(); }).observe(grid);
