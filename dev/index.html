@@ -128,13 +128,33 @@ const fakeHistory = (id) => {
     const val = growing ? v * k : v * (0.7 + 0.3 * Math.sin(i / 5) + 0.12 * Math.sin(i * 1.7));
     return { s: String(Math.round(val * 100) / 100), lu: t / 1000 }; });
 };
+// ?down=1 (or ?down=<entity id>): an area's main device is unavailable, with a device in the registry, to see the thin !
+// that stands in for "Unavailable" and opens the device's page (Matt, 30 Nov)
+const downId = params.get("down") && (params.get("down") === "1" ? "sensor.kitchen_temperature" : params.get("down"));
+const devDevices = {};
+// (the kitchen has no thermometer in the house: ?down=1 gives it one, unavailable)
+if (testMode && downId === "sensor.kitchen_temperature") { states[downId] = { entity_id: downId, state: "19.2", attributes: { friendly_name: "Kitchen temperature", device_class: "temperature", unit_of_measurement: "°C" } }; HOUSE.entities[downId] = { entity_id: downId, area_id: "kitchen" }; }
+if (testMode && downId && states[downId]) {
+  states[downId] = { ...states[downId], state: "unavailable" };
+  HOUSE.entities[downId] = { ...(HOUSE.entities[downId] || { entity_id: downId }), device_id: "dev_" + downId.split(".")[1] };
+  devDevices["dev_" + downId.split(".")[1]] = { id: "dev_" + downId.split(".")[1], name: states[downId].attributes.friendly_name };
+}
+// the preview has no Home Assistant to go to: a link to one of its pages says where it would go, and the preview stays
+document.body.appendChild(Object.assign(document.createElement("home-assistant"), { hidden: true }));
+let devHere = location.href;
+window.addEventListener("location-changed", () => {
+  const to = location.pathname; history.replaceState(null, "", devHere);
+  let note = document.getElementById("devGoNote");
+  if (!note) { note = Object.assign(document.createElement("div"), { id: "devGoNote" }); note.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;padding:12px 18px;border-radius:14px;background:#222;color:#fff;font:500 14px/20px system-ui;box-shadow:0 6px 24px #0006"; document.body.appendChild(note); }
+  note.textContent = "Home Assistant would open " + to; clearTimeout(note.t); note.t = setTimeout(() => note.remove(), 3500);
+});
 const hass = {
   states,
   config: testMode ? HOUSE.config : {},
   areas: testMode ? HOUSE.areas : {},
   floors: testMode ? HOUSE.floors : {},
   entities: testMode ? HOUSE.entities : {},
-  devices: {},
+  devices: devDevices,
   callWS: async (msg) => {
     if (msg.type === "frontend/get_user_data") return { value: read(msg.key) };
     if (msg.type === "frontend/set_user_data") {

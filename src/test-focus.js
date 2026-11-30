@@ -89,6 +89,8 @@ const DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16,12A2,2 0 
 // the edit tray's: show, hide and remove
 const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/></svg>';
 const EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z"/></svg>';
+// a thin exclamation mark (Material Design's "exclamation", cropped to its stroke): an area's main device that's unavailable
+const BANG = '<svg class="hcBang" viewBox="10.5 4 3 16" aria-hidden="true"><path d="M11,4.5H13V15.5H11V4.5M13,17.5V19.5H11V17.5H13Z"/></svg>';
 const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>';
 // a popup's pages (Matt, 12 Nov): Control (Material Design Icons' tune-variant) and Info ((i))
 const TUNE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13C6.14 13 4.59 14.28 4.14 16H2V18H4.14C4.59 19.72 6.14 21 8 21S11.41 19.72 11.86 18H22V16H11.86C11.41 14.28 9.86 13 8 13M8 19C6.9 19 6 18.1 6 17C6 15.9 6.9 15 8 15S10 15.9 10 17C10 18.1 9.1 19 8 19M19.86 6C19.41 4.28 17.86 3 16 3S12.59 4.28 12.14 6H2V8H12.14C12.59 9.72 14.14 11 16 11S19.41 9.72 19.86 8H22V6H19.86M16 9C14.9 9 14 8.1 14 7C14 5.9 14.9 5 16 5S18 5.9 18 7C18 8.1 17.1 9 16 9Z"/></svg>';
@@ -1290,6 +1292,15 @@ export function mountTestFocus(root, { config, getHass }) {
     if (folded || !k) return '<span class="tfIcon tfAreaIcon' + (on ? ' on' : '') + '"' + lit + ' aria-hidden="true">' + glyph + '</span>';
     return '<button class="tfIcon tfAreaIcon' + (on ? ' on' : '') + '" type="button"' + lit + ' data-acts="' + acts(k.acts) + '" aria-label="' + esc(k.aria) + '" aria-pressed="' + on + '">' + glyph + '</button>';
   }
+  // where to fix a device: its page in Settings → Devices, when Home Assistant knows its device
+  const devicePath = (id) => { const dev = getHass()?.entities?.[id]?.device_id; return dev ? '/config/devices/device/' + dev : null; };
+  // the reading's button when its device is unavailable: the ! and what it is under it, opening the device's page (its
+  // more info when Home Assistant has no device for it)
+  const downReading = (id, sub) => {
+    const path = devicePath(id), name = nameOf(id);
+    return '<button class="tfRoomReading hcDown" type="button" ' + (path ? 'data-path="' + esc(path) + '"' : 'data-more="' + esc(id) + '"') + ' title="' + esc(name) + ' is unavailable"' +
+      ' aria-label="' + esc(name + ' is unavailable. ' + (path ? 'Open its device page' : 'More info')) + '"><span class="tfRoomBig">' + BANG + '</span>' + (sub ? '<span class="tfRoomSub">' + esc(sub) + '</span>' : '') + '</button>';
+  };
   // a room's main: its temperature, else its first reading, else its first device
   const mainOf = (r) => r.readings.find((id) => attr(id).device_class === 'temperature') || [...r.readings, ...r.solar, ...r.openings, ...r.actions, ...r.plugs].find((id) => states[id]) || null;
   // a name without its room's ("Living room humidity" in the living room is "Humidity")
@@ -1297,7 +1308,8 @@ export function mountTestFocus(root, { config, getHass }) {
   // the main as a headline: a number and its unit, or a word
   function headline(id) {
     const st = states[id], a = attr(id), d = id.split('.')[0], n = Number(st.state);
-    if (st.state === 'unavailable') return { text: 'Unavailable' };
+    // unavailable is too long a word for the headline (Matt, 30 Nov): a thin ! that opens the device's page instead
+    if (st.state === 'unavailable') return { text: '', down: true };
     if (d === 'sensor' && Number.isFinite(n)) {
       if (a.device_class === 'temperature') return { text: deg(n) };
       const unit = a.unit_of_measurement || '';
@@ -1330,7 +1342,7 @@ export function mountTestFocus(root, { config, getHass }) {
     return '<article class="hcAreaPanel tfAreaPanel' + (isActive ? ' active' : '') + '" data-area="' + esc(r.id) + '" tabindex="0" aria-expanded="' + isActive + '" aria-label="' + esc(r.name) + '">' +
       '<div class="panelExpanded"' + (isActive ? '' : ' inert') + '>' + roomTile(r, null, ' data-cols="2" data-rows="' + sizeOf('areas') + '"') + '</div>' +
       '<div class="panelCollapsed tfACollapsed"><div class="tfACTop">' + areaIcon(r, keys, true) + '<span class="tfACName">' + esc(r.name) + '</span></div>' +
-      '<span class="tfACMain">' + (h ? esc(h.text + (h.unit ? ' ' + h.unit : '')) : '') + '</span>' +
+      '<span class="tfACMain">' + (h ? (h.down ? BANG : esc(h.text + (h.unit ? ' ' + h.unit : ''))) : '') + '</span>' +
       '<span class="tfACTiles" aria-hidden="true">' + chips.map((k) => '<span class="tfACTile"><span class="tfIcon' + (k.kind === 'alert' ? ' alert' : '') + '"' + (k.on && k.light ? ' data-light style="' + k.light + '"' : '') + '>' + k.icon + '</span></span>').join('') + '</span></div></article>';
   }
   let areaRooms = []; // the rooms with area cards, in Matt's order
@@ -1389,9 +1401,9 @@ export function mountTestFocus(root, { config, getHass }) {
     return '<div class="tfAction tfRoomTile"' + (key ? ' data-k="' + esc(key) + '"' : '') + attrs + ' data-go="' + esc(r.id) + '">' +
       '<div class="tfActionHead">' + roomIcon +
       '<button class="tfName" type="button" data-go="' + esc(r.id) + '" aria-label="Open ' + esc(r.name) + '"><span class="activityRowName">' + esc(r.name) + '</span>' +
-      (big || sub ? '<span class="activityRowMeta">' + (big ? '<span class="tfRoomInline">' + esc(big) + (sub ? ' · ' : '') + '</span>' : '') + esc(sub) + '</span>' : '') + '</button></div>' +
-      // the reading opens its more-info (the thermometer's, say)
-      (big ? '<button class="tfRoomReading" type="button" data-more="' + esc(main) + '" aria-label="' + esc(nameOf(main) + ', ' + valueOf(main) + '. More info') + '"><span class="tfRoomBig">' + esc(big) + '</span>' + (sub ? '<span class="tfRoomSub">' + esc(sub) + '</span>' : '') + '</button>' : '') +
+      (big || sub || h?.down ? '<span class="activityRowMeta">' + (big || h?.down ? '<span class="tfRoomInline">' + (h?.down ? BANG : esc(big)) + (sub ? ' · ' : '') + '</span>' : '') + esc(sub) + '</span>' : '') + '</button></div>' +
+      // the reading opens its more-info (the thermometer's, say); unavailable, the device's page
+      (h?.down ? downReading(main, sub) : big ? '<button class="tfRoomReading" type="button" data-more="' + esc(main) + '" aria-label="' + esc(nameOf(main) + ', ' + valueOf(main) + '. More info') + '"><span class="tfRoomBig">' + esc(big) + '</span>' + (sub ? '<span class="tfRoomSub">' + esc(sub) + '</span>' : '') + '</button>' : '') +
       (devices.length ? '<div class="tfRoomDevices">' + devices.join('') + '</div><div class="tfRoomHeads">' + heads.join('') + '</div>' : '') + '</div>';
   }
 

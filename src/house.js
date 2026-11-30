@@ -233,6 +233,10 @@ export function createHouse({ onChange }) {
     const usable = (id) => { const e = ents[id]; return real[id] && real[id].state !== 'unavailable' && !e?.hidden && !e?.entity_category; };
     const byArea = {};
     Object.keys(real).forEach((id) => { const a = areaOf(id); if (a && usable(id)) (byArea[a] ||= []).push(id); });
+    // a room's temperature sensor that's unavailable stays its main when the room has no other (Matt, 30 Nov: the card shows a
+    // thin ! that opens its device's page), so the room doesn't quietly show something else
+    const downTemps = {};
+    Object.keys(real).forEach((id) => { const a = areaOf(id), e = ents[id]; if (a && id.startsWith('sensor.') && real[id].state === 'unavailable' && real[id].attributes?.device_class === 'temperature' && !e?.hidden && !e?.entity_category) (downTemps[a] ||= []).push(id); });
     const states = { ...real, ...made };
     const dc = (id) => states[id]?.attributes?.device_class;
     const OPENINGS = ['door', 'window', 'garage_door', 'opening', 'motion', 'occupancy', 'smoke', 'gas'];
@@ -244,7 +248,7 @@ export function createHouse({ onChange }) {
       const sensors = (cls) => of('sensor').filter((id) => dc(id) === cls);
       const mine = (pred) => Object.keys(made).filter((id) => area[id] === a && pred(id));
       const pick = (realIds, made) => (realIds.length ? realIds : mine(made));
-      const temp = pick(sensors('temperature'), (id) => id.endsWith(a + '_temperature'));
+      const temp = sensors('temperature').length ? sensors('temperature') : (downTemps[a] || []).length ? downTemps[a] : mine((id) => id.endsWith(a + '_temperature'));
       const hum = pick(sensors('humidity'), (id) => id.endsWith(a + '_humidity'));
       const power = sensors('power').filter((id) => /^(W|kW)$/.test(states[id].attributes.unit_of_measurement || ''));
       const leaks = of('binary_sensor').filter((id) => dc(id) === 'moisture');
