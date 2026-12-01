@@ -297,8 +297,10 @@ export function mountTestFocus(root, { config, getHass }) {
     [rowOf($('hoursChoice')), rowOf($('wxStyleChoice'))].forEach((row) => row && group('weather').appendChild(row));
     // Reset look (Matt, 1 Dec: "a reset look to defaults button under the weather in appearance"): every choice on this
     // tab back to how it starts, by pressing each one's own button, with Undo. A light's own tile and pad stay
+    // and Edit Home page's layout too (Matt, 1 Dec: "all that stuff back to how it should be when you get it"): its Page,
+    // Favourites, Summaries and Areas choices and the areas' order. The favourites themselves stay
     group('weather').closest('.tfSetGroup').insertAdjacentHTML('afterend', '<div class="tfSetGroup"><div class="toggleList">' +
-      settingRow('Reset look', 'Put every choice on this tab back to how it starts.', '<div class="themeChoice"><button class="wxLayoutBtn" type="button" data-look-reset>Reset</button></div>') + '</div></div>');
+      settingRow('Reset look', 'Put every choice on this tab, and the Home page’s layout, back to how they start.', '<div class="themeChoice"><button class="wxLayoutBtn" type="button" data-look-reset>Reset</button></div>') + '</div></div>');
     const lookNow = () => ({ theme: view.querySelector('.themeBtn.active')?.dataset.theme || 'dark', more: look.more, names: look.names, namesPicked: look.namesPicked,
       hoursWindow: look.hoursWindow, wxStyle: look.wxStyle, lights: look.lights, dacPad: look.dacPad });
     const setLookTo = (v) => {
@@ -315,8 +317,10 @@ export function mountTestFocus(root, { config, getHass }) {
     };
     view.querySelector('[data-look-reset]').addEventListener('click', () => {
       const before = lookNow();
+      const home = { home: prefs.home, areaOrder: prefs.areaOrder };
       setLookTo({ theme: 'dark', more: 'popup', names: 'scroll', namesPicked: false, hoursWindow: 'day', wxStyle: 'bitmap', lights: 'tile', dacPad: 'temperature' });
-      toast('Look reset', () => setLookTo(before));
+      homeSave({ home: undefined, areaOrder: undefined }); layoutBoard();
+      toast('Look reset', () => { setLookTo(before); homeSave(home); layoutBoard(); });
     });
     const pane = $('housePane'), bar = pane.querySelector('.houseTabs'), mark = bar.querySelector('.rubberIndicator');
     const LIGHT_VIEW_KEY = 'homecore-light-view';
