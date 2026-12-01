@@ -164,6 +164,74 @@ export function mountTestFocus(root, { config, getHass }) {
   const seg = (id, label, attrName, opts) => '<div class="themeChoice" id="' + id + '" role="group" aria-label="' + label + '">' +
     opts.map(([v, t]) => '<button class="wxLayoutBtn" type="button" aria-pressed="false" ' + attrName + '="' + v + '">' + t + '</button>').join('') + '</div>';
   const settingRow = (title, status, control, id) => '<div class="toggleRow"' + (id ? ' id="' + id + '"' : '') + '><div><strong>' + title + '</strong>' + (status ? '<div class="status">' + status + '</div>' : '') + '</div>' + control + '</div>';
+  /* Reset: Are you sure?, Cancel, or hold to reset (as the demo and Labs). Held through, what the card keeps is set aside
+     (for this tab, so the toast can undo it), cleared, and the page comes back with a word that it's done */
+  const RESET_DONE = 'homecore-card-reset-done', RESET_COPY = 'homecore-card-reset-copy', RESET_UNDONE = 'homecore-card-reset-undone';
+  const KEPT = (k) => /^homecore[-_]/.test(k) && !k.startsWith('homecore-dev:'); // (the dev page's stand-in for Home Assistant isn't the card's)
+  const writeHouse = (value) => Promise.race([Promise.resolve(callWS({ type: 'frontend/set_user_data', key: HOUSE_KEY, value })), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
+  function resetPopup(opener) {
+    app.querySelector('.hcResetBack')?.remove();
+    app.insertAdjacentHTML('beforeend', '<div class="hcSecBack hcResetBack"><div class="hcSecDialog hcSecConfirm" role="alertdialog" aria-modal="true" aria-labelledby="hcResetTitle" aria-describedby="hcResetText">' +
+      '<div class="hcSecConfirmBody"><div class="activityTitle" id="hcResetTitle">Are you sure?</div><p id="hcResetText">Home, the dashboard and these settings go back to how HomeCore was when it was installed.</p></div>' +
+      '<div class="hcLeFoot"><button class="hcLeCancel" type="button" data-reset-cancel>Cancel</button><button class="hcSecHold" type="button" data-reset-hold><span class="hcSecHoldFill"></span><span class="hcSecHoldLabel">Hold to reset</span></button></div></div></div>');
+    const back = app.querySelector('.hcResetBack'), hold = back.querySelector('[data-reset-hold]'), fill = hold.querySelector('.hcSecHoldFill');
+    let run = null, going = false;
+    const close = () => { stop(); root.removeEventListener('keydown', onKey, true); back.remove(); opener?.focus?.({ preventScroll: true }); };
+    const go = async () => {
+      if (going) return;
+      going = true;
+      clearTimeout(saveTimer);
+      try {
+        const keys = Object.keys(localStorage).filter(KEPT);
+        sessionStorage.setItem(RESET_COPY, JSON.stringify({ local: Object.fromEntries(keys.map((k) => [k, localStorage.getItem(k)])), house: prefs }));
+        keys.forEach((k) => localStorage.removeItem(k));
+        sessionStorage.setItem(RESET_DONE, '1');
+      } catch (_e) { /* nothing kept */ }
+      await writeHouse({});
+      location.reload();
+    };
+    // a timer finishes it (frames only draw the fill, and a hidden page gets none)
+    const start = () => {
+      if (run) return;
+      const t0 = performance.now();
+      hold.classList.add('holding');
+      const step = (now) => { if (!run) return; fill.style.width = Math.min(1, (now - t0) / 1200) * 100 + '%'; run.frame = requestAnimationFrame(step); };
+      run = { done: setTimeout(() => { fill.style.width = '100%'; go(); }, 1200), frame: requestAnimationFrame(step) };
+    };
+    function stop() { if (!run || going) return; clearTimeout(run.done); cancelAnimationFrame(run.frame); run = null; hold.classList.remove('holding'); fill.style.width = '0%'; }
+    const onKey = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); close(); } };
+    root.addEventListener('keydown', onKey, true);
+    hold.addEventListener('pointerdown', (ev) => { if (ev.button !== 0) return; ev.preventDefault(); try { hold.setPointerCapture(ev.pointerId); } catch (_e) { /* (a test) */ } start(); });
+    hold.addEventListener('pointerup', stop); hold.addEventListener('pointercancel', stop); hold.addEventListener('pointerleave', stop);
+    hold.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && !ev.repeat) { ev.preventDefault(); start(); } });
+    hold.addEventListener('keyup', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') stop(); });
+    back.addEventListener('click', (ev) => { if (ev.target === back || ev.target.closest('[data-reset-cancel]')) close(); });
+    hold.focus({ preventScroll: true });
+  }
+  // back from a reset: "HomeCore reset" for 4 seconds, with Undo (what was kept goes back, and the page comes back as before)
+  (() => {
+    let done = null, undone = false;
+    try { done = sessionStorage.getItem(RESET_DONE); undone = sessionStorage.getItem(RESET_UNDONE) === '1'; sessionStorage.removeItem(RESET_DONE); sessionStorage.removeItem(RESET_UNDONE); } catch (_e) { /* none */ }
+    if (!done) return;
+    const undo = async () => {
+      let copy;
+      try { copy = JSON.parse(sessionStorage.getItem(RESET_COPY) || 'null'); } catch (_e) { /* none */ }
+      if (!copy) return;
+      clearTimeout(saveTimer);
+      try {
+        Object.keys(localStorage).filter(KEPT).forEach((k) => localStorage.removeItem(k));
+        Object.entries(copy.local || {}).forEach(([k, v]) => { if (v != null) localStorage.setItem(k, v); });
+        sessionStorage.removeItem(RESET_COPY);
+        sessionStorage.setItem(RESET_DONE, '1');
+        sessionStorage.setItem(RESET_UNDONE, '1');
+      } catch (_e) { return; }
+      await writeHouse(copy.house || {});
+      location.reload();
+    };
+    // it comes back on Settings, where Reset was pressed
+    setTimeout(() => $('settingsNav')?.click(), 0);
+    setTimeout(() => (undone ? toast('Reset undone') : toast('HomeCore reset', undo, 4000)), 800);
+  })();
   function houseSettings() {
     if (!testFocus || $('housePane')) return;
     const view = $('settingsView');
@@ -295,33 +363,12 @@ export function mountTestFocus(root, { config, getHass }) {
     // leaving Settings takes it away
     ['#homeNav', '#settingsBack', '#tvNav'].forEach((sel) => root.querySelector(sel)?.addEventListener('click', hidePreview));
     [rowOf($('hoursChoice')), rowOf($('wxStyleChoice'))].forEach((row) => row && group('weather').appendChild(row));
-    // Reset look (Matt, 1 Dec: "a reset look to defaults button under the weather in appearance"): every choice on this
-    // tab back to how it starts, by pressing each one's own button, with Undo. A light's own tile and pad stay
-    // and Edit Home page's layout too (Matt, 1 Dec: "all that stuff back to how it should be when you get it"): its Page,
-    // Favourites, Summaries and Areas choices and the areas' order. The favourites themselves stay
-    group('weather').closest('.tfSetGroup').insertAdjacentHTML('afterend', '<div class="tfSetGroup"><div class="toggleList">' +
-      settingRow('Reset look', 'Put every choice on this tab, and the Home page’s layout, back to how they start.', '<div class="themeChoice"><button class="wxLayoutBtn" type="button" data-look-reset>Reset</button></div>') + '</div></div>');
-    const lookNow = () => ({ theme: view.querySelector('.themeBtn.active')?.dataset.theme || 'dark', more: look.more, names: look.names, namesPicked: look.namesPicked,
-      hoursWindow: look.hoursWindow, wxStyle: look.wxStyle, lights: look.lights, dacPad: look.dacPad });
-    const setLookTo = (v) => {
-      const press = (sel) => view.querySelector(sel)?.click();
-      press('.themeBtn[data-theme="' + v.theme + '"]');
-      press('[data-more-style="' + v.more + '"]');
-      press('[data-names-style="' + v.names + '"]');
-      press('[data-hours-window="' + v.hoursWindow + '"]');
-      press('[data-wx-style="' + v.wxStyle + '"]');
-      press('[data-lights="' + v.lights + '"]');
-      press('[data-dac-pad="' + v.dacPad + '"]');
-      look.namesPicked = v.namesPicked;
-      saveLook();
-    };
-    view.querySelector('[data-look-reset]').addEventListener('click', () => {
-      const before = lookNow();
-      const home = { home: prefs.home, areaOrder: prefs.areaOrder };
-      setLookTo({ theme: 'dark', more: 'popup', names: 'scroll', namesPicked: false, hoursWindow: 'day', wxStyle: 'bitmap', lights: 'tile', dacPad: 'temperature' });
-      homeSave({ home: undefined, areaOrder: undefined }); layoutBoard();
-      toast('Look reset', () => { setLookTo(before); homeSave(home); layoutBoard(); });
-    });
+    // Reset (Matt, 1 Dec): the card back to how it was when it was installed, everything it keeps: Settings, Home's
+    // layout (Edit Home page) and the dashboard's board, in Home Assistant, and what this browser keeps. As the demo and
+    // Labs do it: Are you sure?, hold to reset, then a toast for 4 seconds with Undo
+    group('weather').closest('.tfSetGroup').insertAdjacentHTML('afterend', '<div class="tfSetGroup"><div class="toggleList"><div class="tfCardTitle">Reset</div>' +
+      settingRow('Back to the start', 'Home, the dashboard and these settings go back to how HomeCore was when it was installed.', '<button class="pill" type="button" data-card-reset>Reset</button>') + '</div></div>');
+    view.querySelector('[data-card-reset]').addEventListener('click', (ev) => resetPopup(ev.currentTarget));
     const pane = $('housePane'), bar = pane.querySelector('.houseTabs'), mark = bar.querySelector('.rubberIndicator');
     const LIGHT_VIEW_KEY = 'homecore-light-view';
     const showLights = (v) => {
@@ -2711,7 +2758,7 @@ export function mountTestFocus(root, { config, getHass }) {
      anything; they save as they're made */
   let toastTimer = 0;
   toaster.show = (message) => toast(message); // the shell's messages (Add to the list) use it too
-  function toast(message, undo = null) {
+  function toast(message, undo = null, stay = null) {
     const el = $('toast');
     if (!el) return;
     toastBody(el, message); // the Motion Lab's confirmation: a tick, the message at 18
@@ -2728,7 +2775,7 @@ export function mountTestFocus(root, { config, getHass }) {
     el.classList.toggle('withAction', Boolean(undo));
     toastIn(el);
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show', 'withAction'), undo ? 5000 : M.confirm.stay);
+    toastTimer = setTimeout(() => el.classList.remove('show', 'withAction'), stay ?? (undo ? 5000 : M.confirm.stay));
   }
   /* ---------- tooltips (Matt, 29 Oct: a HomeCore rule) ----------
      Text cut short with "…" shows all of it in a tooltip, by the mouse or keyboard focus (not touch): the first after
