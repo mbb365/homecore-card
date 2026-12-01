@@ -295,6 +295,29 @@ export function mountTestFocus(root, { config, getHass }) {
     // leaving Settings takes it away
     ['#homeNav', '#settingsBack', '#tvNav'].forEach((sel) => root.querySelector(sel)?.addEventListener('click', hidePreview));
     [rowOf($('hoursChoice')), rowOf($('wxStyleChoice'))].forEach((row) => row && group('weather').appendChild(row));
+    // Reset look (Matt, 1 Dec: "a reset look to defaults button under the weather in appearance"): every choice on this
+    // tab back to how it starts, by pressing each one's own button, with Undo. A light's own tile and pad stay
+    group('weather').closest('.tfSetGroup').insertAdjacentHTML('afterend', '<div class="tfSetGroup"><div class="toggleList">' +
+      settingRow('Reset look', 'Put every choice on this tab back to how it starts.', '<div class="themeChoice"><button class="wxLayoutBtn" type="button" data-look-reset>Reset</button></div>') + '</div></div>');
+    const lookNow = () => ({ theme: view.querySelector('.themeBtn.active')?.dataset.theme || 'dark', more: look.more, names: look.names, namesPicked: look.namesPicked,
+      hoursWindow: look.hoursWindow, wxStyle: look.wxStyle, lights: look.lights, dacPad: look.dacPad });
+    const setLookTo = (v) => {
+      const press = (sel) => view.querySelector(sel)?.click();
+      press('.themeBtn[data-theme="' + v.theme + '"]');
+      press('[data-more-style="' + v.more + '"]');
+      press('[data-names-style="' + v.names + '"]');
+      press('[data-hours-window="' + v.hoursWindow + '"]');
+      press('[data-wx-style="' + v.wxStyle + '"]');
+      press('[data-lights="' + v.lights + '"]');
+      press('[data-dac-pad="' + v.dacPad + '"]');
+      look.namesPicked = v.namesPicked;
+      saveLook();
+    };
+    view.querySelector('[data-look-reset]').addEventListener('click', () => {
+      const before = lookNow();
+      setLookTo({ theme: 'dark', more: 'popup', names: 'scroll', namesPicked: false, hoursWindow: 'day', wxStyle: 'bitmap', lights: 'tile', dacPad: 'temperature' });
+      toast('Look reset', () => setLookTo(before));
+    });
     const pane = $('housePane'), bar = pane.querySelector('.houseTabs'), mark = bar.querySelector('.rubberIndicator');
     const LIGHT_VIEW_KEY = 'homecore-light-view';
     const showLights = (v) => {
