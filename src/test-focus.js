@@ -1079,6 +1079,21 @@ export function mountTestFocus(root, { config, getHass }) {
     clearTimeout(lastLookTimer);
     lastLookTimer = setTimeout(() => local.set(LAST_LOOK_KEY, JSON.stringify(lastLook)), 500);
   };
+  /* the wheels' soft colours, one list each for the strip and for the window that shows the colour picked: Warmth from
+     its warmest (0) to its coolest (1); Colour every 30°, so the hue under the window is the hue sent */
+  const WARM_STOPS = [[0, [255, 196, 114]], [0.2, [255, 210, 150]], [0.38, [255, 230, 196]], [0.53, [255, 246, 236]], [0.68, [238, 243, 255]], [0.83, [219, 231, 255]], [1, [201, 220, 255]]];
+  const HUE_SL = [[78, 76], [85, 74], [80, 72], [60, 72], [50, 72], [50, 72], [55, 72], [65, 76], [70, 79], [60, 80], [58, 79], [70, 78], [78, 76]];
+  const wheelPick = (kind, f) => {
+    if (kind === 'huev') {
+      const u = (((f % 1) + 1) % 1) * 12, i = Math.min(11, Math.floor(u)), t = u - i, [s0, l0] = HUE_SL[i], [s1, l1] = HUE_SL[i + 1];
+      return 'hsl(' + Math.round(u * 30) + ' ' + Math.round(s0 + (s1 - s0) * t) + '% ' + Math.round(l0 + (l1 - l0) * t) + '%)';
+    }
+    const x = Math.max(0, Math.min(1, f)), j = Math.max(1, WARM_STOPS.findIndex(([q]) => q >= x)), [p1, c1] = WARM_STOPS[j], [p0, c0] = WARM_STOPS[j - 1], t = (x - p0) / (p1 - p0 || 1);
+    return 'rgb(' + c0.map((c, k) => Math.round(c + (c1[k] - c) * t)).join(' ') + ')';
+  };
+  const wheelStrip = (kind) => (kind === 'huev'
+    ? 'linear-gradient(180deg,' + HUE_SL.map(([sat, l], i) => 'hsl(' + i * 30 + ' ' + sat + '% ' + l + '%) ' + Math.round((i / 12) * 10000) / 100 + '%').join(',') + ')'
+    : 'linear-gradient(180deg,rgb(' + WARM_STOPS[0][1].join(' ') + ') 0 16.667%,' + WARM_STOPS.map(([q, c]) => 'rgb(' + c.join(' ') + ') ' + Math.round((16.667 + q * 66.667) * 100) / 100 + '%').join(',') + ',rgb(' + WARM_STOPS.at(-1)[1].join(' ') + ') 83.333% 100%)');
   const stepper = (label, valueText, down, up) => '<div class="tfStep" role="group" aria-label="' + esc(label) + '">' +
     '<button type="button" data-act="' + down + '" aria-label="Lower ' + esc(label.toLowerCase()) + '">' + STEP.down + '</button><output>' + esc(valueText) + '</output>' +
     '<button type="button" data-act="' + up + '" aria-label="Raise ' + esc(label.toLowerCase()) + '">' + STEP.up + '</button></div>';
@@ -4311,7 +4326,7 @@ export function mountTestFocus(root, { config, getHass }) {
       if (on) noteLook(id, a.color_mode === 'color_temp' ? a.color_temp_kelvin : null, COLOUR_MODES.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null);
       const was = lastLook[id] || {}, kNow = k ?? was.k ?? Math.round((kMin + kMax) / 2), hNow = hue ?? was.h ?? 0;
       const warmF = Math.max(0, Math.min(1, (kNow - kMin) / Math.max(1, kMax - kMin))); // 0 the warmest
-      const wheel = (kind, label, f, aria, live) => '<div class="tfBar tfVBar tfWheel ' + kind + (live ? '' : ' tfWheelOff') + '" style="--f:' + Math.round(f * 10000) / 10000 + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' +
+      const wheel = (kind, label, f, aria, live) => '<div class="tfBar tfVBar tfWheel ' + kind + (live ? '' : ' tfWheelOff') + '" style="--f:' + Math.round(f * 10000) / 10000 + ';--pick:' + wheelPick(kind, f) + ';background-image:' + wheelStrip(kind) + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' +
         esc(nameOf(id) + ' ' + label.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(aria) + '" data-drag="' + kind + '|' + esc(id) + '"><b></b></div>';
       const warmCol = warmOk ? col('Warmth', wheel('ctf', 'Warmth', warmF, warmF * 100, on && k != null), ' tfVWarm') : '';
       const colourCol = colourOk ? col('Colour', wheel('huev', 'Colour', hNow / 360, hNow / 3.6, on && hue != null), ' tfVColour') : '';
@@ -5018,6 +5033,7 @@ export function mountTestFocus(root, { config, getHass }) {
     } else if (bar.classList.contains('tfWheel')) {
       // a wheel: the colours roll under the marker (Colour round and round; Warmth stops at its ends)
       bar.style.setProperty('--f', String(Math.round(f * 10000) / 10000));
+      bar.style.setProperty('--pick', wheelPick(kind, f));
       bar.classList.remove('tfWheelOff');
       bar.setAttribute('aria-valuenow', String(Math.round((((f % 1) + 1) % 1) * 100)));
       const meta = bar.closest('.tfMore')?.querySelector('.tfMoreState');

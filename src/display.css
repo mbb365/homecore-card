@@ -1452,13 +1452,17 @@ button.tfAreaIcon{cursor:pointer}
    held in its middle. --f is where the wheel is: Warmth 0 (warmest) to 1 (coolest), its strip three bars tall with its
    ends held so the marker can sit on either; Colour once round per whole number, its strip two bars tall and repeating.
    The colours are softer and further apart than before (about half the wheel shows at once) */
-#app .tfVBar.tfWheel{background-repeat:no-repeat;background-size:100% 300%;background-position:0 calc(var(--f,0) * 100%);
-  background-image:linear-gradient(180deg,#ffc472 0 16.667%,#ffd296 30%,#ffe6c4 42%,#fff6ec 52%,#eef3ff 62%,#dbe7ff 72%,#c9dcff 83.333% 100%)}
-#app .tfVBar.tfWheel.huev{background-repeat:repeat-y;background-size:100% 200%;background-position:0 calc((var(--f,0) * 2 - .5) * 100%);
-  background-image:linear-gradient(180deg,hsl(0 78% 76%),hsl(30 85% 74%) 8.33%,hsl(55 80% 72%) 16.67%,hsl(95 55% 72%) 25%,hsl(140 50% 72%) 33.33%,hsl(175 55% 72%) 41.67%,hsl(200 65% 75%) 50%,hsl(230 70% 79%) 58.33%,hsl(260 60% 80%) 66.67%,hsl(290 55% 79%) 75%,hsl(320 65% 79%) 83.33%,hsl(345 75% 77%) 91.67%,hsl(360 78% 76%))}
-/* the marker: in the middle, always; a soft shade above and below so the middle reads as where the colour comes from */
-#app .tfVBar.tfWheel b{top:50%}
-#app .tfVBar.tfWheel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.05),transparent 30% 70%,rgba(0,0,0,.05))}
+#app .tfVBar.tfWheel{background-repeat:no-repeat;background-size:100% 300%;background-position:0 calc(var(--f,0) * 100%)} /* its colours: the strip drawn from WARM_STOPS and HUE_SL */
+#app .tfVBar.tfWheel.huev{background-repeat:repeat-y;background-size:100% 200%;background-position:0 calc((var(--f,0) * 2 - .5) * 100%)}
+/* depth (Matt, 2 Dec: "so you can see that it's a circle"): the strip darkens as it turns away at the top and bottom,
+   lit in the middle, as a drum would be */
+#app .tfVBar.tfWheel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.16) 14%,rgba(0,0,0,.05) 30%,transparent 40% 60%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.16) 86%,rgba(0,0,0,.34)),
+    linear-gradient(90deg,rgba(0,0,0,.06),transparent 18% 82%,rgba(0,0,0,.06))}
+/* the window (Matt, 2 Dec): nearly the bar's width, a rectangle that pulls the colour under it out, flat and bigger, so
+   it shows the tone picked; in front of the shading */
+#app .tfVBar.tfWheel b{z-index:1;top:50%;bottom:auto;left:6px;right:6px;width:auto;height:52px;margin:-26px 0 0;border-radius:18px;background:var(--pick,#fff);
+  border:3px solid #fff;box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 14px rgba(0,0,0,.22);transition:background .08s linear}
 #app .tfVBar.tfWheel.held{cursor:grabbing}
 /* off: the wheel greys back and its marker stays, faint, where the light was when it was last on */
 #app .tfVBar.tfWheelOff{filter:saturate(.25);opacity:.55}
