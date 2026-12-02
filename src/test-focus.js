@@ -4018,7 +4018,7 @@ export function mountTestFocus(root, { config, getHass }) {
       '<div class="tfMorePages' + (pop ? ' tfMorePop' : '') + (mode && page === 0 ? ' tfMoreHold' : '') + '" data-more-pages>' + pages.map((pg) => '<section class="tfMorePage" aria-label="' + pg.name + '" data-mode="' + mode + '">' + pg.html + '</section>').join('') + '</div>',
       // the pages' icons in place of their dots (Matt, 12 Nov): Control's sliders and Info's (i); a light's Colour its palette first
       (infoOwn ? '<div class="tfMoreFoot"><span class="tfMoreFootGap"></span>' : '') +
-      (tabs.length ? '<div class="tfMoreDots tfMorePageIcons" role="tablist" aria-label="' + (infoOwn ? 'Views' : 'Pages') + '">' + tabs.map((t) => '<button type="button" role="tab" aria-selected="' + picked(t) + '" aria-label="' + t.name + '" title="' + t.name + '" data-more-page="' + t.page + '"' + (t.mode != null ? ' data-more-mode="' + t.mode + '"' : '') + (picked(t) ? '' : ' tabindex="-1"') + '>' + t.svg + '</button>').join('') + '</div>' : '') +
+      (tabs.length ? '<div class="tfMoreDots tfMorePageIcons" role="tablist" aria-label="' + (infoOwn ? 'Views' : 'Pages') + '"><div class="rubberIndicator" aria-hidden="true"></div>' + tabs.map((t) => '<button type="button" role="tab" aria-selected="' + picked(t) + '" aria-label="' + t.name + '" title="' + t.name + '" data-more-page="' + t.page + '"' + (t.mode != null ? ' data-more-mode="' + t.mode + '"' : '') + (picked(t) ? '' : ' tabindex="-1"') + '>' + t.svg + '</button>').join('') + '</div>' : '') +
       (infoOwn ? '<button class="tfMoreInfoBtn" type="button" aria-label="Info" title="Info" aria-pressed="' + (page === infoAt) + '" data-more-page="' + infoAt + '" data-more-toggle>' + INFO_SVG + '</button></div>' : ''),
     ];
   }
@@ -4076,6 +4076,8 @@ export function mountTestFocus(root, { config, getHass }) {
      keypad) is 224 at least and takes what the rows under it leave; rows that don't fit scroll in their own block under
      it, and the tabs stay at the foot. A row after the first is named above it in a muted 14 where the drawing names it.
      A kind not drawn yet (a media player, a vacuum, a plant, a reading) keeps its popup as it was */
+  // the Effects tab: sparkles (mdi:creation)
+  const FX_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg>';
   const PALETTE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z"/></svg>';
   const DAC_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>';
   const POP_DOMAINS = ['light', 'climate', 'fan', 'humidifier', 'water_heater', 'alarm_control_panel', 'cover', 'lock', 'valve', 'switch', 'input_boolean'];
@@ -4251,6 +4253,26 @@ export function mountTestFocus(root, { config, getHass }) {
     } else if (r && physKind(id)) { r.pages[0].space += physSlot(id); r.pages[0].tabs = physTabs(r.pages[0].tabs); }
     return r;
   }
+  // a light's effects (its effect_list) and the scenes that have it, as square tiles: an icon and the name, the one running
+  // pressed. None of either, no page
+  const FX_ICONS = [[/rainbow|prism/, 'mdi:looks'], [/candle/, 'mdi:candle'], [/fire|flame/, 'mdi:fire'], [/strobe|flash|lightning/, 'mdi:flash'],
+    [/loop|cycle|colou?r ?loop|rotate|chase/, 'mdi:sync'], [/breath|pulse|heart/, 'mdi:heart-pulse'], [/ocean|sea|wave|water/, 'mdi:waves'],
+    [/police|siren|alarm/, 'mdi:alarm-light'], [/christmas|xmas|holiday/, 'mdi:pine-tree'], [/sunrise|sunset|dawn|dusk/, 'mdi:weather-sunset'],
+    [/night|moon/, 'mdi:weather-night'], [/party|disco|dance/, 'mdi:party-popper'], [/music|beat/, 'mdi:music'], [/star|twinkle|sparkle|glitter/, 'mdi:star-four-points'],
+    [/forest|leaf|nature|spring/, 'mdi:leaf'], [/snow|winter|ice/, 'mdi:snowflake']];
+  const fxIcon = (name) => FX_ICONS.find(([re]) => re.test(name.toLowerCase()))?.[1] || 'mdi:creation';
+  function lightFx(id) {
+    const a = attr(id), on = states[id]?.state === 'on';
+    const effects = (a.effect_list || []).filter((e) => e && !/^(none|off)$/i.test(e));
+    const scenes = Object.keys(states).filter((x) => x.startsWith('scene.') && (attr(x).entity_id || []).includes(id)).sort((x, y) => nameOf(x).localeCompare(nameOf(y)));
+    if (!effects.length && !scenes.length) return '';
+    const tile = (name, icon, slot, action, pressed) => '<button class="tfFx" type="button" aria-pressed="' + pressed + '" data-act="' + action + '">' +
+      '<span class="tfIcon"' + iconSlot(slot, icon, name) + '></span><span class="tfFxName">' + esc(name) + '</span></button>';
+    const group = (title, tiles) => '<div class="tfFxGroup"><div class="tfMoreGroupName">' + title + '</div><div class="tfFxGrid">' + tiles.join('') + '</div></div>';
+    return '<div class="tfFxSpace">' +
+      (effects.length ? group('Effects', effects.map((e) => tile(e, fxIcon(e), '', act('light', 'turn_on', id, { effect: e }), on && a.effect === e))) : '') +
+      (scenes.length ? group('Scenes', scenes.map((x) => tile(nameOf(x), attr(x).icon || 'mdi:palette', x, act('scene', 'turn_on', x), false))) : '') + '</div>';
+  }
   function popOfDrawn(id) {
     const d = id.split('.')[0], st = states[id], a = st.attributes;
     if (!POP_DOMAINS.includes(d)) return null;
@@ -4274,7 +4296,11 @@ export function mountTestFocus(root, { config, getHass }) {
       const cols = '<div class="tfVCols">' + brightCol + (warmCol || colourCol ? '<div class="tfVSwap">' + warmCol + colourCol + '</div>' : '') + '</div>';
       const pad = padOk ? '<div class="tfLightPad"><div class="tfDacPad" data-dac="more:' + esc(id) + '"></div></div>' : '';
       const views = [colourOk && { name: 'Colour', svg: PALETTE_SVG, mode: 'colour' }, padOk && { name: 'Dual Axis Controller', svg: DAC_SVG, mode: 'dac' }, { name: 'Sliders', svg: TUNE_SVG, mode: '' }].filter(Boolean);
-      return { infoButton: true, pages: [{ name: 'Control', svg: TUNE_SVG, space: '<div class="tfMoreSpace tfLightSpace">' + cols + pad + '</div>', rows: [], tabs: views.length > 1 ? views : [] }] };
+      // Effects (Matt, 2 Dec: "a special effects panel... in squares... a little icon and then the name"): its effects and
+      // the scenes it's in, as square tiles on a page of their own, after the views; a tile turns it on
+      const fx = lightFx(id);
+      const control = { name: 'Control', svg: TUNE_SVG, space: '<div class="tfMoreSpace tfLightSpace">' + cols + pad + '</div>', rows: [], tabs: views.length > 1 || fx ? views : [] };
+      return { infoButton: true, pages: fx ? [control, { name: 'Effects', svg: FX_SVG, space: fx, rows: [] }] : [control] };
     }
     if (d === 'climate') {
       const step = a.target_temp_step || 0.5, t = Number(a.temperature), lo = Number(a.target_temp_low), hi = Number(a.target_temp_high), set = (data) => act('climate', 'set_temperature', id, data);
@@ -4485,6 +4511,14 @@ export function mountTestFocus(root, { config, getHass }) {
     });
     // a colour light's Colour mode keeps its page still: a swipe changes the mode, not the page
     sheet.querySelector('[data-more-pages]')?.classList.toggle('tfMoreHold', Boolean(more.mode) && page === 0);
+    // the chosen tab's mark, as on HomeCore settings' tabs (Matt, 2 Dec: "the little bouncy animation"): it springs from
+    // the last tab to this one, tapped or swiped; drawn again, it's just put there
+    const mark = sheet.querySelector('.tfMorePageIcons>.rubberIndicator'), chosen = sheet.querySelector('.tfMorePageIcons>[aria-selected="true"]');
+    if (mark && chosen?.offsetWidth) {
+      mark.style.transition = 'none';
+      if (mark.style.left) stretchTo(mark, mark.offsetLeft, mark.offsetWidth, chosen.offsetLeft, chosen.offsetWidth);
+      else { mark.style.left = chosen.offsetLeft + 'px'; mark.style.width = chosen.offsetWidth + 'px'; }
+    } else if (mark) mark.style.width = '0';
   }
   function turnPage(page, focus) {
     const track = sheet.querySelector('[data-more-pages]');

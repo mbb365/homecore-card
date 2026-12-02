@@ -200,6 +200,8 @@ const hass = {
       if (on && attrs.brightness == null) attrs.brightness = 255;
       if (on && msg.service_data.color_temp_kelvin != null) Object.assign(attrs, { color_mode: "color_temp", color_temp_kelvin: msg.service_data.color_temp_kelvin });
       if (on && msg.service_data.hs_color) Object.assign(attrs, { color_mode: "hs", hs_color: msg.service_data.hs_color });
+      if (on && msg.service_data.effect != null) attrs.effect = msg.service_data.effect;
+      if (!on) delete attrs.effect;
       if (on && !attrs.color_mode && (attrs.supported_color_modes || []).includes("color_temp")) Object.assign(attrs, { color_mode: "color_temp", color_temp_kelvin: 2700 });
       if (!on) { delete attrs.brightness; delete attrs.color_mode; }
       setTimeout(() => { hass.states = { ...hass.states, [id]: { ...old, state: on ? "on" : "off", attributes: attrs } }; card.hass = { ...hass }; }, 120);

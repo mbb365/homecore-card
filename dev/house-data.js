@@ -9,7 +9,10 @@ const AREAS = [
 const light = (name, state, modes, extra = {}) => ({ state, attributes: { friendly_name: name, supported_color_modes: modes, ...(state === "on" ? { color_mode: "color_temp", brightness: 189, color_temp_kelvin: 2538, hs_color: [28.8, 71.2] } : {}), min_color_temp_kelvin: 2000, max_color_temp_kelvin: 6535, ...extra } });
 const ENTITIES = {
   living_room: {
-    "light.green_wavy_light": light("Green wavy light", "on", ["color_temp", "xy"]),
+    // effects and scenes, for a light's Effects page (2 Dec)
+    "light.green_wavy_light": light("Green wavy light", "on", ["color_temp", "xy"], { effect_list: ["None", "Candle", "Fireplace", "Rainbow", "Colorloop", "Breathe", "Sparkle", "Ocean", "Party"], effect: "None" }),
+    "scene.living_room_relax": { state: "2026-12-01T20:00:00+00:00", attributes: { friendly_name: "Relax", icon: "mdi:sofa", entity_id: ["light.green_wavy_light"] } },
+    "scene.living_room_movie": { state: "2026-12-01T21:00:00+00:00", attributes: { friendly_name: "Movie night", icon: "mdi:movie-open", entity_id: ["light.green_wavy_light"] } },
     "light.fire_place_lamp": light("Fire place lamp", "on", ["color_temp", "xy"], { min_color_temp_kelvin: 1000, max_color_temp_kelvin: 20000 }),
     "light.living_room": light("Living room", "on", ["color_temp", "xy"], { is_hue_group: true }),
     "light.hanging_one_one": { state: "unavailable", attributes: { friendly_name: "Hanging one one" } },
