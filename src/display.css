@@ -72,7 +72,7 @@
 .tfGraph{display:block;width:100%;flex:1;min-height:80px}
 .tfGraph text{fill:var(--muted);font:400 11px var(--font)}
 /* a tile on its own, 18 in from its edge as the area card (Matt, 1 Nov; was 20), its controls 14 under the name */
-.tfAction{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);padding:var(--ha-space-4, 16px);border-radius:28px;background:var(--card);box-shadow:var(--hc-hair)}
+.tfAction{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px);border-radius:28px;background:var(--card);box-shadow:var(--hc-hair)}
 .tfActionHead{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0}
 /* tiles side by side are one height, everywhere (Matt, 31 Oct: the dashboard, a room's page, a popup): a taller tile
    keeps its head at the top and its controls together on the bottom edge, 14 apart */
@@ -260,7 +260,7 @@
 .tfMoreBackdrop[hidden]{display:none}
 /* the popup a device was opened from, parked under the device's (Matt, 11 Nov): where it was, inert, dimmed by the top one */
 .tfMoreBackdrop.tfMoreUnder{z-index:179;pointer-events:none}
-.tfMore{flex:none;width:440px;max-width:100%;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);padding:var(--ha-space-6, 24px);border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}
+.tfMore{flex:none;width:440px;max-width:100%;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);padding:var(--ha-space-5, 20px);border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}
 .tfMoreHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);min-height:34px}
 .tfMoreState{font:500 28px/1.15 var(--font-tile);letter-spacing:-.01em}
 /* when it last changed, under the state; while a cover is held, the state is its target in blue */
@@ -363,7 +363,7 @@
 .tfDetailsBtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .tfMoreSide{position:absolute;top:0;bottom:0;left:100%;width:0;overflow:hidden;visibility:hidden;transition:width .28s cubic-bezier(.2,.7,.3,1),visibility 0s linear .28s}
 .tfMorePair.details .tfMoreSide{width:312px;visibility:visible;transition:width .28s cubic-bezier(.2,.7,.3,1)}
-.tfMoreSideInner{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);width:300px;height:100%;margin-left:var(--ha-space-3, 12px);padding:var(--ha-space-6, 24px);overflow:auto;border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}
+.tfMoreSideInner{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);width:300px;height:100%;margin-left:var(--ha-space-3, 12px);padding:var(--ha-space-5, 20px);overflow:auto;border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}
 .tfMoreSideInner .tfMoreHead{justify-content:flex-start}
 .tfMorePair.over .tfMoreSide{position:absolute;inset:0;z-index:1;width:auto;transform:translateX(24px);opacity:0;transition:transform .25s cubic-bezier(.2,.7,.3,1),opacity .2s ease,visibility 0s linear .25s}
 .tfMorePair.over.details .tfMoreSide{width:auto;transform:none;opacity:1;transition:transform .25s cubic-bezier(.2,.7,.3,1),opacity .2s ease}
@@ -459,7 +459,7 @@ button.tfAreaIcon{cursor:pointer}
 /* Matt, 29 Oct: its head (and its Details') sits 20 from its top, and its close 20 from the side, as its tiles' padding
    and the gap between them; the title stays in line with everything under it. A 24 title, the area card's size. On
    phones it's already that close */
-#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead){margin:calc(var(--ha-space-6, 24px) * -1) calc(var(--ha-space-6, 24px) * -1) 0 0}
+#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead){margin:calc(var(--ha-space-5, 20px) - var(--ha-space-12, 48px)) calc(var(--ha-space-5, 20px) - var(--ha-space-12, 48px)) 0 0}
 #app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead) .activityTitle{font-size:24px}
 @media(max-width:620px){#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead){margin:0}}
 @media(min-width:621px){#app:not([data-more="sheet"]) .tfMoreBackdrop.wide{place-items:start center}}
@@ -480,7 +480,7 @@ button.tfAreaIcon{cursor:pointer}
 .tfMoreActions>.tfPlug .tfIcon{border:0;padding:0;cursor:pointer}
 .tfMoreActions>.activityRow :is(.activityRowName,.activityRowMeta){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tfMoreActions>.activityRow.alert .activityRowMeta{color:var(--danger)}
-@media(max-width:620px){.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{width:100%;padding:var(--ha-space-6, 24px) var(--ha-space-4, 16px);gap:var(--ha-space-6, 24px)}}
+@media(max-width:620px){.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{width:100%;padding:var(--ha-space-5, 20px) var(--ha-space-4, 16px);gap:var(--ha-space-6, 24px)}}
 
 /* =========================================================
    The dashboard (Matt, 27 Oct): the HomeCore concept's order (Figma "Visual Design Language" 1851:906) with this
@@ -1319,7 +1319,7 @@ button.tfAreaIcon{cursor:pointer}
    with a gentle fade out underneath", phone and desktop): the head sticks where it sits, what's above it is covered in
    the popup's own ground, and a 24 fade under it comes in once there's something scrolled beneath ---------- */
 .tfMore,.tfMoreSideInner{--hc-pop-bg:var(--card);--hc-head-top:0px} /* (counted from inside the popup's padding) */
-.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{--hc-pop-bg:var(--bg);--hc-head-top:-20px} /* its head sits 20 up into the 40 */
+.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{--hc-pop-bg:var(--bg);--hc-head-top:calc(var(--ha-space-5, 20px) - var(--ha-space-12, 48px))} /* its head sits 20 from the edge, up into the 48 */
 @media(max-width:620px){
   #app .tfMoreBackdrop .tfMore{--hc-head-top:19px} /* under the handle: its 5 and the 14 to the head */
   #app .tfMoreBackdrop .tfMore.wide{--hc-head-top:25px} /* a summary's 20 to the head */
