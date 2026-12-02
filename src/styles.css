@@ -54,16 +54,16 @@ button,input{font:inherit}
   --color-accent-primary:#0288d1;--color-border-focus:#0288d1;
   --scrim:rgba(38,34,30,.32);--lift:rgba(38,34,30,.16)}
 
-.view{display:none;width:100%;max-width:1184px;margin:0 auto;padding:22px 22px 76.8px}.view.active{display:block;flex:1 0 auto}
+.view{display:none;width:100%;max-width:1184px;margin:0 auto;padding:var(--ha-space-6, 24px) var(--ha-space-6, 24px) 76.8px}.view.active{display:block;flex:1 0 auto}
 .card,.panel,.tile{
-  position:relative;background:var(--card);border-radius:36px;padding:22px;
+  position:relative;background:var(--card);border-radius:36px;padding:var(--ha-space-6, 24px);
   border-top:0.32px solid var(--line);border-left:0.32px solid var(--line);border-right:0.32px solid var(--line);border-bottom:0.16px solid var(--lineb)
 }
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--ha-space-4, 16px)}
 .pill,.primary,.navBtn,.tab,.back{cursor:pointer}
 .pill{
   min-height:0;
-  padding:3.2px 0;
+  padding:var(--ha-space-1, 4px) 0;
   border:0;
   border-radius:0;
   background:transparent;
@@ -71,13 +71,13 @@ button,input{font:inherit}
   text-decoration-line:underline;
   text-decoration-thickness:0.8px;
   text-underline-offset:3.2px}
-.tab,.back{border-radius:799.2px;min-height:41.6px;padding:0 16px;background:var(--control);border:0.32px solid var(--line);color:var(--text)}
-.primary{border-radius:799.2px;min-height:41.6px;padding:0 16px;border:0;background:var(--bright);color:var(--on-bright)}
+.tab,.back{border-radius:799.2px;min-height:41.6px;padding:0 var(--ha-space-4, 16px);background:var(--control);border:0.32px solid var(--line);color:var(--text)}
+.primary{border-radius:799.2px;min-height:41.6px;padding:0 var(--ha-space-4, 16px);border:0;background:var(--bright);color:var(--on-bright)}
 
 .hcAreaGallery{
   grid-column:span 12;
   display:flex;
-  gap:16px;
+  gap:var(--ha-space-4, 16px);
   height:288px;
   overflow:hidden}
 .hcAreaPanel{
@@ -87,7 +87,7 @@ button,input{font:inherit}
   min-width:70.4px;
   background:var(--card);
   border-radius:28.8px;
-  padding:22.4px;
+  padding:var(--ha-space-6, 24px);
   border-top:0.32px solid var(--line);
   border-left:0.32px solid var(--line);
   border-right:0.32px solid var(--line);
@@ -197,10 +197,10 @@ button,input{font:inherit}
   position:absolute;inset:0;z-index:4;
   display:flex;align-items:center;justify-content:center;
   opacity:0;filter:blur(6.4px);transition:opacity .22s ease,filter .22s ease}
-.hcAreaPanelTop{display:flex;justify-content:space-between;align-items:flex-start;gap:22.4px;width:100%;min-width:0;box-sizing:border-box}
+.hcAreaPanelTop{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-6, 24px);width:100%;min-width:0;box-sizing:border-box}
 
 @media(max-width:900px){
-  .hcAreaGallery{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:3.2px}
+  .hcAreaGallery{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--ha-space-1, 4px)}
   .hcAreaPanel,.hcAreaPanel.active{height:288px;flex:0 0 min(68.8vw,544px);min-width:min(68.8vw,544px);scroll-snap-align:start}
   .panelCollapsed{display:none}
   /* a swipe card is full width, so every area shows its area card, open or not (as the demo) */
@@ -210,25 +210,25 @@ button,input{font:inherit}
 .activityHeader{display:flex;align-items:center;gap:var(--inset);margin-bottom:var(--inset)}
 .icon{width:var(--glyph-size);height:var(--glyph-size);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon *{vector-effect:non-scaling-stroke}
-.activityRows{display:grid;gap:9.6px}
-.activityRow{display:grid;grid-template-columns:43.2px minmax(0,1fr);align-items:center;gap:11.2px;background:var(--tile-2);border-radius:24px;padding:12px 14px}
-.activityRowMeta{color:var(--soft);margin-top:2.4px}
-.toast{position:absolute;right:20.8px;top:20.8px;z-index:60;background:var(--bright);color:var(--on-bright);border-radius:799.2px;padding:8.8px 12.8px;opacity:0;transform:translateY(-6.4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.activityRows{display:grid;gap:var(--ha-space-2, 8px)}
+.activityRow{display:grid;grid-template-columns:43.2px minmax(0,1fr);align-items:center;gap:var(--ha-space-3, 12px);background:var(--tile-2);border-radius:24px;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px)}
+.activityRowMeta{color:var(--soft);margin-top:var(--ha-space-1, 4px)}
+.toast{position:absolute;right:20.8px;top:20.8px;z-index:60;background:var(--bright);color:var(--on-bright);border-radius:799.2px;padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);opacity:0;transform:translateY(-6.4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 .toast.show{opacity:1;transform:none}
 
 .sectionLabel{
-  margin:0 0 8px 22.4px}
+  margin:0 0 var(--ha-space-2, 8px) var(--ha-space-6, 24px)}
 
 .sectionLabel{
-  margin:0 0 8px 22.4px}
-.settingsHeader{display:flex;align-items:center;gap:12.8px;margin-bottom:24px}
+  margin:0 0 var(--ha-space-2, 8px) var(--ha-space-6, 24px)}
+.settingsHeader{display:flex;align-items:center;gap:var(--ha-space-3, 12px);margin-bottom:var(--ha-space-6, 24px)}
 .back{width:46.4px;padding:0;font-size:24px}
 .tabs.rubberTabs{
   position:relative;
   display:inline-flex;
   gap:0;
-  padding:3.2px;
-  margin-bottom:17.6px;
+  padding:var(--ha-space-1, 4px);
+  margin-bottom:var(--ha-space-4, 16px);
   border-radius:12.8px;
   background:var(--control);
   border:0.32px solid var(--line);
@@ -248,35 +248,35 @@ button,input{font:inherit}
   position:relative;
   z-index:1;
   min-height:41.6px;
-  padding:0 16px;
+  padding:0 var(--ha-space-4, 16px);
   border:0;
   background:transparent;
   color:var(--text)}
 .tabs.rubberTabs .tab.active{color:var(--on-bright)}
 .settingsPane{display:none}.settingsPane.active{display:block}
-.toggleList{display:grid;gap:9.6px}
-.toggleRow{display:flex;justify-content:space-between;align-items:center;gap:14.4px;background:var(--raised);border-radius:22.4px;padding:14.4px 16px}.status{color:var(--muted);margin-top:3.2px}.note{color:var(--muted);line-height:1.5;max-width:688px}
+.toggleList{display:grid;gap:var(--ha-space-2, 8px)}
+.toggleRow{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4, 16px);background:var(--raised);border-radius:22.4px;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px)}.status{color:var(--muted);margin-top:var(--ha-space-1, 4px)}.note{color:var(--muted);line-height:1.5;max-width:688px}
 .switch{position:relative;width:50px;height:28px;padding:0;border-radius:var(--r-inner);background:var(--line);border:0.4px solid var(--line);opacity:1;flex:0 0 auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}
 .switch:after{content:"";position:absolute;width:24px;height:24px;top:50%;left:1.6px;border-radius:12px 4px 4px 12px;background:var(--text);transform:translateY(-50%);transition:left .18s ease,border-radius .18s ease,background .18s ease}
 .switch.on{background:var(--color-accent-primary);opacity:1}.switch.on:after{left:calc(100% - 25.6px);border-radius:4px 12px 12px 4px;background:var(--color-text-on-accent)}
 
-.themeChoice{display:flex;gap:9.6px;flex-wrap:wrap;align-items:center;margin:0}
-.themeBtn{min-height:32px;padding:0 11.2px;border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
+.themeChoice{display:flex;gap:var(--ha-space-2, 8px);flex-wrap:wrap;align-items:center;margin:0}
+.themeBtn{min-height:32px;padding:0 var(--ha-space-3, 12px);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
 .themeBtn.active{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}
-.wxLayoutBtn{min-height:32px;padding:0 11.2px;border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
+.wxLayoutBtn{min-height:32px;padding:0 var(--ha-space-3, 12px);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
 .wxLayoutBtn[aria-pressed="true"]{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}
 
 .settingsSelect{
   min-width:96px;
   min-height:32px;
-  padding:0 27.2px 0 12px;
+  padding:0 var(--ha-space-6, 24px) 0 var(--ha-space-3, 12px);
   border-radius:var(--r-inner);
   border:0.32px solid var(--field-line);
   background:var(--control-2);
   color:var(--text);
   font:inherit
 }
-.bottomNav{position:sticky;bottom:22.4px;display:flex;gap:22.4px;z-index:100;width:max-content;margin:-65.6px 0 0 22.4px}
+.bottomNav{position:sticky;bottom:22.4px;display:flex;gap:var(--ha-space-6, 24px);z-index:100;width:max-content;margin:-65.6px 0 0 22.4px}
 .navBtn{width:43.2px;height:43.2px;padding:0;border-radius:16px;background:var(--control);border:0.32px solid var(--line);color:var(--text)}
 .navBtn.active{background:var(--color-fill-selected);color:var(--color-text-on-selected)}
 
@@ -284,7 +284,7 @@ button,input{font:inherit}
   .grid{grid-template-columns:1fr}
 }
 @media(max-width:620px){
-  #app{padding:0}.shell{border-radius:0}.view{padding:14.4px 14.4px 75.2px}
+  #app{padding:0}.shell{border-radius:0}.view{padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) 75.2px}
 }
 .card,.panel,.tile{border-radius:var(--r-card)}
 :host(:fullscreen){overflow:auto;width:100vw;height:100vh}
@@ -292,7 +292,7 @@ button,input{font:inherit}
 #app :focus-visible{outline:2.4px solid var(--primary);outline-offset:2.4px}
 #app .hcAreaPanel:focus-visible{outline-offset:-2.4px}
 
-@media(max-width:620px){.bottomNav{margin-left:14.4px}}
+@media(max-width:620px){.bottomNav{margin-left:var(--ha-space-4, 16px)}}
 .grid>*{min-width:0}
 .activityRowMeta{color:var(--text);margin-top:1.6px;font-variant-numeric:tabular-nums}
 :host{
@@ -316,11 +316,11 @@ button,input{font:inherit}
   --t-tile-title:14px;--lh-tile-title:20px;
   --t-tile-detail:16px;--lh-tile-detail:20px;
   /* Shapes: HomeCore final spacing (Figma Components → "HomeCore FINAL", 353:9153), the same on every screen size.
-     One inset of 10 around cards and inside tiles · card 34 = tile 24 + inset 10 · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
-  --inset:10px;
+     One inset around cards and inside tiles, on HA's spacing scale (--ha-space-3 = 12) · card 34, tile 24 · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
+  --inset:var(--ha-space-3, 12px);
   --r-card:34px;--r-tile:24px;--r-inner:16px;--r-fine:12px;
   --tile-min:60px;--chip-size:40px;--glyph-size:34px;
-  --gutter:22px;--grid-gap:16px;
+  --gutter:var(--ha-space-6, 24px);--grid-gap:var(--ha-space-4, 16px);
 }
 @media(max-width:620px){:host{
   --t-display:46px;--t-title:20px;--t-value:20px;--t-section:16px;
@@ -354,16 +354,16 @@ button,input{font:inherit}
 }
 @media(max-width:620px){
   .view{padding-left:0;padding-right:0}
-  .settingsHeader{margin-left:16px;margin-right:16px}
-  .tabs.rubberTabs{margin-left:16px}
-  .sectionLabel{margin-left:16px}
-  .grid{gap:8px}
-  .sectionLabel{margin-bottom:8px}
-  .hcAreaGallery{gap:8px}
+  .settingsHeader{margin-left:var(--ha-space-4, 16px);margin-right:var(--ha-space-4, 16px)}
+  .tabs.rubberTabs{margin-left:var(--ha-space-4, 16px)}
+  .sectionLabel{margin-left:var(--ha-space-4, 16px)}
+  .grid{gap:var(--ha-space-2, 8px)}
+  .sectionLabel{margin-bottom:var(--ha-space-2, 8px)}
+  .hcAreaGallery{gap:var(--ha-space-2, 8px)}
   .hcAreaPanel,.hcAreaPanel.active{flex:0 0 100%;min-width:100%}
-  .card,.hcAreaPanel{padding:16px}
-  .activityRows{gap:8px}
-  .activityRow{padding:10px 12px}
+  .card,.hcAreaPanel{padding:var(--ha-space-4, 16px)}
+  .activityRows{gap:var(--ha-space-2, 8px)}
+  .activityRow{padding:var(--ha-space-3, 12px) var(--ha-space-3, 12px)}
 }
 .tabs.rubberTabs .tab{white-space:nowrap}
 @media(max-width:620px){
@@ -371,20 +371,20 @@ button,input{font:inherit}
   .tabs.rubberTabs::-webkit-scrollbar{display:none}
   .tabs.rubberTabs .tab{flex:0 0 auto}
 }
-.toast{position:fixed;z-index:400;display:flex;align-items:center;gap:12.8px}
+.toast{position:fixed;z-index:400;display:flex;align-items:center;gap:var(--ha-space-3, 12px)}
 .toast.withAction{pointer-events:auto}
 .toastAction{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .metaTableWrap{overflow-x:auto}
 .metaTable{width:100%;border-collapse:collapse}
-.metaTable th{text-align:left;color:var(--muted);padding:12px 16px;border-bottom:0.32px solid var(--divider);text-transform:uppercase;letter-spacing:.1em}
-.metaTable td{padding:12px 16px;border-top:0.32px solid var(--divider);vertical-align:middle;color:var(--soft)}
+.metaTable th{text-align:left;color:var(--muted);padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-bottom:0.32px solid var(--divider);text-transform:uppercase;letter-spacing:.1em}
+.metaTable td{padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-top:0.32px solid var(--divider);vertical-align:middle;color:var(--soft)}
 .metaTable tbody tr:first-child td{border-top:0}
-.metaTable :is(th,td):first-child{padding-left:4px}
-.metaTable :is(th,td):last-child{padding-right:4px}
+.metaTable :is(th,td):first-child{padding-left:var(--ha-space-1, 4px)}
+.metaTable :is(th,td):last-child{padding-right:var(--ha-space-1, 4px)}
 .metaTable .metaSwitchCol{width:1%;white-space:nowrap;text-align:right}
 .metaTable .metaSwitchCol .switch{display:inline-block;vertical-align:middle}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;display:grid;gap:14px;max-height:88%;overflow-y:auto;overscroll-behavior:contain;
-  padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));border-radius:var(--r-card) var(--r-card) 0 0;background:var(--modal);
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;display:grid;gap:var(--ha-space-4, 16px);max-height:88%;overflow-y:auto;overscroll-behavior:contain;
+  padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px) calc(var(--ha-space-6, 24px) + env(safe-area-inset-bottom,0px));border-radius:var(--r-card) var(--r-card) 0 0;background:var(--modal);
   box-shadow:0 -0.5px 0 var(--divider),0 -18px 40px var(--lift);transform:translateY(105%);visibility:hidden;
   transition:transform .42s cubic-bezier(.2,.9,.25,1.06),visibility 0s linear .42s}
 .sheet.open{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.9,.25,1.06)}
@@ -395,29 +395,29 @@ button,input{font:inherit}
 .activityRow{border-radius:var(--r-tile)}
 .activityRow{min-height:var(--tile-min);padding:var(--inset);gap:var(--inset)}
 .activityRow{grid-template-columns:var(--chip-size) minmax(0,1fr)}
-.activityRows{gap:12px}
+.activityRows{gap:var(--ha-space-3, 12px)}
 .activityRowMeta{color:var(--text)}
 .activityRowMeta{margin-top:0}
 .navBtn,.back{display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);min-height:0;padding:0;border-radius:var(--r-inner)}
-.segBtn{min-height:38px;padding:0 20px;border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}
+.segBtn{min-height:38px;padding:0 var(--ha-space-6, 24px);border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}
 .segBtn:hover{background:var(--hover)}
 
-.tabs.rubberTabs{padding:4px;gap:4px;border:0;border-radius:var(--r-inner);background:var(--seg-bg)}
+.tabs.rubberTabs{padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);border:0;border-radius:var(--r-inner);background:var(--seg-bg)}
 .rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:var(--r-fine);background:var(--seg-on)}
-.tabs.rubberTabs .tab{min-height:38px;padding:0 20px}
+.tabs.rubberTabs .tab{min-height:38px;padding:0 var(--ha-space-6, 24px)}
 .tabs.rubberTabs .tab.active{color:var(--text)}
 #app.light .rubberIndicator{box-shadow:0 1px 3px var(--lift)}
-@media(max-width:620px){:host{--gutter:0px;--grid-gap:8px}}
+@media(max-width:620px){:host{--gutter:0px;--grid-gap:var(--ha-space-2, 8px)}}
 #app{--group-bg:var(--card)}
 .sheet{--group-bg:var(--tile)}
 .view{padding-left:var(--gutter);padding-right:var(--gutter)}
 .grid{gap:var(--grid-gap)}
 #settingsView .toggleList{display:grid;gap:0;border-radius:var(--r-tile);background:var(--group-bg);overflow:hidden}
-#settingsView .toggleRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 16px;border-radius:0;background:transparent}
+#settingsView .toggleRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-4, 16px);min-height:56px;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:0;background:transparent}
 #settingsView .status{color:var(--muted);margin-top:0;font-variant-numeric:tabular-nums}
-#settingsView .card{display:grid;gap:12px;padding:0;border:0;border-radius:0;background:none}
-#settingsView .card+.card{margin-top:36px}
-#settingsView .note{margin:0 4px 4px}
+#settingsView .card{display:grid;gap:var(--ha-space-3, 12px);padding:0;border:0;border-radius:0;background:none}
+#settingsView .card+.card{margin-top:var(--ha-space-8, 32px)}
+#settingsView .note{margin:0 var(--ha-space-1, 4px) var(--ha-space-1, 4px)}
 #settingsView .toggleRow>div:first-child{display:grid;gap:2px;min-width:0}
 @keyframes wxBreathe{50%{transform:scale(1.03)}}
 @keyframes wxBob{50%{transform:translateY(-1px)}}

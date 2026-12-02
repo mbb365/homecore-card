@@ -2334,7 +2334,7 @@ export function mountTestFocus(root, { config, getHass }) {
      the first free cell from the top left */
   // 16 under the name, as on the custom dashboard (the leadership demo, Matt, 12 Nov: "the custom dashboard is the
   // correct placement")
-  const HOME = { gap: 20, phoneGap: 16, inner: 16, col: 252, row: 337, nameGap: 16, sumsGap: 16, full: 1336, floorTop: 12, floorHead: 24, floorGap: 16 };
+  const HOME = { gap: 24, phoneGap: 16, inner: 16, col: 252, row: 337, nameGap: 16, sumsGap: 16, full: 1336, floorTop: 12, floorHead: 24, floorGap: 16 };
   /* the areas (the leadership demo, Matt, 12 Nov): grouped by floor or not, laid out as Rows, Columns or Bento, and their
      cards Small, Medium or Large (Large his Figma card), each giving up to 15% on a smaller screen. To start with: by
      floor, in Bento, each floor a box, every card Small ("push this grouping style as default") */
