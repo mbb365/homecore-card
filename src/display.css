@@ -67,8 +67,8 @@
 #app.house #homeView{overflow-anchor:none}
 .tfCard .activityRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}
 .tfCard .activityRow{display:grid;align-items:center}
-.tfBack{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}
-.tfBack .icon{width:34px;height:34px}
+.tfBack{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}
+.tfBack .icon{width:36px;height:36px}
 .tfGraph{display:block;width:100%;flex:1;min-height:80px}
 .tfGraph text{fill:var(--muted);font:400 11px var(--font)}
 /* a tile on its own, 18 in from its edge as the area card (Matt, 1 Nov; was 20), its controls 14 under the name */
@@ -80,7 +80,7 @@
 .tfActionHead>:is(div,.tfName){min-width:0}
 .tfAction .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}
 .tfAction.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}
-.tfBar{position:relative;height:46px;border-radius:16px;background:var(--tile);overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tfBar{position:relative;height:44px;border-radius:16px;background:var(--tile);overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* a bar a finger has held long enough to move it (Matt, 28 Oct): an accent ring until it's let go; a swipe over a bar
    scrolls the page (pan-y), and the bar takes over only once held */
 :is(.tfBar,.tfTilt).held{outline:2px solid var(--primary);outline-offset:-2px}
@@ -150,12 +150,12 @@
    inside sit 4 in, 4 apart, 38 tall with corner 12 (16 less the 4, so they nest); labels Geist 600 14, icons 22 */
 :is(.tfStep,.tfSeg,.tfBlocks,.tfTilt,.tfChips){font-family:var(--font-tile)}
 /* a target with − and + */
-.tfStep{display:flex;align-items:center;height:46px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}
-.tfStep button{flex:0 1 46px;min-width:32px;height:46px;min-height:0;padding:0;border:0;border-radius:16px;background:transparent;color:var(--text);cursor:pointer}
+.tfStep{display:flex;align-items:center;height:44px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}
+.tfStep button{flex:0 1 44px;min-width:32px;height:44px;min-height:0;padding:0;border:0;border-radius:16px;background:transparent;color:var(--text);cursor:pointer}
 .tfStep svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}
 .tfStep output{flex:1 0 auto;white-space:nowrap;text-align:center;font:500 20px/1.2 var(--font-tile);font-variant-numeric:tabular-nums}
 /* modes and buttons: segments in a track, 4 in from its edge */
-.tfSeg{display:flex;gap:var(--ha-space-1, 4px);height:46px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}
+.tfSeg{display:flex;gap:var(--ha-space-1, 4px);height:44px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}
 .tfSeg button{flex:1;min-width:0;min-height:0;padding:0 var(--ha-space-2, 8px);border:0;border-radius:12px;background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the picked one in the bright fill, as Settings' choice buttons (Matt, 29 Oct: 3:1 for states) */
 .tfSeg button[aria-pressed="true"]{background:var(--bright);color:var(--on-bright)}
@@ -168,7 +168,7 @@
 #housePane .themeChoice,.tfBoardMenu .tfHeightTabs,.wb .wbSegments{gap:var(--ha-space-1, 4px);padding:var(--ha-space-1, 4px);border:0;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}
 #housePane .themeChoice{display:flex;flex-wrap:nowrap;width:100%}
 #housePane .themeChoice>button{flex:1 1 0;overflow:hidden;text-overflow:ellipsis}
-:is(#housePane .themeChoice :is(.wxLayoutBtn,.themeBtn),.tfBoardMenu .tfHeightTabs button,.wb .wbSegments button){height:38px;min-width:0;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile)!important;white-space:nowrap;cursor:pointer}
+:is(#housePane .themeChoice :is(.wxLayoutBtn,.themeBtn),.tfBoardMenu .tfHeightTabs button,.wb .wbSegments button){height:32px;min-width:0;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile)!important;white-space:nowrap;cursor:pointer}
 :is(#housePane .themeChoice :is(.wxLayoutBtn,.themeBtn),.tfBoardMenu .tfHeightTabs button,.wb .wbSegments button):hover:not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]):not(.active){background:transparent;color:var(--text)}
 :is(#housePane .themeChoice :is(.wxLayoutBtn[aria-pressed="true"],.themeBtn.active),.tfBoardMenu .tfHeightTabs button[aria-checked="true"],.wb .wbSegments button[aria-pressed="true"]){background:var(--bright);color:var(--on-bright)}
 /* rooms to clean: chips that wrap */
@@ -190,7 +190,7 @@
 /* an open area's notes in the card's top right corner, beside its name (Matt, 8 Nov) */
 /* covers (Claude Design "Covers design" → Main.dc.html): four blocks for 25/50/75/100, a Shut to Open tilt bar and
    Open/Stop/Close, each 38 tall with corner 12 and 3 inside, as drawn there (the HomeCore bars beside them are 46 / 16) */
-.tfBlocks{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ha-space-1, 4px);height:46px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:none;user-select:none;container:blocks/inline-size}
+.tfBlocks{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ha-space-1, 4px);height:44px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:none;user-select:none;container:blocks/inline-size}
 .tfBlocks>span{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:4px;transition:background .12s}
 .tfBlocks>span:first-child{border-radius:12px 4px 4px 12px}
 .tfBlocks>span:nth-child(4){border-radius:4px 12px 12px 4px}
@@ -205,7 +205,7 @@
 .tfBlocks.fine b{opacity:0}
 .tfTip{position:absolute;bottom:calc(100% + 8px);z-index:2;transform:translateX(-50%);padding:var(--ha-space-1, 4px) var(--ha-space-2, 8px);border-radius:7px;background:var(--text);color:var(--card);font:700 12px/16px var(--font-tile);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
 .tfBlocks.fine .tfTip{opacity:1}
-.tfTilt{position:relative;display:flex;align-items:center;justify-content:space-between;height:46px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tfTilt{position:relative;display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tfTilt i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:12px;background:var(--primary)}
 .tfTilt span{position:relative;padding:0 var(--ha-space-4, 16px);color:var(--text);font:600 14px/1 var(--font-tile)}
 .tfTilt span.lit{color:#ffffff}
@@ -249,7 +249,7 @@
 .tfMoreList .tfPlug .tfIcon{border:0;padding:0;cursor:pointer}
 .tfMoreList .tfPick{grid-template-columns:var(--chip-size) minmax(0,1fr) auto}
 .tfMoreList :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tfStar{display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
+.tfStar{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
 .tfStar[aria-pressed="true"]{color:#ffaa00}
 .tfStar svg{width:24px;height:24px}
 .tfMoreHead .activityTitle{flex:1;min-width:0}
@@ -261,7 +261,7 @@
 /* the popup a device was opened from, parked under the device's (Matt, 11 Nov): where it was, inert, dimmed by the top one */
 .tfMoreBackdrop.tfMoreUnder{z-index:179;pointer-events:none}
 .tfMore{flex:none;width:440px;max-width:100%;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);padding:var(--ha-space-5, 20px);border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}
-.tfMoreHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);min-height:34px}
+.tfMoreHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);min-height:36px}
 .tfMoreState{font:500 28px/1.15 var(--font-tile);letter-spacing:-.01em}
 /* when it last changed, under the state; while a cover is held, the state is its target in blue */
 .tfMoreSub{margin-top:var(--ha-space-1, 4px);color:var(--muted);font:500 13px/18px var(--font)}
@@ -358,7 +358,7 @@
 #app[data-more="sheet"] .tfMore{width:min(640px,100vw)}
 #app[data-more="sheet"] :is(.tfMore,.tfMoreSideInner){border-radius:var(--r-card) var(--r-card) 0 0}
 @keyframes tfSheetIn{from{transform:translateY(100%)}}
-.tfDetailsBtn{display:flex;flex:none;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);width:100%;height:46px;min-height:0;padding:0 var(--ha-space-3, 12px) 0 var(--ha-space-4, 16px);border:0;border-radius:16px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
+.tfDetailsBtn{display:flex;flex:none;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);width:100%;height:44px;min-height:0;padding:0 var(--ha-space-3, 12px) 0 var(--ha-space-4, 16px);border:0;border-radius:16px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
 .tfDetailsBtn svg{width:20px;height:20px;transition:transform .2s ease}
 .tfDetailsBtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .tfMoreSide{position:absolute;top:0;bottom:0;left:100%;width:0;overflow:hidden;visibility:hidden;transition:width .28s cubic-bezier(.2,.7,.3,1),visibility 0s linear .28s}
@@ -834,7 +834,7 @@ button.tfAreaIcon{cursor:pointer}
 .tfPhoneHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-2, 8px) var(--ha-space-1, 4px) 0 var(--ha-space-3, 12px)}
 .tfMiniPhone>.tfTrayNote{padding:0 var(--ha-space-3, 12px) var(--ha-space-1, 4px)}
 .tfLinkBtn{min-height:0;padding:0;border:0;background:none;color:var(--primary);font:inherit;text-decoration:underline;cursor:pointer}
-.tfPhoneScreen{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:34px;background:var(--bg);box-shadow:var(--hc-hair-all);padding:var(--ha-space-4, 16px) 0 var(--ha-space-6, 24px)}
+.tfPhoneScreen{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:32px;background:var(--bg);box-shadow:var(--hc-hair-all);padding:var(--ha-space-4, 16px) 0 var(--ha-space-6, 24px)}
 .tfPhoneList{display:flex;flex-wrap:wrap;gap:var(--ha-space-3, 12px)}
 .tfPhoneTitle{width:100%;padding:0 var(--ha-space-3, 12px);color:var(--text);font:800 25.6px/1 var(--font);letter-spacing:-.055em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tfPhoneBlock{display:flex;align-items:flex-start;gap:var(--ha-space-3, 12px);width:100%;min-height:0;padding:var(--ha-space-3, 12px);border:0;border-radius:27px;background:var(--card);box-shadow:var(--hc-hair);color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:grab;touch-action:none;user-select:none}
@@ -879,7 +879,7 @@ button.tfAreaIcon{cursor:pointer}
 #app.house .settingsSelect{border:1px solid var(--muted)}
 /* a field, as HomeCore's form field (Figma Forms, Matt, 16 Nov: the search for devices): 46 tall, corner 16, 10 in, the
    tile fill with a hairline; the text 16 Inter, the placeholder muted; hover a shade darker; focus a 1.6 line in blue */
-#app.house .addInput{display:block;width:100%;height:46px;min-height:0;box-sizing:border-box;margin:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner)!important;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:400 16px/18.4px Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.32px;-webkit-appearance:none;appearance:none;outline:none}
+#app.house .addInput{display:block;width:100%;height:44px;min-height:0;box-sizing:border-box;margin:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner)!important;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:400 16px/18.4px Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.32px;-webkit-appearance:none;appearance:none;outline:none}
 #app.house .addInput:hover{background:color-mix(in srgb,var(--text) 6%,var(--tile))}
 #app.house .addInput:focus-visible,#app.house .addInput:focus{background:var(--tile);box-shadow:inset 0 0 0 1.6px var(--primary)}
 #app.house .addInput::-webkit-search-decoration,#app.house .addInput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
@@ -984,7 +984,7 @@ button.tfAreaIcon{cursor:pointer}
 /* every choice of segments the size of Settings' (Matt, 9 Nov): after the hug rules above, so its 12 padding wins: a 32 track, 26 buttons, corner 13, 12 type; the weather
    cards' tabs and the board's height tabs were 38 in a 46 */
 #app.house :is(#housePane .themeChoice,.wb .wbSegments,.tfBoardMenu .tfHeightTabs){height:32px;padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);box-sizing:border-box}
-#app.house :is(#housePane .themeChoice>button,.wb .wbSegments button,.tfBoardMenu .tfHeightTabs button){height:26px!important;padding:0 var(--ha-space-3, 12px);border-radius:13px!important;font:600 12px/16px var(--font-tile)!important}
+#app.house :is(#housePane .themeChoice>button,.wb .wbSegments button,.tfBoardMenu .tfHeightTabs button){height:24px!important;padding:0 var(--ha-space-3, 12px);border-radius:12px!important;font:600 12px/16px var(--font-tile)!important}
 
 /* a plant's problem graph (Matt, 10 Nov): its reading's last 24 hours, with a dashed line where the plant wants it */
 .tfPlantProblem{flex:1 1 0;min-height:184px;flex-direction:column}
@@ -1076,7 +1076,7 @@ button.tfAreaIcon{cursor:pointer}
 .hcHeChoiceLine{flex-wrap:wrap;gap:var(--ha-space-2, 8px) var(--ha-space-3, 12px)}
 .hcHeChoiceLine>.hcHeChoice{margin-left:auto}
 .hcHeChoice.themeChoice{display:inline-flex;flex-wrap:nowrap;height:32px;padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);box-sizing:border-box;border-radius:16px;background:var(--control-2,var(--hc-icon))}
-#app .hcHeChoice>button{height:26px!important;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:13px!important;background:none;color:var(--text);font:600 12px/16px var(--font-tile)!important;white-space:nowrap}
+#app .hcHeChoice>button{height:24px!important;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:none;color:var(--text);font:600 12px/16px var(--font-tile)!important;white-space:nowrap}
 #app .hcHeChoice>button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all)}
 /* Edit Home page: a tray at the side, as the custom dashboard's editor; its rows as the tray's */
 .hcHeBody{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px)}
@@ -1189,7 +1189,7 @@ button.tfAreaIcon{cursor:pointer}
 @media(max-width:620px){
   #app .tfMoreBackdrop{place-items:end center;padding:0 var(--ha-space-4, 16px) max(var(--ha-space-4, 16px),env(safe-area-inset-bottom,0px))}
   #app .tfMoreBackdrop .tfMorePair{width:100%;max-height:85dvh}
-  #app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){width:100%;border-radius:34px;box-shadow:inset 0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.28)}
+  #app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){width:100%;border-radius:var(--r-card);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.28)}
   #app .tfMoreBackdrop .tfMore{padding-top:var(--ha-space-3, 12px);outline:none}
   #app .tfMoreBackdrop .tfMore::before{content:"";display:block;position:sticky;top:10px;z-index:2;flex:none;width:36px;height:5px;margin:0 auto;border-radius:3px;background:var(--line)}
   #app .tfMoreBackdrop .tfMore [data-more-close]{display:none}
@@ -1246,7 +1246,7 @@ button.tfAreaIcon{cursor:pointer}
 #app .tfVBar.ctf{background:linear-gradient(180deg,#ffaa00,#ffc247 25%,#fff7ee 55%,#d7e7ff)}
 #app .tfVBar.huev{background:linear-gradient(180deg,#ff0000,#ffff00 17%,#00ff00 33%,#00ffff 50%,#0000ff 67%,#ff00ff 83%,#ff0000)}
 /* the handle: across, 30 by 4, white with the slider's shadow */
-#app .tfVBar b{left:50%;right:auto;bottom:auto;width:30px;height:4px;margin:-2px 0 0 -15px;border-radius:2px}
+#app .tfVBar b{left:50%;right:auto;bottom:auto;width:32px;height:4px;margin:-2px 0 0 -16px;border-radius:2px}
 /* Sliders and Colour: Brightness stays where it is and the second slider changes in place. The one going fades away; the
    one coming fades in where it sits with a small pulse, up and settling, landing in place (Matt, 17 Nov: "fade, pulse
    and land in place… rather than sliding in"; the Motion Lab's land) */
@@ -1291,7 +1291,7 @@ button.tfAreaIcon{cursor:pointer}
 .tfPopBar.ctf{background:linear-gradient(90deg,#d7e7ff,#fff7ee 45%,#ffc247 75%,#ffaa00)}
 .tfPopBar.hue{background:linear-gradient(90deg,#ff0000,#ffff00 17%,#00ff00 33%,#00ffff 50%,#0000ff 67%,#ff00ff 83%,#ff0000)}
 /* the big switch: 224 (an off one the tile's chip with its hairline, its glyph in the text colour) */
-.tfMoreSwitch .tfIcon{width:min(224px,100%);height:min(224px,100%);--mdc-icon-size:190px}
+.tfMoreSwitch .tfIcon{width:min(224px,100%);height:min(224px,100%);border-radius:88px;--mdc-icon-size:192px}
 .tfMoreSwitch:not(.on) .tfIcon{box-shadow:var(--hc-hair-all);color:var(--text)}
 /* the pad (the Dual Axis Controller) full width with the popup's padding, as tall as its space */
 .tfMorePad{--tf-dac-pad:337px;--tf-dac-max:none}
@@ -1301,19 +1301,19 @@ button.tfAreaIcon{cursor:pointer}
 .tfMoreSpace.tfMoreArt{justify-content:center;align-items:center;padding:var(--ha-space-2, 8px);container-type:size}
 .tfMoreArt>.tfCoverArt{width:min(100%,100cqh);height:auto;max-width:none} /* the drawing is square: as tall as its space lets it */
 /* a code: a field as tall as a control */
-#app .tfMoreCode{width:100%;height:46px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:400 16px/20px var(--font);box-sizing:border-box}
+#app .tfMoreCode{width:100%;height:44px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:400 16px/20px var(--font);box-sizing:border-box}
 #app .tfMoreCode::placeholder{color:var(--muted);opacity:1}
 #app .tfMoreCode:focus{outline:2px solid var(--primary);outline-offset:-1px}
 /* the alarm's keypad, in its space under its code */
 .tfMoreSpace.tfMoreKeypad{justify-content:flex-start;gap:var(--ha-space-2, 8px);padding:var(--ha-space-3, 12px)}
 .tfMoreKeypad .tfMoreCode{flex:none;background:var(--card)}
 .tfKeypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ha-space-2, 8px)}
-.tfKeypad button{height:46px;min-height:0;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);font:500 18px/1 var(--font-tile);cursor:pointer}
+.tfKeypad button{height:44px;min-height:0;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);font:500 18px/1 var(--font-tile);cursor:pointer}
 .tfKeypad button[data-key="clear"]{color:var(--muted);font:400 14px/1 var(--font)}
 .tfKeypad svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}
 .tfKeypad button:active{scale:.96}
 /* the alarm's modes wrap to two lines on a phone */
-@media(max-width:620px){.tfMorePop .tfSeg:has(> :nth-child(5)){flex-wrap:wrap;height:auto}.tfMorePop .tfSeg:has(> :nth-child(5)) button{flex:0 0 auto;height:38px;padding:0 var(--ha-space-4, 16px)}}
+@media(max-width:620px){.tfMorePop .tfSeg:has(> :nth-child(5)){flex-wrap:wrap;height:auto}.tfMorePop .tfSeg:has(> :nth-child(5)) button{flex:0 0 auto;height:36px;padding:0 var(--ha-space-4, 16px)}}
 /* a HomeCore icon (19 Nov) sits where Home Assistant's would, at its size until it's fitted */
 [data-icon-for]>svg.hcGlyph{display:block;flex:none;width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);overflow:visible}
 
@@ -1370,7 +1370,7 @@ button.tfAreaIcon{cursor:pointer}
 #app .tfMorePage[data-mode^="phys"]>.tfMoreSpace:not(.tfPhys),#app .tfMorePage>.tfMoreSpace.tfPhys{display:none!important}
 #app .tfMorePage[data-mode="phys"]>.tfMoreSpace.tfPhys[data-pv="phys"],#app .tfMorePage[data-mode="physon"]>.tfMoreSpace.tfPhys[data-pv="physon"]{display:block!important}
 /* Physical controls' preview in Settings (25 Nov): a small card over the foot of the screen, three live samples */
-#app .tfPhysPreview{position:fixed;left:50%;bottom:96px;z-index:30;width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:var(--ha-space-3, 12px);border-radius:34px;background:var(--card);border:.4px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.35);transform:translate(-50%,16px);opacity:0;transition:opacity .2s ease,transform .26s cubic-bezier(.34,1.3,.64,1)}
+#app .tfPhysPreview{position:fixed;left:50%;bottom:96px;z-index:30;width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:var(--ha-space-3, 12px);border-radius:var(--r-card);background:var(--card);border:.4px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.35);transform:translate(-50%,16px);opacity:0;transition:opacity .2s ease,transform .26s cubic-bezier(.34,1.3,.64,1)}
 #app .tfPhysPreview.in{opacity:1;transform:translate(-50%,0)}
 #app .tfPhysPreview[hidden]{display:none}
 .tfPhysPreviewHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-1, 4px) var(--ha-space-1, 4px) var(--ha-space-3, 12px) var(--ha-space-4, 16px)}
@@ -1422,14 +1422,14 @@ button.tfAreaIcon{cursor:pointer}
    held, springs back if let go), on the action card's pattern: 18 in, 28 corners, the two controls side by side */
 .hcSecBack{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:var(--ha-space-4, 16px);background:rgba(0,0,0,.45)}
 .hcSecDialog{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
-.hcLeCancel{min-height:41.6px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:999px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
+.hcLeCancel{min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:999px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
 #app .hcSecDialog.hcSecConfirm{width:min(360px,100%);height:auto;gap:var(--ha-space-4, 16px);padding:var(--ha-space-4, 16px);border-radius:28px}
 #app .hcSecConfirm .hcSecConfirmBody{display:grid;gap:var(--ha-space-2, 8px);padding:0}
 #app .hcSecConfirm .hcSecConfirmBody .activityTitle{font:500 18px/1.2 var(--font-tile);font-style:normal;letter-spacing:-.01em;text-box:none}
 #app .hcSecConfirm .hcSecConfirmBody p{margin:0;color:var(--muted);font:400 14px/20px var(--font)}
 #app .hcSecConfirm .hcLeFoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-3, 12px);padding:0}
-#app .hcSecConfirm .hcLeFoot>button{width:100%;min-width:0;min-height:46px;border-radius:16px!important}
-#app .hcSecHold{position:relative;overflow:hidden;min-width:150px;min-height:41.6px;padding:0 var(--ha-space-4, 16px);border:0;background:color-mix(in srgb,#d32f2f 16%,var(--card));color:#b71c1c;font:600 14px/20px var(--font-tile);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+#app .hcSecConfirm .hcLeFoot>button{width:100%;min-width:0;min-height:44px;border-radius:16px!important}
+#app .hcSecHold{position:relative;overflow:hidden;min-width:150px;min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;background:color-mix(in srgb,#d32f2f 16%,var(--card));color:#b71c1c;font:600 14px/20px var(--font-tile);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
 .hcSecHoldFill{position:absolute;inset:0 auto 0 0;width:0;background:#d32f2f;pointer-events:none}
 .hcSecHoldLabel{position:relative;z-index:1}
 .hcSecHold.holding .hcSecHoldLabel{color:#fff}
