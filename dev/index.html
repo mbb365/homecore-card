@@ -235,23 +235,23 @@ card.setConfig(testMode
 card.hass = hass;
 window.__fakeHass = hass;
 
-// Preview only: try a list row height (56 · 60 · 64) on the live card. 64 is what the card ships; the switch sits bottom right.
+// Preview only: try a list row height (56 · 60 · 64) on the live card. 56 is what the card ships; the switch sits bottom right.
 const ROWS = { 56: 8, 60: 10, 64: 12 };
 const rowsPick = document.createElement("div");
 rowsPick.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:4px;padding:4px;border-radius:999px;background:#222;font:600 13px/1 system-ui;box-shadow:0 4px 16px rgba(0,0,0,.3)";
 const setRows = (h) => {
   const root = card.shadowRoot; if (!root) return setTimeout(() => setRows(h), 100);
   let st = root.getElementById("devRows"); if (!st) { st = document.createElement("style"); st.id = "devRows"; root.appendChild(st); }
-  st.textContent = h == 64 ? "" : `#app{--tile-min:${h}px} #app .activityRow{padding-block:${ROWS[h]}px!important;min-height:${h}px!important} #app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows{grid-auto-rows:${h}px}`;
+  st.textContent = h == 56 ? "" : `#app{--tile-min:${h}px} #app .activityRow{padding-block:${ROWS[h]}px!important;min-height:${h}px!important} #app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows{grid-auto-rows:${h}px}`;
   rowsPick.querySelectorAll("button").forEach((b) => { const on = b.dataset.h == h; b.style.background = on ? "#fff" : "transparent"; b.style.color = on ? "#000" : "#fff"; });
 };
 for (const h of [56, 60, 64]) {
-  const b = document.createElement("button"); b.dataset.h = h; b.textContent = h + (h === 64 ? " (now)" : "");
+  const b = document.createElement("button"); b.dataset.h = h; b.textContent = h + (h === 56 ? " (now)" : "");
   b.style.cssText = "border:0;border-radius:999px;padding:8px 12px;cursor:pointer;font:inherit";
   b.onclick = () => setRows(h); rowsPick.appendChild(b);
 }
 document.body.appendChild(rowsPick);
-setRows(params.get("rows") || 64);
+setRows(params.get("rows") || 56);
 
 </script>
 </body>

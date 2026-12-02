@@ -316,10 +316,10 @@ button,input{font:inherit}
   --t-tile-title:14px;--lh-tile-title:20px;
   --t-tile-detail:16px;--lh-tile-detail:20px;
   /* Shapes: HomeCore final spacing (Figma Components → "HomeCore FINAL", 353:9153), the same on every screen size.
-     One inset around cards and inside tiles, on HA's spacing scale (--ha-space-3 = 12) · card 34, tile 24 · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
+     One inset around cards and inside tiles, on HA's spacing scale (--ha-space-3 = 12) · card 34, tile 24 · list rows 56 = icon 40 + 8 above and below · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
   --inset:var(--ha-space-3, 12px);
   --r-card:34px;--r-tile:24px;--r-inner:16px;--r-fine:12px;
-  --tile-min:60px;--chip-size:40px;--glyph-size:34px;
+  --tile-min:56px;--chip-size:40px;--glyph-size:34px;
   --gutter:var(--ha-space-6, 24px);--grid-gap:var(--ha-space-4, 16px);
 }
 @media(max-width:620px){:host{
@@ -393,7 +393,7 @@ button,input{font:inherit}
 .hcAreaPanel{border-radius:var(--r-tile);padding:var(--inset)}
 .hcAreaPanel.active{border-radius:var(--r-tile)}
 .activityRow{border-radius:var(--r-tile)}
-.activityRow{min-height:var(--tile-min);padding:var(--inset);gap:var(--inset)}
+.activityRow{min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--inset);gap:var(--inset)}
 .activityRow{grid-template-columns:var(--chip-size) minmax(0,1fr)}
 .activityRows{gap:var(--ha-space-3, 12px)}
 .activityRowMeta{color:var(--text)}

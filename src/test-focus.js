@@ -2067,7 +2067,7 @@ export function mountTestFocus(root, { config, getHass }) {
   const TILE_ROWS = 2, DAC_CHROME = 90; // a tile's padding (18 and 18), head (40) and gap (14) around the controller's pad
   // a card of tiles fills its height with as many whole XS tiles (60, Figma Tile 4:63) as fit; the tile never changes
   // size, only the space between the rows does (Matt, 25 Nov: "the tile is a set size")
-  const FILL_MIN = 60;
+  const FILL_MIN = 56; // a list row: --tile-min
   const boardName = (key) => BOARD_NAMES[key] || (key.startsWith('room:') ? areaRooms.find((r) => 'room:' + r.id === key)?.name || 'Area' : nameOf(key));
   const AREA_FOLDED = 128;
   let editing = false, drag = null, boardOpen = null, fitQueued = false, lastPlaced = new Map(), boardRows = 0, boardTop = 0;
