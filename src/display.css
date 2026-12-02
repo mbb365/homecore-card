@@ -383,7 +383,7 @@
 #app .hcAreaPanel.tfAreaPanel{padding:0}
 #app .hcAreaPanel.tfAreaPanel.active{border-radius:28px}
 .tfAreaPanel .panelExpanded>.tfRoomTile{height:100%;box-sizing:border-box;background:none;box-shadow:none}
-#app.tfBoard .tfAreaPanel .tfRoomTile[data-rows="1"]{padding:var(--ha-space-3, 12px)}
+#app.tfBoard .tfAreaPanel .tfRoomTile[data-rows="1"]{padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px)}
 #app.tfBoard .tfAreas[data-rows="1"] .hcAreaPanel.tfAreaPanel.active{border-radius:24px}
 .tfAreaIcon{flex:none;border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);--mdc-icon-size:22px}
 button.tfAreaIcon{cursor:pointer}
@@ -654,8 +654,9 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows>.activityRow{min-height:0;height:var(--tile-min);box-sizing:border-box}
 #app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]{padding:0;gap:0}
 #app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityHeader,#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.tfDashGraph{display:none}
-#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows{margin:0;flex:1}
-#app.tfBoard .tfBoardItem.tfAction[data-rows="1"]{padding:var(--ha-space-3, 12px);border-radius:24px}
+#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows{margin:0;flex:1;grid-auto-rows:100%}
+#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows>.activityRow{height:100%;min-height:0;padding-block:0} /* the card's inside (its hairline takes half a pixel each side), the icon centred in it */
+#app.tfBoard .tfBoardItem.tfAction[data-rows="1"]{padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);border-radius:24px}
 /* Tile · Room (Matt, 6 Nov; Figma 954:6176): one room on its own. XS its reading in the head; S the reading 46 at the
    bottom; M its devices under it (up to four, 12 apart); L and XL the reading 52 / 64 with its second under it (the head
    then the name only). The whole tile opens the room's page; each device button that device's control */
@@ -710,11 +711,12 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfBoard .tfRoomTile[data-cols="2"][data-rows="2"] .tfRoomDev:nth-child(n+3){display:none}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):is([data-rows="2"],[data-cols="2"][data-rows="3"]):has(.tfRoomDevices) .tfRoomInline{display:inline}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):is([data-rows="2"],[data-cols="2"][data-rows="3"]):has(.tfRoomDevices) .tfRoomReading{display:none}
-#app.tfBoard .tfDashBento[data-rows="1"] .wbCard{padding:var(--ha-space-3, 12px);border-radius:24px}
+/* XS is one tile (Matt, 2 Dec): a tile's padding, 8 above and below the 40 icon */
+#app.tfBoard .tfDashBento[data-rows="1"] .wbCard{padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);border-radius:24px}
 #app.tfBoard .tfDashBento[data-rows="1"] .wbVisual{display:none}
 /* the weather: XS now as a tile; S now; M now and a sentence; L now and the days; XL all three */
 #app.tfBoard .tfDash-wx[data-rows="1"] .wbNow{margin:0}
-#app.tfBoard .tfDash-wx[data-rows="1"] .wbWx.wbS90{width:40px;height:40px;border-radius:12px}
+#app.tfBoard .tfDash-wx[data-rows="1"] .wbWx.wbS90{width:var(--chip-size);height:var(--chip-size);border-radius:var(--r-inner)}
 #app.tfBoard .tfDashBento[data-rows] :is(.wb,.wbBento,.wbItem){height:100%;min-height:0}
 #app.tfBoard .tfDashBento[data-rows] .wbCard{height:100%;min-height:0;box-sizing:border-box;aspect-ratio:auto}
 #app.tfBoard .tfDash-wx[data-rows="1"] .wbDeg{font-size:20px;letter-spacing:0;line-height:22px}
