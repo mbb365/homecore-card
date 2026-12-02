@@ -2034,9 +2034,9 @@ export function mountTestFocus(root, { config, getHass }) {
   }
   /* ---------- the peg board (Matt, 27 Oct) ----------
      The dashboard is a solid grid of cells from the top left: columns that fill its width (Matt, 29 Oct: as the window
-     narrows, the cards narrow with it) and rows 60 tall, 16 apart both ways. As many columns as fit at 200; they share
+     narrows, the cards narrow with it) and rows 56 tall (a list row, --tile-min), 16 apart both ways. As many columns as fit at 200; they share
      the width, so they narrow together as it narrows and, at 200, one goes and they widen again (never more than 25%
-     past their drawn 252). Rows stay 60 whatever the width. Every card fills whole cells, so
+     past their drawn 252). Rows stay 56 whatever the width. Every card fills whole cells, so
      everything lines up. Every element is as many whole rows as what it holds needs (Matt, 1 Nov: any height, but
      always a whole row bigger or smaller, never part of one); a tile is one column wide, a card two, the areas the
      whole width. A card
@@ -2044,13 +2044,13 @@ export function mountTestFocus(root, { config, getHass }) {
      draws the cells: drag a card by its grip (or anywhere on it), or use its ⋯ to size, move or hide it, and Energy
      today's graph above or below. Where everything is goes with the page's settings in Home Assistant (prefs.dash:
      cells, sizes, what's hidden, options). Phones keep one column */
-  const PEG = 252, PEG_GAP = 16, PEG_MIN = 200, PEG_MAX = Math.round(PEG * 1.25), ROW = 60, ROW_PITCH = ROW + PEG_GAP, EXTRA_ROWS = 3;
+  const PEG = 252, PEG_GAP = 16, PEG_MIN = 200, PEG_MAX = Math.round(PEG * 1.25), ROW = 56, ROW_PITCH = ROW + PEG_GAP, EXTRA_ROWS = 3;
   const BOARD_NAMES = { title: 'The name', sums: 'Summaries', wx: 'Weather', areas: 'Areas', favs: 'Favourites', act: 'Activity', energy: 'Energy today', avg: 'Compared to average', aq: 'Air quality', pollen: 'Pollen', radar: 'Rain radar',
     hourly: 'Next hours', sun: 'Sun', moon: 'Moon', uv: 'UV index', humidity: 'Humidity', pressure: 'Pressure', wind: 'Wind', visibility: 'Visibility' };
   // the new cards are two columns, as Compared to average (Matt, 1 Nov: one was too narrow), a tile in their ⋯
   const RESIZABLE = ['wx', 'favs', 'act', 'energy', 'avg'];
-  // five heights, picked in an element's ⋯ (Matt, 2 Nov), each a whole number of rows: XS 1 (60, one tile), S 2 (136),
-  // M 3 (212), L 4 (288), XL 5 (364). Each element starts at its kind's own (the weather, the areas, Favourites and
+  // five heights, picked in an element's ⋯ (Matt, 2 Nov), each a whole number of rows: XS 1 (56, one tile), S 2 (128),
+  // M 3 (200), L 4 (272), XL 5 (344). Each element starts at its kind's own (the weather, the areas, Favourites and
   // Activity XL; Energy today, Compared to average and the weather tiles L; every tile S, a Dual Axis Controller too:
   // it's an action tile like the others, whatever its control (Matt, 6 Nov); XL if it was made taller before), and one
   // with nothing to fill a height doesn't offer it: a tile goes up a row for each control it has (a light of bars to L,
@@ -2065,7 +2065,7 @@ export function mountTestFocus(root, { config, getHass }) {
     return Math.max(1, Math.min(most, h));
   };
   const TILE_ROWS = 2, DAC_CHROME = 90; // a tile's padding (18 and 18), head (40) and gap (14) around the controller's pad
-  // a card of tiles fills its height with as many whole XS tiles (60, Figma Tile 4:63) as fit; the tile never changes
+  // a card of tiles fills its height with as many whole XS tiles (56; Figma Tile 4:63 draws 60) as fit; the tile never changes
   // size, only the space between the rows does (Matt, 25 Nov: "the tile is a set size")
   const FILL_MIN = 56; // a list row: --tile-min
   const boardName = (key) => BOARD_NAMES[key] || (key.startsWith('room:') ? areaRooms.find((r) => 'room:' + r.id === key)?.name || 'Area' : nameOf(key));
@@ -2338,7 +2338,7 @@ export function mountTestFocus(root, { config, getHass }) {
   /* the areas (the leadership demo, Matt, 12 Nov): grouped by floor or not, laid out as Rows, Columns or Bento, and their
      cards Small, Medium or Large (Large his Figma card), each giving up to 15% on a smaller screen. To start with: by
      floor, in Bento, each floor a box, every card Small ("push this grouping style as default") */
-  const AREA_SIZES = { s: { w: 252, h: 136, rows: 2 }, m: { w: 252, h: 212, rows: 3 }, l: { w: 252, h: 288, rows: 4 } };
+  const AREA_SIZES = { s: { w: 252, h: 128, rows: 2 }, m: { w: 252, h: 200, rows: 3 }, l: { w: 252, h: 272, rows: 4 } };
   // the area cards' size picked in Edit Home page, for desktop; a phone always shows them Large (Matt, 17 Nov: "make them be
   // bigger on mobile version, but still maintain their chosen size on desktop")
   const areaSize = () => (AREA_SIZES[prefs.home?.areaSize] ? prefs.home.areaSize : 's');
@@ -3411,8 +3411,8 @@ export function mountTestFocus(root, { config, getHass }) {
      the phone's cards as simple blocks at 80% of their phone size (about: heights measured on a 375 phone), in the
      order phones show them; drag a block, or move it with the arrow keys, to give phones their own order. Follow the
      board drops it again */
-  const PHONE_H = { sums: 201, wx: 364, favs: 364, areas: 364, act: 364, energy: 288, avg: 288, aq: 288, pollen: 288, radar: 288,
-    hourly: 288, sun: 288, moon: 288, uv: 288, humidity: 288, pressure: 288, wind: 288, visibility: 288 }, PHONE_TILE = 136, PHONE_DAC = 288, PHONE_SCALE = 0.8;
+  const PHONE_H = { sums: 201, wx: 344, favs: 344, areas: 344, act: 344, energy: 272, avg: 272, aq: 272, pollen: 272, radar: 272,
+    hourly: 272, sun: 272, moon: 272, uv: 272, humidity: 272, pressure: 272, wind: 272, visibility: 272 }, PHONE_TILE = 128, PHONE_DAC = 272, PHONE_SCALE = 0.8;
   const CARD_ICON = { wx: 'mdi:weather-partly-cloudy', areas: 'mdi:home', favs: 'mdi:star', act: 'mdi:history', energy: 'mdi:lightning-bolt', avg: 'mdi:chart-line', aq: 'mdi:air-filter', pollen: 'mdi:flower-pollen', radar: 'mdi:radar' };
   const phone = Object.assign(document.createElement('aside'), { className: 'tfMiniPhone' });
   phone.setAttribute('aria-label', 'Phone order');

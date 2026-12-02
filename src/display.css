@@ -400,7 +400,7 @@ button.tfAreaIcon{cursor:pointer}
    its columns (--peg-w, the board's own sums) and rows of 60, 16 apart, each element the whole rows it needs, as on
    the dashboard: the weather card and Next hours 2 × 5, Compared to average 2 × 4, every weather tile 1 × 4 (Air
    quality, Pollen and Rain radar too); each in the first cells it fits, from the top left */
-#app.tfWeatherOpen .tfBento.tfPegs .wbBento{display:grid;grid-template-columns:repeat(var(--peg-n),var(--peg-w));grid-auto-rows:60px;grid-auto-flow:row dense;align-items:stretch;gap:var(--ha-space-4, 16px);max-width:none}
+#app.tfWeatherOpen .tfBento.tfPegs .wbBento{display:grid;grid-template-columns:repeat(var(--peg-n),var(--peg-w));grid-auto-rows:var(--tile-min);grid-auto-flow:row dense;align-items:stretch;gap:var(--ha-space-4, 16px);max-width:none}
 #app.tfWeatherOpen .tfBento.tfPegs .wbItem{width:auto;min-height:0;align-self:stretch;display:flex;flex-direction:column}
 #app.tfWeatherOpen .tfBento.tfPegs .wbItem>*{flex:1;min-height:0}
 #app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size="wide"]{grid-column:span 2;grid-row:span 5}
@@ -434,15 +434,15 @@ button.tfAreaIcon{cursor:pointer}
 .tfACTop{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2, 8px);max-width:calc(100% - 20px)}
 .tfACMain{max-width:calc(100% - 20px);font:200 32px/1.2 var(--font-tile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tfACName{max-width:100%;font:600 16px/17.5px var(--font);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tfACTiles{display:grid;grid-template-columns:repeat(2,60px);min-height:60px}
+.tfACTiles{display:grid;grid-template-columns:repeat(2,var(--tile-min));min-height:var(--tile-min)}
 /* the main sits at one height on every folded card (Matt, 29 Oct): where it is above one row of icons. A second row
    rises above the first instead of pushing the main up */
-.tfACTiles:has(>:nth-child(3)){margin-top:-60px}
-.tfACTile{display:grid;place-items:center;width:60px;height:60px}
+.tfACTiles:has(>:nth-child(3)){margin-top:calc(var(--tile-min) * -1)}
+.tfACTile{display:grid;place-items:center;width:var(--tile-min);height:var(--tile-min)}
 .tfACTile .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}
 .tfACTile .tfIcon[data-light]{background:var(--light-soft);color:var(--light-ink)}
 .tfACTile .tfIcon.alert{background:#e53935;color:#ffffff}
-@container (max-width:119px){.tfACTiles{grid-template-columns:60px}.tfACTile:nth-child(n+3){display:none}.tfACTiles:has(>:nth-child(2)){margin-top:-60px}}
+@container (max-width:119px){.tfACTiles{grid-template-columns:var(--tile-min)}.tfACTile:nth-child(n+3){display:none}.tfACTiles:has(>:nth-child(2)){margin-top:calc(var(--tile-min) * -1)}}
 
 /* =========================================================
    A summary's popup (Matt, 27 Oct: "double all the spacing", "native to the size of screen", more control than
@@ -691,7 +691,7 @@ button.tfAreaIcon{cursor:pointer}
    until it's hovered; the tiles touch, 10 out from the card's inset so their icons line up with the room's, corner 20
    (they nest). A tile never changes size (Matt, 25 Nov) */
 .tfRoomHeads{display:none;gap:0;margin:auto calc(var(--ha-space-3, 12px) * -1) calc(var(--ha-space-3, 12px) * -1)}
-.tfRoomDev{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0;height:60px;padding:var(--ha-space-3, 12px);box-sizing:border-box;border-radius:20px;cursor:pointer}
+.tfRoomDev{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0;height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);box-sizing:border-box;border-radius:20px;cursor:pointer}
 .tfRoomDev::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;transition:background .15s ease,box-shadow .15s ease}
 /* a wide Small card: its head, 10, then its one row of tiles */
 #app.tfBoard .tfRoomTile:not([data-cols="1"])[data-rows="2"]{gap:var(--ha-space-3, 12px)}
@@ -1127,7 +1127,7 @@ button.tfAreaIcon{cursor:pointer}
 /* a phone: the tray's tabs as a list, each opening its own page with ‹ back to the list (Matt, 17 Nov) */
 /* the list's rows, as HomeCore settings' rows: the name and a chevron, 60 tall, a hairline between */
 .hcTrayList{display:grid;gap:0;padding:0}
-.hcTrayList .hcRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--ha-space-3, 12px);width:100%;min-height:60px;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border:0;border-radius:0;background:transparent;color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:pointer;box-sizing:border-box}
+.hcTrayList .hcRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--ha-space-3, 12px);width:100%;min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--ha-space-4, 16px);border:0;border-radius:0;background:transparent;color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:pointer;box-sizing:border-box}
 .hcTrayList .hcRow+.hcRow{box-shadow:inset 0 1px var(--line)}
 .hcTrayList .hcRowText{display:grid;min-width:0}
 .hcTrayList .hcRowName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
