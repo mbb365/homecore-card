@@ -1068,6 +1068,17 @@ export function mountTestFocus(root, { config, getHass }) {
     clearTimeout(lastBrightTimer);
     lastBrightTimer = setTimeout(() => local.set(LAST_BRIGHT_KEY, JSON.stringify(lastBright)), 500);
   };
+  // and its warmth and colour while it was last on, for the marker the wheels keep while it's off (Matt, 2 Dec)
+  const LAST_LOOK_KEY = 'homecore-house-last-look';
+  const lastLook = (() => { try { return JSON.parse(local.get(LAST_LOOK_KEY)) || {}; } catch (_e) { return {}; } })();
+  let lastLookTimer = 0;
+  const noteLook = (id, k, h) => {
+    const was = lastLook[id] || {}, next = { k: k ?? was.k, h: h ?? was.h };
+    if (next.k === was.k && next.h === was.h) return;
+    lastLook[id] = next;
+    clearTimeout(lastLookTimer);
+    lastLookTimer = setTimeout(() => local.set(LAST_LOOK_KEY, JSON.stringify(lastLook)), 500);
+  };
   const stepper = (label, valueText, down, up) => '<div class="tfStep" role="group" aria-label="' + esc(label) + '">' +
     '<button type="button" data-act="' + down + '" aria-label="Lower ' + esc(label.toLowerCase()) + '">' + STEP.down + '</button><output>' + esc(valueText) + '</output>' +
     '<button type="button" data-act="' + up + '" aria-label="Raise ' + esc(label.toLowerCase()) + '">' + STEP.up + '</button></div>';
@@ -4017,7 +4028,8 @@ export function mountTestFocus(root, { config, getHass }) {
       moreHead(id, s, head),
       '<div class="tfMorePages' + (pop ? ' tfMorePop' : '') + (mode && page === 0 ? ' tfMoreHold' : '') + '" data-more-pages>' + pages.map((pg) => '<section class="tfMorePage" aria-label="' + pg.name + '" data-mode="' + mode + '">' + pg.html + '</section>').join('') + '</div>',
       // the pages' icons in place of their dots (Matt, 12 Nov): Control's sliders and Info's (i); a light's Colour its palette first
-      (infoOwn ? '<div class="tfMoreFoot"><span class="tfMoreFootGap"></span>' : '') +
+      // a light's switch at the foot's left, opposite its (i) (Matt, 2 Dec); the head's icon still turns it on and off too
+      (infoOwn ? '<div class="tfMoreFoot">' + (d === 'light' ? '<button class="switch tfMoreFootSwitch' + (st?.state === 'on' ? ' on' : '') + '" type="button" role="switch" aria-checked="' + (st?.state === 'on') + '" aria-label="' + esc(nameOf(id)) + '" data-act="' + act('light', 'toggle', id) + '"></button>' : '<span class="tfMoreFootGap"></span>') : '') +
       (tabs.length ? '<div class="tfMoreDots tfMorePageIcons" role="tablist" aria-label="' + (infoOwn ? 'Views' : 'Pages') + '"><div class="rubberIndicator" aria-hidden="true"></div>' + tabs.map((t) => '<button type="button" role="tab" aria-selected="' + picked(t) + '" aria-label="' + t.name + '" title="' + t.name + '" data-more-page="' + t.page + '"' + (t.mode != null ? ' data-more-mode="' + t.mode + '"' : '') + (picked(t) ? '' : ' tabindex="-1"') + '>' + t.svg + '</button>').join('') + '</div>' : '') +
       (infoOwn ? '<button class="tfMoreInfoBtn" type="button" aria-label="Info" title="Info" aria-pressed="' + (page === infoAt) + '" data-more-page="' + infoAt + '" data-more-toggle>' + INFO_SVG + '</button></div>' : ''),
     ];
@@ -4289,10 +4301,20 @@ export function mountTestFocus(root, { config, getHass }) {
       const vbar = (kind, label, now, inner) => '<div class="tfBar tfVBar ' + kind + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + esc(nameOf(id) + ' ' + label.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(now) + '" data-drag="' + kind + '|' + esc(id) + '">' + inner + '</div>';
       // no names above them (Matt, 17 Nov): each slider says what it is to a screen reader only
       const col = (label, html, cls = '') => '<div class="tfVCol' + cls + '">' + html + '</div>';
-      const brightCol = col('Brightness', vbar('bright', 'Brightness', b, '<i style="height:' + b + '%"></i><span class="tfBarIcon"' + iconSlot('', 'mdi:white-balance-sunny', 'Brightness') + '></span>'));
-      const warmF = k == null ? null : (kMax - k) / (kMax - kMin); // warm at the top
-      const warmCol = warmOk ? col('Warmth', vbar('ctf', 'Warmth', warmF == null ? 0 : warmF * 100, warmF == null ? '' : '<b style="top:' + Math.round((1 - warmF) * 1000) / 10 + '%"></b>'), ' tfVWarm') : '';
-      const colourCol = colourOk ? col('Colour', vbar('huev', 'Colour', hue == null ? 0 : (1 - hue / 360) * 100, hue == null ? '' : '<b style="top:' + Math.round((hue / 360) * 1000) / 10 + '%"></b>'), ' tfVColour') : '';
+      // off, Brightness keeps a thin line where it was when it was last on
+      const brightWas = !on && lastBright[id] != null ? '<span class="tfVWas" aria-hidden="true" style="bottom:' + lastBright[id] + '%"></span>' : '';
+      const brightCol = col('Brightness', vbar('bright', 'Brightness', b, '<i style="height:' + b + '%"></i>' + brightWas + '<span class="tfBarIcon"' + iconSlot('', 'mdi:white-balance-sunny', 'Brightness') + '></span>'));
+      /* Warmth and Colour as wheels (Matt, 2 Dec: "a scrolly wheel... imagine a giant wheel behind this thing spinning"):
+         each keeps its place and shape, its marker still in the middle; dragging up or down rolls the colours past it,
+         and the colour under the marker is the one picked. Colour goes round and round; Warmth stops at its ends. While
+         the light's off the marker stays, faint, where it was when it was last on */
+      if (on) noteLook(id, a.color_mode === 'color_temp' ? a.color_temp_kelvin : null, COLOUR_MODES.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null);
+      const was = lastLook[id] || {}, kNow = k ?? was.k ?? Math.round((kMin + kMax) / 2), hNow = hue ?? was.h ?? 0;
+      const warmF = Math.max(0, Math.min(1, (kNow - kMin) / Math.max(1, kMax - kMin))); // 0 the warmest
+      const wheel = (kind, label, f, aria, live) => '<div class="tfBar tfVBar tfWheel ' + kind + (live ? '' : ' tfWheelOff') + '" style="--f:' + Math.round(f * 10000) / 10000 + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' +
+        esc(nameOf(id) + ' ' + label.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(aria) + '" data-drag="' + kind + '|' + esc(id) + '"><b></b></div>';
+      const warmCol = warmOk ? col('Warmth', wheel('ctf', 'Warmth', warmF, warmF * 100, on && k != null), ' tfVWarm') : '';
+      const colourCol = colourOk ? col('Colour', wheel('huev', 'Colour', hNow / 360, hNow / 3.6, on && hue != null), ' tfVColour') : '';
       const cols = '<div class="tfVCols">' + brightCol + (warmCol || colourCol ? '<div class="tfVSwap">' + warmCol + colourCol + '</div>' : '') + '</div>';
       const pad = padOk ? '<div class="tfLightPad"><div class="tfDacPad" data-dac="more:' + esc(id) + '"></div></div>' : '';
       const views = [colourOk && { name: 'Colour', svg: PALETTE_SVG, mode: 'colour' }, padOk && { name: 'Dual Axis Controller', svg: DAC_SVG, mode: 'dac' }, { name: 'Sliders', svg: TUNE_SVG, mode: '' }].filter(Boolean);
@@ -4954,13 +4976,30 @@ export function mountTestFocus(root, { config, getHass }) {
     vol: { value: (id, f) => Math.round(f * 100) / 100, text: (id, v) => Math.round(v * 100) + '%', send: (id, v) => ['media_player', 'volume_set', { volume_level: v }] },
     // the redrawn popups' tracks (17 Nov): warmth flipped (cold at the left), a fan's speed, a valve's position, a
     // cover's tilt as a level
-    ctf: { value: (id, f) => { const [lo, hi] = kelvinRange(id); return Math.round(hi - f * (hi - lo)); }, text: (id, v) => v.toLocaleString() + 'k', send: (id, v) => ['light', 'turn_on', { color_temp_kelvin: v }] },
+    ctf: { value: (id, f) => { const [lo, hi] = kelvinRange(id); return Math.round(lo + Math.max(0, Math.min(1, f)) * (hi - lo)); }, /* the wheel: 0 the warmest */ text: (id, v) => v.toLocaleString() + 'k', send: (id, v) => ['light', 'turn_on', { color_temp_kelvin: v }] },
     fan: { value: (id, f) => { const st = attr(id).percentage_step || 1; return Math.round((f * 100) / st) * st; }, text: (id, v) => Math.round(v) + '%', send: (id, v) => ['fan', 'set_percentage', { percentage: Math.round(v) }] },
     valve: { value: (id, f) => Math.round(f * 100), text: (id, v) => v + '%', send: (id, v) => ['valve', 'set_valve_position', { position: v }] },
     tiltp: { value: (id, f) => Math.round(f * 100), text: (id, v) => v + '%', send: (id, v) => ['cover', 'set_cover_tilt_position', { tilt_position: v }] },
     // the light popup's vertical colour (17 Nov): red at the top, through the spectrum, to red at the bottom
-    huev: { value: (id, f) => Math.round((1 - f) * 360), text: () => 'Colour', send: (id, v) => ['light', 'turn_on', { hs_color: [v, Math.max(60, attr(id).hs_color?.[1] || 100)] }] },
+    huev: { value: (id, f) => Math.round((((f % 1) + 1) % 1) * 360) % 360, text: () => 'Colour', send: (id, v) => ['light', 'turn_on', { hs_color: [v, Math.max(60, attr(id).hs_color?.[1] || 100)] }] },
   };
+  // a wheel let go while it's spinning keeps rolling, slowing as a heavy wheel would, then the colour it stops on is sent
+  function coast(bar, kind, id, speed, span, fit) {
+    const key = kind + '|' + id;
+    pressed.add(key); hold(key);
+    let f = Number(bar.style.getPropertyValue('--f')) || 0, v = speed, t0 = performance.now();
+    const step = (now) => {
+      const dt = Math.min(32, now - t0); t0 = now;
+      v *= Math.pow(0.94, dt / 16);
+      const next = fit(f + (v * dt) / span);
+      const stuck = next === f && kind !== 'huev';
+      f = next;
+      showDrag(bar, kind, id, f);
+      if (Math.abs(v) > 0.02 && !stuck && bar.isConnected) requestAnimationFrame(step);
+      else { pressed.delete(key); commit(kind, id); }
+    };
+    requestAnimationFrame(step);
+  }
   function showDrag(bar, kind, id, f) {
     const v = DRAG[kind].value(id, f);
     dragging.set(kind + '|' + id, v);
@@ -4976,6 +5015,14 @@ export function mountTestFocus(root, { config, getHass }) {
       units.delete(id);
       moreParts = moreParts.map(() => '');
       artsOf(id).forEach((art) => art.update(coverView(id)));
+    } else if (bar.classList.contains('tfWheel')) {
+      // a wheel: the colours roll under the marker (Colour round and round; Warmth stops at its ends)
+      bar.style.setProperty('--f', String(Math.round(f * 10000) / 10000));
+      bar.classList.remove('tfWheelOff');
+      bar.setAttribute('aria-valuenow', String(Math.round((((f % 1) + 1) % 1) * 100)));
+      const meta = bar.closest('.tfMore')?.querySelector('.tfMoreState');
+      if (meta) meta.textContent = DRAG[kind].text(id, v);
+      return;
     } else if (bar.dataset.axis === 'y') {
       // a vertical slider (the light's popup, 17 Nov): its level rises from the bottom; its handle sits as high as it's set
       if (i) i.style.height = pct;
@@ -5045,7 +5092,7 @@ export function mountTestFocus(root, { config, getHass }) {
       if (t.dataset?.drag && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key)) {
         ev.preventDefault();
         const [kind, id] = t.dataset.drag.split('|');
-        const now = Number(t.getAttribute('aria-valuenow')) / 100;
+        const now = t.classList.contains('tfWheel') ? Number(t.style.getPropertyValue('--f')) || 0 : Number(t.getAttribute('aria-valuenow')) / 100;
         const f = ev.key === 'Home' ? 0 : ev.key === 'End' ? 1 : Math.max(0, Math.min(1, now + (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' ? -0.05 : 0.05)));
         showDrag(t, kind, id, f);
         commit(kind, id);
@@ -5064,16 +5111,19 @@ export function mountTestFocus(root, { config, getHass }) {
       // a light that only turns on and off: a click, or a finger's tap, toggles it
       const fixed = kind === 'bright' && !dimmable(id), finger = ev.pointerType !== 'mouse';
       if (fixed && !finger) { run(act('light', 'toggle', id)); return; }
-      const off = kind === 'bright' && states[id]?.state !== 'on';
+      const wheel = bar.classList.contains('tfWheel'), loops = kind === 'huev';
+      const off = (kind === 'bright' || wheel) && states[id]?.state !== 'on';
       const key = kind + '|' + id;
       pressed.add(key); hold(key); // from here to the pointer going up, nothing redraws the bar
       const inset = kind === 'tilt' ? 4 : 0; // the tilt bar's fill sits 4 in
       const up_down = bar.dataset.axis === 'y'; // a vertical slider: up is more
-      const span = () => (up_down ? bar.getBoundingClientRect().height : bar.getBoundingClientRect().width - inset * 2);
+      const span = () => (up_down ? bar.getBoundingClientRect().height * (wheel ? 2 : 1) : bar.getBoundingClientRect().width - inset * 2); // a wheel shows half of itself
+      const fit = (f) => (loops ? f : Math.max(0, Math.min(1, f)));
+      let lastY = ev.clientY, lastT = performance.now(), speed = 0; // a wheel's spin as it's let go
       const at = (e2) => { const r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, up_down ? 1 - (e2.clientY - r.top) / span() : (e2.clientX - r.left - inset) / span())); };
       // waiting: a finger that may yet be a tap, a slide or a scroll; pressed: a mouse on a light that's off, which may
       // yet be a click; sliding: a finger moving the bar from where it was; dragging: a mouse moving it to the pointer
-      let mode = finger ? 'waiting' : off ? 'pressed' : 'dragging', from = 0;
+      let mode = finger ? 'waiting' : off || wheel ? 'pressed' : 'dragging', from = 0;
       const x0 = ev.clientX, y0 = ev.clientY, moved = (e2, by) => Math.hypot(e2.clientX - x0, e2.clientY - y0) > by;
       const capture = () => { try { bar.setPointerCapture(ev.pointerId); } catch { /* a pointer that's already gone */ } };
       if (!finger) { ev.preventDefault(); capture(); }
@@ -5084,14 +5134,15 @@ export function mountTestFocus(root, { config, getHass }) {
         bar.classList.add('held');
         capture();
         if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); // a small buzz where phones allow it
-        from = off ? (lastBright[id] ?? 100) / 100 : Number(bar.getAttribute('aria-valuenow')) / 100;
+        from = wheel ? Number(bar.style.getPropertyValue('--f')) || 0 : off ? (lastBright[id] ?? 100) / 100 : Number(bar.getAttribute('aria-valuenow')) / 100;
       };
       const move = (e2) => {
         // sideways, the bar takes the finger; up or down, the page does (and the bar hears no more of it)
         if (mode === 'waiting' && moved(e2, BAR_SLOP)) {
           if (!fixed && (up_down ? Math.abs(e2.clientY - y0) > Math.abs(e2.clientX - x0) : Math.abs(e2.clientX - x0) > Math.abs(e2.clientY - y0))) slide(); else mode = 'gone';
-        } else if (mode === 'pressed' && moved(e2, 4)) mode = 'dragging';
-        if (mode === 'sliding') showDrag(bar, kind, id, Math.max(0, Math.min(1, from + (up_down ? y0 - e2.clientY : e2.clientX - x0) / span())));
+        } else if (mode === 'pressed' && moved(e2, 4)) { if (wheel) slide(); else mode = 'dragging'; } // a wheel is rolled, never jumped to
+        if (wheel) { const t2 = performance.now(); if (t2 > lastT) speed = speed * 0.4 + ((lastY - e2.clientY) / (t2 - lastT)) * 0.6; lastY = e2.clientY; lastT = t2; }
+        if (mode === 'sliding') showDrag(bar, kind, id, (wheel ? fit : (f) => Math.max(0, Math.min(1, f)))(from + (up_down ? y0 - e2.clientY : e2.clientX - x0) / span()));
         else if (mode === 'dragging') showDrag(bar, kind, id, at(e2));
       };
       const up = (e2) => {
@@ -5099,9 +5150,10 @@ export function mountTestFocus(root, { config, getHass }) {
         bar.classList.remove('held');
         if (heldBar === bar) heldBar = null;
         pressed.delete(key);
-        if (mode === 'sliding' || mode === 'dragging') commit(kind, id);
+        if (mode === 'sliding' && wheel && Math.abs(speed) > 0.25 && performance.now() - lastT < 80 && !reduced()) coast(bar, kind, id, speed, span(), fit);
+        else if (mode === 'sliding' || mode === 'dragging') commit(kind, id);
         else if (e2.type === 'pointerup' && fixed) run(act('light', 'toggle', id));
-        else if (e2.type === 'pointerup' && off && (mode === 'waiting' || mode === 'pressed')) send('light', 'turn_on', id).catch(() => {});
+        else if (e2.type === 'pointerup' && off && (mode === 'waiting' || mode === 'pressed')) send('light', 'turn_on', id, wheel ? DRAG[kind].send(id, DRAG[kind].value(id, Number(bar.style.getPropertyValue('--f')) || 0))[2] : undefined).catch(() => {});
         if (stale && mode !== 'sliding' && mode !== 'dragging') refresh(); // what was kept back while the bar was pressed
       };
       bar.addEventListener('pointermove', move);
