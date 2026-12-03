@@ -1486,6 +1486,13 @@ button.tfAreaIcon{cursor:pointer}
    it shows the tone picked; in front of the shading */
 #app .tfVBar.tfWheel b{z-index:1;top:50%;bottom:auto;left:6px;right:6px;width:auto;height:52px;margin:-26px 0 0;border-radius:18px;background:var(--pick,#fff);
   border:3px solid #fff;box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 14px rgba(0,0,0,.22);transition:background .08s linear}
+/* notches (Matt, 3 Dec: "side notches that you can see rotating around, just something small and indented"): a row of
+   small grooves down each side, dark with a light lip below, that roll with the colours. 24 to a bar; the colours move
+   two bars for each whole turn of --f, so the grooves move 2 × 24/23 of their tile */
+#app .tfVBar.tfWheel::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  --groove:repeating-linear-gradient(180deg,transparent 0 38%,rgba(0,0,0,.2) 38% 54%,rgba(255,255,255,.45) 54% 68%,transparent 68% 100%);
+  background:var(--groove),var(--groove);background-repeat:repeat-y;background-size:8px calc(100% / 24);
+  background-position:left 4px top calc(var(--f,0) * -4800% / 23),right 4px top calc(var(--f,0) * -4800% / 23)}
 #app .tfVBar.tfWheel.held{cursor:grabbing}
 /* off: the wheel greys back and its marker stays, faint, where the light was when it was last on */
 #app .tfVBar.tfWheelOff{filter:saturate(.25);opacity:.55}

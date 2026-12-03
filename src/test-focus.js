@@ -3927,7 +3927,7 @@ export function mountTestFocus(root, { config, getHass }) {
   sheet.addEventListener('pointerdown', (ev) => {
     const pair = sheet.querySelector('.tfMorePair');
     if (!onPhone() || !pair || !pair.contains(ev.target) || !ev.isPrimary || sheet._closing) return;
-    if (ev.target.closest('input,textarea,select,.tfDacPad,[data-cover-art],.tfPhys,.tfMoreSide,[data-drag],[data-blocks]')) return; // a slider, the blocks and the pad own their finger (18 Nov: the sheet grabbed a slider pulled down)
+    if (ev.target.closest('input,textarea,select,.tfDacPad,[data-cover-art],.tfPhys,.tfMoreSide,[data-drag],[data-blocks],.tfLightSpace')) return; // a slider, the blocks and the pad own their finger (18 Nov: the sheet grabbed a slider pulled down)
     flick = { x: ev.clientX, y: ev.clientY, t: performance.now(), dy: 0, v: 0, pair, from: ev.target, grab: ev.target.matches('.tfMore') || Boolean(ev.target.closest('.tfMoreHead')) };
   }, true);
   sheet.addEventListener('pointermove', (ev) => {
@@ -5023,17 +5023,24 @@ export function mountTestFocus(root, { config, getHass }) {
   function coast(bar, kind, id, speed, span, fit) {
     const key = kind + '|' + id;
     pressed.add(key); hold(key);
-    let f = Number(bar.style.getPropertyValue('--f')) || 0, v = speed, t0 = performance.now();
+    // worked out from the time gone, not frame by frame, so it ends on time even when frames come slowly (a phone
+    // busy, a tab behind): it slows by a tenth every 16ms and stops once it's barely moving, within about a second
+    const f0 = Number(bar.style.getPropertyValue('--f')) || 0, rate = -Math.log(0.9) / 16, t0 = performance.now();
+    const T = Math.max(0, Math.log(Math.abs(speed) / 0.02) / rate);
+    let stopped = false, f = f0;
+    const finish = () => { if (stopped) return; stopped = true; bar._stopCoast = null; clearTimeout(timer); pressed.delete(key); commit(kind, id); };
+    // a finger on it again stops it where it is, as a hand would; that finger's turn is the one sent (Matt, 3 Dec: a
+    // turn made while it was still rolling was lost, the roll's colour sent over it)
+    bar._stopCoast = () => { stopped = true; clearTimeout(timer); pressed.delete(key); bar._stopCoast = null; };
     const step = (now) => {
-      const dt = Math.min(32, now - t0); t0 = now;
-      v *= Math.pow(0.94, dt / 16);
-      const next = fit(f + (v * dt) / span);
-      const stuck = next === f && kind !== 'huev';
+      if (stopped) return;
+      const t = Math.min(T, now - t0), next = fit(f0 + ((speed / rate) * (1 - Math.exp(-rate * t))) / span);
+      const stuck = next === f && t > 0 && kind !== 'huev'; // Warmth held at an end
       f = next;
-      showDrag(bar, kind, id, f);
-      if (Math.abs(v) > 0.02 && !stuck && bar.isConnected) requestAnimationFrame(step);
-      else { pressed.delete(key); commit(kind, id); }
+      if (bar.isConnected) showDrag(bar, kind, id, f);
+      if (t >= T || stuck || !bar.isConnected) finish(); else requestAnimationFrame(step);
     };
+    const timer = setTimeout(() => step(t0 + T), T + 50);
     requestAnimationFrame(step);
   }
   function showDrag(bar, kind, id, f) {
@@ -5149,6 +5156,7 @@ export function mountTestFocus(root, { config, getHass }) {
       const fixed = kind === 'bright' && !dimmable(id), finger = ev.pointerType !== 'mouse';
       if (fixed && !finger) { run(act('light', 'toggle', id)); return; }
       const wheel = bar.classList.contains('tfWheel'), loops = kind === 'huev';
+      bar._stopCoast?.();
       const off = (kind === 'bright' || wheel) && states[id]?.state !== 'on';
       const key = kind + '|' + id;
       pressed.add(key); hold(key); // from here to the pointer going up, nothing redraws the bar
