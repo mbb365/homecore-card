@@ -8044,7 +8044,7 @@ function bb(r, { config: n, getHass: i }) {
     }
   };
 }
-const vb = "0.24.0";
+const vb = "0.25.0";
 function wb() {
   if (document.getElementById("homecore-fonts")) return;
   const r = document.createElement("link");
