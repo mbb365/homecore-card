@@ -8033,7 +8033,7 @@ function gb(r, { config: n, getHass: i }) {
     }
   };
 }
-const bb = "0.23.1";
+const bb = "0.24.0";
 function vb() {
   if (document.getElementById("homecore-fonts")) return;
   const r = document.createElement("link");
