@@ -312,7 +312,7 @@
 .tfMoreDots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.45;transition:opacity .15s ease,background .15s ease}
 .tfMoreDots button[aria-selected="true"]::before{background:var(--text);opacity:1}
 /* a popup's pages as icons in place of dots (Matt, 12 Nov): Control and Info, a small segmented pair, the open one dark */
-.tfMoreDots.tfMorePageIcons{gap:var(--ha-space-1, 4px);align-self:center;margin-top:0;padding:var(--ha-space-1, 4px);border-radius:19px;background:var(--tile)}
+.tfMoreDots.tfMorePageIcons{gap:var(--ha-space-1, 4px);align-self:center;margin-top:0;padding:var(--ha-space-1, 4px);border-radius:20px;background:var(--tile)}
 .tfMoreDots.tfMorePageIcons button{width:48px;height:32px;border-radius:16px;color:var(--muted);transition:background .15s ease,color .15s ease}
 .tfMoreDots.tfMorePageIcons button::before{display:none}
 .tfMoreDots.tfMorePageIcons button svg{width:20px;height:20px;fill:currentColor}
@@ -1263,9 +1263,30 @@ button.tfAreaIcon{cursor:pointer}
 .tfMorePage:not([data-mode="dac"]) .tfLightPad,.tfMorePage[data-mode="dac"] .tfVCols{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#app .tfVSwap>*,.tfVCols,.tfLightPad{transition:none;animation:none!important}}
 /* the foot: a 40 gap, the pill centred, the (i) at the right end */
-.tfMoreFoot{display:flex;flex:none;align-items:center;justify-content:space-between;height:40px}
+.tfMoreFoot{display:flex;flex:none;align-items:center;justify-content:space-between;height:40px;container-type:inline-size}
 .tfMoreFootGap{flex:none;width:40px}
 .tfMoreFoot .tfMoreDots{margin:0}
+/* the drop-up (Matt, 3 Dec): when the views don't fit between the switch and the (i), one button shows the view you're
+   on and a menu rises from it, each view with its icon and name. The pill needs 108 + 52 a view: the switch and (i), 12
+   either side, its 4 inset, 48 a tab and 4 between */
+.tfMoreDrop{display:none;position:relative;flex:none}
+@container (max-width:263.98px){.tfMoreFoot .tfMorePageIcons[data-n="3"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="3"]{display:block}}
+@container (max-width:315.98px){.tfMoreFoot .tfMorePageIcons[data-n="4"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="4"]{display:block}}
+@container (max-width:367.98px){.tfMoreFoot .tfMorePageIcons[data-n="5"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="5"]{display:block}}
+@container (max-width:419.98px){.tfMoreFoot .tfMorePageIcons[data-n="6"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="6"]{display:block}}
+#app .tfMoreDropBtn{display:flex;align-items:center;gap:var(--ha-space-1, 4px);height:40px;min-height:0;padding:var(--ha-space-1, 4px);border:0;border-radius:20px;background:var(--tile);color:var(--text);cursor:pointer}
+.tfMoreDropNow{display:grid;place-items:center;width:48px;height:32px;border-radius:16px;background:var(--text);color:var(--card)}
+.tfMoreDropBtn svg{width:20px;height:20px;fill:currentColor}
+.tfMoreDropBtn .tfMoreDropArrow{width:24px;height:24px;margin-right:var(--ha-space-1, 4px);fill:none;color:var(--muted);transition:rotate .2s ease}
+.tfMoreDrop.open .tfMoreDropArrow{rotate:180deg}
+.tfMoreDropMenu{position:absolute;z-index:5;bottom:calc(100% + var(--ha-space-2, 8px));left:50%;display:flex;flex-direction:column;gap:var(--ha-space-1, 4px);min-width:200px;padding:var(--ha-space-1, 4px);border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 24px var(--lift);translate:-50% 8px;opacity:0;visibility:hidden;transition:opacity .15s ease,translate .2s ease,visibility 0s .2s}
+.tfMoreDrop.open .tfMoreDropMenu{translate:-50% 0;opacity:1;visibility:visible;transition:opacity .15s ease,translate .2s ease}
+#app .tfMoreDropMenu button{display:flex;align-items:center;gap:var(--ha-space-3, 12px);height:44px;min-height:0;padding:0 var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);border:0;border-radius:20px;background:none;color:var(--text);font:500 14px/1.2 var(--font);text-align:left;white-space:nowrap;cursor:pointer}
+.tfMoreDropMenu button svg{flex:none;width:20px;height:20px;fill:currentColor;color:var(--muted)}
+#app .tfMoreDropMenu button:hover{background:var(--tile)}
+#app .tfMoreDropMenu button[aria-selected="true"]{background:var(--text);color:var(--card)}
+.tfMoreDropMenu button[aria-selected="true"] svg{color:var(--card)}
+@media(prefers-reduced-motion:reduce){.tfMoreDropMenu,.tfMoreDropArrow{transition:none}}
 #app .tfMoreInfoBtn{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:20px;background:none;color:var(--muted);cursor:pointer}
 .tfMoreInfoBtn svg{width:20px;height:20px;fill:currentColor}
 #app .tfMoreInfoBtn[aria-pressed="true"]{background:var(--tile);color:var(--text)}
@@ -1447,7 +1468,7 @@ button.tfAreaIcon{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.tfFx{transition:none}.tfFx:active{transform:none}}
 /* the popup tabs' mark (Matt, 2 Dec): the chosen tab is drawn by a mark under the icons that springs between them */
 .tfMoreDots.tfMorePageIcons{position:relative}
-.tfMorePageIcons>.rubberIndicator{top:3px;left:3px;height:calc(100% - 6px);border-radius:16px;background:var(--text);box-shadow:none}
+.tfMorePageIcons>.rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:16px;background:var(--text);box-shadow:none}
 .tfMoreDots.tfMorePageIcons button{position:relative;z-index:1}
 .tfMoreDots.tfMorePageIcons button[aria-selected="true"]{background:transparent}
 /* Warmth and Colour as wheels (Matt, 2 Dec): each bar is a window on a long strip of soft colour that rolls past a marker

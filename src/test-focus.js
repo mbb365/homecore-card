@@ -97,6 +97,7 @@ const TUNE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13C6.1
 const INFO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"/></svg>';
 // a tray's Add… button: a plus before its words (Matt, 12 Nov: "proper buttons with a plus icon")
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>';
+const DROP_SVG = '<svg class="tfMoreDropArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // a stroke icon on the 24 grid
 const svgIcon = (paths) => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + paths.map((d) => '<path d="' + d + '"/>').join('') + '</svg>';
@@ -4045,7 +4046,13 @@ export function mountTestFocus(root, { config, getHass }) {
       // the pages' icons in place of their dots (Matt, 12 Nov): Control's sliders and Info's (i); a light's Colour its palette first
       // a light's switch at the foot's left, opposite its (i) (Matt, 2 Dec); the head's icon still turns it on and off too
       (infoOwn ? '<div class="tfMoreFoot">' + (d === 'light' ? '<button class="switch tfMoreFootSwitch' + (st?.state === 'on' ? ' on' : '') + '" type="button" role="switch" aria-checked="' + (st?.state === 'on') + '" aria-label="' + esc(nameOf(id)) + '" data-act="' + act('light', 'toggle', id) + '"></button>' : '<span class="tfMoreFootGap"></span>') : '') +
-      (tabs.length ? '<div class="tfMoreDots tfMorePageIcons" role="tablist" aria-label="' + (infoOwn ? 'Views' : 'Pages') + '"><div class="rubberIndicator" aria-hidden="true"></div>' + tabs.map((t) => '<button type="button" role="tab" aria-selected="' + picked(t) + '" aria-label="' + t.name + '" title="' + t.name + '" data-more-page="' + t.page + '"' + (t.mode != null ? ' data-more-mode="' + t.mode + '"' : '') + (picked(t) ? '' : ' tabindex="-1"') + '>' + t.svg + '</button>').join('') + '</div>' : '') +
+      (tabs.length ? '<div class="tfMoreDots tfMorePageIcons" data-n="' + tabs.length + '" role="tablist" aria-label="' + (infoOwn ? 'Views' : 'Pages') + '"><div class="rubberIndicator" aria-hidden="true"></div>' + tabs.map((t) => '<button type="button" role="tab" aria-selected="' + picked(t) + '" aria-label="' + t.name + '" title="' + t.name + '" data-more-page="' + t.page + '"' + (t.mode != null ? ' data-more-mode="' + t.mode + '"' : '') + (picked(t) ? '' : ' tabindex="-1"') + '>' + t.svg + '</button>').join('') + '</div>' : '') +
+      /* when the tabs don't fit the foot (a phone, four views): one button shows the view you're on, and a menu rises
+         from it with each view's icon and name (Matt, 3 Dec: "a drop-up menu where you click on it and it would show
+         the options"). CSS picks the pill or this by the foot's width */
+      (tabs.length > 2 ? '<div class="tfMoreDrop" data-n="' + tabs.length + '"><button class="tfMoreDropBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="' + (infoOwn ? 'Views' : 'Pages') + '">' +
+        '<span class="tfMoreDropNow">' + (tabs.find(picked) || tabs[0]).svg + '</span>' + DROP_SVG + '</button>' +
+        '<div class="tfMoreDropMenu" role="listbox" aria-label="' + (infoOwn ? 'Views' : 'Pages') + '">' + tabs.map((t) => '<button type="button" role="option" aria-selected="' + picked(t) + '" data-more-page="' + t.page + '"' + (t.mode != null ? ' data-more-mode="' + t.mode + '"' : '') + '>' + t.svg + '<span>' + esc(t.name) + '</span></button>').join('') + '</div></div>' : '') +
       (infoOwn ? '<button class="tfMoreInfoBtn" type="button" aria-label="Info" title="Info" aria-pressed="' + (page === infoAt) + '" data-more-page="' + infoAt + '" data-more-toggle>' + INFO_SVG + '</button></div>' : ''),
     ];
   }
@@ -4550,6 +4557,8 @@ export function mountTestFocus(root, { config, getHass }) {
     sheet.querySelector('[data-more-pages]')?.classList.toggle('tfMoreHold', Boolean(more.mode) && page === 0);
     // the chosen tab's mark, as on HomeCore settings' tabs (Matt, 2 Dec: "the little bouncy animation"): it springs from
     // the last tab to this one, tapped or swiped; drawn again, it's just put there
+    const drop = sheet.querySelector('.tfMoreDrop'), dropOn = drop?.querySelector('.tfMoreDropMenu [aria-selected="true"] svg');
+    if (dropOn) drop.querySelector('.tfMoreDropNow').innerHTML = dropOn.outerHTML;
     const mark = sheet.querySelector('.tfMorePageIcons>.rubberIndicator'), chosen = sheet.querySelector('.tfMorePageIcons>[aria-selected="true"]');
     if (mark && chosen?.offsetWidth) {
       mark.style.transition = 'none';
@@ -4597,6 +4606,18 @@ export function mountTestFocus(root, { config, getHass }) {
   }, true);
   // the alarm's keypad types into its code; a lock's or the alarm's buttons send that code with them (17 Nov). The code
   // is kept on the popup, so a redraw doesn't lose it
+  function openDrop(open) {
+    const drop = sheet.querySelector('.tfMoreDrop');
+    if (!drop) return;
+    drop.classList.toggle('open', open);
+    drop.querySelector('.tfMoreDropBtn').setAttribute('aria-expanded', String(open));
+    if (open) drop.querySelector('.tfMoreDropMenu [aria-selected="true"]')?.focus({ preventScroll: true });
+  }
+  sheet.addEventListener('click', (ev) => {
+    const btn = ev.target.closest?.('.tfMoreDropBtn');
+    if (btn) { ev.stopPropagation(); openDrop(!btn.parentElement.classList.contains('open')); return; }
+    openDrop(false); // a view picked, or a tap anywhere else
+  }, true);
   sheet.addEventListener('input', (ev) => { if (ev.target.matches?.('[data-code]') && more) more.code = ev.target.value; });
   sheet.addEventListener('click', (ev) => {
     const key = ev.target.closest('[data-key]'), send1 = ev.target.closest('[data-coded]');
@@ -5200,6 +5221,14 @@ export function mountTestFocus(root, { config, getHass }) {
     window.addEventListener('resize', queueFit, { passive: true });
     // Escape folds the details away first, then closes
     sheet.addEventListener('keydown', (ev) => {
+    const dropOpen = sheet.querySelector('.tfMoreDrop.open');
+    if (dropOpen && ev.key === 'Escape') { ev.stopPropagation(); openDrop(false); dropOpen.querySelector('.tfMoreDropBtn').focus(); return; }
+    if (dropOpen && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) {
+      ev.preventDefault();
+      const all = [...dropOpen.querySelectorAll('[role="option"]')], at = all.indexOf(document.activeElement) >= 0 ? all.indexOf(document.activeElement) : all.indexOf(sheet.getRootNode().activeElement);
+      all[Math.max(0, Math.min(all.length - 1, at + (ev.key === 'ArrowDown' ? 1 : -1)))]?.focus();
+      return;
+    }
     if (ev.key === 'Escape') { ev.stopPropagation(); if (more?.details) toggleDetails(false); else closeMore(); }
     else if ((ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && ev.target.closest?.('.tfMoreDots')) {
       // tab by tab: a colour light's Colour and Controls are two tabs on one page
