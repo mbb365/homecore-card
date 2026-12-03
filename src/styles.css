@@ -51,7 +51,7 @@ button,input{font:inherit}
   --color-bg-chip:#fbf9f6;--color-fill-selected:#26221e;--color-text-on-selected:#fbf9f6;--color-bg-segment-selected:#fbf9f6;
   /* accessibility (Matt, 29 Oct): a deeper blue, 3.2 to 3.7:1 on these backgrounds, for focus rings, outlines and
      switches; the selected fill (the bottom bar's open page) the bright, as in dark mode */
-  --color-accent-primary:#0288d1;--color-border-focus:#0288d1;
+  --color-accent-primary:#03a9f4;--color-border-focus:#03a9f4;
   --scrim:rgba(38,34,30,.32);--lift:rgba(38,34,30,.16)}
 
 .view{display:none;width:100%;max-width:1184px;margin:0 auto;padding:var(--ha-space-6, 24px) var(--ha-space-6, 24px) 76.8px}.view.active{display:block;flex:1 0 auto}
@@ -258,7 +258,7 @@ button,input{font:inherit}
 .toggleRow{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4, 16px);background:var(--raised);border-radius:22.4px;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px)}.status{color:var(--muted);margin-top:var(--ha-space-1, 4px)}.note{color:var(--muted);line-height:1.5;max-width:688px}
 .switch{position:relative;width:40px;height:24px;padding:0;border-radius:var(--r-inner);background:var(--line);border:0.4px solid var(--line);opacity:1;flex:0 0 auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}
 .switch:after{content:"";position:absolute;width:20px;height:20px;top:50%;left:1.6px;border-radius:10px 4px 4px 10px;background:var(--text);transform:translateY(-50%);transition:left .18s ease,border-radius .18s ease,background .18s ease}
-.switch.on{background:var(--color-accent-primary);opacity:1}.switch.on:after{left:calc(100% - 21.6px);border-radius:4px 10px 10px 4px;background:var(--color-text-on-accent)}
+.switch.on{background:var(--color-accent-primary);opacity:1}.switch.on:after{left:calc(100% - 21.6px);border-radius:4px 10px 10px 4px;background:#fff} /* on: the accent with a white knob in both modes (rules, 3 Dec) */
 
 .themeChoice{display:flex;gap:var(--ha-space-2, 8px);flex-wrap:wrap;align-items:center;margin:0}
 .themeBtn{min-height:32px;padding:0 var(--ha-space-3, 12px);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}

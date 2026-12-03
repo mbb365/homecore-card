@@ -2317,8 +2317,11 @@ export function mountTestFocus(root, { config, getHass }) {
       // at XS a card has no title: its one row of tiles is the card
       // measured to the list's real top, rounded down: whole pixels (offsetTop) overshot by a fraction and made it scroll
       const below = list.getBoundingClientRect().top - card.getBoundingClientRect().top;
-      const space = p.rows === 1 ? p.h : Math.floor(p.h - below - parseFloat(getComputedStyle(card).paddingBottom)), n = Math.max(1, Math.floor(space / FILL_MIN));
-      list.style.setProperty('--fill-gap', (n > 1 ? (space - n * FILL_MIN) / (n - 1) : 0).toFixed(2) + 'px');
+      const space = p.rows === 1 ? p.h : Math.floor(p.h - below - parseFloat(getComputedStyle(card).paddingBottom));
+      // rows 8 apart, every row the same height, 56 or taller (the rules, 3 Dec): the spare height goes to the rows, not the gaps
+      const gapF = 8, nF = Math.max(1, Math.floor((space + gapF) / (FILL_MIN + gapF)));
+      list.style.setProperty('--fill-gap', (nF > 1 ? gapF : 0) + 'px');
+      list.style.setProperty('--fill-row', Math.floor(((space - gapF * (nF - 1)) / nF) * 100) / 100 + 'px');
       list.style.maxHeight = space + 'px';
     });
     boardRows = Math.max(0, ...[...placed.values()].map((p) => p.row + p.rows));
