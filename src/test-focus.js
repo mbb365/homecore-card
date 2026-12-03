@@ -1084,17 +1084,20 @@ export function mountTestFocus(root, { config, getHass }) {
      its warmest (0) to its coolest (1); Colour every 30°, so the hue under the window is the hue sent */
   const WARM_STOPS = [[0, [255, 196, 114]], [0.2, [255, 210, 150]], [0.38, [255, 230, 196]], [0.53, [255, 246, 236]], [0.68, [238, 243, 255]], [0.83, [219, 231, 255]], [1, [201, 220, 255]]];
   const HUE_SL = [[78, 76], [85, 74], [80, 72], [60, 72], [50, 72], [50, 72], [55, 72], [65, 76], [70, 79], [60, 80], [58, 79], [70, 78], [78, 76]];
+  /* Warmth goes round too (Matt, 3 Dec: "the colour and temp wheels need to loop around"): one turn is two whole
+     numbers of --f, warmest to coolest and back to warmest, so there's no seam; it rolls as fast as before */
+  const warmAt = (f) => { const u = (((f % 2) + 2) % 2); return u <= 1 ? u : 2 - u; };
   const wheelPick = (kind, f) => {
     if (kind === 'huev') {
       const u = (((f % 1) + 1) % 1) * 12, i = Math.min(11, Math.floor(u)), t = u - i, [s0, l0] = HUE_SL[i], [s1, l1] = HUE_SL[i + 1];
       return 'hsl(' + Math.round(u * 30) + ' ' + Math.round(s0 + (s1 - s0) * t) + '% ' + Math.round(l0 + (l1 - l0) * t) + '%)';
     }
-    const x = Math.max(0, Math.min(1, f)), j = Math.max(1, WARM_STOPS.findIndex(([q]) => q >= x)), [p1, c1] = WARM_STOPS[j], [p0, c0] = WARM_STOPS[j - 1], t = (x - p0) / (p1 - p0 || 1);
+    const x = warmAt(f), j = Math.max(1, WARM_STOPS.findIndex(([q]) => q >= x)), [p1, c1] = WARM_STOPS[j], [p0, c0] = WARM_STOPS[j - 1], t = (x - p0) / (p1 - p0 || 1);
     return 'rgb(' + c0.map((c, k) => Math.round(c + (c1[k] - c) * t)).join(' ') + ')';
   };
   const wheelStrip = (kind) => (kind === 'huev'
     ? 'linear-gradient(180deg,' + HUE_SL.map(([sat, l], i) => 'hsl(' + i * 30 + ' ' + sat + '% ' + l + '%) ' + Math.round((i / 12) * 10000) / 100 + '%').join(',') + ')'
-    : 'linear-gradient(180deg,rgb(' + WARM_STOPS[0][1].join(' ') + ') 0 16.667%,' + WARM_STOPS.map(([q, c]) => 'rgb(' + c.join(' ') + ') ' + Math.round((16.667 + q * 66.667) * 100) / 100 + '%').join(',') + ',rgb(' + WARM_STOPS.at(-1)[1].join(' ') + ') 83.333% 100%)');
+    : 'linear-gradient(180deg,' + [...WARM_STOPS.map(([q, c]) => [q / 2, c]), ...WARM_STOPS.slice(0, -1).reverse().map(([q, c]) => [1 - q / 2, c])].map(([q, c]) => 'rgb(' + c.join(' ') + ') ' + Math.round(q * 10000) / 100 + '%').join(',') + ')');
   const stepper = (label, valueText, down, up) => '<div class="tfStep" role="group" aria-label="' + esc(label) + '">' +
     '<button type="button" data-act="' + down + '" aria-label="Lower ' + esc(label.toLowerCase()) + '">' + STEP.down + '</button><output>' + esc(valueText) + '</output>' +
     '<button type="button" data-act="' + up + '" aria-label="Raise ' + esc(label.toLowerCase()) + '">' + STEP.up + '</button></div>';
@@ -4328,7 +4331,7 @@ export function mountTestFocus(root, { config, getHass }) {
       const brightCol = col('Brightness', vbar('bright', 'Brightness', b, '<i style="height:' + b + '%"></i>' + brightWas + '<span class="tfBarIcon"' + iconSlot('', 'mdi:white-balance-sunny', 'Brightness') + '></span>'));
       /* Warmth and Colour as wheels (Matt, 2 Dec: "a scrolly wheel... imagine a giant wheel behind this thing spinning"):
          each keeps its place and shape, its marker still in the middle; dragging up or down rolls the colours past it,
-         and the colour under the marker is the one picked. Colour goes round and round; Warmth stops at its ends. While
+         and the colour under the marker is the one picked. Both go round and round (Warmth there and back). While
          the light's off the marker stays, faint, where it was when it was last on */
       if (on) noteLook(id, a.color_mode === 'color_temp' ? a.color_temp_kelvin : null, COLOUR_MODES.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null);
       const was = lastLook[id] || {}, kNow = k ?? was.k ?? Math.round((kMin + kMax) / 2), hNow = hue ?? was.h ?? 0;
@@ -5012,7 +5015,7 @@ export function mountTestFocus(root, { config, getHass }) {
     vol: { value: (id, f) => Math.round(f * 100) / 100, text: (id, v) => Math.round(v * 100) + '%', send: (id, v) => ['media_player', 'volume_set', { volume_level: v }] },
     // the redrawn popups' tracks (17 Nov): warmth flipped (cold at the left), a fan's speed, a valve's position, a
     // cover's tilt as a level
-    ctf: { value: (id, f) => { const [lo, hi] = kelvinRange(id); return Math.round(lo + Math.max(0, Math.min(1, f)) * (hi - lo)); }, /* the wheel: 0 the warmest */ text: (id, v) => v.toLocaleString() + 'k', send: (id, v) => ['light', 'turn_on', { color_temp_kelvin: v }] },
+    ctf: { value: (id, f) => { const [lo, hi] = kelvinRange(id); return Math.round(lo + warmAt(f) * (hi - lo)); }, /* the wheel: 0 the warmest, 1 the coolest, 2 the warmest again */ text: (id, v) => v.toLocaleString() + 'k', send: (id, v) => ['light', 'turn_on', { color_temp_kelvin: v }] },
     fan: { value: (id, f) => { const st = attr(id).percentage_step || 1; return Math.round((f * 100) / st) * st; }, text: (id, v) => Math.round(v) + '%', send: (id, v) => ['fan', 'set_percentage', { percentage: Math.round(v) }] },
     valve: { value: (id, f) => Math.round(f * 100), text: (id, v) => v + '%', send: (id, v) => ['valve', 'set_valve_position', { position: v }] },
     tiltp: { value: (id, f) => Math.round(f * 100), text: (id, v) => v + '%', send: (id, v) => ['cover', 'set_cover_tilt_position', { tilt_position: v }] },
@@ -5035,10 +5038,9 @@ export function mountTestFocus(root, { config, getHass }) {
     const step = (now) => {
       if (stopped) return;
       const t = Math.min(T, now - t0), next = fit(f0 + ((speed / rate) * (1 - Math.exp(-rate * t))) / span);
-      const stuck = next === f && t > 0 && kind !== 'huev'; // Warmth held at an end
       f = next;
       if (bar.isConnected) showDrag(bar, kind, id, f);
-      if (t >= T || stuck || !bar.isConnected) finish(); else requestAnimationFrame(step);
+      if (t >= T || !bar.isConnected) finish(); else requestAnimationFrame(step);
     };
     const timer = setTimeout(() => step(t0 + T), T + 50);
     requestAnimationFrame(step);
@@ -5059,11 +5061,11 @@ export function mountTestFocus(root, { config, getHass }) {
       moreParts = moreParts.map(() => '');
       artsOf(id).forEach((art) => art.update(coverView(id)));
     } else if (bar.classList.contains('tfWheel')) {
-      // a wheel: the colours roll under the marker (Colour round and round; Warmth stops at its ends)
+      // a wheel: the colours roll under the marker, round and round
       bar.style.setProperty('--f', String(Math.round(f * 10000) / 10000));
       bar.style.setProperty('--pick', wheelPick(kind, f));
       bar.classList.remove('tfWheelOff');
-      bar.setAttribute('aria-valuenow', String(Math.round((((f % 1) + 1) % 1) * 100)));
+      bar.setAttribute('aria-valuenow', String(Math.round((kind === 'ctf' ? warmAt(f) : ((f % 1) + 1) % 1) * 100)));
       const meta = bar.closest('.tfMore')?.querySelector('.tfMoreState');
       if (meta) meta.textContent = DRAG[kind].text(id, v);
       return;
@@ -5136,8 +5138,10 @@ export function mountTestFocus(root, { config, getHass }) {
       if (t.dataset?.drag && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key)) {
         ev.preventDefault();
         const [kind, id] = t.dataset.drag.split('|');
-        const now = t.classList.contains('tfWheel') ? Number(t.style.getPropertyValue('--f')) || 0 : Number(t.getAttribute('aria-valuenow')) / 100;
-        const f = ev.key === 'Home' ? 0 : ev.key === 'End' ? 1 : Math.max(0, Math.min(1, now + (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' ? -0.05 : 0.05)));
+        // keys: Warmth steps warmer or cooler and stops at its ends; Colour goes on round
+        const wf = t.classList.contains('tfWheel') ? Number(t.style.getPropertyValue('--f')) || 0 : null;
+        const now = wf == null ? Number(t.getAttribute('aria-valuenow')) / 100 : kind === 'ctf' ? warmAt(wf) : wf, by = ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' ? -0.05 : 0.05;
+        const f = ev.key === 'Home' ? 0 : ev.key === 'End' ? 1 : kind === 'huev' ? now + by : Math.max(0, Math.min(1, now + by));
         showDrag(t, kind, id, f);
         commit(kind, id);
       }
@@ -5155,7 +5159,7 @@ export function mountTestFocus(root, { config, getHass }) {
       // a light that only turns on and off: a click, or a finger's tap, toggles it
       const fixed = kind === 'bright' && !dimmable(id), finger = ev.pointerType !== 'mouse';
       if (fixed && !finger) { run(act('light', 'toggle', id)); return; }
-      const wheel = bar.classList.contains('tfWheel'), loops = kind === 'huev';
+      const wheel = bar.classList.contains('tfWheel'), loops = wheel;
       bar._stopCoast?.();
       const off = (kind === 'bright' || wheel) && states[id]?.state !== 'on';
       const key = kind + '|' + id;

@@ -1472,10 +1472,11 @@ button.tfAreaIcon{cursor:pointer}
 .tfMoreDots.tfMorePageIcons button{position:relative;z-index:1}
 .tfMoreDots.tfMorePageIcons button[aria-selected="true"]{background:transparent}
 /* Warmth and Colour as wheels (Matt, 2 Dec): each bar is a window on a long strip of soft colour that rolls past a marker
-   held in its middle. --f is where the wheel is: Warmth 0 (warmest) to 1 (coolest), its strip three bars tall with its
-   ends held so the marker can sit on either; Colour once round per whole number, its strip two bars tall and repeating.
+   held in its middle. --f is where the wheel is: Warmth 0 (warmest) to 1 (coolest) and back
+   to warmest at 2, its strip four bars tall and repeating (3 Dec: both loop); Colour once round per whole number, its
+   strip two bars tall and repeating.
    The colours are softer and further apart than before (about half the wheel shows at once) */
-#app .tfVBar.tfWheel{background-repeat:no-repeat;background-size:100% 300%;background-position:0 calc(var(--f,0) * 100%)} /* its colours: the strip drawn from WARM_STOPS and HUE_SL */
+#app .tfVBar.tfWheel{background-repeat:repeat-y;background-size:100% 400%;background-position:0 calc((var(--f,0) * 2 - .5) / 3 * 100%)} /* its colours: the strip drawn from WARM_STOPS and HUE_SL */
 #app .tfVBar.tfWheel.huev{background-repeat:repeat-y;background-size:100% 200%;background-position:0 calc((var(--f,0) * 2 - .5) * 100%)}
 /* depth (Matt, 2 Dec: "so you can see that it's a circle"): the strip darkens as it turns away at the top and bottom,
    lit in the middle, as a drum would be */
