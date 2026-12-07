@@ -549,9 +549,9 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfDash .tfDash-bar{flex:none;max-width:100%}
 /* cards are size containers for the halves rule; the bar sizes to its tiles, so it can't be one */
 #app.tfDash #homeView .card.tfDash-bar{container-type:normal}
-#homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(var(--bar-cols,6),auto);gap:var(--ha-space-2, 8px)}
-#homeView .card.tfDash-bar .activityRow{min-width:200px}
-#app.tfDash .tfDash-bar :is(.activityRowName,.activityRowMeta){overflow:visible;text-overflow:clip}
+/* each summary a fixed tile 240 wide, as Design 01's (half of a 500 column, Matt, 7 Dec); more to a row on a wider board */
+#homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(var(--bar-cols,6),240px);gap:var(--ha-space-2, 8px)}
+#homeView .card.tfDash-bar .activityRow{min-width:0}
 @container tfdash (width < 640px){
   #app.tfDash .tfDash-bar{width:100%}
   #homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2, 8px)}

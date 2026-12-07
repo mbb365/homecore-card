@@ -2310,7 +2310,7 @@ export function mountTestFocus(root, { config, getHass }) {
     });
     if (!phone) lastPlaced = placed; // the board's own places, which a phone's order follows
     readingOrder([...shown.filter((it) => HEAD.includes(it.key)), ...cards.slice().sort((a, b) => placed.get(a.key).row - placed.get(b.key).row || placed.get(a.key).col - placed.get(b.key).col)].map((it) => it.el));
-    // Favourites and Activity fill their height with whole rows of tiles (FILL_MIN); the rest scroll
+    // Favourites and Activity: rows of tiles (FILL_MIN) down from the top; the rest scroll
     [['favs', '.tfDash-favs'], ['act', '.tfDash-act']].forEach(([key, sel]) => {
       const p = placed.get(key), card = p && grid.querySelector(sel), list = card?.querySelector(':scope > .activityRows'), head = card?.querySelector(':scope > .activityHeader');
       if (!list || !head) return;
@@ -2318,10 +2318,10 @@ export function mountTestFocus(root, { config, getHass }) {
       // measured to the list's real top, rounded down: whole pixels (offsetTop) overshot by a fraction and made it scroll
       const below = list.getBoundingClientRect().top - card.getBoundingClientRect().top;
       const space = p.rows === 1 ? p.h : Math.floor(p.h - below - parseFloat(getComputedStyle(card).paddingBottom));
-      // rows 8 apart, every row the same height, 56 or taller (the rules, 3 Dec): the spare height goes to the rows, not the gaps
-      const gapF = 8, nF = Math.max(1, Math.floor((space + gapF) / (FILL_MIN + gapF)));
-      list.style.setProperty('--fill-gap', (nF > 1 ? gapF : 0) + 'px');
-      list.style.setProperty('--fill-row', Math.floor(((space - gapF * (nF - 1)) / nF) * 100) / 100 + 'px');
+      // rows a fixed 56, 8 apart, as Design 01's Favourites and Summaries cards (Matt, 7 Dec: "too big"): they don't
+      // stretch, the spare height stays empty under them
+      list.style.setProperty('--fill-gap', '8px');
+      list.style.setProperty('--fill-row', FILL_MIN + 'px');
       list.style.maxHeight = space + 'px';
     });
     boardRows = Math.max(0, ...[...placed.values()].map((p) => p.row + p.rows));
