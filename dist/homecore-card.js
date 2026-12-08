@@ -255,13 +255,13 @@ function k0({ onChange: r }) {
       var ht, yt;
       return (yt = (ht = Dt[st]) == null ? void 0 : ht.attributes) == null ? void 0 : yt.device_class;
     }, U = ["door", "window", "garage_door", "opening", "motion", "occupancy", "smoke", "gas"], Wt = Object.keys(rt).filter((st) => st.startsWith("vacuum.") && z(st)), K = Object.values((j == null ? void 0 : j.areas) || {}).filter((st) => !w0.has(st.area_id)).map((st) => {
-      const ht = st.area_id, yt = nt[ht] || [], St = (Vt) => yt.filter((ye) => ye.startsWith(Vt + ".")), Yt = (Vt) => St("sensor").filter((ye) => pt(ye) === Vt), Qt = (Vt) => Object.keys(et).filter((ye) => i[ye] === ht && Vt(ye)), Me = (Vt, ye) => Vt.length ? Vt : Qt(ye), ut = Yt("temperature").length ? Yt("temperature") : (gt[ht] || []).length ? gt[ht] : Qt((Vt) => Vt.endsWith(ht + "_temperature")), Dr = Me(Yt("humidity"), (Vt) => Vt.endsWith(ht + "_humidity")), Er = Yt("power").filter((Vt) => /^(W|kW)$/.test(Dt[Vt].attributes.unit_of_measurement || "")), Wa = St("binary_sensor").filter((Vt) => pt(Vt) === "moisture"), ha = Me(St("plant"), (Vt) => Vt.startsWith("plant.")).map((Vt) => ({ id: Vt, readings: Qt((ye) => ye.startsWith("sensor." + Vt.split(".")[1] + "_")) })), qa = [...St("binary_sensor").filter((Vt) => U.includes(pt(Vt))), ...Qt((Vt) => Vt.startsWith("binary_sensor."))];
+      const ht = st.area_id, yt = nt[ht] || [], St = (Vt) => yt.filter((ye) => ye.startsWith(Vt + ".")), Yt = (Vt) => St("sensor").filter((ye) => pt(ye) === Vt), Qt = (Vt) => Object.keys(et).filter((ye) => i[ye] === ht && Vt(ye)), Me = (Vt, ye) => Vt.length ? Vt : Qt(ye), ut = Yt("temperature").length ? Yt("temperature") : (gt[ht] || []).length ? gt[ht] : Qt((Vt) => Vt.endsWith(ht + "_temperature")), Dr = Me(Yt("humidity"), (Vt) => Vt.endsWith(ht + "_humidity")), Er = Yt("power").filter((Vt) => /^(W|kW)$/.test(Dt[Vt].attributes.unit_of_measurement || "")), qa = St("binary_sensor").filter((Vt) => pt(Vt) === "moisture"), ha = Me(St("plant"), (Vt) => Vt.startsWith("plant.")).map((Vt) => ({ id: Vt, readings: Qt((ye) => ye.startsWith("sensor." + Vt.split(".")[1] + "_")) })), Va = [...St("binary_sensor").filter((Vt) => U.includes(pt(Vt))), ...Qt((Vt) => Vt.startsWith("binary_sensor."))];
       return {
         id: ht,
         name: st.name,
         icon: st.icon,
         floor: st.floor_id || null,
-        readings: [...ut.slice(0, 1), ...Dr.slice(0, 1), ...Wa],
+        readings: [...ut.slice(0, 1), ...Dr.slice(0, 1), ...qa],
         power: Er.length ? Er.reduce((Vt, ye) => Vt + Number(Dt[ye].state) * (Dt[ye].attributes.unit_of_measurement === "kW" ? 1e3 : 1), 0) : null,
         plugs: St("switch"),
         lights: St("light"),
@@ -281,8 +281,8 @@ function k0({ onChange: r }) {
         ],
         solar: Qt((Vt) => Vt.includes("_solar_")),
         plants: ha,
-        openings: qa,
-        alerts: [...Wa, ...qa].filter((Vt) => {
+        openings: Va,
+        alerts: [...qa, ...Va].filter((Vt) => {
           var ye;
           return ((ye = Dt[Vt]) == null ? void 0 : ye.state) === "on";
         })
@@ -310,7 +310,7 @@ function k0({ onChange: r }) {
 const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l) => [$p(r + i * Math.cos(Up(l))), $p(n + i * Math.sin(Up(l)))], zn = (r, n, i, l, u) => {
   const [b, m] = qi(r, n, i, l), [w, T] = qi(r, n, i, u);
   return `M${b} ${m}A${i} ${i} 0 ${u - l > 180 ? 1 : 0} 1 ${w} ${T}`;
-}, oa = (r, n, i, l, u, b = "") => `<rect x="${r}" y="${n}" width="${i}" height="${l}" rx="${u}"${b}/>`, Fa = (r, n, i, l = "") => `<circle cx="${r}" cy="${n}" r="${i}"${l}/>`, Ta = (r, n = "") => `<path d="${r}"${n}/>`, qs = (r, n = 2.5) => Ta(r, ` fill="none" stroke="currentColor" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round"`), cn = (r, n = 1.5) => Ta(r, ` stroke="currentColor" stroke-width="${n}" stroke-linejoin="round"`), dn = (r) => r.replace(/\/>$/, ' fill="#000" stroke="none"/>'), M0 = (r, n, i, l = 0) => Array.from({ length: r }, (u, b) => {
+}, oa = (r, n, i, l, u, b = "") => `<rect x="${r}" y="${n}" width="${i}" height="${l}" rx="${u}"${b}/>`, Wa = (r, n, i, l = "") => `<circle cx="${r}" cy="${n}" r="${i}"${l}/>`, Da = (r, n = "") => `<path d="${r}"${n}/>`, qs = (r, n = 2.5) => Da(r, ` fill="none" stroke="currentColor" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round"`), cn = (r, n = 1.5) => Da(r, ` stroke="currentColor" stroke-width="${n}" stroke-linejoin="round"`), dn = (r) => r.replace(/\/>$/, ' fill="#000" stroke="none"/>'), M0 = (r, n, i, l = 0) => Array.from({ length: r }, (u, b) => {
   const m = l + 360 / r * b, [w, T] = qi(12, 12, n, m), [E, S] = qi(12, 12, i, m);
   return qs(`M${w} ${T}L${E} ${S}`, 2.2);
 }).join(""), S0 = "M12 10.4C10.2 8.6 9.7 5 11.6 3.3C13.6 1.6 17.4 2.6 17.3 5.6C17.2 7.6 15.2 9.6 13.6 10.6Z", _0 = [
@@ -319,8 +319,8 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     name: "Light",
     use: "lights, lamps",
     colour: "#ffc107",
-    s: Ta("M8.6 15.6A7 7 0 1 1 15.4 15.6V16.6Q15.4 17.6 14.4 17.6H9.6Q8.6 17.6 8.6 16.6Z") + oa(9.4, 19.2, 5.2, 2.6, 1.3),
-    c: Ta(zn(12, 9.6, 3.6, 180, 270))
+    s: Da("M8.6 15.6A7 7 0 1 1 15.4 15.6V16.6Q15.4 17.6 14.4 17.6H9.6Q8.6 17.6 8.6 16.6Z") + oa(9.4, 19.2, 5.2, 2.6, 1.3),
+    c: Da(zn(12, 9.6, 3.6, 180, 270))
   },
   {
     id: "plug",
@@ -335,16 +335,16 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     name: "Thermostat",
     use: "climate, heating",
     colour: "#ff5722",
-    s: Fa(12, 12, 9.6),
-    c: Ta(zn(12, 12, 6.2, 135, 405)) + Ta(`M12 12L${qi(12, 12, 3.4, 300).join(" ")}`)
+    s: Wa(12, 12, 9.6),
+    c: Da(zn(12, 12, 6.2, 135, 405)) + Da(`M12 12L${qi(12, 12, 3.4, 300).join(" ")}`)
   },
   {
     id: "temperature",
     name: "Temperature",
     use: "temperature sensors",
     colour: "#ff5722",
-    s: oa(9.2, 2.4, 5.6, 14, 2.8) + Fa(12, 17.4, 4.4),
-    c: Ta("M12 6.4V14")
+    s: oa(9.2, 2.4, 5.6, 14, 2.8) + Wa(12, 17.4, 4.4),
+    c: Da("M12 6.4V14")
   },
   {
     id: "humidity",
@@ -352,15 +352,15 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "humidity, leaks, water",
     colour: "#2196f3",
     s: cn("M12 3.1C12 3.1 5.2 10.2 5.2 15A6.8 6.8 0 0 0 18.8 15C18.8 10.2 12 3.1 12 3.1Z", 1.2),
-    c: Ta(zn(12, 15, 3.6, 90, 180))
+    c: Da(zn(12, 15, 3.6, 90, 180))
   },
   {
     id: "fan",
     name: "Fan",
     use: "fans, ventilation",
     colour: "#03a9f4",
-    s: [0, 120, 240].map((r) => Ta(S0, ` transform="rotate(${r} 12 12)"`)).join("") + Fa(12, 12, 2.6),
-    c: Fa(12, 12, 3.6)
+    s: [0, 120, 240].map((r) => Da(S0, ` transform="rotate(${r} 12 12)"`)).join("") + Wa(12, 12, 2.6),
+    c: Wa(12, 12, 3.6)
   },
   {
     id: "blinds",
@@ -376,7 +376,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "locks",
     colour: "#4caf50",
     s: qs("M7.6 10.4V7.6A4.4 4.4 0 0 1 16.4 7.6V10.4") + oa(4, 10, 16, 11.6, 4.2),
-    c: dn(Fa(12, 14.9, 1.7)) + Ta("M12 15.2V17.9", ' stroke-width="1.9"')
+    c: dn(Wa(12, 14.9, 1.7)) + Da("M12 15.2V17.9", ' stroke-width="1.9"')
   },
   {
     id: "door",
@@ -384,7 +384,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "doors, openings",
     colour: "#ff9800",
     s: oa(5, 2.4, 14, 19.2, 3.6),
-    c: dn(Fa(15.2, 12.4, 1.5))
+    c: dn(Wa(15.2, 12.4, 1.5))
   },
   {
     id: "window",
@@ -392,7 +392,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "windows, openings",
     colour: "#ff9800",
     s: oa(3, 3, 18, 18, 4.4),
-    c: Ta("M12 3V21M3 12H21")
+    c: Da("M12 3V21M3 12H21")
   },
   {
     id: "motion",
@@ -407,7 +407,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     name: "Person",
     use: "people, presence",
     colour: "#03a9f4",
-    s: Fa(12, 7.2, 4.2) + cn("M4.6 20.6A7.4 6.6 0 0 1 19.4 20.6V20.8H4.6Z", 1.4),
+    s: Wa(12, 7.2, 4.2) + cn("M4.6 20.6A7.4 6.6 0 0 1 19.4 20.6V20.8H4.6Z", 1.4),
     c: ""
   },
   {
@@ -416,7 +416,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "cameras, doorbells",
     colour: "#607d8b",
     s: oa(2.6, 5.4, 13.4, 8.6, 3.4) + cn("M17.8 8.2L21.4 6.4V13L17.8 11.2Z", 1.4) + oa(7.2, 14.6, 2.4, 4.2, 1.2) + oa(3.4, 18.6, 10, 2.6, 1.3),
-    c: dn(Fa(6.8, 9.7, 1.4))
+    c: dn(Wa(6.8, 9.7, 1.4))
   },
   {
     id: "speaker",
@@ -424,7 +424,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "media players, music",
     colour: "#2196f3",
     s: oa(5, 2.4, 14, 19.2, 4.2),
-    c: Fa(12, 14.6, 3.6) + dn(Fa(12, 7.4, 1.5))
+    c: Wa(12, 14.6, 3.6) + dn(Wa(12, 7.4, 1.5))
   },
   {
     id: "tv",
@@ -432,15 +432,15 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "TVs, displays",
     colour: "#2196f3",
     s: oa(2.4, 3.6, 19.2, 13.4, 3.4) + oa(7.6, 18.8, 8.8, 2.6, 1.3),
-    c: Ta(zn(18.2, 7.2, 2.4, 270, 360))
+    c: Da(zn(18.2, 7.2, 2.4, 270, 360))
   },
   {
     id: "vacuum",
     name: "Vacuum",
     use: "robot vacuums",
     colour: "#4caf50",
-    s: Fa(12, 12, 9.6),
-    c: Ta("M5.6 8.6H18.4") + Fa(12, 14.4, 2.4)
+    s: Wa(12, 12, 9.6),
+    c: Da("M5.6 8.6H18.4") + Wa(12, 14.4, 2.4)
   },
   {
     id: "energy",
@@ -455,7 +455,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     name: "Sun",
     use: "brightness, solar, weather",
     colour: "#ffc107",
-    s: Fa(12, 12, 4.4) + M0(8, 7.4, 9.6),
+    s: Wa(12, 12, 4.4) + M0(8, 7.4, 9.6),
     c: ""
   },
   {
@@ -464,7 +464,7 @@ const $p = (r) => +r.toFixed(2), Up = (r) => r * Math.PI / 180, qi = (r, n, i, l
     use: "security, alarm panels",
     colour: "#607d8b",
     s: cn("M12 2.8L19.4 5.6V11C19.4 15.8 16.2 19.6 12 21.2C7.8 19.6 4.6 15.8 4.6 11V5.6Z", 1.4),
-    c: Ta("M8.6 11.8L11 14.2L15.4 9.6")
+    c: Da("M8.6 11.8L11 14.2L15.4 9.6")
   },
   {
     id: "home",
@@ -1554,7 +1554,7 @@ function nh(r) {
   const n = Fe.expand;
   [...r.children].slice(1).forEach((i, l) => i.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: n.delay + l * n.stagger, easing: "cubic-bezier(.2,0,0,1)", fill: "backwards" }));
 }
-const Ze = 6e4, ce = 36e5, Da = 864e5, Fi = 1440, T1 = 6, D1 = 10 * Ze, ih = 3, E1 = 3, Bs = { day: [6, 22], waking: [7, 23], all: [0, 24] }, B1 = [[-5, [91, 141, 239]], [5, [79, 195, 230]], [12, [95, 211, 160]], [18, [255, 211, 77]], [24, [255, 159, 67]], [30, [255, 91, 79]]], P1 = "M6.5 18.5h11a4 4 0 0 0 .4-7.98 5.5 5.5 0 0 0-10.6-1.1A4.5 4.5 0 0 0 6.5 18.5Z", sh = (r, n, i, l) => '<circle cx="' + r + '" cy="' + n + '" r="' + i + '"/><path d="' + [0, 45, 90, 135, 180, 225, 270, 315].map((u) => {
+const Ze = 6e4, ce = 36e5, Ea = 864e5, Fi = 1440, T1 = 6, D1 = 10 * Ze, ih = 3, E1 = 3, Bs = { day: [6, 22], waking: [7, 23], all: [0, 24] }, B1 = [[-5, [91, 141, 239]], [5, [79, 195, 230]], [12, [95, 211, 160]], [18, [255, 211, 77]], [24, [255, 159, 67]], [30, [255, 91, 79]]], P1 = "M6.5 18.5h11a4 4 0 0 0 .4-7.98 5.5 5.5 0 0 0-10.6-1.1A4.5 4.5 0 0 0 6.5 18.5Z", sh = (r, n, i, l) => '<circle cx="' + r + '" cy="' + n + '" r="' + i + '"/><path d="' + [0, 45, 90, 135, 180, 225, 270, 315].map((u) => {
   const b = Math.cos(u * Math.PI / 180), m = Math.sin(u * Math.PI / 180), w = i + 2, T = i + 2 + l;
   return "M" + (r + b * w).toFixed(2) + " " + (n + m * w).toFixed(2) + "L" + (r + b * T).toFixed(2) + " " + (n + m * T).toFixed(2);
 }).join("") + '"/>', tr = (r) => '<path d="' + P1 + '"' + (r ? ' transform="' + r + '"' : "") + "/>", er = (r) => '<path d="' + r + '"/>', lh = '<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10Z"/>';
@@ -1781,7 +1781,7 @@ function Bu(r, n) {
 const ra = (r, n) => Bu(td(n), { hour: "numeric", minute: "2-digit", hourCycle: og(n == null ? void 0 : n.locale) ? "h12" : "h23", timeZone: Eu(n) }).format(r), bh = (r, n) => Bu(td(n), { weekday: "short", timeZone: Eu(n) }).format(r), rg = (r, n) => r.toLocaleDateString(td(n), { weekday: "narrow" }), Ae = (r, n) => ve(n) ? oe(Math.round(Number(n)), r.locale) + "°" : "–", Cr = (r) => {
   const n = new Date(r);
   return n.setHours(0, 0, 0, 0), n;
-}, $n = (r, n) => r.getFullYear() === n.getFullYear() && r.getMonth() === n.getMonth() && r.getDate() === n.getDate(), va = Math.PI / 180, ng = 2440588, ig = 2451545, Zs = va * 23.4397, sg = 149598e3, lg = -0.833 * va, cg = 0.133 * va, vh = 5 * Ze, Pu = (r) => r.getTime() / Da - 0.5 + ng - ig, Ru = (r, n) => Math.atan2(Math.sin(r) * Math.cos(Zs) - Math.tan(n) * Math.sin(Zs), Math.cos(r)), Hu = (r, n) => Math.asin(Math.sin(n) * Math.cos(Zs) + Math.cos(n) * Math.sin(Zs) * Math.sin(r)), dg = (r, n) => va * (280.16 + 360.9856235 * r) - n, pg = (r, n, i) => Math.asin(Math.sin(n) * Math.sin(i) + Math.cos(n) * Math.cos(i) * Math.cos(r));
+}, $n = (r, n) => r.getFullYear() === n.getFullYear() && r.getMonth() === n.getMonth() && r.getDate() === n.getDate(), va = Math.PI / 180, ng = 2440588, ig = 2451545, Zs = va * 23.4397, sg = 149598e3, lg = -0.833 * va, cg = 0.133 * va, vh = 5 * Ze, Pu = (r) => r.getTime() / Ea - 0.5 + ng - ig, Ru = (r, n) => Math.atan2(Math.sin(r) * Math.cos(Zs) - Math.tan(n) * Math.sin(Zs), Math.cos(r)), Hu = (r, n) => Math.asin(Math.sin(n) * Math.cos(Zs) + Math.cos(n) * Math.sin(Zs) * Math.sin(r)), dg = (r, n) => va * (280.16 + 360.9856235 * r) - n, pg = (r, n, i) => Math.asin(Math.sin(n) * Math.sin(i) + Math.cos(n) * Math.cos(i) * Math.cos(r));
 function Ou(r) {
   const n = va * (357.5291 + 0.98560028 * r), i = va * (1.9148 * Math.sin(n) + 0.02 * Math.sin(2 * n) + 3e-4 * Math.sin(3 * n)), l = n + i + va * 102.9372 + Math.PI;
   return { ra: Ru(l, 0), dec: Hu(l, 0), dist: sg };
@@ -1809,7 +1809,7 @@ function Fu(r, n, i, l) {
 }
 const Wu = (r) => {
   const n = Cr(r);
-  return [n, new Date(n.getTime() + Da)];
+  return [n, new Date(n.getTime() + Ea)];
 }, ug = (r, n, i) => Fu((l) => Ks(l, n, i), lg, ...Wu(r)), fg = (r, n, i) => Fu((l) => hg(l, n, i), cg, ...Wu(r));
 function Dc(r) {
   const n = Pu(r), i = Ou(n), l = Nu(n), u = Math.acos(Math.sin(i.dec) * Math.sin(l.dec) + Math.cos(i.dec) * Math.cos(l.dec) * Math.cos(i.ra - l.ra)), b = Math.atan2(i.dist * Math.sin(u), l.dist - i.dist * Math.cos(u)), m = Math.atan2(Math.cos(i.dec) * Math.sin(i.ra - l.ra), Math.sin(i.dec) * Math.cos(l.dec) - Math.cos(i.dec) * Math.sin(l.dec) * Math.cos(i.ra - l.ra));
@@ -2083,7 +2083,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     var J;
     const v = Ve(p, g, "temperature");
     if (!v) return;
-    const k = v.stateObj.entity_id, P = Cr(/* @__PURE__ */ new Date()), V = await Yt(p, k, new Date(P.getTime() - N1 * Da)), Z = /* @__PURE__ */ new Map();
+    const k = v.stateObj.entity_id, P = Cr(/* @__PURE__ */ new Date()), V = await Yt(p, k, new Date(P.getTime() - N1 * Ea)), Z = /* @__PURE__ */ new Map();
     for (const $ of (V == null ? void 0 : V[k]) ?? []) {
       const at = (J = $.a) == null ? void 0 : J.temperature, lt = new Date(($.lc ?? $.lu) * 1e3);
       if (typeof at != "number" || lt >= P) continue;
@@ -2101,14 +2101,14 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   function Dr() {
     const p = n == null ? void 0 : n();
     if (!p || et || typeof p.callWS != "function") return;
-    const g = qa(p);
+    const g = Va(p);
     U.lastFetch = Date.now(), [Qt(p, g), Me(p, g), ut(p)].forEach((v) => v.then(() => qr(), () => {
     }));
   }
   async function Er() {
     const p = n == null ? void 0 : n();
     if (!p) return;
-    const g = Ve(p, qa(p), "temperature");
+    const g = Ve(p, Va(p), "temperature");
     if (!g) return;
     const v = g.stateObj.entity_id, k = Cr(/* @__PURE__ */ new Date());
     try {
@@ -2120,7 +2120,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     } catch {
     }
   }
-  async function Wa(p) {
+  async function qa(p) {
     const g = n == null ? void 0 : n();
     if (g)
       try {
@@ -2136,7 +2136,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
       U.categories = {};
     }).then(() => qr()));
   }
-  function qa(p) {
+  function Va(p) {
     var v;
     const g = Object.keys(p.states || {}).filter((k) => k.startsWith("weather.") && Jn(p, k)).sort();
     return i && ((v = p.states) != null && v[i]) ? [i, ...g.filter((k) => k !== i)] : g;
@@ -2153,7 +2153,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   const yo = () => O("daily").filter((p) => p.templow != null).slice(0, T1);
   function io(p, g) {
     const v = new Date(g.datetime), k = /* @__PURE__ */ new Date();
-    return $n(v, k) ? kt.today : $n(v, new Date(k.getTime() + Da)) ? kt.tomorrow : bh(v, p);
+    return $n(v, k) ? kt.today : $n(v, new Date(k.getTime() + Ea)) ? kt.tomorrow : bh(v, p);
   }
   const ji = (p, g, v) => v === 0 ? io(p, g) : bh(new Date(g.datetime), p);
   function gn(p, g) {
@@ -2184,7 +2184,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     windy: "windy",
     "windy-variant": "windy",
     exceptional: "unsettled"
-  }, Va = {
+  }, ja = {
     sunny: "clear",
     "clear-night": "clear",
     partlycloudy: "partly",
@@ -2203,7 +2203,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   function zi(p) {
     const g = Date.now(), v = O("hourly").filter((xt) => new Date(xt.datetime).getTime() > g - ce).slice(0, 13);
     if (v.length < 2) return "";
-    const k = (xt) => ra(new Date(xt.datetime), p), P = (xt) => No[xt.condition] || "", V = (xt) => Va[xt.condition] || xt.condition;
+    const k = (xt) => ra(new Date(xt.datetime), p), P = (xt) => No[xt.condition] || "", V = (xt) => ja[xt.condition] || xt.condition;
     let Z = P(v[0]);
     if (!Z) return "";
     let J = v[0], $ = 0;
@@ -2231,7 +2231,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     const g = p.getTime(), v = Date.now() - ce;
     return O("hourly").filter((k) => {
       const P = new Date(k.datetime).getTime();
-      return P >= g && P < g + Da && P > v;
+      return P >= g && P < g + Ea && P > v;
     });
   }
   function Gi(p) {
@@ -2248,21 +2248,21 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     const V = v.getTime(), Z = Date.now(), J = $n(v, /* @__PURE__ */ new Date()), $ = (jt) => (jt - V) / Ze, at = (jt) => ra(new Date(jt), p), lt = (jt) => new Date(jt.datetime).getTime(), xt = [0, 3, 6, 9, 12, 15, 18, 21].map((jt) => ({ t: jt * 60, label: at(V + jt * ce), minor: jt % 6 !== 0 })), { rise: Nt, set: Ot } = Un(p, v), Et = [], Ut = [];
     Nt && (Et.push({ t: $(Nt.getTime()), label: at(Nt.getTime()), rise: !0 }), Ut.push([0, $(Nt.getTime())])), Ot && (Et.push({ t: $(Ot.getTime()), label: at(Ot.getTime()), rise: !1 }), Ut.push([$(Ot.getTime()), Fi]));
     const Bt = Xn(p);
-    !Nt && !Ot && Bt && Ks(new Date(V + Da / 2), Bt.lat, Bt.lon) < 0 && Ut.push([0, Fi]);
+    !Nt && !Ot && Bt && Ks(new Date(V + Ea / 2), Bt.lat, Bt.lon) < 0 && Ut.push([0, Fi]);
     const mt = J ? $(Z) : void 0, It = { hours: xt, sun: Et, night: Ut };
     if (!k.length && !J) return { ...It, kind: "line", points: [], min: 0, max: 1, ticks: [], format: String, note: kt.noHourly };
     if (P === "precipitation") {
-      const jt = k.some((na) => na.precipitation_probability != null), Ha = k.map((na) => ({ t: $(lt(na)), v: Number((jt ? na.precipitation_probability : na.precipitation) ?? 0) })), Oa = _r(p, st(p, "hourly"), "precipitation"), Tn = Math.max(0, ...Ha.map((na) => na.v)), mi = jt ? 100 : Mh(0, Math.max(Tn, 1), [0.5, 1, 2, 5, 10]).max, Dn = (na) => jt ? oe(na, p.locale) + "%" : oe(na, p.locale, { maximumFractionDigits: 1 }) + " " + Oa, Sa = Ha.find((na) => na.v === Tn);
+      const jt = k.some((na) => na.precipitation_probability != null), Oa = k.map((na) => ({ t: $(lt(na)), v: Number((jt ? na.precipitation_probability : na.precipitation) ?? 0) })), Na = _r(p, st(p, "hourly"), "precipitation"), Tn = Math.max(0, ...Oa.map((na) => na.v)), mi = jt ? 100 : Mh(0, Math.max(Tn, 1), [0.5, 1, 2, 5, 10]).max, Dn = (na) => jt ? oe(na, p.locale) + "%" : oe(na, p.locale, { maximumFractionDigits: 1 }) + " " + Na, _a = Oa.find((na) => na.v === Tn);
       return {
         ...It,
         kind: "bars",
-        points: Ha,
+        points: Oa,
         min: 0,
         max: mi,
         ticks: [0, mi / 2, mi],
         format: Dn,
         now: mt !== void 0 ? { t: mt, v: 0 } : void 0,
-        peak: Sa && Tn > 0 ? { t: Sa.t + 30, v: Sa.v, label: Dn(Sa.v) } : void 0,
+        peak: _a && Tn > 0 ? { t: _a.t + 30, v: _a.v, label: Dn(_a.v) } : void 0,
         note: Tn > 0 ? void 0 : kt.noRain
       };
     }
@@ -2270,13 +2270,13 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     let Pt, fe = [];
     if (mt !== void 0) {
       const jt = Ve(p, g, qt);
-      jt && ve(jt.value) && (Pt = { t: mt, v: Number(jt.value) }, Le.unshift(Pt)), fe = (((ls = U.todayHistory) == null ? void 0 : ls.day) === v.toDateString() ? U.todayHistory[qt] : []).filter((Oa) => Oa.time <= Z).map((Oa) => ({ t: Math.max(0, $(Oa.time)), v: Oa.value })), Pt && fe.length && fe.push(Pt);
+      jt && ve(jt.value) && (Pt = { t: mt, v: Number(jt.value) }, Le.unshift(Pt)), fe = (((ls = U.todayHistory) == null ? void 0 : ls.day) === v.toDateString() ? U.todayHistory[qt] : []).filter((Na) => Na.time <= Z).map((Na) => ({ t: Math.max(0, $(Na.time)), v: Na.value })), Pt && fe.length && fe.push(Pt);
     }
     const ge = [...fe, ...Le];
     if (!ge.length) return { ...It, kind: "line", points: [], min: 0, max: 1, ticks: [], format: String, note: kt.noHourly };
-    const Ma = ge.map((jt) => jt.v), _o = Mh(Math.min(...Ma), Math.max(...Ma), qt === "humidity" ? [5, 10, 20, 25] : [1, 2, 5, 10]);
+    const Sa = ge.map((jt) => jt.v), _o = Mh(Math.min(...Sa), Math.max(...Sa), qt === "humidity" ? [5, 10, 20, 25] : [1, 2, 5, 10]);
     qt === "humidity" && (_o.min = Math.max(0, _o.min), _o.max = Math.min(100, _o.max), _o.ticks = _o.ticks.filter((jt) => jt >= 0 && jt <= 100));
-    const ui = qt === "humidity" ? (jt) => oe(jt, p.locale) + "%" : (jt) => Ae(p, jt), fi = qt === "temperature" ? ge.reduce((jt, Ha) => Ha.v > jt.v ? Ha : jt) : void 0;
+    const ui = qt === "humidity" ? (jt) => oe(jt, p.locale) + "%" : (jt) => Ae(p, jt), fi = qt === "temperature" ? ge.reduce((jt, Oa) => Oa.v > jt.v ? Oa : jt) : void 0;
     return { ...It, kind: "line", points: Le, past: fe, ..._o, format: ui, now: Pt, peak: fi ? { ...fi, label: ui(fi.v) } : void 0 };
   }
   function Se(p) {
@@ -2301,7 +2301,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     }
     return P;
   }
-  function ja(p, g, v) {
+  function za(p, g, v) {
     const k = st(p, "hourly"), P = g.precipitation_probability != null ? oe(g.precipitation_probability, p.locale) + "%" : "", V = g.precipitation ? oe(g.precipitation, p.locale) + " " + _r(p, k, "precipitation") : "";
     switch (v) {
       case "precipitation":
@@ -2327,7 +2327,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   }
   function Io(p, g, v, k, P, V) {
     const Z = (v.b - g.a) / ce, J = (mt) => ((mt - g.a) / ce).toFixed(3), $ = 80, at = 32, lt = [];
-    for (const mt = new Date(g.a - Da); mt.getTime() < v.b + Da; mt.setDate(mt.getDate() + 1)) {
+    for (const mt = new Date(g.a - Ea); mt.getTime() < v.b + Ea; mt.setDate(mt.getDate() + 1)) {
       const { rise: It, set: qt } = Un(p, new Date(mt));
       It && qt && lt.push({ rise: It.getTime(), set: qt.getTime() });
     }
@@ -2348,26 +2348,26 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   function ti(p, g) {
     delete it.hourly;
     const v = pt.hourlyView === "bars" ? "bars" : "strip", k = '<div class="wbHeader"><h2 class="wbTitle">' + Tt(v === "bars" ? kt.nextDays : kt.nextHours) + '</h2><div class="wbSegments wbViews" role="group" aria-label="' + Tt(kt.showAs) + '">' + ["strip", "bars"].map((Pt) => '<button aria-pressed="' + (Pt === v) + '" data-wb="hourly-view" data-view="' + Pt + '" data-wb-focus="hourly-view-' + Pt + '">' + Tt(kt.views[Pt]) + "</button>").join("") + "</div></div>";
-    if (v === "bars") return Ea(p, g, k);
+    if (v === "bars") return Ba(p, g, k);
     const P = O("hourly"), V = Math.floor(Date.now() / Ze) * Ze, Z = P.filter((Pt) => new Date(Pt.datetime).getTime() > V - ce);
     if (!Z.length) return "";
     const J = Se(Z), $ = J.includes(pt.hourlyMode) ? pt.hourlyMode : "temperature", at = te(p, P, V);
     if (!at.length) return "";
     const lt = at[0], xt = at[at.length - 1], Nt = (lt.b - lt.a) / ce, Ot = (Pt) => "calc(var(--wb-u) * " + ((Pt - lt.a) / ce).toFixed(3) + ")", Et = new Date(lt.a);
     Et.setHours(6, 0, 0, 0), Et.getTime() > lt.a && Et.setDate(Et.getDate() - 1);
-    const Ut = Math.ceil((xt.b - Et.getTime()) / Da);
+    const Ut = Math.ceil((xt.b - Et.getTime()) / Ea);
     l !== "line" && (it.hourly = { segs: vn(Et, P, Ut), seed: Et.getDate(), columns: Ut });
     const Bt = (Pt) => Pt === lt.a ? " wbFirst" : Pt === xt.b ? " wbLast" : "", mt = [];
     for (let Pt = lt.a; Pt < xt.b; ) {
       const fe = new Date(Pt);
       fe.setHours(24, 0, 0, 0);
       const ge = Math.min(fe.getTime(), xt.b);
-      mt.push({ a: Pt, b: ge, label: io(p, { datetime: new Date(Pt).toISOString() }), page: at.find((Ma) => Ma.a >= Pt && Ma.a < ge) || at.find((Ma) => Ma.a < ge && Ma.b > Pt) }), Pt = ge;
+      mt.push({ a: Pt, b: ge, label: io(p, { datetime: new Date(Pt).toISOString() }), page: at.find((Sa) => Sa.a >= Pt && Sa.a < ge) || at.find((Sa) => Sa.a < ge && Sa.b > Pt) }), Pt = ge;
     }
     const It = V > lt.a && V < xt.b ? Math.floor((V - lt.a) / (2 * ce)) * 2 : 0, qt = [];
     for (let Pt = lt.a; Pt <= xt.b; Pt += ce) {
       const fe = new Date(Pt), ge = Bt(Pt);
-      !ge && fe.getHours() % E1 || !ge && (Math.abs(lt.a - Pt) < 2 * ce || Math.abs(xt.b - Pt) < 2 * ce) || V >= lt.a && Math.abs(Pt - V) < 1.5 * ce && !ge || qt.push({ t: Pt, edge: ge, label: ra(fe, p), entry: Pt >= V - ce ? P.find((Ma) => new Date(Ma.datetime).getTime() === Pt) : void 0 });
+      !ge && fe.getHours() % E1 || !ge && (Math.abs(lt.a - Pt) < 2 * ce || Math.abs(xt.b - Pt) < 2 * ce) || V >= lt.a && Math.abs(Pt - V) < 1.5 * ce && !ge || qt.push({ t: Pt, edge: ge, label: ra(fe, p), entry: Pt >= V - ce ? P.find((Sa) => new Date(Sa.datetime).getTime() === Pt) : void 0 });
     }
     V > lt.a && V < lt.b && qt.push({ t: V, edge: V - lt.a < ce ? " wbFirst" : lt.b - V < ce ? " wbLast" : "", label: kt.now, entry: Z[0], now: !0 });
     const Le = (Pt, fe) => '<span class="wbMark' + Pt.edge + (Pt.now ? " wbNowMark" : "") + '" style="left:' + Ot(Pt.t) + '">' + fe + "</span>";
@@ -2377,7 +2377,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
       return '<span class="wbDaySpan" style="width:calc(var(--wb-u) * ' + ((Pt.b - Pt.a) / ce).toFixed(3) + ')"><button class="wbDayName" data-wb="hours-day" data-hours="' + (fe === 0 ? It : ((((ge = Pt.page) == null ? void 0 : ge.a) ?? Pt.a) - lt.a) / ce) + '" data-wb-focus="hours-day-' + fe + '">' + Tt(Pt.label) + "</button></span>";
     }).join("") + '</div><div class="wbRow wbTimes">' + qt.map((Pt) => Le(Pt, Tt(Pt.label))).join("") + "</div>" + (l === "line" ? '<div class="wbSky wbLineSky">' + Io(p, lt, xt, qt, V, Ot) : '<div class="wbSky"><div class="wbSkyArt" style="left:' + Ot(Et.getTime()) + ";width:calc(var(--wb-u) * " + Ut * 24 + ')"><canvas data-wb-strip="hourly"' + (l === "smooth" ? "" : ' class="wbPixels"') + "></canvas></div>") + (V > lt.a ? '<i class="wbPast" style="width:' + Ot(Math.min(V, xt.b)) + '"></i><i class="wbNowLine" style="left:' + Ot(V) + '"></i>' : "") + mt.slice(1).map((Pt) => '<i class="wbMidnight" style="left:' + Ot(Pt.a) + '"></i>').join("") + '</div><div class="wbRow wbValues">' + qt.map((Pt) => {
       if (!Pt.entry) return "";
-      const [fe, ge] = ja(p, Pt.entry, $);
+      const [fe, ge] = za(p, Pt.entry, $);
       return Le(Pt, '<span class="wbPrimaryV">' + Tt(fe) + '</span><span class="wbSecondary">' + Tt(ge) + "</span>");
     }).join("") + "</div></div></div></div>";
   }
@@ -2387,7 +2387,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     const [k, P] = g[v - 1], [V, Z] = g[v], J = (p - k) / (V - k);
     return "rgb(" + P.map(($, at) => Math.round($ + (Z[at] - $) * J)).join(",") + ")";
   }
-  function Ea(p, g, v) {
+  function Ba(p, g, v) {
     var Ot;
     const k = O("daily").filter((Et) => ve(Et.templow) && ve(Et.temperature)).slice(0, 7);
     if (!k.length) return "";
@@ -2397,7 +2397,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
       return '<div class="wbDayBar" role="listitem" aria-label="' + Tt(la(kt.rangeRow, { day: Bt, low: Ae(p, It), high: Ae(p, qt) })) + '"><span class="wbRangeDay">' + Tt(Bt) + "</span>" + ye(Et.condition, 40, !1, "r" + Ut) + '<span class="wbRangeLo">' + Tt(Ae(p, It)) + '</span><span class="wbRangeTrack"><i class="wbRangeFill" style="background:' + lt + ";clip-path:inset(0 " + (100 - J(qt)) + "% 0 " + J(It) + '% round 4px)"></i>' + (mt && ve(xt) ? '<i class="wbRangeNow" style="left:' + J(Number(xt)) + '%"></i>' : "") + '</span><span class="wbRangeHi">' + Tt(Ae(p, qt)) + "</span></div>";
     }).join("") + "</div></div>";
   }
-  const ei = [[-120, "#0d1530"], [-60, "#1c2550"], [-15, "#c9707a"], [30, "#f2a46a"], [60, "#b49bc8"], [90, "#5aa5e6"]], $i = [[-90, "#5aa5e6"], [-60, "#a99bd0"], [-30, "#f0a54a"], [15, "#c45a5a"], [60, "#3a2a5c"], [120, "#0d1530"]], Ba = (p, g) => {
+  const ei = [[-120, "#0d1530"], [-60, "#1c2550"], [-15, "#c9707a"], [30, "#f2a46a"], [60, "#b49bc8"], [90, "#5aa5e6"]], $i = [[-90, "#5aa5e6"], [-60, "#a99bd0"], [-30, "#f0a54a"], [15, "#c45a5a"], [60, "#3a2a5c"], [120, "#0d1530"]], Pa = (p, g) => {
     if (g <= p[0][0]) return p[0][1];
     for (let v = 1; v < p.length; v++) if (g <= p[v][0]) {
       const [k, P] = p[v - 1], [V, Z] = p[v];
@@ -2407,7 +2407,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   }, Re = (p, g, v) => {
     if (!g || !v) return ei[5][1];
     const k = (p.getTime() - v.getTime()) / Ze;
-    return k >= -90 ? Ba($i, k) : Ba(ei, (p.getTime() - g.getTime()) / Ze);
+    return k >= -90 ? Pa($i, k) : Pa(ei, (p.getTime() - g.getTime()) / Ze);
   }, Ui = (p) => (p >= 60 ? Math.floor(p / 60) + "h " : "") + p % 60 + "m";
   function Rr(p) {
     const g = Wt, { rise: v, set: k } = Un(p, g), P = v && k ? Math.round((k.getTime() - v.getTime()) / Ze) : 0, V = Math.floor(P / 60), Z = P % 60, J = (Le) => Le ? ra(Le, p) : "–", $ = new Date(g);
@@ -2559,7 +2559,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     var $, at;
     const g = Ec(p), v = g ? p.states[g] : void 0;
     if (!v || (($ = U.rain) == null ? void 0 : $.entityId) !== g || !ve(U.rain.change)) return "";
-    const k = ((at = v.attributes) == null ? void 0 : at.unit_of_measurement) ?? "", P = st(p, "hourly"), V = Date.now() + Da, Z = O("hourly").filter((lt) => lt.precipitation != null && new Date(lt.datetime).getTime() <= V), J = Z.reduce((lt, xt) => lt + Number(xt.precipitation), 0);
+    const k = ((at = v.attributes) == null ? void 0 : at.unit_of_measurement) ?? "", P = st(p, "hourly"), V = Date.now() + Ea, Z = O("hourly").filter((lt) => lt.precipitation != null && new Date(lt.datetime).getTime() <= V), J = Z.reduce((lt, xt) => lt + Number(xt.precipitation), 0);
     return ga({
       icon: de.rainy,
       name: kt.metrics.precipitation,
@@ -2625,7 +2625,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   const yn = (p) => Object.values(p.states || {}).filter((g) => {
     var v, k;
     return g.entity_id.startsWith("sensor.") && fn(g) && Jn(p, g.entity_id) && (((k = (v = p.entities) == null ? void 0 : v[g.entity_id]) == null ? void 0 : k.translation_key) ?? g.entity_id).toLowerCase().includes("pollen");
-  }), Xi = ["none", "very_low", "low", "moderate", "high", "very_high"], pr = (p) => ve(p.state) ? Number(p.state) : Xi.indexOf(String(p.state).toLowerCase().replace(/ /g, "_")), Pa = (p) => {
+  }), Xi = ["none", "very_low", "low", "moderate", "high", "very_high"], pr = (p) => ve(p.state) ? Number(p.state) : Xi.indexOf(String(p.state).toLowerCase().replace(/ /g, "_")), ya = (p) => {
     const g = String(p).replace(/_/g, " ");
     return g[0].toUpperCase() + g.slice(1);
   }, ri = (p, g, v) => {
@@ -2673,7 +2673,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   function ol(p) {
     const g = yn(p).sort((P, V) => pr(V) - pr(P));
     if (!g.length) return ga({ icon: de.flower, name: kt.pollen, sub: kt.noPollen, visual: ao("–", ""), cls: "wbBase" });
-    const v = g[0], k = (P) => ve(P.state) ? ar(p, P) : Pa(P.state);
+    const v = g[0], k = (P) => ve(P.state) ? ar(p, P) : ya(P.state);
     return ga({
       icon: de.flower,
       name: kt.pollen,
@@ -2715,26 +2715,26 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     aq_tile: el,
     pollen_tile: ol,
     radar_tile: ur
-  }, Mo = [["day", "Last 24 hours", 1], ["week", "Last 7 days", 7], ["month", "Last 30 days", 30]], ya = (p, g) => {
+  }, Mo = [["day", "Last 24 hours", 1], ["week", "Last 7 days", 7], ["month", "Last 30 days", 30]], xa = (p, g) => {
     var v;
     return g.toLocaleDateString((v = p.locale) == null ? void 0 : v.language, { day: "numeric", month: "short" });
   }, ni = (p) => {
     const g = new Date(p);
     return g.setMinutes(g.getMinutes() - g.getTimezoneOffset()), g.toISOString().slice(0, 10);
-  }, xa = () => {
+  }, ka = () => {
     const p = pt.range, g = Date.now();
     if (p.preset !== "custom") {
       const P = Mo.find(([V]) => V === p.preset)[2];
-      return [g - P * Da, g];
+      return [g - P * Ea, g];
     }
-    const v = Cr(/* @__PURE__ */ new Date(p.from + "T00:00")).getTime(), k = Math.min(g, Cr(/* @__PURE__ */ new Date(p.to + "T00:00")).getTime() + Da);
+    const v = Cr(/* @__PURE__ */ new Date(p.from + "T00:00")).getTime(), k = Math.min(g, Cr(/* @__PURE__ */ new Date(p.to + "T00:00")).getTime() + Ea);
     return [Math.min(v, k - ce), k];
   }, Ir = (p) => {
     const g = pt.range;
     if (g.preset !== "custom") return Mo.find(([P]) => P === g.preset)[1];
-    const [v, k] = xa();
-    return g.from === g.to ? ya(p, new Date(v)) : ya(p, new Date(v)) + " – " + ya(p, new Date(k - 1));
-  }, Fr = () => pt.range.preset === "custom" ? pt.range.from + "_" + pt.range.to : pt.range.preset, qe = (p, g) => g - p <= 2 * Da, xn = (p, g, v, k) => qe(v, k) ? ra(g, p) : ya(p, g), ii = (p, g = 60) => {
+    const [v, k] = ka();
+    return g.from === g.to ? xa(p, new Date(v)) : xa(p, new Date(v)) + " – " + xa(p, new Date(k - 1));
+  }, Fr = () => pt.range.preset === "custom" ? pt.range.from + "_" + pt.range.to : pt.range.preset, qe = (p, g) => g - p <= 2 * Ea, xn = (p, g, v, k) => qe(v, k) ? ra(g, p) : xa(p, g), ii = (p, g = 60) => {
     const v = Math.max(1, Math.ceil(p.length / g));
     return p.filter((k, P) => P % v === 0 || P === p.length - 1);
   }, Qi = (p, g, v, k, P = !1) => p.callWS({
@@ -2767,12 +2767,12 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     if (!Z) return [];
     const J = [];
     if (qe(P, V)) for (let $ = P; $ <= V; $ += ce / 2) J.push({ label: ra(new Date($), v), value: p(new Date($), Z) });
-    else for (let $ = V; $ >= P; $ -= Da) {
+    else for (let $ = V; $ >= P; $ -= Ea) {
       const at = new Date($), lt = g(at, Z, v);
-      lt != null && J.unshift({ label: ya(v, at), value: lt });
+      lt != null && J.unshift({ label: xa(v, at), value: lt });
     }
     return ii(J);
-  }, za = (p) => yn(p).sort((g, v) => pr(v) - pr(g))[0], qo = (p, g, v) => {
+  }, Ga = (p) => yn(p).sort((g, v) => pr(v) - pr(g))[0], qo = (p, g, v) => {
     const k = Ve(p, g, v);
     return k ? _r(p, k.stateObj, v) : "";
   }, Wr = {
@@ -2832,16 +2832,16 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
       }
     },
     pollen_tile: {
-      name: (p) => za(p) ? Mr(p, za(p)) : kt.pollen,
+      name: (p) => Ga(p) ? Mr(p, Ga(p)) : kt.pollen,
       icon: () => de.flower,
-      load: ts(za, (p) => {
+      load: ts(Ga, (p) => {
         const g = pr({ state: p });
         return g < 0 ? null : g;
       }),
-      fmt: (p, g, v) => Pa(Xi[Math.round(v)] || ""),
+      fmt: (p, g, v) => ya(Xi[Math.round(v)] || ""),
       now: (p) => {
-        const g = za(p);
-        return g ? Pa(g.state) : "";
+        const g = Ga(p);
+        return g ? ya(g.state) : "";
       }
     }
   }, Vo = {};
@@ -2849,11 +2849,11 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   async function li(p) {
     const g = n == null ? void 0 : n();
     if (!g || !Wr[p]) return;
-    const v = p + "|" + Fr(), [k, P] = xa();
+    const v = p + "|" + Fr(), [k, P] = ka();
     if (Vo[v] && Date.now() - Vo[v].at < 5 * Ze) return;
     Vo[v] = { at: Date.now(), points: null };
     try {
-      Vo[v].points = await Wr[p].load(g, qa(g), k, P);
+      Vo[v].points = await Wr[p].load(g, Va(g), k, P);
     } catch {
       Vo[v].points = [];
     }
@@ -2862,19 +2862,19 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     V && Cu(V, V.querySelector(".wbLine"), V.querySelectorAll(".wbArea"));
   }
   function kn(p, g) {
-    const v = pt.range, k = ni(Date.now()), [P, V] = xa(), Z = v.pickFrom || ni(P), J = v.pickTo || ni(V - 1);
+    const v = pt.range, k = ni(Date.now()), [P, V] = ka(), Z = v.pickFrom || ni(P), J = v.pickTo || ni(V - 1);
     return '<div class="wbRangePick" role="dialog" aria-label="Choose date range"><div class="wbRangePresets">' + Mo.map(([$, at]) => '<button class="wbRangePreset" aria-pressed="' + (v.preset === $) + '" data-wb="graph-preset" data-range="' + $ + '" data-wb-focus="graph-preset-' + $ + '">' + Tt(at) + "</button>").join("") + '</div><div class="wbRangeDates"><label><span>From</span><input type="date" data-range-from value="' + Z + '" max="' + k + '"></label><label><span>To</span><input type="date" data-range-to value="' + J + '" max="' + k + '"></label></div><button class="wbRangeApply" data-wb="graph-apply" data-wb-focus="graph-apply">Show these dates</button></div>';
   }
   function as(p, g, v) {
     var xt;
-    const k = Wr[v], [P, V] = xa(), Z = qe(P, V), J = (xt = Vo[v + "|" + Fr()]) == null ? void 0 : xt.points, $ = Math.max(120, Math.min(520, innerWidth - (innerWidth <= 620 ? 0 : 32)) - 2 * 18 - 32), lt = J ? J.length > 1 ? Sh(J, (Nt) => k.fmt(p, g, Nt, Z), 220, $) : '<span class="wbGraphNote"><span>No history for these dates</span></span>' : '<span class="wbGraphNote"><span>Loading…</span></span>';
+    const k = Wr[v], [P, V] = ka(), Z = qe(P, V), J = (xt = Vo[v + "|" + Fr()]) == null ? void 0 : xt.points, $ = Math.max(120, Math.min(520, innerWidth - (innerWidth <= 620 ? 0 : 32)) - 2 * 18 - 32), lt = J ? J.length > 1 ? Sh(J, (Nt) => k.fmt(p, g, Nt, Z), 220, $) : '<span class="wbGraphNote"><span>No history for these dates</span></span>' : '<span class="wbGraphNote"><span>Loading…</span></span>';
     return '<div class="wbPopupBox"><div class="wbCard wbSquare wbGraphCard" role="dialog" aria-modal="true" aria-label="' + Tt(k.name(p)) + '"><div class="wbHead"><div class="wbChip wbPlain">' + Du(k.icon(p)) + '</div><div class="wbText"><span class="wbName">' + Tt(k.name(p)) + '</span><span class="wbSub">' + Tt(k.sub ? k.sub(Z) : k.now ? k.now(p, g) : "") + '</span></div><button class="wbBack" title="Close" data-wb="graph-close" data-wb-focus="graph-close">' + nr(de.close) + '</button></div><button class="wbRangeBtn" aria-haspopup="dialog" aria-expanded="' + !!pt.picking + '" title="Choose date range" data-wb="graph-pick" data-wb-focus="graph-pick">' + nr(de.calendar) + "<span>" + Tt(Ir(p)) + "</span>" + nr(de.chevronDown) + '</button><div class="wbGraph">' + lt + "</div></div>" + (pt.picking ? kn() : "") + "</div>";
   }
   function Xe(p) {
     var Nt, Ot, Et, Ut, Bt;
     const g = n == null ? void 0 : n();
     if (!g || et) return;
-    const v = qa(g);
+    const v = Va(g);
     St(g, v), U.lastFetch || Dr();
     const k = Vt(g), P = kh(g), V = Ec(g), Z = [
       ...v.map((mt) => g.states[mt]),
@@ -2918,7 +2918,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
       nt = at, N.innerHTML = at, N.hidden = !at, at && !N.isConnected && (S.closest("#app") || S).appendChild(N), mt && !z && ((Ut = N.querySelector('[data-wb-focus="' + mt + '"]')) == null || Ut.focus({ preventScroll: !0 }));
     }
     dr(), S.querySelectorAll(".wbRadarMap").forEach((mt) => {
-      mt._tiles || ka(mt);
+      mt._tiles || Ma(mt);
     }), z && ((Bt = S.querySelector('[data-wb-focus="' + z + '"]') || N.querySelector('[data-wb-focus="' + z + '"]')) == null || Bt.focus({ preventScroll: !0 }), z = null);
     let lt = !1, xt = !1;
     for (const mt of Y) {
@@ -2940,7 +2940,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     const k = g("--color-text-primary") || "#f1f1f1", P = g("--color-bg-card") || "#222222", V = !!S.closest(".light");
     return { colors: { ...no, ...v }, ink: V ? k : P, paper: V ? P : k };
   }
-  const Ga = (p, g) => {
+  const $a = (p, g) => {
     var v;
     p.width !== g.w && (p.width = g.w), p.height !== g.h && (p.height = g.h), (v = p.getContext("2d")) == null || v.putImageData(new ImageData(g.data, g.w, g.h), 0, 0);
   }, Rt = () => u && !eg();
@@ -2958,7 +2958,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
       const lt = p.getContext("2d");
       if (!lt) return;
       lt.setTransform(J, 0, 0, J, 0, 0), Q0(lt, g.segs, Z);
-    } else Ga(p, J0(g.segs, { ...Z, px: 2, oneBit: l === "onebit", ink: k.ink, paper: k.paper }));
+    } else $a(p, J0(g.segs, { ...Z, px: 2, oneBit: l === "onebit", ink: k.ink, paper: k.paper }));
   }
   function jr(p) {
     if (et) return;
@@ -2966,12 +2966,12 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     if (l !== "smooth") {
       const v = Rt();
       S.querySelectorAll("canvas[data-wb-wx]").forEach((k) => {
-        k.getClientRects().length && Ga(k, O0(D0(k.dataset.wbWx, g.colors), { size: Number(k.dataset.size) || 40, px: 2, oneBit: l === "onebit", colors: g.colors, ink: g.ink, paper: g.paper, clock: p, idle: v }));
+        k.getClientRects().length && $a(k, O0(D0(k.dataset.wbWx, g.colors), { size: Number(k.dataset.size) || 40, px: 2, oneBit: l === "onebit", colors: g.colors, ink: g.ink, paper: g.paper, clock: p, idle: v }));
       });
     }
     S.querySelectorAll("canvas[data-wb-sea]").forEach((v) => {
       const k = v.clientWidth, P = v.clientHeight, V = Number(v.dataset.wbSea), Z = k + "x" + P + ":" + V + ":" + g.colors.skyClearDay;
-      !k || !P || !(V > 0) || v.dataset.painted === Z || (v.dataset.painted = Z, Ga(v, u1(k, P, V, g.colors)));
+      !k || !P || !(V > 0) || v.dataset.painted === Z || (v.dataset.painted = Z, $a(v, u1(k, P, V, g.colors)));
     }), Vr(p, g);
   }
   function mr(p) {
@@ -3033,7 +3033,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         return;
       }
       case "aq-open":
-        pt.aq = g.dataset.entity, Wa(pt.aq);
+        pt.aq = g.dataset.entity, qa(pt.aq);
         break;
       case "aq-close":
         pt.aq = void 0;
@@ -3062,20 +3062,20 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     var g, v, k, P, V, Z;
     p.key === "Escape" && pt.openDay !== void 0 && ((v = (g = p.target).closest) != null && v.call(g, '[data-wb-open="day"]')) ? (pt.openDay = void 0, z = pt.opener, pt.opener = void 0, Xe(!0)) : p.key === "Escape" && pt.picking && ((P = (k = p.target).closest) != null && P.call(k, ".wbGraphCard")) ? (pt.picking = !1, z = "graph-pick", Xe(!0)) : p.key === "Escape" && pt.graph && ((Z = (V = p.target).closest) != null && Z.call(V, ".wbGraphCard")) && (pt.graph = void 0, Xe(!0));
   }
-  let $a = null;
+  let Ua = null;
   function di(p) {
     var v, k;
     const g = (k = (v = p.target).closest) == null ? void 0 : k.call(v, ".wbStripScroll");
-    !g || p.button !== 0 || ($a = { startX: p.pageX, left: g.scrollLeft, moved: !1 }, g.classList.add("wbHeld"), window.addEventListener("mousemove", Ua), window.addEventListener("mouseup", pi, { once: !0 }));
+    !g || p.button !== 0 || (Ua = { startX: p.pageX, left: g.scrollLeft, moved: !1 }, g.classList.add("wbHeld"), window.addEventListener("mousemove", Ya), window.addEventListener("mouseup", pi, { once: !0 }));
   }
-  function Ua(p) {
+  function Ya(p) {
     const g = S.querySelector(".wbStripScroll");
-    if (!$a || !g) return;
-    const v = p.pageX - $a.startX;
-    !$a.moved && Math.abs(v) > 1 && ($a.moved = !0, g.classList.add("wbDragging")), g.scrollLeft = $a.left - v;
+    if (!Ua || !g) return;
+    const v = p.pageX - Ua.startX;
+    !Ua.moved && Math.abs(v) > 1 && (Ua.moved = !0, g.classList.add("wbDragging")), g.scrollLeft = Ua.left - v;
   }
   function pi() {
-    $a = null, window.removeEventListener("mousemove", Ua);
+    Ua = null, window.removeEventListener("mousemove", Ya);
     const p = S.querySelector(".wbStripScroll");
     if (!p) return;
     p.classList.remove("wbDragging", "wbHeld");
@@ -3092,9 +3092,9 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   };
   S.addEventListener("change", zr), S.addEventListener("click", Sn), S.addEventListener("keydown", _n), N.addEventListener("change", zr), N.addEventListener("click", Sn), N.addEventListener("keydown", _n), S.addEventListener("mousedown", di);
   const hi = 64, Gr = 30;
-  let co = null, Ya = 0;
+  let co = null, Ra = 0;
   const So = () => {
-    Ya = 0, S.querySelectorAll(".wbPollen .wbPush").forEach((p) => {
+    Ra = 0, S.querySelectorAll(".wbPollen .wbPush").forEach((p) => {
       let g = 0, v = 0;
       if (co) {
         const k = p.parentElement.getBoundingClientRect(), P = k.left + k.width / 2 - co.x, V = k.top + k.height / 2 - co.y, Z = Math.hypot(P, V) || 1;
@@ -3104,36 +3104,36 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         }
       }
       p.style.transform = g || v ? "translate(" + g.toFixed(1) + "px," + v.toFixed(1) + "px)" : "";
-    }), co && (Ya = requestAnimationFrame(So));
+    }), co && (Ra = requestAnimationFrame(So));
   }, Cn = (p) => {
     var v, k;
     if (!((k = (v = p.target).closest) == null ? void 0 : k.call(v, ".wbPollen")) || Je != null && Je.matches) {
-      co && (co = null, Ya || (Ya = requestAnimationFrame(So)));
+      co && (co = null, Ra || (Ra = requestAnimationFrame(So)));
       return;
     }
-    co = { x: p.clientX, y: p.clientY }, Ya || (Ya = requestAnimationFrame(So));
+    co = { x: p.clientX, y: p.clientY }, Ra || (Ra = requestAnimationFrame(So));
   }, $r = () => {
-    co = null, Ya || (Ya = requestAnimationFrame(So));
+    co = null, Ra || (Ra = requestAnimationFrame(So));
   };
   S.addEventListener("pointermove", Cn), S.addEventListener("pointerleave", $r);
   const jo = typeof ResizeObserver == "function" ? new ResizeObserver(() => jr(performance.now())) : null;
   jo == null || jo.observe(S);
   const gr = typeof ResizeObserver == "function" ? new ResizeObserver((p) => p.forEach((g) => {
     const v = g.target;
-    v._tiles && (v.clientWidth !== v._w || v.clientHeight !== v._h) && ka(v);
+    v._tiles && (v.clientWidth !== v._w || v.clientHeight !== v._h) && Ma(v);
   })) : null;
-  function ka(p) {
+  function Ma(p) {
     var Z;
     const g = p.clientWidth, v = p.clientHeight;
     if (!g || !v || et) return;
     const k = G1(Number(p.dataset.lat), Number(p.dataset.lon), g, v), P = !!((Z = S.closest("#app")) != null && Z.classList.contains("light")), V = (J) => ' style="left:' + J.left + "px;top:" + J.top + 'px"';
     p._tiles = k, p._w = g, p._h = v, p._frames = null, p._built = Date.now(), p.innerHTML = '<div class="wbRadarLayer wbRadarBase">' + k.map((J) => '<img src="https://' + "abcd"[(J.x + J.y) % 4] + ".basemaps.cartocdn.com/" + (P ? "light_all" : "dark_all") + "/" + Xc + "/" + J.x + "/" + J.y + '.png"' + V(J) + ' alt="">').join("") + '</div><div class="wbRadarFrames"></div><i class="wbRadarHome"></i><span class="wbRadarTime"></span><span class="wbRadarCredit">© OpenStreetMap · CARTO · RainViewer</span>', gr == null || gr.observe(p), z1().then((J) => {
-      !p.isConnected || et || p._tiles !== k || (p.querySelector(".wbRadarFrames").innerHTML = J.frames.map(($, at) => '<div class="wbRadarLayer wbRadarRain" data-i="' + at + '" hidden>' + k.map((lt) => '<img src="' + J.host + $.path + "/" + or + "/" + Xc + "/" + lt.x + "/" + lt.y + '/2/1_1.png"' + V(lt) + ' alt="">').join("") + "</div>").join(""), p._frames = J.frames, p._hold = 0, Ra(p, J.frames.findLastIndex(($) => $.past)));
+      !p.isConnected || et || p._tiles !== k || (p.querySelector(".wbRadarFrames").innerHTML = J.frames.map(($, at) => '<div class="wbRadarLayer wbRadarRain" data-i="' + at + '" hidden>' + k.map((lt) => '<img src="' + J.host + $.path + "/" + or + "/" + Xc + "/" + lt.x + "/" + lt.y + '/2/1_1.png"' + V(lt) + ' alt="">').join("") + "</div>").join(""), p._frames = J.frames, p._hold = 0, Ha(p, J.frames.findLastIndex(($) => $.past)));
     }).catch(() => {
       p.isConnected && (p.querySelector(".wbRadarTime").textContent = kt.radarOff);
     });
   }
-  function Ra(p, g) {
+  function Ha(p, g) {
     const v = p._frames;
     if (!(v != null && v.length)) return;
     p._i = g, p.querySelectorAll(".wbRadarRain").forEach((P) => {
@@ -3146,7 +3146,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     S.querySelectorAll(".wbRadarMap").forEach((p) => {
       if (!p._frames) return;
       if (Date.now() - p._built > Lu) {
-        ka(p);
+        Ma(p);
         return;
       }
       if (Je != null && Je.matches) return;
@@ -3155,14 +3155,14 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         return;
       }
       const g = p._frames.length - 1, v = p._frames.findLastIndex((P) => P.past), k = p._i >= g ? 0 : p._i + 1;
-      Ra(p, k), (k === v || k === g) && (p._hold = j1);
+      Ha(p, k), (k === v || k === g) && (p._hold = j1);
     });
   }
   const rs = () => S.querySelectorAll(".wbRadarImg").forEach((p) => {
     const g = p.dataset.src;
     p.src = g + (g.includes("?") ? "&" : "?") + "hc=" + Date.now();
   }), zo = typeof MutationObserver == "function" ? new MutationObserver(() => S.querySelectorAll(".wbRadarMap").forEach((p) => {
-    p._tiles && ka(p);
+    p._tiles && Ma(p);
   })) : null, ns = S.closest("#app");
   ns && (zo == null || zo.observe(ns, { attributes: !0, attributeFilter: ["class"] }));
   const Je = (ss = window.matchMedia) == null ? void 0 : ss.call(window, "(prefers-reduced-motion: reduce)"), is = () => {
@@ -3193,7 +3193,7 @@ function Ch(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     },
     destroy() {
       var p;
-      cancelAnimationFrame(Ya), S.removeEventListener("pointermove", Cn), S.removeEventListener("pointerleave", $r), et = !0, An.forEach(clearInterval), ft && cancelAnimationFrame(ft), ft = 0, jo == null || jo.disconnect(), gr == null || gr.disconnect(), zo == null || zo.disconnect(), (p = Je == null ? void 0 : Je.removeEventListener) == null || p.call(Je, "change", is), pi(), S.removeEventListener("click", Sn), S.removeEventListener("change", zr), S.removeEventListener("keydown", _n), S.removeEventListener("mousedown", di), N.removeEventListener("click", Sn), N.removeEventListener("change", zr), N.removeEventListener("keydown", _n), ["daily", "hourly"].forEach(ht), S.remove(), N.remove();
+      cancelAnimationFrame(Ra), S.removeEventListener("pointermove", Cn), S.removeEventListener("pointerleave", $r), et = !0, An.forEach(clearInterval), ft && cancelAnimationFrame(ft), ft = 0, jo == null || jo.disconnect(), gr == null || gr.disconnect(), zo == null || zo.disconnect(), (p = Je == null ? void 0 : Je.removeEventListener) == null || p.call(Je, "change", is), pi(), S.removeEventListener("click", Sn), S.removeEventListener("change", zr), S.removeEventListener("keydown", _n), S.removeEventListener("mousedown", di), N.removeEventListener("click", Sn), N.removeEventListener("change", zr), N.removeEventListener("keydown", _n), ["daily", "hourly"].forEach(ht), S.remove(), N.remove();
     }
   };
 }
@@ -4117,7 +4117,7 @@ function wb(r, { config: n, getHass: i }) {
     setTimeout(() => {
       var o;
       return (o = l("settingsNav")) == null ? void 0 : o.click();
-    }, 0), setTimeout(() => e ? Ca("Reset undone") : Ca("HomeCore reset", a, 4e3), 800);
+    }, 0), setTimeout(() => e ? Aa("Reset undone") : Aa("HomeCore reset", a, 4e3), 800);
   })();
   function Dt() {
     var tt, H;
@@ -4239,13 +4239,13 @@ function wb(r, { config: n, getHass: i }) {
       if (!(!Ht || Ht.disabled)) {
         if (Ht.dataset.lights && (te.lights = Ht.dataset.lights), Ht.dataset.dacPad && (te.dacPad = Ht.dataset.dacPad), (Ht.dataset.lights || Ht.dataset.dacPad) && (Io(), P.clear()), Ht.dataset.sumToggle) {
           const ct = Ht.dataset.sumToggle, Ct = new Set(_t.hiddenSums || []);
-          Ct.has(ct) ? Ct.delete(ct) : Ct.add(ct), _t = { ..._t, hiddenSums: [...Ct] }, ja();
+          Ct.has(ct) ? Ct.delete(ct) : Ct.add(ct), _t = { ..._t, hiddenSums: [...Ct] }, za();
         }
         Ja();
       }
     }), C.addEventListener("change", (G) => {
       const ot = G.target;
-      ot.dataset.source && (_t = { ..._t, sources: { ..._t.sources || {}, [ot.dataset.source]: ot.value || void 0 } }, ja());
+      ot.dataset.source && (_t = { ..._t, sources: { ..._t.sources || {}, [ot.dataset.source]: ot.value || void 0 } }, za());
       const Mt = ot.dataset.lightStyle || ot.dataset.lightPad;
       if (Mt) {
         const Lt = ot.dataset.lightStyle ? "lightStyles" : "lightPads", Ht = { ...te[Lt] };
@@ -4377,11 +4377,11 @@ function wb(r, { config: n, getHass: i }) {
   }
   new MutationObserver(Yt).observe(O, { childList: !0 }), new MutationObserver(Yt).observe(u, { attributes: !0, attributeFilter: ["class"] });
   let Qt = null, Me = null, ut = null;
-  const Dr = /* @__PURE__ */ new Map(), Er = /* @__PURE__ */ new Map(), Wa = /* @__PURE__ */ new Map(), ha = /* @__PURE__ */ new Set(), qa = /* @__PURE__ */ new Map(), Vt = (t) => qa.set(t, (qa.get(t) || 0) + 1), ye = () => [.../* @__PURE__ */ new Set([...Wa.keys(), ...ha])];
+  const Dr = /* @__PURE__ */ new Map(), Er = /* @__PURE__ */ new Map(), qa = /* @__PURE__ */ new Map(), ha = /* @__PURE__ */ new Set(), Va = /* @__PURE__ */ new Map(), Vt = (t) => Va.set(t, (Va.get(t) || 0) + 1), ye = () => [.../* @__PURE__ */ new Set([...qa.keys(), ...ha])];
   let yo = !1, io = 0;
   const ji = 6;
   let gn = null;
-  const No = /* @__PURE__ */ new Map(), Va = /* @__PURE__ */ new Map(), zi = /* @__PURE__ */ new Map();
+  const No = /* @__PURE__ */ new Map(), ja = /* @__PURE__ */ new Map(), zi = /* @__PURE__ */ new Map();
   let _t = { favourites: null }, Br = {}, Qn = {}, Gi = [], bn = null;
   const Pr = (() => {
     try {
@@ -4391,7 +4391,7 @@ function wb(r, { config: n, getHass: i }) {
     }
   })();
   let Se = /* @__PURE__ */ new Map(), vn = 0;
-  function ja() {
+  function za() {
     clearTimeout(vn), vn = setTimeout(() => Promise.resolve(Y({ type: "frontend/set_user_data", key: Wc, value: _t })).catch(() => {
     }), 400);
   }
@@ -4442,19 +4442,19 @@ function wb(r, { config: n, getHass: i }) {
     e && (te.wxStyle = e.dataset.wxStyle, Io(), Re == null || Re.setStyle(te.wxStyle), He == null || He.forEach((a) => a.setStyle(te.wxStyle)), l("wxStyleChoice").querySelectorAll("[data-wx-style]").forEach((a) => a.setAttribute("aria-pressed", String(a === e))));
   })), Dt();
   let Gt = { rooms: [], vacuums: [], homeVacuums: [], grid: null, security: { alarms: [], locks: [], openings: [] } };
-  const Ea = /* @__PURE__ */ new Map();
+  const Ba = /* @__PURE__ */ new Map();
   let ei = "";
   const $i = m ? k0({ onChange: () => Ne() }) : null;
   m && u.classList.add("house");
-  const Ba = Object.assign(document.createElement("div"), { className: "tfBento" });
+  const Pa = Object.assign(document.createElement("div"), { className: "tfBento" });
   let Re = null, Ui = null, Rr = !1;
   function Yi(t) {
     const e = gi();
     if (u.classList.toggle("houseBento", !!e), Re && (Ui !== e || t == null) && (Re.destroy(), Re = null), !e || t == null) {
-      Ba.remove();
+      Pa.remove();
       return;
     }
-    Ba.isConnected || O.append(Ba), Ba.style.order = t, !Re && !Rr && (Re = Ch(Ba, { getHass: i, entityId: e, style: te.wxStyle, hoursWindow: () => te.hoursWindow, radarSource: oi }), Ui = e);
+    Pa.isConnected || O.append(Pa), Pa.style.order = t, !Re && !Rr && (Re = Ch(Pa, { getHass: i, entityId: e, style: te.wxStyle, hoursWindow: () => te.hoursWindow, radarSource: oi }), Ui = e);
   }
   const wn = [
     ["wx", ["current"]],
@@ -4499,8 +4499,8 @@ function wb(r, { config: n, getHass: i }) {
   }), lo = (t) => (t /= 255, t <= 0.03928 ? t / 12.92 : Math.pow((t + 0.055) / 1.055, 2.4)), yn = (t) => 0.2126 * lo(t[0]) + 0.7152 * lo(t[1]) + 0.0722 * lo(t[2]), Xi = (t, e) => {
     const a = yn(t), o = yn(e);
     return (Math.max(a, o) + 0.05) / (Math.min(a, o) + 0.05);
-  }, pr = 0.55, Pa = ["hs", "xy", "rgb", "rgbw", "rgbww"], ri = (t) => {
-    const e = $t(t), a = Pa.includes(e.color_mode);
+  }, pr = 0.55, ya = ["hs", "xy", "rgb", "rgbw", "rgbww"], ri = (t) => {
+    const e = $t(t), a = ya.includes(e.color_mode);
     return (a && e.rgb_color ? e.rgb_color : a && e.hs_color ? Qs(...e.hs_color) : [255, 170, 0]).map((o) => Math.round(Math.max(0, Math.min(255, o))));
   }, tl = { heat: [255, 111, 34], cool: [33, 150, 243], heat_cool: [255, 193, 7], auto: [76, 175, 80], dry: [255, 152, 0], fan_only: [0, 188, 212] };
   function Or(t) {
@@ -4531,7 +4531,7 @@ function wb(r, { config: n, getHass: i }) {
   }, Wo = (t) => {
     const e = Hr(t);
     return e.length ? e.some((a) => a !== "onoff") : $t(t).brightness != null;
-  }, Mo = (t) => [$t(t).min_color_temp_kelvin || 2e3, $t(t).max_color_temp_kelvin || 6500], ya = (t) => new Date(t).toLocaleTimeString(void 0, { hour: "2-digit", minute: "2-digit" });
+  }, Mo = (t) => [$t(t).min_color_temp_kelvin || 2e3, $t(t).max_color_temp_kelvin || 6500], xa = (t) => new Date(t).toLocaleTimeString(void 0, { hour: "2-digit", minute: "2-digit" });
   function ni(t) {
     const e = Math.max(1, Math.round((Date.now() - t) / 1e3));
     if (e < 10) return "Just now";
@@ -4543,12 +4543,12 @@ function wb(r, { config: n, getHass: i }) {
     const s = Math.round(o / 24);
     return s + (s === 1 ? " day ago" : " days ago");
   }
-  const xa = (t) => {
+  const ka = (t) => {
     var e;
     return $t(t).current_position ?? (((e = M[t]) == null ? void 0 : e.state) === "closed" ? 0 : 100);
   }, Ir = (t) => {
     var e;
-    return Bt("pos", t, ((e = No.get(t)) == null ? void 0 : e.pos) ?? xa(t));
+    return Bt("pos", t, ((e = No.get(t)) == null ? void 0 : e.pos) ?? ka(t));
   }, Fr = (t) => {
     var e;
     return Bt("tilt", t, ((e = No.get(t)) == null ? void 0 : e.tilt) ?? $t(t).current_tilt_position);
@@ -4562,11 +4562,11 @@ function wb(r, { config: n, getHass: i }) {
     if (o === "light") {
       if (e.state !== "on") return "Off";
       const f = a.color_temp_kelvin;
-      return (Wo(t) ? so(e) + "%" : "On") + (a.color_mode === "color_temp" && f ? " · " + Number(f).toLocaleString() + "k" : Pa.includes(a.color_mode) ? " · Colour" : "");
+      return (Wo(t) ? so(e) + "%" : "On") + (a.color_mode === "color_temp" && f ? " · " + Number(f).toLocaleString() + "k" : ya.includes(a.color_mode) ? " · Colour" : "");
     }
     if (o === "climate") return (e.state === "off" ? "Off" : zt(a.hvac_action || e.state)) + " · " + ze(a.current_temperature) + " °C now";
     if (o === "cover") {
-      const f = xa(t), h = a.current_tilt_position;
+      const f = ka(t), h = a.current_tilt_position;
       return e.state === "opening" || e.state === "closing" ? zt(e.state) + " - " + f + "%" : (f <= 0 ? "Closed" : f >= 100 ? "Open" : "Partially open") + (h > 0 && h < 100 ? " · tilted" : "");
     }
     if (o === "humidifier") return e.state !== "on" ? "Off" : zt(a.action || "on") + " · " + a.current_humidity + "% now";
@@ -4578,7 +4578,7 @@ function wb(r, { config: n, getHass: i }) {
     if (o === "plant") return e.state === "ok" ? "Healthy" : zt(a.problem);
     if (o === "binary_sensor")
       return a.device_class === "battery" ? e.state === "on" ? "Low" : "Normal" : a.device_class === "problem" ? e.state === "on" ? "Problem" : "OK" : a.device_class === "moisture" ? e.state === "on" ? "Wet" : "Dry" : Ws.includes(a.device_class) ? e.state === "on" ? "Open" : "Closed" : e.state === "on" ? "Detected" : "Clear";
-    if (a.rang) return "Rang at " + ya(a.rang);
+    if (a.rang) return "Rang at " + xa(a.rang);
     const s = i();
     if (s != null && s.formatEntityState && !go(t))
       try {
@@ -4640,7 +4640,7 @@ function wb(r, { config: n, getHass: i }) {
     return e ? Qi[e] || null : !t || (a = t.attributes) != null && a.icon || (c = (s = (o = i()) == null ? void 0 : o.entities) == null ? void 0 : s[t.entity_id]) != null && c.icon ? null : fr(t);
   };
   let es = 0;
-  function za(t) {
+  function Ga(t) {
     var a, o;
     const e = i();
     t.querySelectorAll("[data-icon-for]").forEach((s) => {
@@ -4707,10 +4707,10 @@ function wb(r, { config: n, getHass: i }) {
   const qr = (t) => {
     var e, a, o;
     return t.startsWith("light.") && M[t] && !$t(t).icon && !((o = (a = (e = i()) == null ? void 0 : e.entities) == null ? void 0 : a[t]) != null && o.icon) ? "mdi:lightbulb" : "";
-  }, ke = (t, e, a) => (e = e || qr(t), ' data-icon-for="' + W(t) + '"' + (e ? ' data-icon-name="' + W(e) + '"' : "") + (a ? ' data-letter="' + W(a) + '"' : "")), Ga = (t) => t.endsWith("_solar_power") ? "mdi:solar-power-variant" : $t(t).rang ? "mdi:doorbell" : "", Rt = (t, e, a, o) => W([t, e, a, o ? JSON.stringify(o) : ""].join("|")), Vr = (t) => W(JSON.stringify(t));
+  }, ke = (t, e, a) => (e = e || qr(t), ' data-icon-for="' + W(t) + '"' + (e ? ' data-icon-name="' + W(e) + '"' : "") + (a ? ' data-letter="' + W(a) + '"' : "")), $a = (t) => t.endsWith("_solar_power") ? "mdi:solar-power-variant" : $t(t).rang ? "mdi:doorbell" : "", Rt = (t, e, a, o) => W([t, e, a, o ? JSON.stringify(o) : ""].join("|")), Vr = (t) => W(JSON.stringify(t));
   function Mn(t) {
     const e = W(wt(t) + ", " + qe(t));
-    return '<div class="activityRow tap" role="button" tabindex="0" data-more="' + W(t) + '" aria-label="' + e + '. More info"><div class="tfIcon" aria-hidden="true"' + ke(t, Ga(t)) + '></div><div><div class="activityRowName">' + W(wt(t)) + '</div><div class="activityRowMeta">' + W(qe(t)) + "</div></div></div>";
+    return '<div class="activityRow tap" role="button" tabindex="0" data-more="' + W(t) + '" aria-label="' + e + '. More info"><div class="tfIcon" aria-hidden="true"' + ke(t, $a(t)) + '></div><div><div class="activityRowName">' + W(wt(t)) + '</div><div class="activityRowMeta">' + W(qe(t)) + "</div></div></div>";
   }
   const jr = (t, e, a) => '<div class="activityRow" aria-label="' + W(t + ", " + e) + '"><div class="tfIcon" aria-hidden="true"' + ke("", a, t) + '></div><div><div class="activityRowName">' + W(t) + '</div><div class="activityRowMeta">' + W(e) + "</div></div></div>";
   function mr(t, e, a, o, s = "", c = null, d = "") {
@@ -4726,11 +4726,11 @@ function wb(r, { config: n, getHass: i }) {
     return Gt.grid && (c.push(Mn(Gt.grid)), c.push(jr("House use", xn(d + Number(M[Gt.grid].state)), "mdi:home-lightning-bolt"))), mr(a, e, "Energy", c, '<div class="tfCardGraph"><svg class="tfGraph" data-solar role="img" aria-label="Solar, last 24 hours"></svg></div>');
   }
   const _n = (t, e) => mr("plant:" + t.id, e, wt(t.id), t.readings.map((a) => Mn(a)), "", t.id);
-  function $a(t, e, a, o, s, c, d = null) {
+  function Ua(t, e, a, o, s, c, d = null) {
     const f = a == null ? null : Math.max(0, Math.min(1, a)), h = f == null ? 0 : Math.round(f * 100);
     return '<div class="tfBar ' + t + '" role="slider" tabindex="0" aria-label="' + W(o) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + h + '"' + (s ? ' aria-valuetext="' + W(s) + '"' : "") + ' data-drag="' + W(t + "|" + e) + '">' + (d != null ? '<span class="was" aria-hidden="true" style="left:' + d + '%"></span>' : "") + (c ? f == null ? "" : '<b style="left:' + h + '%"></b>' : '<i style="width:' + h + '%"></i>') + "</div>";
   }
-  const di = "homecore-house-last-bright", Ua = (() => {
+  const di = "homecore-house-last-bright", Ya = (() => {
     try {
       return JSON.parse(je.get(di)) || {};
     } catch {
@@ -4739,7 +4739,7 @@ function wb(r, { config: n, getHass: i }) {
   })();
   let pi = 0;
   const zr = (t, e) => {
-    !e || Ua[t] === e || (Ua[t] = e, clearTimeout(pi), pi = setTimeout(() => je.set(di, JSON.stringify(Ua)), 500));
+    !e || Ya[t] === e || (Ya[t] = e, clearTimeout(pi), pi = setTimeout(() => je.set(di, JSON.stringify(Ya)), 500));
   }, hi = "homecore-house-last-look", Gr = (() => {
     try {
       return JSON.parse(je.get(hi)) || {};
@@ -4748,7 +4748,7 @@ function wb(r, { config: n, getHass: i }) {
     }
   })();
   let co = 0;
-  const Ya = (t, e, a) => {
+  const Ra = (t, e, a) => {
     const o = Gr[t] || {}, s = { k: e ?? o.k, h: a ?? o.h };
     s.k === o.k && s.h === o.h || (Gr[t] = s, clearTimeout(co), co = setTimeout(() => je.set(hi, JSON.stringify(Gr)), 500));
   }, So = [[0, [255, 196, 114]], [0.2, [255, 210, 150]], [0.38, [255, 230, 196]], [0.53, [255, 246, 236]], [0.68, [238, 243, 255]], [0.83, [219, 231, 255]], [1, [201, 220, 255]]], Cn = [[78, 76], [85, 74], [80, 72], [60, 72], [50, 72], [50, 72], [55, 72], [65, 76], [70, 79], [60, 80], [58, 79], [70, 78], [78, 76]], $r = (t) => {
@@ -4761,7 +4761,7 @@ function wb(r, { config: n, getHass: i }) {
     }
     const a = $r(e), o = Math.max(1, So.findIndex(([y]) => y >= a)), [s, c] = So[o], [d, f] = So[o - 1], h = (a - d) / (s - d || 1);
     return "rgb(" + f.map((y, _) => Math.round(y + (c[_] - y) * h)).join(" ") + ")";
-  }, gr = (t) => t === "huev" ? "linear-gradient(180deg," + Cn.map(([e, a], o) => "hsl(" + o * 30 + " " + e + "% " + a + "%) " + Math.round(o / 12 * 1e4) / 100 + "%").join(",") + ")" : "linear-gradient(180deg," + [...So.map(([e, a]) => [e / 2, a]), ...So.slice(0, -1).reverse().map(([e, a]) => [1 - e / 2, a])].map(([e, a]) => "rgb(" + a.join(" ") + ") " + Math.round(e * 1e4) / 100 + "%").join(",") + ")", ka = (t, e, a, o) => '<div class="tfStep" role="group" aria-label="' + W(t) + '"><button type="button" data-act="' + a + '" aria-label="Lower ' + W(t.toLowerCase()) + '">' + Vh.down + "</button><output>" + W(e) + '</output><button type="button" data-act="' + o + '" aria-label="Raise ' + W(t.toLowerCase()) + '">' + Vh.up + "</button></div>", Ra = (t, e, a) => '<div class="' + t + '" role="group" aria-label="' + W(e) + '">' + a.filter(Boolean).map((o) => '<button type="button" data-act="' + o.act + '"' + (o.pressed != null ? ' aria-pressed="' + o.pressed + '"' : "") + (o.disabled ? " disabled" : "") + (o.aria ? ' aria-label="' + W(o.aria) + '"' : "") + ">" + (o.html || W(o.label)) + "</button>").join("") + "</div>", os = (t, e) => "width:" + Math.round(Math.max(0, Math.min(1, (t - e * 25) / 25)) * 1e3) / 10 + "%;opacity:" + (0.6 + 0.4 * e / 3).toFixed(2), rs = (t) => "left:calc(4px + " + t / 100 + " * (100% - 8px))", zo = (t, e) => '<div class="tfBlocks" role="slider" tabindex="0" aria-label="' + W(wt(t)) + ' position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(e) + '" aria-valuetext="' + Math.round(e) + '% open" data-blocks="' + W(t) + '">' + [0, 1, 2, 3].map((a) => '<span><i style="' + os(e, a) + '"></i><b' + (e >= (a + 1) * 25 - 12 ? ' class="lit"' : "") + ">" + (a + 1) * 25 + "<small>%</small></b></span>").join("") + '<output class="tfTip" aria-hidden="true" style="' + rs(e) + '">' + Math.round(e) + "%</output></div>";
+  }, gr = (t) => t === "huev" ? "linear-gradient(180deg," + Cn.map(([e, a], o) => "hsl(" + o * 30 + " " + e + "% " + a + "%) " + Math.round(o / 12 * 1e4) / 100 + "%").join(",") + ")" : "linear-gradient(180deg," + [...So.map(([e, a]) => [e / 2, a]), ...So.slice(0, -1).reverse().map(([e, a]) => [1 - e / 2, a])].map(([e, a]) => "rgb(" + a.join(" ") + ") " + Math.round(e * 1e4) / 100 + "%").join(",") + ")", Ma = (t, e, a, o) => '<div class="tfStep" role="group" aria-label="' + W(t) + '"><button type="button" data-act="' + a + '" aria-label="Lower ' + W(t.toLowerCase()) + '">' + Vh.down + "</button><output>" + W(e) + '</output><button type="button" data-act="' + o + '" aria-label="Raise ' + W(t.toLowerCase()) + '">' + Vh.up + "</button></div>", Ha = (t, e, a) => '<div class="' + t + '" role="group" aria-label="' + W(e) + '">' + a.filter(Boolean).map((o) => '<button type="button" data-act="' + o.act + '"' + (o.pressed != null ? ' aria-pressed="' + o.pressed + '"' : "") + (o.disabled ? " disabled" : "") + (o.aria ? ' aria-label="' + W(o.aria) + '"' : "") + ">" + (o.html || W(o.label)) + "</button>").join("") + "</div>", os = (t, e) => "width:" + Math.round(Math.max(0, Math.min(1, (t - e * 25) / 25)) * 1e3) / 10 + "%;opacity:" + (0.6 + 0.4 * e / 3).toFixed(2), rs = (t) => "left:calc(4px + " + t / 100 + " * (100% - 8px))", zo = (t, e) => '<div class="tfBlocks" role="slider" tabindex="0" aria-label="' + W(wt(t)) + ' position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(e) + '" aria-valuetext="' + Math.round(e) + '% open" data-blocks="' + W(t) + '">' + [0, 1, 2, 3].map((a) => '<span><i style="' + os(e, a) + '"></i><b' + (e >= (a + 1) * 25 - 12 ? ' class="lit"' : "") + ">" + (a + 1) * 25 + "<small>%</small></b></span>").join("") + '<output class="tfTip" aria-hidden="true" style="' + rs(e) + '">' + Math.round(e) + "%</output></div>";
   function ns(t, e) {
     t.querySelectorAll(":scope>span").forEach((o, s) => {
       o.firstElementChild.setAttribute("style", os(e, s)), o.lastElementChild.classList.toggle("lit", e >= (s + 1) * 25 - 12);
@@ -4827,25 +4827,25 @@ function wb(r, { config: n, getHass: i }) {
   customElements.whenDefined(p).then(() => {
     m && (O != null && O.querySelector("[data-tf]")) && lp(Ja);
   });
-  const Bt = (t, e, a) => Wa.has(t + "|" + e) ? Wa.get(t + "|" + e) : a;
+  const Bt = (t, e, a) => qa.has(t + "|" + e) ? qa.get(t + "|" + e) : a;
   function mt(t) {
     var c, d;
     const e = M[t], a = e.attributes, o = t.split(".")[0], s = (f, h) => ({ act: Rt(f, "toggle", t), label: h });
     if (o === "light") {
       const f = e.state === "on", h = Hr(t), [y, _] = Mo(t), x = Bt("bright", t, so(e));
-      f && (zr(t, so(e)), Ya(t, a.color_mode === "color_temp" ? a.color_temp_kelvin : null, Pa.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null));
-      const C = Bt("ct", t, f && a.color_mode === "color_temp" ? a.color_temp_kelvin : null), A = Bt("hue", t, f && Pa.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null), I = f ? {} : Gr[t] || {}, F = (tt) => Math.round(Math.max(0, Math.min(1, tt)) * 100), B = I.k != null ? F((I.k - y) / Math.max(1, _ - y)) : null, L = I.h != null ? F(I.h / 360) : null;
+      f && (zr(t, so(e)), Ra(t, a.color_mode === "color_temp" ? a.color_temp_kelvin : null, ya.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null));
+      const C = Bt("ct", t, f && a.color_mode === "color_temp" ? a.color_temp_kelvin : null), A = Bt("hue", t, f && ya.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null), I = f ? {} : Gr[t] || {}, F = (tt) => Math.round(Math.max(0, Math.min(1, tt)) * 100), B = I.k != null ? F((I.k - y) / Math.max(1, _ - y)) : null, L = I.h != null ? F(I.h / 360) : null;
       return { on: f, button: s("light", "Turn " + wt(t) + (f ? " off" : " on")), parts: ["bright", "ct", "hue"], sections: [
-        Wo(t) && $a("bright", t, x / 100, wt(t) + " brightness", x + "%", !1, f ? null : Ua[t] ?? null),
-        h.includes("color_temp") && $a("ct", t, C == null ? null : (C - y) / (_ - y), wt(t) + " warm to cool", C == null ? "" : Math.round(C) + " kelvin", !0, C == null ? B : null),
-        h.some((tt) => Pa.includes(tt)) && $a("hue", t, A == null ? null : A / 360, wt(t) + " colour", "", !0, A == null ? L : null)
+        Wo(t) && Ua("bright", t, x / 100, wt(t) + " brightness", x + "%", !1, f ? null : Ya[t] ?? null),
+        h.includes("color_temp") && Ua("ct", t, C == null ? null : (C - y) / (_ - y), wt(t) + " warm to cool", C == null ? "" : Math.round(C) + " kelvin", !0, C == null ? B : null),
+        h.some((tt) => ya.includes(tt)) && Ua("hue", t, A == null ? null : A / 360, wt(t) + " colour", "", !0, A == null ? L : null)
       ] };
     }
     if (o === "climate") {
       const f = a.target_temp_step || 0.5, h = Number(a.temperature);
       return { on: e.state !== "off", tone: e.state === "cool" || a.hvac_action === "cooling" ? "cool" : "heat", button: s("climate", "Turn " + wt(t) + (e.state === "off" ? " on" : " off")), parts: ["step", "modes"], sections: [
-        Number.isFinite(h) && ka("Target temperature", ze(h) + " °C", Rt("climate", "set_temperature", t, { temperature: h - f }), Rt("climate", "set_temperature", t, { temperature: h + f })),
-        Ra("tfSeg", "Mode", (a.hvac_modes || []).map((y) => ({ label: zt(y), act: Rt("climate", "set_hvac_mode", t, { hvac_mode: y }), pressed: e.state === y })))
+        Number.isFinite(h) && Ma("Target temperature", ze(h) + " °C", Rt("climate", "set_temperature", t, { temperature: h - f }), Rt("climate", "set_temperature", t, { temperature: h + f })),
+        Ha("tfSeg", "Mode", (a.hvac_modes || []).map((y) => ({ label: zt(y), act: Rt("climate", "set_hvac_mode", t, { hvac_mode: y }), pressed: e.state === y })))
       ] };
     }
     if (o === "cover") {
@@ -4859,36 +4859,36 @@ function wb(r, { config: n, getHass: i }) {
     if (o === "humidifier") {
       const f = Number(a.humidity);
       return { on: e.state === "on", tone: "blue", icon: "mdi:air-humidifier", button: s("humidifier", "Turn " + wt(t) + (e.state === "on" ? " off" : " on")), parts: ["step", "modes"], sections: [
-        Number.isFinite(f) && ka("Target humidity", f + "%", Rt("humidifier", "set_humidity", t, { humidity: f - 1 }), Rt("humidifier", "set_humidity", t, { humidity: f + 1 })),
-        ((c = a.available_modes) == null ? void 0 : c.length) && Ra("tfSeg", "Mode", a.available_modes.map((h) => ({ label: zt(h), act: Rt("humidifier", "set_mode", t, { mode: h }), pressed: a.mode === h })))
+        Number.isFinite(f) && Ma("Target humidity", f + "%", Rt("humidifier", "set_humidity", t, { humidity: f - 1 }), Rt("humidifier", "set_humidity", t, { humidity: f + 1 })),
+        ((c = a.available_modes) == null ? void 0 : c.length) && Ha("tfSeg", "Mode", a.available_modes.map((h) => ({ label: zt(h), act: Rt("humidifier", "set_mode", t, { mode: h }), pressed: a.mode === h })))
       ] };
     }
     if (o === "media_player") {
       const f = e.state === "playing", h = e.state === "off" || e.state === "standby", y = Bt("vol", t, a.volume_level), _ = h ? { act: Rt("media_player", xe(t, eb) ? "turn_on" : "toggle", t), label: "Turn " + wt(t) + " on" } : e.state === "playing" || e.state === "paused" ? { act: Rt("media_player", "media_play_pause", t), label: (f ? "Pause " : "Play ") + wt(t) } : { act: Rt("media_player", xe(t, ab) ? "turn_off" : "toggle", t), label: "Turn " + wt(t) + " off" };
       return { on: !h, tone: "blue", art: !h && a.entity_picture ? a.entity_picture : null, button: _, parts: ["playback", "volume"], sections: h ? [] : [
-        (xe(t, zh) || xe(t, Gh) || xe(t, jh) || xe(t, $h)) && Ra("tfSeg", "Playback", [
+        (xe(t, zh) || xe(t, Gh) || xe(t, jh) || xe(t, $h)) && Ha("tfSeg", "Playback", [
           { html: Ns.prev, aria: "Previous", act: Rt("media_player", "media_previous_track", t), disabled: !xe(t, zh) },
           { html: f ? Ns.pause : Ns.play, aria: f ? "Pause" : "Play", act: Rt("media_player", "media_play_pause", t), disabled: !(xe(t, jh) || xe(t, $h)) },
           { html: Ns.next, aria: "Next", act: Rt("media_player", "media_next_track", t), disabled: !xe(t, Gh) }
         ]),
-        xe(t, tb) && y != null && $a("vol", t, y, wt(t) + " volume", Math.round(y * 100) + "%")
+        xe(t, tb) && y != null && Ua("vol", t, y, wt(t) + " volume", Math.round(y * 100) + "%")
       ] };
     }
     if (o === "vacuum") {
       const f = e.state === "cleaning", h = a.rooms || [], y = (x) => h.includes(x) ? h.filter((C) => C !== x) : h.concat(x), _ = Rt("vacuum", f ? "pause" : "start", t, go(t) ? { rooms: h } : null);
       return { on: f || e.state === "returning", tone: "blue", button: { act: _, label: (f ? "Pause " : "Start ") + wt(t) }, parts: ["controls", "rooms"], sections: [
-        Ra("tfSeg", wt(t), [
+        Ha("tfSeg", wt(t), [
           { label: f ? "Pause" : "Start", act: _ },
           { label: "Dock", act: Rt("vacuum", "return_to_base", t), disabled: e.state === "docked" },
           { label: "Locate", act: Rt("vacuum", "locate", t) }
         ]),
-        go(t) && Ra("tfChips", "Rooms to clean", Gt.rooms.filter((x) => x.id !== "balcony").map((x) => ({ label: x.name, act: Rt("vacuum", "set_rooms", t, { rooms: y(x.name) }), pressed: h.includes(x.name) })))
+        go(t) && Ha("tfChips", "Rooms to clean", Gt.rooms.filter((x) => x.id !== "balcony").map((x) => ({ label: x.name, act: Rt("vacuum", "set_rooms", t, { rooms: y(x.name) }), pressed: h.includes(x.name) })))
       ] };
     }
     if (o === "lock") {
       const f = e.state === "locked";
       return { on: !f, tone: "heat", button: { act: Rt("lock", f ? "unlock" : "lock", t), label: (f ? "Unlock " : "Lock ") + wt(t) }, parts: ["controls"], sections: [
-        Ra("tfSeg", wt(t), [
+        Ha("tfSeg", wt(t), [
           { label: "Lock", act: Rt("lock", "lock", t), pressed: f },
           { label: "Unlock", act: Rt("lock", "unlock", t), pressed: e.state === "unlocked" },
           xe(t, au) && { label: "Open", act: Rt("lock", "open", t), pressed: e.state === "open" }
@@ -4898,13 +4898,13 @@ function wb(r, { config: n, getHass: i }) {
     if (o === "alarm_control_panel") {
       const f = e.state === "disarmed";
       return { on: !f, tone: e.state === "triggered" ? "alarm" : "blue", button: { act: Rt("alarm_control_panel", f ? "alarm_arm_away" : "alarm_disarm", t), label: f ? "Arm " + wt(t) + ", away" : "Disarm " + wt(t) }, parts: ["controls"], sections: [
-        Ra("tfSeg", wt(t), ou.filter(([, , , h]) => !h || xe(t, h)).map(([h, y, _]) => ({ label: y, act: Rt("alarm_control_panel", _, t), pressed: e.state === h })))
+        Ha("tfSeg", wt(t), ou.filter(([, , , h]) => !h || xe(t, h)).map(([h, y, _]) => ({ label: y, act: Rt("alarm_control_panel", _, t), pressed: e.state === h })))
       ] };
     }
     if (o === "valve") {
       const f = e.state === "open";
       return { on: f, tone: "blue", icon: "mdi:sprinkler-variant", button: s("valve", (f ? "Close " : "Open ") + wt(t)), parts: ["controls"], sections: [
-        Ra("tfSeg", wt(t), [
+        Ha("tfSeg", wt(t), [
           { label: "Open", act: Rt("valve", "open_valve", t), pressed: f },
           { label: "Close", act: Rt("valve", "close_valve", t), pressed: !f }
         ])
@@ -4913,8 +4913,8 @@ function wb(r, { config: n, getHass: i }) {
     if (o === "water_heater") {
       const f = Number(a.temperature), h = a.target_temp_step || 1, y = e.state !== "off";
       return { on: y, tone: "heat", icon: "mdi:water-boiler", button: { act: Rt("water_heater", y ? "turn_off" : "turn_on", t), label: "Turn " + wt(t) + (y ? " off" : " on") }, parts: ["step", "modes"], sections: [
-        Number.isFinite(f) && ka("Target temperature", f + " °C", Rt("water_heater", "set_temperature", t, { temperature: f - h }), Rt("water_heater", "set_temperature", t, { temperature: f + h })),
-        ((d = a.operation_list) == null ? void 0 : d.length) && Ra("tfSeg", "Mode", a.operation_list.map((_) => ({ label: zt(_), act: Rt("water_heater", "set_operation_mode", t, { operation_mode: _ }), pressed: (a.operation_mode || e.state) === _ })))
+        Number.isFinite(f) && Ma("Target temperature", f + " °C", Rt("water_heater", "set_temperature", t, { temperature: f - h }), Rt("water_heater", "set_temperature", t, { temperature: f + h })),
+        ((d = a.operation_list) == null ? void 0 : d.length) && Ha("tfSeg", "Mode", a.operation_list.map((_) => ({ label: zt(_), act: Rt("water_heater", "set_operation_mode", t, { operation_mode: _ }), pressed: (a.operation_mode || e.state) === _ })))
       ] };
     }
     if (Oi.includes(o)) {
@@ -4958,7 +4958,7 @@ function wb(r, { config: n, getHass: i }) {
       acts: t.lights.map((L) => ["light", d.length ? "turn_off" : "turn_on", L]),
       aria: (d.length ? "Turn off" : "Turn on") + " the lights in " + t.name
     }), f.length) {
-      const L = y.length === 1 ? rb[y[0]] : "covers", tt = Math.round(f.reduce((H, G) => H + xa(G), 0) / f.length);
+      const L = y.length === 1 ? rb[y[0]] : "covers", tt = Math.round(f.reduce((H, G) => H + ka(G), 0) / f.length);
       F.push({
         key: "covers",
         kind: "control",
@@ -5066,7 +5066,7 @@ function wb(r, { config: n, getHass: i }) {
   }, ge = (t, e) => {
     const a = fe(t), o = wt(t);
     return '<button class="tfRoomReading hcDown" type="button" ' + (a ? 'data-path="' + W(a) + '"' : 'data-more="' + W(t) + '"') + ' title="' + W(o) + ' is unavailable" aria-label="' + W(o + " is unavailable. " + (a ? "Open its device page" : "More info")) + '"><span class="tfRoomBig">' + qc + "</span>" + (e ? '<span class="tfRoomSub">' + W(e) + "</span>" : "") + "</button>";
-  }, Ma = (t) => t.readings.find((e) => $t(e).device_class === "temperature") || [...t.readings, ...t.solar, ...t.openings, ...t.actions, ...t.plugs].find((e) => M[e]) || null, _o = (t, e) => {
+  }, Sa = (t) => t.readings.find((e) => $t(e).device_class === "temperature") || [...t.readings, ...t.solar, ...t.openings, ...t.actions, ...t.plugs].find((e) => M[e]) || null, _o = (t, e) => {
     const a = wt(e);
     return a.toLowerCase().startsWith(t.name.toLowerCase() + " ") ? zt(a.slice(t.name.length + 1)) : a;
   };
@@ -5081,7 +5081,7 @@ function wb(r, { config: n, getHass: i }) {
     if (o === "climate" && (a.current_temperature ?? a.temperature) != null) return { text: It(a.current_temperature ?? a.temperature) };
     if (o === "light") return { text: e.state !== "on" ? "Off" : Wo(t) ? so(e) + "%" : "On" };
     if (o === "cover") {
-      const c = xa(t);
+      const c = ka(t);
       return { text: c <= 0 ? "Closed" : c >= 100 ? "Open" : c + "%" };
     }
     return o === "humidifier" ? { text: e.state === "on" ? a.humidity + "%" : "Off" } : o === "media_player" ? { text: e.state === "playing" ? "Playing" : e.state === "paused" ? "Paused" : zt(e.state) } : { text: qe(t) };
@@ -5091,32 +5091,32 @@ function wb(r, { config: n, getHass: i }) {
     return e.startsWith("climate.") ? [_o(t, e), d ? "Off" : zt(c.hvac_action || M[e].state) + (c.temperature != null ? " · " + It(c.temperature) : ""), s && s.value].filter(Boolean).join(" · ") : [!(o && o.id === e) && _o(t, e), o && o.id !== e && o.value, s && s.id !== e && s.value + (o ? "" : " humidity")].filter(Boolean).join(" · ");
   };
   function ls(t) {
-    const e = t.id === Qt, a = qt(t), o = Ma(t), s = o && ui(o), c = [...a.filter((d) => d.kind === "control"), ...a.filter((d) => d.kind !== "control" && d.kind !== "reading")].slice(0, 4);
+    const e = t.id === Qt, a = qt(t), o = Sa(t), s = o && ui(o), c = [...a.filter((d) => d.kind === "control"), ...a.filter((d) => d.kind !== "control" && d.kind !== "reading")].slice(0, 4);
     return '<article class="hcAreaPanel tfAreaPanel' + (e ? " active" : "") + '" data-area="' + W(t.id) + '" tabindex="0" aria-expanded="' + e + '" aria-label="' + W(t.name) + '"><div class="panelExpanded"' + (e ? "" : " inert") + ">" + cs(t, null, ' data-cols="2" data-rows="' + Ur("areas") + '"') + '</div><div class="panelCollapsed tfACollapsed"><div class="tfACTop">' + Pt(t, a, !0) + '<span class="tfACName">' + W(t.name) + '</span></div><span class="tfACMain">' + (s ? s.down ? qc : W(s.text + (s.unit ? " " + s.unit : "")) : "") + '</span><span class="tfACTiles" aria-hidden="true">' + c.map((d) => '<span class="tfACTile"><span class="tfIcon' + (d.kind === "alert" ? " alert" : "") + '"' + (d.on && d.light ? ' data-light style="' + d.light + '"' : "") + ">" + d.icon + "</span></span>").join("") + "</span></div></article>";
   }
   let jt = [];
-  const Ha = (t) => {
+  const Oa = (t) => {
     const e = _t.areaOrder || [], a = (o) => {
       const s = e.indexOf(o.id);
       return s < 0 ? e.length + t.indexOf(o) : s;
     };
     return [...t].sort((o, s) => a(o) - a(s));
-  }, Oa = () => {
+  }, Na = () => {
     var e;
     const t = new Set(((e = _t.dash) == null ? void 0 : e.areasOff) || []);
-    return Ha(jt).filter((a) => !t.has(a.id));
+    return Oa(jt).filter((a) => !t.has(a.id));
   }, Tn = ko([255, 162, 75]), mi = (t) => {
     const e = t.id === Qt;
     return '<button class="tfIcon tfAreaPick' + (e ? " on" : "") + '" type="button" data-area-pick="' + W(t.id) + '"' + (e ? ' data-light style="' + Tn + '"' : "") + ' aria-label="' + W(t.name) + '" aria-pressed="' + e + '"><span class="tfAreaGlyph"' + ke("area:" + t.id, t.icon || "mdi:texture-box", t.name) + "></span></button>";
   }, Dn = (t) => {
     var o;
-    const e = Oa();
+    const e = Na();
     e.some((s) => s.id === Qt) || (Qt = ((o = e[0]) == null ? void 0 : o.id) || null);
     const a = e.find((s) => s.id === Qt);
     return '<div class="tfAreas" data-tf data-k="areas" style="order:' + t + '"><section class="hcAreaGallery tfAreaGallery" aria-label="Areas">' + e.map(ls).join("") + '</section><div class="tfAreaPhone"><div class="tfAreaStage">' + (a ? cs(a, null, ' data-cols="2" data-rows="' + Ur("areas") + '"') : "") + '</div><div class="tfAreaPicks" role="group" aria-label="Areas">' + e.map(mi).join("") + "</div></div></div>";
-  }, Sa = (t) => t.startsWith("room:"), na = (t) => jt.find((e) => "room:" + e.id === t);
+  }, _a = (t) => t.startsWith("room:"), na = (t) => jt.find((e) => "room:" + e.id === t);
   function cs(t, e, a = "") {
-    const o = qt(t), s = Ma(t), c = s && ui(s), d = s ? fi(t, s, o) : "", f = c ? c.text + (c.unit ? " " + c.unit : "") : "", h = (L) => {
+    const o = qt(t), s = Sa(t), c = s && ui(s), d = s ? fi(t, s, o) : "", f = c ? c.text + (c.unit ? " " + c.unit : "") : "", h = (L) => {
       const tt = Le(t, L.key);
       return tt.length === 1 ? tt[0] : "group:" + t.id + ":" + L.key;
     }, y = o.filter((L) => L.kind === "control").slice(0, 4), _ = (L) => L.on && L.light ? ' data-light style="' + L.light + '"' : "", x = (L) => '<button class="tfIcon' + (L.on ? " on" : "") + '" type="button" data-tone="' + L.tone + '"' + _(L) + ' data-acts="' + Vr(L.acts) + '" aria-label="' + W(L.aria) + '" aria-pressed="' + L.on + '">' + L.icon + "</button>", C = (L) => '<button class="tfIcon' + (L.on ? " on" : "") + '" type="button" data-tone="' + L.tone + '"' + _(L) + ' data-more="' + W(h(L)) + '" aria-label="' + W(t.name + " " + L.label.toLowerCase() + ", " + L.value + ". Open") + '">' + L.icon + "</button>", A = y.map(C), I = y.map((L) => '<div class="tfRoomDev' + (L.on ? " on" : "") + '" data-more="' + W(h(L)) + '">' + (L.acts ? x(L) : C(L)) + '<button class="tfName tfRoomDevName" type="button" data-more="' + W(h(L)) + '" aria-label="' + W(t.name + " " + L.label.toLowerCase() + ", " + L.value + ". Open") + '"><span class="activityRowName">' + W(L.label) + '</span><span class="activityRowMeta">' + W(L.value) + "</span></button></div>"), F = '<span class="tfAreaGlyph"' + ke("area:" + t.id, t.icon || "mdi:texture-box", t.name) + "></span>", B = '<button class="tfIcon tfIconOpen tfRoomIcon" type="button" data-go="' + W(t.id) + '" aria-label="Open ' + W(t.name) + '">' + F + "</button>";
@@ -5140,7 +5140,7 @@ function wb(r, { config: n, getHass: i }) {
   function od() {
     if (!ed || _t.favSeeded || !Gt.rooms.length || w) return;
     const t = (a) => Object.keys(M).find((o) => go(o) && a(o)), e = [t((a) => a.startsWith("climate.")), t((a) => a.startsWith("cover.") && /curtain/.test(a)), t((a) => a.startsWith("valve.")), Gt.security.locks[0]];
-    _t = { ..._t, favourites: [.../* @__PURE__ */ new Set([..._t.favourites ?? Br.favorite_entities ?? [], ...e.filter(Boolean)])].slice(0, ad), favSeeded: !0 }, ja();
+    _t = { ..._t, favourites: [.../* @__PURE__ */ new Set([..._t.favourites ?? Br.favorite_entities ?? [], ...e.filter(Boolean)])].slice(0, ad), favSeeded: !0 }, za();
   }
   const Bn = () => _t.suggest ?? !Br.hide_suggested_entities;
   function Ku() {
@@ -5153,7 +5153,7 @@ function wb(r, { config: n, getHass: i }) {
   };
   function rl(t, { area: e = !1, star: a = !1, plain: o = !1, say: s = null, alert: c = !1 } = {}) {
     var I, F, B, L, tt, H;
-    const d = o && ((tt = (I = i()) == null ? void 0 : I.devices) == null ? void 0 : tt[(L = (B = (F = i()) == null ? void 0 : F.entities) == null ? void 0 : B[t]) == null ? void 0 : L.device_id]), f = d && (d.name_by_user || d.name) || wt(t), h = t.split(".")[0], y = !o && Yn.includes(h) ? mt(t) : null, _ = y ? y.on : ["on", "open", "playing"].includes((H = M[t]) == null ? void 0 : H.state), x = o ? null : y ? y.button : Oi.includes(h) ? { act: Rt(h, "toggle", t), label: "Turn " + wt(t) + (_ ? " off" : " on") } : h === "scene" || h === "script" ? { act: Rt(h, "turn_on", t), label: "Run " + wt(t) } : null, C = (s ?? qe(t)) + (e && Se.get(t) ? " · " + Se.get(t) : ""), A = (y == null ? void 0 : y.icon) || Ga(t);
+    const d = o && ((tt = (I = i()) == null ? void 0 : I.devices) == null ? void 0 : tt[(L = (B = (F = i()) == null ? void 0 : F.entities) == null ? void 0 : B[t]) == null ? void 0 : L.device_id]), f = d && (d.name_by_user || d.name) || wt(t), h = t.split(".")[0], y = !o && Yn.includes(h) ? mt(t) : null, _ = y ? y.on : ["on", "open", "playing"].includes((H = M[t]) == null ? void 0 : H.state), x = o ? null : y ? y.button : Oi.includes(h) ? { act: Rt(h, "toggle", t), label: "Turn " + wt(t) + (_ ? " off" : " on") } : h === "scene" || h === "script" ? { act: Rt(h, "turn_on", t), label: "Run " + wt(t) } : null, C = (s ?? qe(t)) + (e && Se.get(t) ? " · " + Se.get(t) : ""), A = (y == null ? void 0 : y.icon) || $a(t);
     return '<div class="activityRow' + (x ? " tfPlug" : "") + (_ ? " on" : "") + (a ? " tfPick" : "") + (c ? " alert" : "") + '" data-k="' + W((e ? "fav:" : "row:") + t) + '" data-tone="' + (h === "light" ? "light" : (y == null ? void 0 : y.tone) || "blue") + '"' + ur(t) + ">" + (x && !a ? '<button class="tfIcon" type="button" data-act="' + x.act + '" aria-label="' + W(x.label) + '"' + ke(t, A) + "></button>" : '<div class="tfIcon" aria-hidden="true"' + ke(t, A) + "></div>") + '<button class="tfName" type="button" data-more="' + W(t) + '" aria-label="' + W(f + ", " + C + ". More info") + '"><span class="activityRowName">' + W(f) + '</span><span class="activityRowMeta">' + W(C) + "</span></button>" + (a ? Xu(t) : "") + "</div>";
   }
   const gi = () => {
@@ -5262,7 +5262,7 @@ function wb(r, { config: n, getHass: i }) {
   const af = (t) => '<div class="activityRow tap tfSum" role="button" tabindex="0" data-summary="' + W(t.key) + '" data-k="sum:' + W(t.key) + '" aria-label="' + W(t.name + (t.value ? ", " + t.value : "")) + '"' + (t.key === "alerts" ? ' style="--sum:' + t.colour + ';--sum-ink:#ffffff"' : t.key === "climate" ? ' style="' + el() + '"' : t.colour && Nr(t.colour) ? ' style="' + Nr(t.colour).slice(1) + '"' : "") + ">" + (t.key === "climate" ? al : "") + '<div class="tfIcon" aria-hidden="true"' + ke(t.id || "", t.icon, t.name) + '></div><div><div class="activityRowName">' + W(t.name) + "</div>" + (t.value ? '<div class="activityRowMeta">' + W(t.value) + "</div>" : "") + "</div></div>";
   function rd(t) {
     const e = ia();
-    _t = { ..._t, favourites: e.includes(t) ? e.filter((a) => a !== t) : [...e, t], favHidden: (_t.favHidden || []).filter((a) => a !== t) }, ja(), Ne();
+    _t = { ..._t, favourites: e.includes(t) ? e.filter((a) => a !== t) : [...e, t], favHidden: (_t.favHidden || []).filter((a) => a !== t) }, za(), Ne();
   }
   function nd(t) {
     document.querySelector("home-assistant") && (window.history.pushState(null, "", t), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } })));
@@ -5289,7 +5289,7 @@ function wb(r, { config: n, getHass: i }) {
     const t = location.pathname.split("/")[1], e = _t.named || [];
     if (!((s = (o = i()) == null ? void 0 : o.user) != null && s.is_admin) || !t || e.includes(t)) return;
     const a = () => {
-      _t = { ..._t, named: [...e, t] }, ja();
+      _t = { ..._t, named: [...e, t] }, za();
     };
     try {
       const d = (c = await Y({ type: "lovelace/dashboards/list" })) == null ? void 0 : c.find((y) => y.url_path === t);
@@ -5353,8 +5353,8 @@ function wb(r, { config: n, getHass: i }) {
     return e === "lock" ? { locked: "locked", unlocked: "unlocked", open: "opened", jammed: "jammed", locking: "locking", unlocking: "unlocking" }[a] || zt(a).toLowerCase() : e === "cover" || e === "valve" ? { open: "opened", closed: "closed", opening: "opening", closing: "closing" }[a] || zt(a).toLowerCase() : e === "binary_sensor" ? a === "on" ? "opened" : "closed" : e === "climate" ? a === "off" ? "turned off" : "set to " + zt(a).toLowerCase() : e === "media_player" ? { playing: "started playing", paused: "paused", idle: "stopped", off: "turned off", standby: "turned off", on: "turned on" }[a] || zt(a).toLowerCase() : e === "alarm_control_panel" ? (ru[a] || zt(a)).toLowerCase() : e === "vacuum" ? { cleaning: "started cleaning", docked: "docked", returning: "went home", paused: "paused", idle: "stopped" }[a] || zt(a).toLowerCase() : a === "on" ? "turned on" : a === "off" ? "turned off" : zt(a).toLowerCase();
   }
   function df(t) {
-    const e = t.entity_id, a = t.alarm && cl(e), o = wt(e) + " " + (a ? a[0] : cf(t)), s = a ? ya(t.when * 1e3) + (t.cleared ? " · " + a[1] + " since " + ya(t.cleared * 1e3) : "") : [lf(t), ya(t.when * 1e3)].filter(Boolean).join(" · ");
-    return '<div class="activityRow' + (a ? " alert" : "") + '"><div class="tfIcon' + (a ? " alert" : "") + '" aria-hidden="true"' + ke(e, Ga(e)) + '></div><button class="tfName" type="button" data-more="' + W(e) + '" data-at="' + Math.round(t.when * 1e3) + '" aria-label="' + W(o + ", " + s + ". More info") + '"><span class="activityRowName">' + W(o) + '</span><span class="activityRowMeta">' + W(s) + "</span></button></div>";
+    const e = t.entity_id, a = t.alarm && cl(e), o = wt(e) + " " + (a ? a[0] : cf(t)), s = a ? xa(t.when * 1e3) + (t.cleared ? " · " + a[1] + " since " + xa(t.cleared * 1e3) : "") : [lf(t), xa(t.when * 1e3)].filter(Boolean).join(" · ");
+    return '<div class="activityRow' + (a ? " alert" : "") + '"><div class="tfIcon' + (a ? " alert" : "") + '" aria-hidden="true"' + ke(e, $a(e)) + '></div><button class="tfName" type="button" data-more="' + W(e) + '" data-at="' + Math.round(t.when * 1e3) + '" aria-label="' + W(o + ", " + s + ". More info") + '"><span class="activityRowName">' + W(o) + '</span><span class="activityRowMeta">' + W(s) + "</span></button></div>";
   }
   let po = null, cd = 0;
   const pf = [["electricity", "Electricity", 4.3, "kWh"], ["solar", "Solar", 2.3, "kWh"], ["gas", "Gas", 0.21, "m³"], ["water", "Water", 0.2, "m³"]];
@@ -5397,7 +5397,7 @@ function wb(r, { config: n, getHass: i }) {
     !a || t === Pn || (Pn = t, e.querySelectorAll("[data-energy-pick]").forEach((o) => {
       const s = o.dataset.energyPick === t;
       o.classList.toggle("picked", s), o.setAttribute("aria-pressed", String(s));
-    }), a.dataset.graph = t, a.dataset.drawn = "", Ea.set("dash:energy", dl()), ap(!0));
+    }), a.dataset.graph = t, a.dataset.drawn = "", Ba.set("dash:energy", dl()), ap(!0));
   }
   const ud = {
     electricity: [15, 12, 10, 10, 10, 12, 25, 45, 40, 30, 25, 30, 35, 30, 25, 25, 35, 60, 80, 70, 55, 45, 30, 20],
@@ -5524,7 +5524,7 @@ function wb(r, { config: n, getHass: i }) {
     var d, f;
     t.dash = !0;
     const a = W(((f = (d = i()) == null ? void 0 : d.config) == null ? void 0 : f.location_name) || "Home");
-    t.push({ key: "dash:title", html: '<h1 class="settingsTitle tfDashTitle" data-tf data-k="dash:title">' + ((w ? fl() : se().welcome) ? '<span class="tfGreeting">' + W(wf()) + "</span>" : "") + (w ? '<span class="hcTitleLine"><span>' + a + '</span><span class="hcHomeClock" data-wx-clock>' + W(vd()) + "</span></span>" + vf() : a) + "</h1>" }), e.length && t.push({ key: "sums", wrap: (h) => '<div class="tfDashBarRow" data-tf data-k="sums">' + yd("tfDash-bar", "sums-bar", "Summaries", !1)(h).replace(" data-tf", "") + "</div>", tiles: e.map((h) => ({ key: "sum:" + h.key, html: af(h) })) }), !w && Oa().length && t.push({ key: "areas", html: Dn(0) });
+    t.push({ key: "dash:title", html: '<h1 class="settingsTitle tfDashTitle" data-tf data-k="dash:title">' + ((w ? fl() : se().welcome) ? '<span class="tfGreeting">' + W(wf()) + "</span>" : "") + (w ? '<span class="hcTitleLine"><span>' + a + '</span><span class="hcHomeClock" data-wx-clock>' + W(vd()) + "</span></span>" + vf() : a) + "</h1>" }), e.length && t.push({ key: "sums", wrap: (h) => '<div class="tfDashBarRow" data-tf data-k="sums">' + yd("tfDash-bar", "sums-bar", "Summaries", !1)(h).replace(" data-tf", "") + "</div>", tiles: e.map((h) => ({ key: "sum:" + h.key, html: af(h) })) }), !w && Na().length && t.push({ key: "areas", html: Dn(0) });
     const o = Ku();
     if (o.length && t.push({ key: "favs", wrap: yd("tfDash-favs", "favs", "Favourites", us()), tiles: o.map((h) => ({ key: "fav:" + h, html: rl(h, { area: !0 }) })) }), w)
       return dd(), Pd() && t.push({ key: "dash:energy", html: dl() }), pl = ul(), bd(0).forEach((h) => t.push({
@@ -5538,7 +5538,7 @@ function wb(r, { config: n, getHass: i }) {
     return pl = c, bd(c >= 3 ? c : c * 2).forEach((h) => t.push({
       key: "dash:tile:" + h,
       wrap: (y) => '<div class="tfDashTiles" data-tf data-k="dash:tile:' + W(h) + '">' + y + "</div>",
-      tiles: [{ key: h, html: Sa(h) ? cs(na(h), h) : Ln(h, !1, mf(h)) }]
+      tiles: [{ key: h, html: _a(h) ? cs(na(h), h) : Ln(h, !1, mf(h)) }]
     })), nf(), dd(), t;
   }
   const vi = 252, me = 16, xf = 200, kf = Math.round(vi * 1.25), Mf = 56, Za = Mf + me, Sf = 3, xd = {
@@ -5568,11 +5568,11 @@ function wb(r, { config: n, getHass: i }) {
     var e;
     return xd[t] || (t.startsWith("room:") ? ((e = jt.find((a) => "room:" + a.id === t)) == null ? void 0 : e.name) || "Area" : wt(t));
   }, Df = 128;
-  let _a = !1, ne = null, ua = null, ml = !1, Yr = /* @__PURE__ */ new Map(), hs = 0, br = 0;
+  let Ca = !1, ne = null, ua = null, ml = !1, Yr = /* @__PURE__ */ new Map(), hs = 0, br = 0;
   const Go = ["title", "sums"], vr = (t) => {
     const e = Math.max(1, Math.floor((t + me) / (xf + me)));
     return { n: e, w: Math.max(1, Math.min(kf, Math.floor((t - (e - 1) * me) / e))) };
-  }, gl = () => Ha(jt), Ef = () => {
+  }, gl = () => Oa(jt), Ef = () => {
     var e;
     const t = new Set(((e = _t.home) == null ? void 0 : e.areasOff) || []);
     return gl().filter((a) => !t.has(a.id)).map((a) => "room:" + a.id);
@@ -5599,7 +5599,7 @@ function wb(r, { config: n, getHass: i }) {
     return e.length ? { ...t, hidden: [...t.hidden, ...e] } : t;
   };
   function Zr(t) {
-    w || (_t = { ..._t, dash: { ...t, known: dr } }, ja());
+    w || (_t = { ..._t, dash: { ...t, known: dr } }, za());
   }
   function Kr() {
     const t = (e) => O.querySelector(e);
@@ -5622,12 +5622,12 @@ function wb(r, { config: n, getHass: i }) {
     if (t.span === "areas") {
       const s = 2 * a + me;
       t.el.style.setProperty("--area-open", s + "px");
-      const c = Math.ceil((s + Math.max(0, Oa().length - 1) * (Df + me) + me) / (a + me));
+      const c = Math.ceil((s + Math.max(0, Na().length - 1) * (Df + me) + me) / (a + me));
       return Math.max(Math.min(e, 2), Math.min(c, e - (((o = se().cells.areas) == null ? void 0 : o.col) || 0)));
     }
     return Math.min(e, se().spans[t.key] ?? t.span);
   }, Ad = (t) => Ur(t.key), Ld = window.matchMedia("(max-width: 620px)"), Pf = (t) => {
-    const e = (t - 32 - 56) / 8, a = Math.ceil(Oa().length / 8);
+    const e = (t - 32 - 56) / 8, a = Math.ceil(Na().length / 8);
     return Math.max(1, Math.ceil((t * 982 / 1325 + 14 + a * e + (a - 1) * 8 + me) / Za));
   };
   function Td(t, e, a = null) {
@@ -5718,16 +5718,16 @@ function wb(r, { config: n, getHass: i }) {
     var tt;
     if (requestAnimationFrame(() => yl(!1)), setTimeout(() => yl(!1), 360), !m || !O) return;
     const t = O.clientWidth, e = t < 2 * vi + me, a = u.classList.contains("tfDash");
-    w && (_a = !1), u.classList.toggle("tfOverview", w);
+    w && (Ca = !1), u.classList.toggle("tfOverview", w);
     const { n: o, w: s } = e ? { n: 2, w: Math.floor((t - me) / 2) } : vr(t);
-    Ba.classList.add("tfPegs"), Ba.style.setProperty("--peg-n", o), Ba.style.setProperty("--peg-w", s + "px");
+    Pa.classList.add("tfPegs"), Pa.style.setProperty("--peg-n", o), Pa.style.setProperty("--peg-w", s + "px");
     const c = new Set(se().hidden);
     dr.forEach((H) => {
       var G;
       return (G = xo[H]) == null ? void 0 : G.classList.toggle("tfNotAdded", c.has(H) && !(ne != null && ne.fromTray && ne.key === H));
-    }), Ki(), u.classList.toggle("tfBoard", a), u.classList.toggle("tfEditing", a && _a && !e);
+    }), Ki(), u.classList.toggle("tfBoard", a), u.classList.toggle("tfEditing", a && Ca && !e);
     const d = l("dashEditNav");
-    !a && Lo && ql(!1), d && w ? (d.hidden = !a, Lo || (d.classList.remove("active"), d.setAttribute("aria-pressed", "false"), d.setAttribute("aria-label", "Edit Home page"), d.title = "Edit", d.innerHTML = Fs)) : d && (d.hidden = !a || e, d.classList.toggle("active", _a), d.setAttribute("aria-pressed", String(_a)), d.setAttribute("aria-label", _a ? "Done editing" : "Edit custom dashboard"), d.title = _a ? "Done" : "Edit", d.innerHTML = _a ? eu : Fs);
+    !a && Lo && ql(!1), d && w ? (d.hidden = !a, Lo || (d.classList.remove("active"), d.setAttribute("aria-pressed", "false"), d.setAttribute("aria-label", "Edit Home page"), d.title = "Edit", d.innerHTML = Fs)) : d && (d.hidden = !a || e, d.classList.toggle("active", Ca), d.setAttribute("aria-pressed", String(Ca)), d.setAttribute("aria-label", Ca ? "Done editing" : "Edit custom dashboard"), d.title = Ca ? "Done" : "Edit", d.innerHTML = Ca ? eu : Fs);
     const f = a ? Kr() : [];
     if ((!a || !w) && O.querySelectorAll(":scope > :is(.hcFloor,.hcFloorBox)").forEach((H) => H.remove()), !a) {
       O.style.height = "", O.querySelectorAll(".tfBoardItem").forEach((H) => {
@@ -5762,7 +5762,7 @@ function wb(r, { config: n, getHass: i }) {
       const G = B.get(H.key);
       H.el.style.height = G.h + "px", H.el.dataset.rows = e && H.key === "wx" ? 5 : Ur(H.key), H.key === "areas" && H.el.querySelectorAll(".tfAreaPanel .tfRoomTile, .tfAreaStage>.tfRoomTile").forEach((Lt) => {
         Lt.dataset.rows = H.el.dataset.rows;
-      }), H.el.toggleAttribute("data-narrow", !e && G.cols === 1 && o > 1), H.el.dataset.cols = G.cols, (Sa(H.key) || H.key === "areas") && (H.el.dataset.show = ((ot = se().opts[H.key]) == null ? void 0 : ot.show) || "callout"), Sa(H.key) && (H.el.dataset.status = ((Mt = se().opts[H.key]) == null ? void 0 : Mt.status) || "off"), H.el.classList.contains("tfDac") && H.el.style.setProperty("--tf-dac-pad", G.h - Lf + "px"), !(H === A && !ne.fromTray) && (H.el.style.left = G.x + "px", H.el.style.top = G.y + "px");
+      }), H.el.toggleAttribute("data-narrow", !e && G.cols === 1 && o > 1), H.el.dataset.cols = G.cols, (_a(H.key) || H.key === "areas") && (H.el.dataset.show = ((ot = se().opts[H.key]) == null ? void 0 : ot.show) || "callout"), _a(H.key) && (H.el.dataset.status = ((Mt = se().opts[H.key]) == null ? void 0 : Mt.status) || "off"), H.el.classList.contains("tfDac") && H.el.style.setProperty("--tf-dac-pad", G.h - Lf + "px"), !(H === A && !ne.fromTray) && (H.el.style.left = G.x + "px", H.el.style.top = G.y + "px");
     }), e || (Yr = B), wl([..._.filter((H) => Go.includes(H.key)), ...C.slice().sort((H, G) => B.get(H.key).row - B.get(G.key).row || B.get(H.key).col - B.get(G.key).col)].map((H) => H.el)), [["favs", ".tfDash-favs"], ["act", ".tfDash-act"]].forEach(([H, G]) => {
       const ot = B.get(H), Mt = ot && O.querySelector(G), Lt = Mt == null ? void 0 : Mt.querySelector(":scope > .activityRows"), Ht = Mt == null ? void 0 : Mt.querySelector(":scope > .activityHeader");
       if (!Lt || !Ht) return;
@@ -5770,7 +5770,7 @@ function wb(r, { config: n, getHass: i }) {
       Lt.style.setProperty("--fill-gap", "8px"), Lt.style.setProperty("--fill-row", Tf + "px"), Lt.style.maxHeight = Ct + "px";
     }), hs = Math.max(0, ...[...B.values()].map((H) => H.row + H.rows));
     let L = br + hs * Za - me;
-    L = Sl(_a && !e, C, B, L, o, s), O.style.height = L + "px", requestAnimationFrame(() => u.classList.add("tfBoardReady")), f.forEach((H) => Ml.observe(H.el)), ap(), Oe();
+    L = Sl(Ca && !e, C, B, L, o, s), O.style.height = L + "px", requestAnimationFrame(() => u.classList.add("tfBoardReady")), f.forEach((H) => Ml.observe(H.el)), ap(), Oe();
   }
   const $o = { row: 337, nameGap: 16, sumsGap: 16, full: 1336, floorTop: 12, floorHead: 24, floorGap: 16 }, Dd = { s: { w: 252, h: 128, rows: 2 }, m: { w: 252, h: 200, rows: 3 }, l: { w: 252, h: 272, rows: 4 } }, Ed = () => {
     var t;
@@ -5809,7 +5809,7 @@ function wb(r, { config: n, getHass: i }) {
   function Ff(t) {
     if (!w || !Lo || t.button !== 0 || O.clientWidth < 2 * vi + me) return;
     const e = t.target.closest(".tfBoardItem"), a = e && Kr().find((f) => f.el === e);
-    if (!a || Go.includes(a.key) || Sa(a.key)) return;
+    if (!a || Go.includes(a.key) || _a(a.key)) return;
     t.preventDefault();
     const o = O.getBoundingClientRect(), s = wi.get(a.key);
     Be = { key: a.key, el: e, on: !1, x0: t.clientX, y0: t.clientY, left: s.x, top: s.y, order: [...Hd] };
@@ -5871,7 +5871,7 @@ function wb(r, { config: n, getHass: i }) {
       }
       F(bt, { x: H, y: h, w: B, h: Ft }), H += B + c, G = Math.max(G, Ft);
     }), I.length && !tt && (h += G + c);
-    const Mt = tt ? B + c : 0, Lt = tt ? e - B - c : e, Ht = a ? "l" : Ed(), ct = Dd[Ht], Ct = xl(), ae = Uo("byFloor"), re = d.w, be = ct.h, we = a ? 2 : Math.max(1, Math.floor((Lt + c) / (re + c))), ee = new Map(s.filter((bt) => Sa(bt.key)).map((bt) => [bt.key, bt])), aa = (ae ? If() : [{ id: "", name: "", icon: "", rooms: jt }]).map((bt) => ({ ...bt, cards: bt.rooms.map((Ft) => ee.get("room:" + Ft.id)).filter(Boolean) })).filter((bt) => bt.cards.length), sa = Ct === "bento", Eo = sa && Uo("bentoMixed"), xr = sa && ae && Uo("bentoBoxes"), Ti = Ct === "columns" && ae && !a, to = 12, Fp = (bt) => bt.name ? $o.floorHead + $o.floorGap : 0, Di = (bt, Ft, Ie) => {
+    const Mt = tt ? B + c : 0, Lt = tt ? e - B - c : e, Ht = a ? "l" : Ed(), ct = Dd[Ht], Ct = xl(), ae = Uo("byFloor"), re = d.w, be = ct.h, we = a ? 2 : Math.max(1, Math.floor((Lt + c) / (re + c))), ee = new Map(s.filter((bt) => _a(bt.key)).map((bt) => [bt.key, bt])), aa = (ae ? If() : [{ id: "", name: "", icon: "", rooms: jt }]).map((bt) => ({ ...bt, cards: bt.rooms.map((Ft) => ee.get("room:" + Ft.id)).filter(Boolean) })).filter((bt) => bt.cards.length), sa = Ct === "bento", Eo = sa && Uo("bentoMixed"), xr = sa && ae && Uo("bentoBoxes"), Ti = Ct === "columns" && ae && !a, to = 12, Fp = (bt) => bt.name ? $o.floorHead + $o.floorGap : 0, Di = (bt, Ft, Ie) => {
       const Kt = /* @__PURE__ */ new Set(), pe = [];
       bt.cards.forEach((Jt, Bo) => {
         const kr = Eo && Bo === 0 && Ft >= 2 && bt.cards.length > 1, ea = kr ? 2 : 1, Qo = kr && !a ? 2 : 1;
@@ -5892,10 +5892,10 @@ function wb(r, { config: n, getHass: i }) {
         Jt.it.el.dataset.rows = Math.min(5, Jt.sr * ct.rows), Object.assign(Jt.it.el.style, { width: Jt.sc * Ie + (Jt.sc - 1) * c + "px", height: Jt.sr * be + (Jt.sr - 1) * c + "px" });
       });
       const Xt = [...Array(he)].map(() => be), Ce = [];
-      let Ia = Fp(bt);
+      let Fa = Fp(bt);
       return Xt.forEach((Jt, Bo) => {
-        Ce[Bo] = Ia, Ia += Jt + c;
-      }), { h: Ia - (he ? c : 0), places: pe.map((Jt) => ({ it: Jt.it, x: Jt.c * (Ie + c), y: Ce[Jt.r], w: Jt.sc * Ie + (Jt.sc - 1) * c, h: Xt.slice(Jt.r, Jt.r + Jt.sr).reduce((Bo, kr) => Bo + kr, 0) + (Jt.sr - 1) * c })) };
+        Ce[Bo] = Fa, Fa += Jt + c;
+      }), { h: Fa - (he ? c : 0), places: pe.map((Jt) => ({ it: Jt.it, x: Jt.c * (Ie + c), y: Ce[Jt.r], w: Jt.sc * Ie + (Jt.sc - 1) * c, h: Xt.slice(Jt.r, Jt.r + Jt.sr).reduce((Bo, kr) => Bo + kr, 0) + (Jt.sr - 1) * c })) };
     }, fc = new Map([...O.querySelectorAll(":scope > .hcFloor")].map((bt) => [bt.dataset.floor, bt])), mc = new Map([...O.querySelectorAll(":scope > .hcFloorBox")].map((bt) => [bt.dataset.floor, bt])), Wp = [], i0 = (bt, Ft, Ie, Kt) => {
       if (!bt.name) return;
       let pe = fc.get(bt.id);
@@ -5918,7 +5918,7 @@ function wb(r, { config: n, getHass: i }) {
         const Xt = [];
         bt.forEach((Ce) => {
           Ce.x1 <= Kt || Ce.x0 >= pe ? Xt.push(Ce) : (Ce.x0 < Kt && Xt.push({ x0: Ce.x0, x1: Kt, t: Ce.t }), Ce.x1 > pe && Xt.push({ x0: pe, x1: Ce.x1, t: Ce.t }));
-        }), Xt.push({ x0: Kt, x1: pe, t: he }), bt = Xt.sort((Ce, Ia) => Ce.x0 - Ia.x0);
+        }), Xt.push({ x0: Kt, x1: pe, t: he }), bt = Xt.sort((Ce, Fa) => Ce.x0 - Fa.x0);
       };
       aa.forEach((Kt) => {
         const pe = Kt.cards.length + (Eo && Kt.cards.length > 1 ? 3 : 0);
@@ -5936,16 +5936,16 @@ function wb(r, { config: n, getHass: i }) {
           const ea = Math.min(re, Lt - 2 * to), Qo = Di(Kt, 1, ea);
           Xt = { cc: 1, inner: ea, bw: ea + 2 * to, h: Qo.h + 2 * to, t: Ft(0, Lt), x: 0 };
         }
-        const Ce = { ...Di(Kt, Xt.cc, Xt.inner), w: Xt.cc * Xt.inner + (Xt.cc - 1) * c }, Ia = Xt.bw, Jt = Xt.h, Bo = Xt.x, kr = Xt.t;
-        s0(Kt, Mt + Bo, kr, Ia, Jt), gc(Kt, Ce, Mt + Bo + to, kr + to, l0(Kt)), Ie(Bo, Math.min(Lt, Bo + Ia + c), kr + Jt + c);
+        const Ce = { ...Di(Kt, Xt.cc, Xt.inner), w: Xt.cc * Xt.inner + (Xt.cc - 1) * c }, Fa = Xt.bw, Jt = Xt.h, Bo = Xt.x, kr = Xt.t;
+        s0(Kt, Mt + Bo, kr, Fa, Jt), gc(Kt, Ce, Mt + Bo + to, kr + to, l0(Kt)), Ie(Bo, Math.min(Lt, Bo + Fa + c), kr + Jt + c);
       }), h = Math.max(...bt.map((Kt) => Kt.t));
     } else {
       const bt = (Ft) => {
         var he;
         if (!((he = _t.home) != null && he.fitTogether) || a) return we;
         const Ie = tt ? ot - c - h : null, Kt = (Xt) => {
-          const Ce = Ft.cards.length + (Eo && Ft.cards.length > 1 && Xt >= 2 ? 3 : 0), Ia = Math.ceil(Ce / Xt);
-          return { holes: Ia * Xt - Ce, rows: Ia, h: Fp(Ft) + Ia * be + (Ia - 1) * c, w: Xt * re + (Xt - 1) * c };
+          const Ce = Ft.cards.length + (Eo && Ft.cards.length > 1 && Xt >= 2 ? 3 : 0), Fa = Math.ceil(Ce / Xt);
+          return { holes: Fa * Xt - Ce, rows: Fa, h: Fp(Ft) + Fa * be + (Fa - 1) * c, w: Xt * re + (Xt - 1) * c };
         }, pe = (Xt) => Xt.holes === 0 || sa && Xt.holes === 1 && Xt.rows > 1;
         for (let Xt = 1; Xt <= we; Xt++) {
           const Ce = Kt(Xt);
@@ -6013,16 +6013,16 @@ function wb(r, { config: n, getHass: i }) {
   }
   let _l = "";
   function Cl(t) {
-    _a = t, t || (ne = null, Yo = Zo = !1, Co()), Qe(), t ? (_l = JSON.stringify(_t), On(Zt, "Edit custom dashboard", null)) : _l && JSON.stringify(_t) !== _l && Ca("Changes saved");
+    Ca = t, t || (ne = null, Yo = Zo = !1, Co()), Qe(), t ? (_l = JSON.stringify(_t), On(Zt, "Edit custom dashboard", null)) : _l && JSON.stringify(_t) !== _l && Aa("Changes saved");
   }
   function Vf(t, e) {
     var G, ot, Mt, Lt;
     Co();
-    const a = Yr.get(t), { n: o } = vr(O.clientWidth), s = se(), c = s.spans[t] ?? (Sa(t) ? 1 : 2);
+    const a = Yr.get(t), { n: o } = vr(O.clientWidth), s = se(), c = s.spans[t] ?? (_a(t) ? 1 : 2);
     if (!a) return;
     const d = a.cols >= o, f = (Ht, ct, Ct) => '<button type="button" role="menuitem" data-board-act="' + Ht + '"' + (Ct ? " disabled" : "") + ">" + ct + "</button>", h = Object.assign(document.createElement("div"), { className: "tfBoardMenu" });
     h.setAttribute("role", "menu"), h.setAttribute("aria-label", Ka(t) + " options");
-    const y = O.querySelector('.tfDashTiles > [data-k="' + CSS.escape(t) + '"]'), _ = Sd(t), x = Ur(t), C = '<div class="tfHeight" role="group" aria-label="Height"><span class="tfHeightLabel" aria-hidden="true">Height</span><div class="tfHeightTabs">' + kd.map((Ht, ct) => '<button type="button" role="menuitemradio" aria-checked="' + (ct + 1 === x) + '" aria-label="' + Ht + ", " + (ct + 1) + (ct ? " rows" : " row") + '" data-board-act="h:' + (ct + 1) + '"' + (ct < _ ? "" : " disabled") + ">" + Ht + "</button>").join("") + "</div></div>", A = _f.includes(t) || Sa(t) ? '<div class="tfHeight tfWidth" role="group" aria-label="Width"><span class="tfHeightLabel" aria-hidden="true">Width</span><div class="tfHeightTabs">' + Cf.map((Ht, ct) => '<button type="button" role="menuitemradio" aria-checked="' + (ct + 1 === Math.min(c, o)) + '" aria-label="' + Ht + ", " + (ct + 1) + (ct ? " columns" : " column") + '" data-board-act="w:' + (ct + 1) + '"' + (ct < o ? "" : " disabled") + ">" + Ht + "</button>").join("") + "</div></div>" : "", I = t === "radar" ? '<div class="tfHeight tfSource" role="group" aria-label="Source"><span class="tfHeightLabel" aria-hidden="true">Source</span><div class="tfSourceList">' + Js().map(([Ht, ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Ht === oi()) + '" data-board-act="src:' + W(Ht) + '">' + W(ct) + "</button>").join("") + "</div></div>" : "", F = Sa(t) || t === "areas" && x > 1 ? ((G = s.opts[t]) == null ? void 0 : G.show) || "callout" : null, B = F ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Show"><span class="tfHeightLabel" aria-hidden="true">Show</span><div class="tfHeightTabs">' + [["callout", "Callout"], ["devices", "Devices"]].map(([Ht, ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Ht === F) + '" data-board-act="show:' + Ht + '">' + ct + "</button>").join("") + "</div></div>" : "", L = F === "devices" && Sa(t) ? ((ot = s.opts[t]) == null ? void 0 : ot.status) || "off" : null, tt = L ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Status"><span class="tfHeightLabel" aria-hidden="true">Status</span><div class="tfHeightTabs">' + [["off", "Off"], ["on", "On"]].map(([Ht, ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Ht === L) + '" data-board-act="status:' + Ht + '">' + ct + "</button>").join("") + "</div></div>" : "";
+    const y = O.querySelector('.tfDashTiles > [data-k="' + CSS.escape(t) + '"]'), _ = Sd(t), x = Ur(t), C = '<div class="tfHeight" role="group" aria-label="Height"><span class="tfHeightLabel" aria-hidden="true">Height</span><div class="tfHeightTabs">' + kd.map((Ht, ct) => '<button type="button" role="menuitemradio" aria-checked="' + (ct + 1 === x) + '" aria-label="' + Ht + ", " + (ct + 1) + (ct ? " rows" : " row") + '" data-board-act="h:' + (ct + 1) + '"' + (ct < _ ? "" : " disabled") + ">" + Ht + "</button>").join("") + "</div></div>", A = _f.includes(t) || _a(t) ? '<div class="tfHeight tfWidth" role="group" aria-label="Width"><span class="tfHeightLabel" aria-hidden="true">Width</span><div class="tfHeightTabs">' + Cf.map((Ht, ct) => '<button type="button" role="menuitemradio" aria-checked="' + (ct + 1 === Math.min(c, o)) + '" aria-label="' + Ht + ", " + (ct + 1) + (ct ? " columns" : " column") + '" data-board-act="w:' + (ct + 1) + '"' + (ct < o ? "" : " disabled") + ">" + Ht + "</button>").join("") + "</div></div>" : "", I = t === "radar" ? '<div class="tfHeight tfSource" role="group" aria-label="Source"><span class="tfHeightLabel" aria-hidden="true">Source</span><div class="tfSourceList">' + Js().map(([Ht, ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Ht === oi()) + '" data-board-act="src:' + W(Ht) + '">' + W(ct) + "</button>").join("") + "</div></div>" : "", F = _a(t) || t === "areas" && x > 1 ? ((G = s.opts[t]) == null ? void 0 : G.show) || "callout" : null, B = F ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Show"><span class="tfHeightLabel" aria-hidden="true">Show</span><div class="tfHeightTabs">' + [["callout", "Callout"], ["devices", "Devices"]].map(([Ht, ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Ht === F) + '" data-board-act="show:' + Ht + '">' + ct + "</button>").join("") + "</div></div>" : "", L = F === "devices" && _a(t) ? ((ot = s.opts[t]) == null ? void 0 : ot.status) || "off" : null, tt = L ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Status"><span class="tfHeightLabel" aria-hidden="true">Status</span><div class="tfHeightTabs">' + [["off", "Off"], ["on", "On"]].map(([Ht, ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Ht === L) + '" data-board-act="status:' + Ht + '">' + ct + "</button>").join("") + "</div></div>" : "";
     h.innerHTML = C + A + B + tt + I + (t === "energy" ? f("graph", (((Mt = s.opts.energy) == null ? void 0 : Mt.graph) || "above") === "above" ? "Graph below" : "Graph above") : "") + f("left", "Move left", d || a.col === 0) + f("right", "Move right", d || a.col + a.cols >= o) + f("up", "Move up", a.row <= 0) + f("down", "Move down") + (y ? f("remove", "Remove") : f("hide", "Hide")), O.appendChild(h);
     const H = Math.min(a.x + a.w - h.offsetWidth, O.clientWidth - h.offsetWidth);
     Object.assign(h.style, { left: Math.max(0, H) + "px", top: a.y + 28 + "px" }), ua = { key: t, menu: h, opener: e }, (Lt = h.querySelector("button:not([disabled])")) == null || Lt.focus();
@@ -6048,7 +6048,7 @@ function wb(r, { config: n, getHass: i }) {
         ua === _ && Co();
       }, Fe.tabs.dur);
     } else Co();
-    e === "graph" && (Ea.delete("dash:energy"), Ne()), e.startsWith("src:") && ((h = He == null ? void 0 : He.get("radar")) == null || h.refresh(), Re == null || Re.refresh()), e.startsWith("h:") && t.includes(".") && Ne(), Qe(), e !== "hide" ? (y = O.querySelector('[data-board-more="' + CSS.escape(t) + '"]')) == null || y.focus() : Ca(Ka(t) + " hidden", ys(a));
+    e === "graph" && (Ba.delete("dash:energy"), Ne()), e.startsWith("src:") && ((h = He == null ? void 0 : He.get("radar")) == null || h.refresh(), Re == null || Re.refresh()), e.startsWith("h:") && t.includes(".") && Ne(), Qe(), e !== "hide" ? (y = O.querySelector('[data-board-more="' + CSS.escape(t) + '"]')) == null || y.focus() : Aa(Ka(t) + " hidden", ys(a));
   }
   const Od = (t) => {
     var e;
@@ -6056,7 +6056,7 @@ function wb(r, { config: n, getHass: i }) {
   };
   function Al(t) {
     const e = se(), a = Ka(t) + Od(t);
-    Zr({ ...e, hidden: e.hidden.filter((o) => o !== t) }), Qe(), Ca(a);
+    Zr({ ...e, hidden: e.hidden.filter((o) => o !== t) }), Qe(), Aa(a);
   }
   const ms = () => se().tiles || [...O.querySelectorAll(".tfDashTiles > [data-k]")].map((t) => t.dataset.k).filter((t) => !se().hidden.includes(t));
   function Nd(t, e) {
@@ -6064,13 +6064,13 @@ function wb(r, { config: n, getHass: i }) {
     Rn({ ...a, tiles: t, hidden: a.hidden.filter((o) => !o.includes(".")) }, e), Ne(), Oe();
   }
   const Id = (t) => {
-    Nd([...ms().filter((e) => e !== t), t], Xr()), Ca(Ka(t) + " added"), Yf(t);
+    Nd([...ms().filter((e) => e !== t), t], Xr()), Aa(Ka(t) + " added"), Yf(t);
   }, zf = (t) => {
     const e = _t, a = Xr();
-    delete a[t], Nd(ms().filter((o) => o !== t), a), Ca(Ka(t) + " removed", ys(e));
+    delete a[t], Nd(ms().filter((o) => o !== t), a), Aa(Ka(t) + " removed", ys(e));
   };
   let Ll = 0;
-  function Ca(t, e = null, a = null) {
+  function Aa(t, e = null, a = null) {
     var f;
     const o = l("toast");
     if (!o) return;
@@ -6083,8 +6083,8 @@ function wb(r, { config: n, getHass: i }) {
     const s = u.getBoundingClientRect(), c = (f = r.querySelector(".bottomNav")) == null ? void 0 : f.getBoundingClientRect(), d = Zt.classList.contains("open") && !Ao ? Math.min(s.right, Zt.getBoundingClientRect().left) : s.right;
     o.style.left = (s.left + d) / 2 + "px", o.style.bottom = (c != null && c.height ? window.innerHeight - c.top + 12 : 26) + "px", o.classList.add("tfToast", "show"), o.classList.toggle("withAction", !!e), L1(o), clearTimeout(Ll), Ll = setTimeout(() => o.classList.remove("show", "withAction"), a ?? (e ? 5e3 : Fe.confirm.stay));
   }
-  const Gf = 700, $f = 1e3, Aa = Object.assign(document.createElement("div"), { className: "tfTooltip", hidden: !0 });
-  Aa.setAttribute("role", "tooltip"), Aa.setAttribute("aria-hidden", "true"), u.appendChild(Aa);
+  const Gf = 700, $f = 1e3, La = Object.assign(document.createElement("div"), { className: "tfTooltip", hidden: !0 });
+  La.setAttribute("role", "tooltip"), La.setAttribute("aria-hidden", "true"), u.appendChild(La);
   let yi = null, xi = 0, Jr = 0, Fd = -1 / 0;
   const Tl = (t) => {
     if (t.nodeType !== 1) return !1;
@@ -6098,19 +6098,19 @@ function wb(r, { config: n, getHass: i }) {
     clearTimeout(xi), clearTimeout(Jr);
     const a = () => {
       if (!t.isConnected) return;
-      yi = t, Aa.textContent = e, Aa.hidden = !1;
-      const o = t.getBoundingClientRect(), s = Aa.getBoundingClientRect(), c = o.top - s.height - 8 >= 8 ? o.top - s.height - 8 : o.bottom + 8;
-      Aa.style.left = Math.max(8, Math.min(window.innerWidth - s.width - 8, o.left + o.width / 2 - s.width / 2)) + "px", Aa.style.top = c + "px";
+      yi = t, La.textContent = e, La.hidden = !1;
+      const o = t.getBoundingClientRect(), s = La.getBoundingClientRect(), c = o.top - s.height - 8 >= 8 ? o.top - s.height - 8 : o.bottom + 8;
+      La.style.left = Math.max(8, Math.min(window.innerWidth - s.width - 8, o.left + o.width / 2 - s.width / 2)) + "px", La.style.top = c + "px";
     };
-    !Aa.hidden || performance.now() - Fd < $f ? a() : xi = setTimeout(a, Gf);
+    !La.hidden || performance.now() - Fd < $f ? a() : xi = setTimeout(a, Gf);
   }
   function bs() {
-    clearTimeout(xi), clearTimeout(Jr), Aa.hidden || (Fd = performance.now()), Aa.hidden = !0, yi = null;
+    clearTimeout(xi), clearTimeout(Jr), La.hidden || (Fd = performance.now()), La.hidden = !0, yi = null;
   }
   r.addEventListener("pointerover", (t) => {
     var o, s;
     if (t.pointerType === "touch") return;
-    if (Aa.contains(t.target)) {
+    if (La.contains(t.target)) {
       clearTimeout(Jr);
       return;
     }
@@ -6142,9 +6142,9 @@ function wb(r, { config: n, getHass: i }) {
   }), r.addEventListener("focusout", (t) => {
     t.target === yi && bs();
   }), r.addEventListener("keydown", (t) => {
-    t.key === "Escape" && !Aa.hidden && (t.stopPropagation(), bs());
+    t.key === "Escape" && !La.hidden && (t.stopPropagation(), bs());
   }, !0), window.addEventListener("scroll", () => {
-    (!Aa.hidden || xi) && bs();
+    (!La.hidden || xi) && bs();
   }, { capture: !0, passive: !0 });
   const vs = ".activityRowName,.activityRowMeta", ws = /* @__PURE__ */ new WeakSet();
   function Dl(t) {
@@ -6185,7 +6185,7 @@ function wb(r, { config: n, getHass: i }) {
     }, 300));
   }).observe(r, { childList: !0, subtree: !0 });
   const ys = (t) => () => {
-    _t = t, ja(), Ne(), Qe(), Oe();
+    _t = t, za(), Ne(), Qe(), Oe();
   };
   function Yf(t) {
     const e = () => O.querySelector('.tfDashTiles > [data-k="' + CSS.escape(t) + '"]');
@@ -6241,14 +6241,14 @@ function wb(r, { config: n, getHass: i }) {
     if (Pl[t] === e) return;
     Pl[t] = e;
     const a = Zt.querySelector('[data-tray="' + t + '"]');
-    a.innerHTML = e, za(a);
-  }, Rl = (t, e) => '<span class="tfTrayName"><span class="activityRowName">' + W(wt(t)) + '</span><span class="activityRowMeta">' + W(e) + "</span></span>", Qf = (t, e, a) => '<li class="tfTrayFav' + (e ? " off" : "") + '" data-tray-fav="' + W(t) + '"><span class="tfTrayGrip" aria-hidden="true">' + Ni + '</span><span class="tfIcon"' + ke(t, Ga(t)) + "></span>" + Rl(t, e ? "Hidden" + (Se.get(t) ? " · " + Se.get(t) : "") : Se.get(t) || qe(t)) + '<button class="tfTrayBtn" type="button" data-fav-eye="' + W(t) + '" aria-pressed="' + !e + '" aria-label="' + (e ? "Show " : "Hide ") + W(wt(t)) + ' on the dashboard">' + (e ? tu : pb) + "</button>" + (a ? '<button class="tfTrayBtn" type="button" data-fav-remove="' + W(t) + '" aria-label="Remove ' + W(wt(t)) + ' from favourites">' + Vc + "</button>" : "<span></span>") + "</li>";
+    a.innerHTML = e, Ga(a);
+  }, Rl = (t, e) => '<span class="tfTrayName"><span class="activityRowName">' + W(wt(t)) + '</span><span class="activityRowMeta">' + W(e) + "</span></span>", Qf = (t, e, a) => '<li class="tfTrayFav' + (e ? " off" : "") + '" data-tray-fav="' + W(t) + '"><span class="tfTrayGrip" aria-hidden="true">' + Ni + '</span><span class="tfIcon"' + ke(t, $a(t)) + "></span>" + Rl(t, e ? "Hidden" + (Se.get(t) ? " · " + Se.get(t) : "") : Se.get(t) || qe(t)) + '<button class="tfTrayBtn" type="button" data-fav-eye="' + W(t) + '" aria-pressed="' + !e + '" aria-label="' + (e ? "Show " : "Hide ") + W(wt(t)) + ' on the dashboard">' + (e ? tu : pb) + "</button>" + (a ? '<button class="tfTrayBtn" type="button" data-fav-remove="' + W(t) + '" aria-label="Remove ' + W(wt(t)) + ' from favourites">' + Vc + "</button>" : "<span></span>") + "</li>";
   function Hl(t, e, a, o) {
     const s = t.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return Object.keys(M).filter((d) => e(d) && !a.has(d) && M[d].state !== "unavailable").filter((d) => {
       const f = (wt(d) + " " + (Se.get(d) || "") + " " + d).toLowerCase();
       return s.every((h) => f.includes(h));
-    }).sort((d, f) => (Se.get(d) || "~").localeCompare(Se.get(f) || "~") || wt(d).localeCompare(wt(f))).slice(0, 40).map((d) => '<li><button class="tfTrayPickItem" type="button" ' + o + '="' + W(d) + '"><span class="tfIcon"' + ke(d, Ga(d)) + "></span>" + Rl(d, Se.get(d) || "—") + "</button></li>").join("") || '<li class="tfTrayNote">Nothing matches.</li>';
+    }).sort((d, f) => (Se.get(d) || "~").localeCompare(Se.get(f) || "~") || wt(d).localeCompare(wt(f))).slice(0, 40).map((d) => '<li><button class="tfTrayPickItem" type="button" ' + o + '="' + W(d) + '"><span class="tfIcon"' + ke(d, $a(d)) + "></span>" + Rl(d, Se.get(d) || "—") + "</button></li>").join("") || '<li class="tfTrayNote">Nothing matches.</li>';
   }
   const tm = "https://www.home-assistant.io/dashboards/", jd = {
     welcome: ["Welcome message", "<p>Shows a <strong>greeting</strong> above your home's name: good morning, afternoon or evening, then your name.</p>"],
@@ -6271,7 +6271,7 @@ function wb(r, { config: n, getHass: i }) {
     }
     o.style.transition = "none", t && e ? Ii(o, e.left, e.width, s.offsetLeft, s.offsetWidth) : (o.style.left = s.offsetLeft + "px", o.style.width = s.offsetWidth + "px");
   }
-  const Qr = (t) => '<button class="hcInfoBtn" type="button" data-info="' + t + '" aria-expanded="false" aria-label="About ' + W(jd[t][0]) + '">' + jc + "</button>", Na = (t, e, a) => '<button class="switch' + (t ? " on" : "") + '" type="button" role="switch" aria-checked="' + t + '" aria-label="' + W(e) + '" ' + a + "></button>", Fl = (t) => '<button class="tfTrayBtn hcHeGrip" type="button" data-he-grip aria-label="Move ' + W(t) + '. Use the up and down arrows">' + Ni + "</button>", zd = () => {
+  const Qr = (t) => '<button class="hcInfoBtn" type="button" data-info="' + t + '" aria-expanded="false" aria-label="About ' + W(jd[t][0]) + '">' + jc + "</button>", Ia = (t, e, a) => '<button class="switch' + (t ? " on" : "") + '" type="button" role="switch" aria-checked="' + t + '" aria-label="' + W(e) + '" ' + a + "></button>", Fl = (t) => '<button class="tfTrayBtn hcHeGrip" type="button" data-he-grip aria-label="Move ' + W(t) + '. Use the up and down arrows">' + Ni + "</button>", zd = () => {
     var t;
     return ((t = _t.home) == null ? void 0 : t.sumsWidth) === "fit";
   }, Wl = () => {
@@ -6287,29 +6287,29 @@ function wb(r, { config: n, getHass: i }) {
   function en() {
     var h, y, _, x, C, A, I;
     if (!Lo) return;
-    const t = ia(), e = (F) => '<li class="hcHeRow" data-he-id="' + W(F) + '">' + Fl(wt(F)) + '<span class="tfIcon"' + ke(F, Ga(F)) + "></span>" + Rl(F, Se.get(F) || qe(F)) + '<button class="tfTrayBtn" type="button" data-he-remove="' + W(F) + '" aria-label="Take ' + W(wt(F)) + ' off Favourites">' + Vc + "</button></li>", a = (F) => {
+    const t = ia(), e = (F) => '<li class="hcHeRow" data-he-id="' + W(F) + '">' + Fl(wt(F)) + '<span class="tfIcon"' + ke(F, $a(F)) + "></span>" + Rl(F, Se.get(F) || qe(F)) + '<button class="tfTrayBtn" type="button" data-he-remove="' + W(F) + '" aria-label="Take ' + W(wt(F)) + ' off Favourites">' + Vc + "</button></li>", a = (F) => {
       const B = Hi[F];
-      return '<li class="hcHeRow hcHeSum" data-he-id="' + W(F) + '"' + (B.colour && Nr(B.colour) ? ' style="' + Nr(B.colour).slice(1) + '"' : "") + ">" + Fl(B.name) + '<span class="tfIcon"' + ke("", B.icon, B.name) + '></span><span class="activityRowName">' + W(B.name) + "</span>" + Na(il(F), B.name, 'data-he-sum="' + W(F) + '"') + "</li>";
-    }, o = ((h = _e.querySelector("[data-he-search]")) == null ? void 0 : h.value) || "", s = [["page", "Page"], ["favs", "Favourites"], ["sums", "Summaries"], ["areas", "Areas"]], c = new Set(((y = _t.home) == null ? void 0 : y.areasOff) || []), d = (F) => '<li class="hcHeRow" data-he-id="' + W(F.id) + '">' + Fl(F.name) + '<span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + F.id, F.icon || "mdi:texture-box", F.name) + '></span></span><span class="activityRowName">' + W(F.name) + "</span>" + Na(!c.has(F.id), "Show " + F.name + " on Home", 'data-he-area="' + W(F.id) + '"') + "</li>", f = {
-      page: '<div class="hcHeLine"><span class="activityRowName">Welcome message</span>' + Qr("welcome") + Na(fl(), "Welcome message", "data-he-welcome") + "</div>" + // the weather card and Energy today, where the house has them
-      (gi() ? '<div class="hcHeLine"><span class="activityRowName">Weather</span>' + Qr("weather") + Na(!!((_ = _t.home) != null && _.weather), "Weather", 'data-he-card="weather"') + "</div>" : "") + (po != null && po.length ? '<div class="hcHeLine"><span class="activityRowName">Energy today</span>' + Qr("energy") + Na(!!((x = _t.home) != null && x.energy), "Energy today", 'data-he-card="energy"') + "</div>" : "") + tn("Cards", "data-he-cards-as", Bd(), [["stacked", "Stacked"], ["rows", "Rows"]]) + '<hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Group by floor</span>' + Na(Uo("byFloor"), "Group by floor", 'data-he-flag="byFloor"') + "</div>" + tn("Layout", "data-he-area-layout", xl(), [["rows", "Rows"], ["columns", "Columns"], ["bento", "Bento"]]) + (xl() === "bento" ? '<div class="hcHeLine"><span class="activityRowName">Floors as boxes</span>' + Na(Uo("bentoBoxes"), "Floors as boxes", 'data-he-flag="bentoBoxes"') + '</div><div class="hcHeLine"><span class="activityRowName">Mixed sizes</span>' + Na(Uo("bentoMixed"), "Mixed sizes", 'data-he-flag="bentoMixed"') + "</div>" : "") + tn("Area cards", "data-he-area-size", Ed(), [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) + // the areas' callout (the big reading) or their devices' icons in its place, and then their reading as a status
+      return '<li class="hcHeRow hcHeSum" data-he-id="' + W(F) + '"' + (B.colour && Nr(B.colour) ? ' style="' + Nr(B.colour).slice(1) + '"' : "") + ">" + Fl(B.name) + '<span class="tfIcon"' + ke("", B.icon, B.name) + '></span><span class="activityRowName">' + W(B.name) + "</span>" + Ia(il(F), B.name, 'data-he-sum="' + W(F) + '"') + "</li>";
+    }, o = ((h = _e.querySelector("[data-he-search]")) == null ? void 0 : h.value) || "", s = [["page", "Page"], ["favs", "Favourites"], ["sums", "Summaries"], ["areas", "Areas"]], c = new Set(((y = _t.home) == null ? void 0 : y.areasOff) || []), d = (F) => '<li class="hcHeRow" data-he-id="' + W(F.id) + '">' + Fl(F.name) + '<span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + F.id, F.icon || "mdi:texture-box", F.name) + '></span></span><span class="activityRowName">' + W(F.name) + "</span>" + Ia(!c.has(F.id), "Show " + F.name + " on Home", 'data-he-area="' + W(F.id) + '"') + "</li>", f = {
+      page: '<div class="hcHeLine"><span class="activityRowName">Welcome message</span>' + Qr("welcome") + Ia(fl(), "Welcome message", "data-he-welcome") + "</div>" + // the weather card and Energy today, where the house has them
+      (gi() ? '<div class="hcHeLine"><span class="activityRowName">Weather</span>' + Qr("weather") + Ia(!!((_ = _t.home) != null && _.weather), "Weather", 'data-he-card="weather"') + "</div>" : "") + (po != null && po.length ? '<div class="hcHeLine"><span class="activityRowName">Energy today</span>' + Qr("energy") + Ia(!!((x = _t.home) != null && x.energy), "Energy today", 'data-he-card="energy"') + "</div>" : "") + tn("Cards", "data-he-cards-as", Bd(), [["stacked", "Stacked"], ["rows", "Rows"]]) + '<hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Group by floor</span>' + Ia(Uo("byFloor"), "Group by floor", 'data-he-flag="byFloor"') + "</div>" + tn("Layout", "data-he-area-layout", xl(), [["rows", "Rows"], ["columns", "Columns"], ["bento", "Bento"]]) + (xl() === "bento" ? '<div class="hcHeLine"><span class="activityRowName">Floors as boxes</span>' + Ia(Uo("bentoBoxes"), "Floors as boxes", 'data-he-flag="bentoBoxes"') + '</div><div class="hcHeLine"><span class="activityRowName">Mixed sizes</span>' + Ia(Uo("bentoMixed"), "Mixed sizes", 'data-he-flag="bentoMixed"') + "</div>" : "") + tn("Area cards", "data-he-area-size", Ed(), [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) + // the areas' callout (the big reading) or their devices' icons in its place, and then their reading as a status
       // under the name, as the custom dashboard's ⋯ has them (Matt, 8 Dec)
       tn("Show", "data-he-area-show", Wl(), [["callout", "Callout"], ["devices", "Devices"]]) + (Wl() === "devices" ? tn("Status", "data-he-area-status", Gd(), [["off", "Off"], ["on", "On"]]) : "") + // Fit together (Matt, 17 Nov): the areas as a neat block, not spread over every column that fits
-      '<div class="hcHeLine"><span class="activityRowName">Fit together</span>' + Na(!!((C = _t.home) != null && C.fitTogether), "Fit together", "data-he-fit") + "</div>",
-      favs: '<div class="hcHeLine"><span class="activityRowName">Show favourites</span>' + Na(((A = _t.home) == null ? void 0 : A.favs) !== !1, "Show favourites", 'data-he-card="favs"') + '</div><hr class="hcHeRule"><div class="hcHeLabel"><span class="activityRowName">Favourite entities</span>' + Qr("favs") + "</div>" + tn("Show as", "data-he-favs-as", xs() ? "strip" : "card", [["card", "Card"], ["strip", "Strip"]]) + (xs() ? "" : '<div class="hcHeLine"><span class="activityRowName">Title</span>' + Na(Uo("favsTitle"), "Title", 'data-he-flag="favsTitle"') + "</div>") + '<ul class="tfTrayList hcHeList" data-he-list="favs">' + (t.map(e).join("") || '<li class="tfTrayNote">No favourites yet.</li>') + '</ul><button class="pill tfTrayAdd hcAddBtn" type="button" data-he-add aria-expanded="' + Xa + '">' + Is + '<span>Add favourite</span></button><div class="tfTrayPick" data-he-pick' + (Xa ? "" : " hidden") + '><input class="addInput" type="search" placeholder="Search devices" aria-label="Search devices" autocomplete="off" data-he-search value="' + W(o) + '"><ul class="tfTrayList">' + (Xa ? Hl(o, (F) => qd.test(F), new Set(t), "data-he-pick-id") : "") + '</ul></div><hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Suggested entities</span>' + Qr("suggest") + Na(Bn(), "Suggested entities", "data-he-suggest") + "</div>",
-      sums: '<div class="hcHeLine"><span class="activityRowName">Show summaries</span>' + Qr("sums") + Na(((I = _t.home) == null ? void 0 : I.sums) !== !1, "Show summaries", 'data-he-card="sums"') + "</div>" + tn("Width", "data-he-sums-width", zd() ? "fit" : "match", [["match", "Match the cards"], ["fit", "Fit the summaries"]]) + '<hr class="hcHeRule"><ul class="tfTrayList hcHeList" data-he-list="sums">' + $d().map(a).join("") + "</ul>",
+      '<div class="hcHeLine"><span class="activityRowName">Fit together</span>' + Ia(!!((C = _t.home) != null && C.fitTogether), "Fit together", "data-he-fit") + "</div>",
+      favs: '<div class="hcHeLine"><span class="activityRowName">Show favourites</span>' + Ia(((A = _t.home) == null ? void 0 : A.favs) !== !1, "Show favourites", 'data-he-card="favs"') + '</div><hr class="hcHeRule"><div class="hcHeLabel"><span class="activityRowName">Favourite entities</span>' + Qr("favs") + "</div>" + tn("Show as", "data-he-favs-as", xs() ? "strip" : "card", [["card", "Card"], ["strip", "Strip"]]) + (xs() ? "" : '<div class="hcHeLine"><span class="activityRowName">Title</span>' + Ia(Uo("favsTitle"), "Title", 'data-he-flag="favsTitle"') + "</div>") + '<ul class="tfTrayList hcHeList" data-he-list="favs">' + (t.map(e).join("") || '<li class="tfTrayNote">No favourites yet.</li>') + '</ul><button class="pill tfTrayAdd hcAddBtn" type="button" data-he-add aria-expanded="' + Xa + '">' + Is + '<span>Add favourite</span></button><div class="tfTrayPick" data-he-pick' + (Xa ? "" : " hidden") + '><input class="addInput" type="search" placeholder="Search devices" aria-label="Search devices" autocomplete="off" data-he-search value="' + W(o) + '"><ul class="tfTrayList">' + (Xa ? Hl(o, (F) => qd.test(F), new Set(t), "data-he-pick-id") : "") + '</ul></div><hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Suggested entities</span>' + Qr("suggest") + Ia(Bn(), "Suggested entities", "data-he-suggest") + "</div>",
+      sums: '<div class="hcHeLine"><span class="activityRowName">Show summaries</span>' + Qr("sums") + Ia(((I = _t.home) == null ? void 0 : I.sums) !== !1, "Show summaries", 'data-he-card="sums"') + "</div>" + tn("Width", "data-he-sums-width", zd() ? "fit" : "match", [["match", "Match the cards"], ["fit", "Fit the summaries"]]) + '<hr class="hcHeRule"><ul class="tfTrayList hcHeList" data-he-list="sums">' + $d().map(a).join("") + "</ul>",
       areas: '<p class="tfTrayNote">Which areas show on Home. Drag to change their order, here and on the custom dashboard.</p><ul class="tfTrayList hcHeList" data-he-list="areas">' + gl().map(d).join("") + "</ul>"
     };
     _e.querySelector("[data-he-body]").innerHTML = // the note about the areas page first (Matt, 12 Nov: "to the top of the rollover"), as Home Assistant's dialog has it
-    '<p class="tfTrayNote hcHeAreasNote">You can rearrange your floors and areas in the order that best represents your house on the <button type="button" class="hcHeLink" data-path="/config/areas/dashboard">areas page</button>.</p><div class="tabs rubberTabs hcTrayTabs" role="tablist" aria-label="Edit Home page"><div class="rubberIndicator" aria-hidden="true"></div>' + s.map(([F, B]) => '<button class="tab segBtn' + (F === Nn ? " active" : "") + '" type="button" role="tab" aria-selected="' + (F === Nn) + '" data-he-tab="' + F + '">' + B + "</button>").join("") + "</div>" + Kf(s, "data-he-go") + '<div class="hcHeTabBody" role="tabpanel">' + f[Nn] + "</div>", Il(!1), za(_e);
+    '<p class="tfTrayNote hcHeAreasNote">You can rearrange your floors and areas in the order that best represents your house on the <button type="button" class="hcHeLink" data-path="/config/areas/dashboard">areas page</button>.</p><div class="tabs rubberTabs hcTrayTabs" role="tablist" aria-label="Edit Home page"><div class="rubberIndicator" aria-hidden="true"></div>' + s.map(([F, B]) => '<button class="tab segBtn' + (F === Nn ? " active" : "") + '" type="button" role="tab" aria-selected="' + (F === Nn) + '" data-he-tab="' + F + '">' + B + "</button>").join("") + "</div>" + Kf(s, "data-he-go") + '<div class="hcHeTabBody" role="tabpanel">' + f[Nn] + "</div>", Il(!1), Ga(_e);
   }
   const In = (t) => {
-    _t = { ..._t, ...t }, ja(), Ne(), en();
+    _t = { ..._t, ...t }, za(), Ne(), en();
   }, ma = (t) => In({ home: { ..._t.home || {}, ...t } });
   function ql(t) {
     an(), Lo = t, Xa = !1, _e.classList.toggle("open", t), _e.toggleAttribute("inert", !t), u.classList.toggle("hcHomeEditing", t), m && O && Qe();
     const e = l("dashEditNav"), a = _e.querySelector(".tfTrayHead");
-    e && t && (Nl = e.parentElement, a.appendChild(e)), e && !t && Nl && Nl.appendChild(e), e && (e.classList.toggle("active", t), e.setAttribute("aria-pressed", String(t)), e.setAttribute("aria-label", t ? "Done editing Home" : "Edit Home page"), e.title = t ? "Done" : "Edit", e.innerHTML = t ? eu : Fs), t ? (Ol = JSON.stringify(_t), en(), On(_e, "Edit Home page", null)) : Ol && JSON.stringify(_t) !== Ol && Ca("Changes saved");
+    e && t && (Nl = e.parentElement, a.appendChild(e)), e && !t && Nl && Nl.appendChild(e), e && (e.classList.toggle("active", t), e.setAttribute("aria-pressed", String(t)), e.setAttribute("aria-label", t ? "Done editing Home" : "Edit Home page"), e.title = t ? "Done" : "Edit", e.innerHTML = t ? eu : Fs), t ? (Ol = JSON.stringify(_t), en(), On(_e, "Edit Home page", null)) : Ol && JSON.stringify(_t) !== Ol && Aa("Changes saved");
   }
   _e.innerHTML = '<div class="tfTrayInner"><div class="tfTrayHead">' + Xf + '<div class="activityTitle">Edit Home page</div></div><div class="hcHeBody" data-he-body></div></div>', u.appendChild(_e);
   let Xo = null;
@@ -6471,7 +6471,7 @@ function wb(r, { config: n, getHass: i }) {
   });
   function Oe() {
     var _, x, C;
-    const t = _a && u.classList.contains("tfBoard");
+    const t = Ca && u.classList.contains("tfBoard");
     if (Zt.classList.toggle("open", t), Zt.classList.toggle("tucked", t && Ao), Zt.toggleAttribute("inert", !t), t || (Ko = !1), tp(), !t) return;
     const e = Zt.querySelector("[data-tray-tuck]");
     e.innerHTML = Ao ? Nc : zc, e.setAttribute("aria-expanded", String(!Ao)), e.setAttribute("aria-label", Ao ? "Show the edit tray" : "Tuck the edit tray away");
@@ -6480,24 +6480,24 @@ function wb(r, { config: n, getHass: i }) {
     const d = new Set(_t.favHidden || []), f = ia(), h = [...f, ...[...d].filter((A) => !f.includes(A) && M[A])];
     ho("favs", h.map((A) => Qf(A, d.has(A), f.includes(A))).join("") || '<li class="tfTrayNote">No favourites yet.</li>'), Zt.querySelector('[data-pick="tiles"]').hidden = !Zo, Zt.querySelector("[data-tile-add]").setAttribute("aria-expanded", String(Zo)), Zo && ho("tilepick", Hl(Zt.querySelector("[data-tile-search]").value, (A) => Yn.includes(A.split(".")[0]), new Set(ms()), "data-tile-pick")), Zt.querySelector('[data-tray="roompick"]').hidden = !ki, Zt.querySelector("[data-room-add]").setAttribute("aria-expanded", String(ki));
     const y = new Set(((C = _t.dash) == null ? void 0 : C.areasOff) || []);
-    if (ho("areas", Ha(jt).map((A) => '<li class="hcHeRow" data-area-id="' + W(A.id) + '"><button class="tfTrayBtn hcHeGrip" type="button" data-area-grip aria-label="Move ' + W(A.name) + '. Use the up and down arrows">' + Ni + '</button><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + A.id, A.icon || "mdi:texture-box", A.name) + '></span></span><span class="activityRowName">' + W(A.name) + '</span><button class="switch' + (y.has(A.id) ? "" : " on") + '" type="button" role="switch" aria-checked="' + !y.has(A.id) + '" aria-label="Show ' + W(A.name) + ' in the Areas card" data-area-on="' + W(A.id) + '"></button></li>').join("")), ki) {
+    if (ho("areas", Oa(jt).map((A) => '<li class="hcHeRow" data-area-id="' + W(A.id) + '"><button class="tfTrayBtn hcHeGrip" type="button" data-area-grip aria-label="Move ' + W(A.name) + '. Use the up and down arrows">' + Ni + '</button><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + A.id, A.icon || "mdi:texture-box", A.name) + '></span></span><span class="activityRowName">' + W(A.name) + '</span><button class="switch' + (y.has(A.id) ? "" : " on") + '" type="button" role="switch" aria-checked="' + !y.has(A.id) + '" aria-label="Show ' + W(A.name) + ' in the Areas card" data-area-on="' + W(A.id) + '"></button></li>').join("")), ki) {
       const A = new Set(ms());
-      ho("roompick", Ha(jt).filter((I) => !A.has("room:" + I.id)).map((I) => '<li><button class="tfTrayPickItem" type="button" data-room-pick="' + W(I.id) + '"><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + I.id, I.icon || "mdi:texture-box", I.name) + '></span></span><span class="tfTrayName"><span class="activityRowName">' + W(I.name) + "</span></span></button></li>").join("") || '<li class="tfTrayNote">Every area is on the board.</li>');
+      ho("roompick", Oa(jt).filter((I) => !A.has("room:" + I.id)).map((I) => '<li><button class="tfTrayPickItem" type="button" data-room-pick="' + W(I.id) + '"><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + I.id, I.icon || "mdi:texture-box", I.name) + '></span></span><span class="tfTrayName"><span class="activityRowName">' + W(I.name) + "</span></span></button></li>").join("") || '<li class="tfTrayNote">Every area is on the board.</li>');
     }
     Zt.querySelector('[data-pick="favs"]').hidden = !Yo, Zt.querySelector("[data-fav-add]").setAttribute("aria-expanded", String(Yo)), Yo && ho("pick", Hl(Zt.querySelector("[data-fav-search]").value, (A) => qd.test(A), new Set(ia()), "data-fav-pick")), ho("favtitle", '<div><strong>Title</strong><div class="status">Favourites, at the top of the card.</div></div><button class="switch' + (us() ? " on" : "") + '" type="button" role="switch" aria-checked="' + us() + '" data-fav-title aria-label="Title"></button>'), ho("suggest", '<div><strong>Show suggestions</strong><div class="status">Fills the card after your favourites.</div></div><button class="switch' + (Bn() ? " on" : "") + '" type="button" role="switch" aria-checked="' + Bn() + '" data-fav-suggest aria-label="Show suggestions"></button>');
   }
   const on = (t) => {
-    _t = { ..._t, ...t }, ja(), Ne(), Oe();
+    _t = { ..._t, ...t }, za(), Ne(), Oe();
   };
   function Zd(t, e) {
     const a = _t, o = new Set(_t.favHidden || []);
-    e ? o.delete(t) : o.add(t), on({ favHidden: [...o] }), e ? Ca(wt(t) + " put back") : Ca(wt(t) + " hidden", ys(a));
+    e ? o.delete(t) : o.add(t), on({ favHidden: [...o] }), e ? Aa(wt(t) + " put back") : Aa(wt(t) + " hidden", ys(a));
   }
   const am = (t) => {
     const e = _t;
-    on({ favourites: ia().filter((a) => a !== t), favHidden: (_t.favHidden || []).filter((a) => a !== t) }), Ca(wt(t) + " removed from favourites", ys(e));
+    on({ favourites: ia().filter((a) => a !== t), favHidden: (_t.favHidden || []).filter((a) => a !== t) }), Aa(wt(t) + " removed from favourites", ys(e));
   }, om = (t) => {
-    on({ favourites: [...ia().filter((e) => e !== t), t], favHidden: (_t.favHidden || []).filter((e) => e !== t) }), Ca(wt(t) + " added to favourites");
+    on({ favourites: [...ia().filter((e) => e !== t), t], favHidden: (_t.favHidden || []).filter((e) => e !== t) }), Aa(wt(t) + " added to favourites");
   };
   Zt.addEventListener("click", (t) => {
     var a, o, s;
@@ -6525,7 +6525,7 @@ function wb(r, { config: n, getHass: i }) {
       } else if (e.hasAttribute("data-tray-tuck"))
         Ao = !Ao, Oe();
       else if (e.hasAttribute("data-phone-toggle"))
-        Ko = !Ko, Oe(), Ko && ((o = La.querySelector("[data-phone-key]")) == null || o.focus({ preventScroll: !0 }));
+        Ko = !Ko, Oe(), Ko && ((o = Ta.querySelector("[data-phone-key]")) == null || o.focus({ preventScroll: !0 }));
       else if (e.dataset.trayCard)
         t.detail === 0 && (Al(e.dataset.trayCard), Oe());
       else if (e.dataset.favEye) Zd(e.dataset.favEye, e.getAttribute("aria-pressed") !== "true");
@@ -6548,14 +6548,14 @@ function wb(r, { config: n, getHass: i }) {
     t.target.matches("[data-fav-search],[data-tile-search]") && Oe();
   });
   const Kd = (t) => {
-    _t = { ..._t, areaOrder: t }, ja(), Ne(), Oe();
+    _t = { ..._t, areaOrder: t }, za(), Ne(), Oe();
   };
   Zt.addEventListener("keydown", (t) => {
     var d, f, h;
     const e = (f = (d = t.target).closest) == null ? void 0 : f.call(d, "[data-area-grip]");
     if (!e || !["ArrowUp", "ArrowDown"].includes(t.key)) return;
     t.preventDefault();
-    const a = e.closest("[data-area-id]").dataset.areaId, o = Ha(jt).map((y) => y.id), s = o.indexOf(a), c = s + (t.key === "ArrowUp" ? -1 : 1);
+    const a = e.closest("[data-area-id]").dataset.areaId, o = Oa(jt).map((y) => y.id), s = o.indexOf(a), c = s + (t.key === "ArrowUp" ? -1 : 1);
     c < 0 || c >= o.length || (o.splice(c, 0, o.splice(s, 1)[0]), Kd(o), (h = Zt.querySelector('[data-area-id="' + CSS.escape(a) + '"] [data-area-grip]')) == null || h.focus());
   }), Zt.addEventListener("pointerdown", (t) => {
     const e = t.target.closest("[data-area-grip]");
@@ -6609,7 +6609,7 @@ function wb(r, { config: n, getHass: i }) {
         else if (ne != null && ne.fromTray) {
           Qe();
           const F = Ka(o) + Od(o), B = se(), L = Xr();
-          ne = null, Rn({ ...B, hidden: B.hidden.filter((tt) => tt !== o) }, L), Ca(F);
+          ne = null, Rn({ ...B, hidden: B.hidden.filter((tt) => tt !== o) }, L), Aa(F);
         }
         ne = null, Qe(), Ne(), Oe();
         return;
@@ -6618,7 +6618,7 @@ function wb(r, { config: n, getHass: i }) {
       const x = new Set(_t.favHidden || []);
       x.delete(o);
       const C = ia().filter((F) => F !== o), A = C.filter((F) => !x.has(F)), I = A[Math.min(fa.i + (fa.after ? 1 : 0), A.length)];
-      C.splice(I ? C.indexOf(I) : C.length, 0, o), fa = null, on({ favourites: C, favHidden: [...x] }), Ca(wt(o) + " put back");
+      C.splice(I ? C.indexOf(I) : C.length, 0, o), fa = null, on({ favourites: C, favHidden: [...x] }), Aa(wt(o) + " put back");
     };
     window.addEventListener("pointermove", y), window.addEventListener("pointerup", _), window.addEventListener("pointercancel", _);
   }
@@ -6641,30 +6641,30 @@ function wb(r, { config: n, getHass: i }) {
     pressure: 272,
     wind: 272,
     visibility: 272
-  }, Qd = 128, rm = 272, nm = 0.8, im = { wx: "mdi:weather-partly-cloudy", areas: "mdi:home", favs: "mdi:star", act: "mdi:history", energy: "mdi:lightning-bolt", avg: "mdi:chart-line", aq: "mdi:air-filter", pollen: "mdi:flower-pollen", radar: "mdi:radar" }, La = Object.assign(document.createElement("aside"), { className: "tfMiniPhone" });
-  La.setAttribute("aria-label", "Phone order"), La.innerHTML = '<div class="tfPhoneHead"><div class="activityTitle">Phone</div><button class="tfTrayBtn" type="button" data-phone-close aria-label="Close the phone">' + Vc + '</button></div><p class="tfTrayNote" data-phone="note"></p><div class="tfPhoneScreen"><div class="tfPhoneList" data-phone="list"></div></div>', u.appendChild(La);
+  }, Qd = 128, rm = 272, nm = 0.8, im = { wx: "mdi:weather-partly-cloudy", areas: "mdi:home", favs: "mdi:star", act: "mdi:history", energy: "mdi:lightning-bolt", avg: "mdi:chart-line", aq: "mdi:air-filter", pollen: "mdi:flower-pollen", radar: "mdi:radar" }, Ta = Object.assign(document.createElement("aside"), { className: "tfMiniPhone" });
+  Ta.setAttribute("aria-label", "Phone order"), Ta.innerHTML = '<div class="tfPhoneHead"><div class="activityTitle">Phone</div><button class="tfTrayBtn" type="button" data-phone-close aria-label="Close the phone">' + Vc + '</button></div><p class="tfTrayNote" data-phone="note"></p><div class="tfPhoneScreen"><div class="tfPhoneList" data-phone="list"></div></div>', u.appendChild(Ta);
   let jl = "";
   function tp() {
     var f;
-    const t = Ko && _a && u.classList.contains("tfBoard") && !Ao;
-    if (La.classList.toggle("open", t), La.toggleAttribute("inert", !t), !t) return;
+    const t = Ko && Ca && u.classList.contains("tfBoard") && !Ao;
+    if (Ta.classList.toggle("open", t), Ta.toggleAttribute("inert", !t), !t) return;
     const e = vl().filter((h) => !se().hidden.includes(h.key)), a = e.length, o = (h) => Math.round(h * nm * 10) / 10 + "px", s = (h, y) => {
       const _ = h.el.classList.contains("tfDac"), x = h.tile ? _ ? rm : Qd : Jd[h.key] || Qd;
-      return '<button class="tfPhoneBlock' + (h.tile ? " tile" : "") + '" type="button" data-phone-key="' + W(h.key) + '" style="min-height:' + o(x) + '" aria-label="' + W(Ka(h.key) + ", " + (y + 1) + " of " + a + ". Drag, or use the arrow keys, to move it") + '"><span class="tfIcon"' + (h.tile ? ke(h.key, Ga(h.key)) : ke(h.key, im[h.key])) + '></span><span class="tfPhoneName">' + W(Ka(h.key)) + "</span></button>";
+      return '<button class="tfPhoneBlock' + (h.tile ? " tile" : "") + '" type="button" data-phone-key="' + W(h.key) + '" style="min-height:' + o(x) + '" aria-label="' + W(Ka(h.key) + ", " + (y + 1) + " of " + a + ". Drag, or use the arrow keys, to move it") + '"><span class="tfIcon"' + (h.tile ? ke(h.key, $a(h.key)) : ke(h.key, im[h.key])) + '></span><span class="tfPhoneName">' + W(Ka(h.key)) + "</span></button>";
     }, c = '<div class="tfPhoneTitle">' + W(((f = O.querySelector(".tfDashTitle")) == null ? void 0 : f.textContent) || "") + '</div><div class="tfPhoneBlock fixed" style="min-height:' + o(Jd.sums) + '"><span class="tfPhoneName">' + W(Ka("sums")) + "</span></div>" + e.map(s).join("");
-    if (La.querySelector('[data-phone="note"]').innerHTML = se().phone ? 'Phones use this order. <button class="tfLinkBtn" type="button" data-phone-reset>Follow the board</button>' : "Phones follow the board. Drag a card to give them an order of their own.", c === jl) return;
+    if (Ta.querySelector('[data-phone="note"]').innerHTML = se().phone ? 'Phones use this order. <button class="tfLinkBtn" type="button" data-phone-reset>Follow the board</button>' : "Phones follow the board. Drag a card to give them an order of their own.", c === jl) return;
     jl = c;
-    const d = La.querySelector('[data-phone="list"]');
-    d.innerHTML = c, za(d);
+    const d = Ta.querySelector('[data-phone="list"]');
+    d.innerHTML = c, Ga(d);
   }
   function ep(t, e) {
     var a;
-    Zr({ ...se(), phone: t }), Oe(), e && ((a = La.querySelector('[data-phone-key="' + CSS.escape(e) + '"]')) == null || a.focus({ preventScroll: !0 }));
+    Zr({ ...se(), phone: t }), Oe(), e && ((a = Ta.querySelector('[data-phone-key="' + CSS.escape(e) + '"]')) == null || a.focus({ preventScroll: !0 }));
   }
-  const zl = () => [...La.querySelectorAll("[data-phone-key]")].map((t) => t.dataset.phoneKey);
+  const zl = () => [...Ta.querySelectorAll("[data-phone-key]")].map((t) => t.dataset.phoneKey);
   function sm(t, e) {
     t.preventDefault();
-    const a = e.parentElement, o = La.querySelector(".tfPhoneScreen"), s = zl().join();
+    const a = e.parentElement, o = Ta.querySelector(".tfPhoneScreen"), s = zl().join();
     e.classList.add("moving");
     const c = (f) => {
       const h = o.getBoundingClientRect();
@@ -6683,10 +6683,10 @@ function wb(r, { config: n, getHass: i }) {
     };
     window.addEventListener("pointermove", c), window.addEventListener("pointerup", d), window.addEventListener("pointercancel", d);
   }
-  La.addEventListener("pointerdown", (t) => {
+  Ta.addEventListener("pointerdown", (t) => {
     const e = t.target.closest("[data-phone-key]");
     e && t.button <= 0 && sm(t, e);
-  }), La.addEventListener("click", (t) => {
+  }), Ta.addEventListener("click", (t) => {
     var a;
     const e = t.target.closest("button");
     if (e != null && e.hasAttribute("data-phone-close"))
@@ -6695,7 +6695,7 @@ function wb(r, { config: n, getHass: i }) {
       const { phone: o, ...s } = se();
       Zr(s), Oe();
     }
-  }), La.addEventListener("keydown", (t) => {
+  }), Ta.addEventListener("keydown", (t) => {
     var d, f, h, y;
     if (t.key === "Escape") {
       t.stopPropagation(), Ko = !1, Oe(), (d = Zt.querySelector("[data-phone-toggle]")) == null || d.focus({ preventScroll: !0 });
@@ -6767,7 +6767,7 @@ function wb(r, { config: n, getHass: i }) {
     e ? Xd(t, e, "card", e.dataset.trayCard) : a && t.target.closest(".tfTrayGrip") ? lm(t, a) : a != null && a.classList.contains("off") && !t.target.closest("button") && Xd(t, a, "fav", a.dataset.trayFav);
   });
   function cm(t) {
-    if (!_a || t.button !== 0 || t.target.closest("[data-board-more],.tfBoardMenu,.tfFavHides")) return;
+    if (!Ca || t.button !== 0 || t.target.closest("[data-board-more],.tfBoardMenu,.tfFavHides")) return;
     const e = t.target.closest(".tfBoardItem"), a = e && Kr().find((Lt) => Lt.el === e);
     if (!a || Go.includes(a.key)) return;
     const o = Yr.get(a.key), { w: s } = vr(O.clientWidth);
@@ -6845,7 +6845,7 @@ function wb(r, { config: n, getHass: i }) {
         No.delete(C);
         return;
       }
-      x.pos != null && A.state !== "opening" && A.state !== "closing" && Math.abs(xa(C) - x.pos) < 1 && delete x.pos, x.tilt != null && Math.abs((I.current_tilt_position ?? -1) - x.tilt) < 1 && delete x.tilt, x.pos == null && x.tilt == null && No.delete(C);
+      x.pos != null && A.state !== "opening" && A.state !== "closing" && Math.abs(ka(C) - x.pos) < 1 && delete x.pos, x.tilt != null && Math.abs((I.current_tilt_position ?? -1) - x.tilt) < 1 && delete x.tilt, x.pos == null && x.tilt == null && No.delete(C);
     });
     const t = [];
     let e = 0;
@@ -6916,13 +6916,13 @@ function wb(r, { config: n, getHass: i }) {
     }, a = /* @__PURE__ */ new Map();
     O.querySelectorAll("[data-tf] [data-icon-for]").forEach((s) => {
       s.firstElementChild && (a.get(e(s)) || a.set(e(s), []).get(e(s))).push(s.firstElementChild);
-    }), O.querySelectorAll("[data-tf]").forEach((s) => s.remove()), Ea.clear();
+    }), O.querySelectorAll("[data-tf]").forEach((s) => s.remove()), Ba.clear();
     const o = document.createElement("div");
-    o.innerHTML = t.map((s) => s.tiles ? hm(s) : s.html).join(""), t.forEach((s) => s.tiles ? s.tiles.forEach((c) => Ea.set(c.key, c.html)) : Ea.set(s.key, s.html)), ei = sp(t), o.querySelectorAll("[data-icon-for]").forEach((s) => {
+    o.innerHTML = t.map((s) => s.tiles ? hm(s) : s.html).join(""), t.forEach((s) => s.tiles ? s.tiles.forEach((c) => Ba.set(c.key, c.html)) : Ba.set(s.key, s.html)), ei = sp(t), o.querySelectorAll("[data-icon-for]").forEach((s) => {
       var d;
       const c = !s.firstElementChild && ((d = a.get(e(s))) == null ? void 0 : d.shift());
       c && s.appendChild(c);
-    }), O.append(...o.children), Yi(t.weather), Zi(), Ml.disconnect(), Qe(), za(O), rc(O), Et(O), pt(), Ep(), qn(), kp(), wp(), requestAnimationFrame(it);
+    }), O.append(...o.children), Yi(t.weather), Zi(), Ml.disconnect(), Qe(), Ga(O), rc(O), Et(O), pt(), Ep(), qn(), kp(), wp(), requestAnimationFrame(it);
   }
   const cp = (t) => {
     var a;
@@ -6960,7 +6960,7 @@ function wb(r, { config: n, getHass: i }) {
     const a = document.createElement("div");
     a.innerHTML = e;
     const o = cp(t), s = Zl(t, a.firstElementChild);
-    za(s), rc(s), Et(s), Yl(s, o);
+    Ga(s), rc(s), Et(s), Yl(s, o);
   }
   function Ne() {
     !m || !O || ne || lp(um);
@@ -6980,13 +6980,13 @@ function wb(r, { config: n, getHass: i }) {
       return a === s || a.endsWith(":" + s);
     });
     t.forEach((a) => (a.tiles || [a]).forEach((o) => {
-      if (Ea.get(o.key) === o.html) return;
+      if (Ba.get(o.key) === o.html) return;
       if (e(o.key) || o.key === "areas" && io) {
         yo = !0;
         return;
       }
       const s = O.querySelector('[data-k="' + CSS.escape(o.key) + '"]');
-      s && (Ea.set(o.key, o.html), dp(s, o.html), o.key.startsWith("energy:") && Ep());
+      s && (Ba.set(o.key, o.html), dp(s, o.html), o.key.startsWith("energy:") && Ep());
     })), qn(), kp(), wp(), Ut(), pt(), Re == null || Re.update(), He == null || He.forEach((a) => a.update()), u.classList.contains("tfDash") && fs(), requestAnimationFrame(it);
   }
   const Fn = {
@@ -7136,7 +7136,7 @@ function wb(r, { config: n, getHass: i }) {
   function Jl(t) {
     var s;
     const e = t.split(".")[0], a = ((s = M[t]) == null ? void 0 : s.state) === "on", o = Oi.includes(e) ? { act: Rt(e, "toggle", t), label: "Turn " + wt(t) + (a ? " off" : " on") } : e === "scene" || e === "script" ? { act: Rt(e, "turn_on", t), label: "Run " + wt(t) } : null;
-    return { sections: [], on: a, button: o, icon: Ga(t) };
+    return { sections: [], on: a, button: o, icon: $a(t) };
   }
   function km(t) {
     const e = t.split(".")[0];
@@ -7149,7 +7149,7 @@ function wb(r, { config: n, getHass: i }) {
     const { big: a, lines: o } = zm(t);
     return '<div class="tfMoreSpace"><div class="tfMoreBig' + (Bt("pos", t) != null ? " live" : "") + '"><span class="tfMoreNum">' + W(a[0]) + "</span>" + (a[1] ? '<span class="tfMoreUnit">' + W(a[1]) + "</span>" : "") + '</div><div class="tfMoreFacts">' + o.map(([s, c]) => '<div class="tfMoreFact"><span>' + W(s) + "</span><span>" + W(c) + "</span></div>").join("") + "</div></div>";
   }
-  const Mm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg>', Sm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z"/></svg>', _m = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>', Cm = ["light", "climate", "fan", "humidifier", "water_heater", "alarm_control_panel", "cover", "lock", "valve", "switch", "input_boolean"], Do = (t, e) => '<div class="tfMoreField"><div class="tfMoreLabel">' + W(t) + "</div>" + e + "</div>", Qa = (t, e) => Ra("tfSeg", t, e), Ql = (t, e, a, o, s, c) => '<div class="tfBar tfPopBar ' + t + '" role="slider" tabindex="0" aria-label="' + W(o) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(a) + '" aria-valuetext="' + W(s) + '" data-drag="' + W(t + "|" + e) + '"><i style="width:' + Math.max(0, Math.min(100, a)) + '%"><output class="tfBarVal">' + W(s) + "</output></i>" + (c ? '<span class="tfBarIcon"' + ke("", c, o) + "></span>" : "") + "</div>", Wn = (t, e) => '<div class="tfMoreSpace tfMoreSwitch' + (e.on ? " on" : "") + '"' + (e.tone ? ' data-tone="' + e.tone + '"' : "") + ur(t) + ">" + An(t, e) + "</div>", tc = (t, e, a) => '<div class="tfMoreSpace"><div class="tfMoreBig"><span class="tfMoreNum">' + W(t) + "</span>" + (e ? '<span class="tfMoreUnit">' + W(e) + "</span>" : "") + '</div><div class="tfMoreFacts">' + a.filter(([, o]) => o != null && o !== "").map(([o, s]) => '<div class="tfMoreFact"><span>' + W(o) + "</span><span>" + W(s) + "</span></div>").join("") + "</div></div>", hp = () => '<input class="tfMoreCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code" aria-label="Code" data-code value="' + W((ut == null ? void 0 : ut.code) || "") + '">', ks = (t, e, a, o, s) => ({ label: o, pressed: s, html: null, coded: [t, e, a].join("|") }), up = (t, e) => '<div class="tfSeg" role="group" aria-label="' + W(t) + '">' + e.map((a) => '<button type="button" data-coded="' + W(a.coded) + '" aria-pressed="' + !!a.pressed + '">' + W(a.label) + "</button>").join("") + "</div>", fp = (t, e, a) => Qa(wt(t), [{ label: "Off", act: Rt(e, "turn_off", t), pressed: !a }, { label: "On", act: Rt(e, "turn_on", t), pressed: a }]), wr = /* @__PURE__ */ new Map(), Am = [0, 33, 67, 100], Lm = [{ label: "Off", a: 180 }, { label: "Low", a: 240 }, { label: "Medium", a: 300 }, { label: "High", a: 360 }];
+  const Mm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg>', Sm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z"/></svg>', _m = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>', Cm = ["light", "climate", "fan", "humidifier", "water_heater", "alarm_control_panel", "cover", "lock", "valve", "switch", "input_boolean"], Do = (t, e) => '<div class="tfMoreField"><div class="tfMoreLabel">' + W(t) + "</div>" + e + "</div>", Qa = (t, e) => Ha("tfSeg", t, e), Ql = (t, e, a, o, s, c) => '<div class="tfBar tfPopBar ' + t + '" role="slider" tabindex="0" aria-label="' + W(o) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(a) + '" aria-valuetext="' + W(s) + '" data-drag="' + W(t + "|" + e) + '"><i style="width:' + Math.max(0, Math.min(100, a)) + '%"><output class="tfBarVal">' + W(s) + "</output></i>" + (c ? '<span class="tfBarIcon"' + ke("", c, o) + "></span>" : "") + "</div>", Wn = (t, e) => '<div class="tfMoreSpace tfMoreSwitch' + (e.on ? " on" : "") + '"' + (e.tone ? ' data-tone="' + e.tone + '"' : "") + ur(t) + ">" + An(t, e) + "</div>", tc = (t, e, a) => '<div class="tfMoreSpace"><div class="tfMoreBig"><span class="tfMoreNum">' + W(t) + "</span>" + (e ? '<span class="tfMoreUnit">' + W(e) + "</span>" : "") + '</div><div class="tfMoreFacts">' + a.filter(([, o]) => o != null && o !== "").map(([o, s]) => '<div class="tfMoreFact"><span>' + W(o) + "</span><span>" + W(s) + "</span></div>").join("") + "</div></div>", hp = () => '<input class="tfMoreCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code" aria-label="Code" data-code value="' + W((ut == null ? void 0 : ut.code) || "") + '">', ks = (t, e, a, o, s) => ({ label: o, pressed: s, html: null, coded: [t, e, a].join("|") }), up = (t, e) => '<div class="tfSeg" role="group" aria-label="' + W(t) + '">' + e.map((a) => '<button type="button" data-coded="' + W(a.coded) + '" aria-pressed="' + !!a.pressed + '">' + W(a.label) + "</button>").join("") + "</div>", fp = (t, e, a) => Qa(wt(t), [{ label: "Off", act: Rt(e, "turn_off", t), pressed: !a }, { label: "On", act: Rt(e, "turn_on", t), pressed: a }]), wr = /* @__PURE__ */ new Map(), Am = [0, 33, 67, 100], Lm = [{ label: "Off", a: 180 }, { label: "Low", a: 240 }, { label: "Medium", a: 300 }, { label: "High", a: 360 }];
   function yr(t, e = "phys") {
     if (!E || !M[t]) return null;
     const a = t.split(".")[0], o = M[t].attributes, s = N === "rocker" ? "rocker" : "toggle";
@@ -7228,7 +7228,7 @@ function wb(r, { config: n, getHass: i }) {
     // white on the left to orange on the right // no numbers on it (Matt, 25 Nov): the colours say it
   };
   function yp(t, e, a, o) {
-    const s = a ? Hr(a) : ["hs", "color_temp"], c = s.some((I) => Pa.includes(I)), d = s.includes("color_temp"), f = (I) => {
+    const s = a ? Hr(a) : ["hs", "color_temp"], c = s.some((I) => ya.includes(I)), d = s.includes("color_temp"), f = (I) => {
       if (!a) return { bright: 64, colour: 30, warm: 3e3 }[I];
       const [F, , B, L] = Nm(a);
       return I === "bright" ? Math.round(F * 100) : I === "colour" ? B ?? 30 : L ?? Math.round(Mo(a).reduce((tt, H) => tt + H) / 2);
@@ -7316,26 +7316,26 @@ function wb(r, { config: n, getHass: i }) {
     if (!Cm.includes(e)) return null;
     const s = Yn.includes(e) || Oi.includes(e) ? mt(t) : Jl(t);
     if (e === "light") {
-      const h = a.state === "on", y = Hr(t), [_, x] = Mo(t), C = Bt("bright", t, h ? so(a) : 0), A = Bt("ctf", t, h && o.color_mode === "color_temp" ? o.color_temp_kelvin : null), I = Bt("huev", t, h && Pa.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null), F = y.includes("color_temp"), B = y.some((sa) => Pa.includes(sa)), L = J(t), tt = (sa, Eo, xr, Ti) => '<div class="tfBar tfVBar ' + sa + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + W(wt(t) + " " + Eo.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(xr) + '" data-drag="' + sa + "|" + W(t) + '">' + Ti + "</div>", H = (sa, Eo, xr = "") => '<div class="tfVCol' + xr + '">' + Eo + "</div>", G = !h && Ua[t] != null ? '<span class="tfVWas" aria-hidden="true" style="bottom:' + Ua[t] + '%"></span>' : "", ot = H("Brightness", tt("bright", "Brightness", C, '<i style="height:' + C + '%"></i>' + G + '<span class="tfBarIcon"' + ke("", "mdi:white-balance-sunny", "Brightness") + "></span>"));
-      h && Ya(t, o.color_mode === "color_temp" ? o.color_temp_kelvin : null, Pa.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null);
+      const h = a.state === "on", y = Hr(t), [_, x] = Mo(t), C = Bt("bright", t, h ? so(a) : 0), A = Bt("ctf", t, h && o.color_mode === "color_temp" ? o.color_temp_kelvin : null), I = Bt("huev", t, h && ya.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null), F = y.includes("color_temp"), B = y.some((sa) => ya.includes(sa)), L = J(t), tt = (sa, Eo, xr, Ti) => '<div class="tfBar tfVBar ' + sa + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + W(wt(t) + " " + Eo.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(xr) + '" data-drag="' + sa + "|" + W(t) + '">' + Ti + "</div>", H = (sa, Eo, xr = "") => '<div class="tfVCol' + xr + '">' + Eo + "</div>", G = !h && Ya[t] != null ? '<span class="tfVWas" aria-hidden="true" style="bottom:' + Ya[t] + '%"></span>' : "", ot = H("Brightness", tt("bright", "Brightness", C, '<i style="height:' + C + '%"></i>' + G + '<span class="tfBarIcon"' + ke("", "mdi:white-balance-sunny", "Brightness") + "></span>"));
+      h && Ra(t, o.color_mode === "color_temp" ? o.color_temp_kelvin : null, ya.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null);
       const Mt = Gr[t] || {}, Lt = A ?? Mt.k ?? Math.round((_ + x) / 2), Ht = I ?? Mt.h ?? 0, ct = Math.max(0, Math.min(1, (Lt - _) / Math.max(1, x - _))), Ct = (sa, Eo, xr, Ti, to) => '<div class="tfBar tfVBar tfWheel ' + sa + (to ? "" : " tfWheelOff") + '" style="--f:' + Math.round(xr * 1e4) / 1e4 + ";--pick:" + jo(sa, xr) + ";background-image:" + gr(sa) + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + W(wt(t) + " " + Eo.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(Ti) + '" data-drag="' + sa + "|" + W(t) + '"><b></b>' + // off, Warmth keeps the same thin line as Brightness, across its marker where it was last (Matt, 8 Dec)
       (!to && sa === "ctf" ? '<span class="tfVWas tfVWasWheel" aria-hidden="true"></span>' : "") + "</div>", ae = F ? H("Warmth", Ct("ctf", "Warmth", ct, ct * 100, h && A != null), " tfVWarm") : "", re = B ? H("Colour", Ct("huev", "Colour", Ht / 360, Ht / 3.6, h && I != null), " tfVColour") : "", be = '<div class="tfVCols">' + ot + (ae || re ? '<div class="tfVSwap">' + ae + re + "</div>" : "") + "</div>", we = L ? '<div class="tfLightPad"><div class="tfDacPad" data-dac="more:' + W(t) + '"></div></div>' : "", ee = [B && { name: "Colour", svg: Sm, mode: "colour" }, L && { name: "Dual Axis Controller", svg: _m, mode: "dac" }, { name: "Sliders", svg: ca, mode: "" }].filter(Boolean), ue = Vm(t), aa = { name: "Control", svg: ca, space: '<div class="tfMoreSpace tfLightSpace">' + be + we + "</div>", rows: [], tabs: ee.length > 1 || ue ? ee : [] };
       return { infoButton: !0, pages: ue ? [aa, { name: "Effects", svg: Mm, space: ue, rows: [] }] : [aa] };
     }
     if (e === "climate") {
-      const h = o.target_temp_step || 0.5, y = Number(o.temperature), _ = Number(o.target_temp_low), x = Number(o.target_temp_high), C = (B) => Rt("climate", "set_temperature", t, B), A = (B, L, tt, H, G) => (L == null ? void 0 : L.length) && Do(B, Qa(B, L.map((ot) => ({ label: zt(ot), act: Rt("climate", H, t, { [G]: ot }), pressed: (tt === "state" ? a.state : o[tt]) === ot })))), I = Number.isFinite(_) && Number.isFinite(x) && Do("Range", '<div class="tfMoreRange">' + ka("Low", ze(_) + " °C", C({ target_temp_low: _ - h, target_temp_high: x }), C({ target_temp_low: _ + h, target_temp_high: x })) + ka("High", ze(x) + " °C", C({ target_temp_low: _, target_temp_high: x - h }), C({ target_temp_low: _, target_temp_high: x + h })) + "</div>"), F = Number(o.humidity);
+      const h = o.target_temp_step || 0.5, y = Number(o.temperature), _ = Number(o.target_temp_low), x = Number(o.target_temp_high), C = (B) => Rt("climate", "set_temperature", t, B), A = (B, L, tt, H, G) => (L == null ? void 0 : L.length) && Do(B, Qa(B, L.map((ot) => ({ label: zt(ot), act: Rt("climate", H, t, { [G]: ot }), pressed: (tt === "state" ? a.state : o[tt]) === ot })))), I = Number.isFinite(_) && Number.isFinite(x) && Do("Range", '<div class="tfMoreRange">' + Ma("Low", ze(_) + " °C", C({ target_temp_low: _ - h, target_temp_high: x }), C({ target_temp_low: _ + h, target_temp_high: x })) + Ma("High", ze(x) + " °C", C({ target_temp_low: _, target_temp_high: x - h }), C({ target_temp_low: _, target_temp_high: x + h })) + "</div>"), F = Number(o.humidity);
       return { pages: [{
         name: "Control",
         svg: ca,
         space: tc(ze(o.current_temperature), "°C", [["Target", Number.isFinite(y) ? ze(y) + " °C" : null], ["Humidity", o.current_humidity != null ? o.current_humidity + "%" : null], ["Action", o.hvac_action && zt(o.hvac_action)]]),
         rows: [
-          Number.isFinite(y) && ka("Target temperature", ze(y) + " °C", C({ temperature: y - h }), C({ temperature: y + h })),
+          Number.isFinite(y) && Ma("Target temperature", ze(y) + " °C", C({ temperature: y - h }), C({ temperature: y + h })),
           I,
           A("Mode", o.hvac_modes, "state", "set_hvac_mode", "hvac_mode"),
           A("Fan", o.fan_modes, "fan_mode", "set_fan_mode", "fan_mode"),
           A("Swing", o.swing_modes, "swing_mode", "set_swing_mode", "swing_mode"),
           A("Preset", o.preset_modes, "preset_mode", "set_preset_mode", "preset_mode"),
-          Number.isFinite(F) && o.min_humidity != null && Do("Humidity", ka("Target humidity", F + "%", Rt("climate", "set_humidity", t, { humidity: F - 1 }), Rt("climate", "set_humidity", t, { humidity: F + 1 })))
+          Number.isFinite(F) && o.min_humidity != null && Do("Humidity", Ma("Target humidity", F + "%", Rt("climate", "set_humidity", t, { humidity: F - 1 }), Rt("climate", "set_humidity", t, { humidity: F + 1 })))
         ]
       }] };
     }
@@ -7351,14 +7351,14 @@ function wb(r, { config: n, getHass: i }) {
     if (e === "humidifier") {
       const h = Number(o.humidity);
       return { pages: [{ name: "Control", svg: ca, space: tc(String(o.current_humidity), "%", [["Target", Number.isFinite(h) ? h + "%" : null], ["Action", o.action && zt(o.action)]]), rows: [
-        Number.isFinite(h) && ka("Target humidity", h + "%", Rt("humidifier", "set_humidity", t, { humidity: h - 1 }), Rt("humidifier", "set_humidity", t, { humidity: h + 1 })),
+        Number.isFinite(h) && Ma("Target humidity", h + "%", Rt("humidifier", "set_humidity", t, { humidity: h - 1 }), Rt("humidifier", "set_humidity", t, { humidity: h + 1 })),
         ((d = o.available_modes) == null ? void 0 : d.length) && Do("Mode", Qa("Mode", o.available_modes.map((y) => ({ label: zt(y), act: Rt("humidifier", "set_mode", t, { mode: y }), pressed: o.mode === y }))))
       ] }] };
     }
     if (e === "water_heater") {
       const h = Number(o.temperature), y = o.target_temp_step || 1;
       return { pages: [{ name: "Control", svg: ca, space: tc(ze(o.current_temperature).replace(/\.0$/, ""), "°C", [["Target", Number.isFinite(h) ? String(h).replace(/\.0$/, "") + " °C" : null], ["Mode", zt(o.operation_mode || a.state)]]), rows: [
-        Number.isFinite(h) && ka("Target temperature", h + " °C", Rt("water_heater", "set_temperature", t, { temperature: h - y }), Rt("water_heater", "set_temperature", t, { temperature: h + y })),
+        Number.isFinite(h) && Ma("Target temperature", h + " °C", Rt("water_heater", "set_temperature", t, { temperature: h - y }), Rt("water_heater", "set_temperature", t, { temperature: h + y })),
         ((f = o.operation_list) == null ? void 0 : f.length) && Do("Mode", Qa("Mode", o.operation_list.map((_) => ({ label: zt(_), act: Rt("water_heater", "set_operation_mode", t, { operation_mode: _ }), pressed: (o.operation_mode || a.state) === _ })))),
         o.away_mode != null && Do("Away", Qa("Away", [{ label: "Off", act: Rt("water_heater", "set_away_mode", t, { away_mode: !1 }), pressed: o.away_mode !== "on" }, { label: "On", act: Rt("water_heater", "set_away_mode", t, { away_mode: !0 }), pressed: o.away_mode === "on" }]))
       ] }] };
@@ -7402,7 +7402,7 @@ function wb(r, { config: n, getHass: i }) {
       return C ? [C[1], C[2]] : [String(x), ""];
     }, f = () => [zt(String(e.state).replace(/_/g, " ")), ""];
     let h;
-    o === "light" ? (c("Brightness"), h = e.state === "on" && Wo(t) ? [String(so(e)), "%"] : f()) : o === "climate" ? h = d(c("Current temperature") || ze(a.current_temperature) + " °C") : o === "cover" ? (c("Position"), h = a.current_position != null ? [String(xa(t)), "%"] : f()) : o === "humidifier" ? h = d(c("Current humidity") || e.state) : o === "vacuum" ? h = d(c("Battery") || e.state) : o === "plant" ? h = d(c("Moisture") || e.state) : ["media_player", "lock", "alarm_control_panel", "valve"].includes(o) ? h = f() : h = d(e.state + (a.unit_of_measurement ? " " + a.unit_of_measurement : ""));
+    o === "light" ? (c("Brightness"), h = e.state === "on" && Wo(t) ? [String(so(e)), "%"] : f()) : o === "climate" ? h = d(c("Current temperature") || ze(a.current_temperature) + " °C") : o === "cover" ? (c("Position"), h = a.current_position != null ? [String(ka(t)), "%"] : f()) : o === "humidifier" ? h = d(c("Current humidity") || e.state) : o === "vacuum" ? h = d(c("Battery") || e.state) : o === "plant" ? h = d(c("Moisture") || e.state) : ["media_player", "lock", "alarm_control_panel", "valve"].includes(o) ? h = f() : h = d(e.state + (a.unit_of_measurement ? " " + a.unit_of_measurement : ""));
     const y = s.length ? s.slice(0, 4) : [["State", qe(t)]];
     return { big: h, lines: y };
   }
@@ -7425,23 +7425,23 @@ function wb(r, { config: n, getHass: i }) {
     ut && (ut.details = t, qn(), (e = At.querySelector(t ? "[data-details-close]" : "[data-details]")) == null || e.focus({ preventScroll: !0 }));
   }
   const Ss = (t) => {
-    const e = M[t], a = xa(t), o = Ir(t);
+    const e = M[t], a = ka(t), o = Ir(t);
     return { kind: Rc(e), name: wt(t), text: qe(t), pos: a, target: Math.abs(o - a) > 0.5 ? o : null, moving: e.state === "opening" || e.state === "closing", tilt: Fr(t) ?? 100, canSet: xe(t, Fc) };
   };
   function rc(t) {
     t.querySelectorAll("[data-cover-art]").forEach((e) => {
       const a = e.dataset.coverArt, o = e.dataset.artKey || "more:" + a;
-      let s = Va.get(o);
+      let s = ja.get(o);
       s || (s = Wg({ onMove: (c) => Ai(a, c), onSet: (c) => {
         Ai(a, c), jn("pos", a);
-      } }), s.coverId = a, Va.set(o, s)), e.replaceWith(s.el), s.update(Ss(a));
+      } }), s.coverId = a, ja.set(o, s)), e.replaceWith(s.el), s.update(Ss(a));
     });
   }
-  const xp = (t) => [...Va.values()].filter((e) => e.coverId === t), nc = () => Va.forEach((t) => {
+  const xp = (t) => [...ja.values()].filter((e) => e.coverId === t), nc = () => ja.forEach((t) => {
     M[t.coverId] && t.update(Ss(t.coverId));
   }), kp = () => {
-    Va.forEach((t, e) => {
-      t.el.isConnected || (t.destroy(), Va.delete(e));
+    ja.forEach((t, e) => {
+      t.el.isConnected || (t.destroy(), ja.delete(e));
     }), nc();
   };
   function qn() {
@@ -7462,7 +7462,7 @@ function wb(r, { config: n, getHass: i }) {
     const a = cp(At), o = $m(ut.id), s = ut.frame ? ut.frame.wide : ut.id.startsWith("summary:") || ut.id.startsWith("group:");
     if (At.hidden || !e || t.length !== To.length || e.classList.contains("wide") !== s) {
       const f = cc ? ut.scroll || 0 : !At.hidden && e ? e.scrollTop : 0;
-      if (At.innerHTML = '<div class="tfMorePair' + (At.hidden ? "" : " still") + '" role="dialog" aria-modal="true" aria-labelledby="tfMoreTitle"><section class="tfMore' + (s ? " wide" : "") + '"' + (ut.frame ? ' style="height:' + ut.frame.h + 'px"' : "") + ' tabindex="-1">' + t.join("") + "</section></div>", ac = o, At.classList.toggle("wide", s), At.hidden = !1, Xl(), rc(At), bp(At), Et(At), za(At), At.querySelectorAll("[data-day]").forEach((h) => Lp(h.dataset.day, h, ut.at)), _p(At), f && (At.querySelector(".tfMore").scrollTop = f), Mp(), Yl(At, a), !At.contains(r.activeElement)) {
+      if (At.innerHTML = '<div class="tfMorePair' + (At.hidden ? "" : " still") + '" role="dialog" aria-modal="true" aria-labelledby="tfMoreTitle"><section class="tfMore' + (s ? " wide" : "") + '"' + (ut.frame ? ' style="height:' + ut.frame.h + 'px"' : "") + ' tabindex="-1">' + t.join("") + "</section></div>", ac = o, At.classList.toggle("wide", s), At.hidden = !1, Xl(), rc(At), bp(At), Et(At), Ga(At), At.querySelectorAll("[data-day]").forEach((h) => Lp(h.dataset.day, h, ut.at)), _p(At), f && (At.querySelector(".tfMore").scrollTop = f), Mp(), Yl(At, a), !At.contains(r.activeElement)) {
         const h = At.querySelector("[data-more-close]");
         (c = h != null && h.offsetParent ? h : At.querySelector(".tfMore")) == null || c.focus({ preventScroll: !0 });
       }
@@ -7479,7 +7479,7 @@ function wb(r, { config: n, getHass: i }) {
         const _ = [...e.children[h].querySelectorAll(".tfMoreCtl,.tfMorePage")].map((I) => I.scrollTop), x = Zl(e.children[h], y.firstElementChild);
         x.querySelectorAll(".tfMoreCtl,.tfMorePage").forEach((I, F) => {
           _[F] && (I.scrollTop = _[F]);
-        }), za(x), _p(x), bp(x), Et(x);
+        }), Ga(x), _p(x), bp(x), Et(x);
       }), o !== ac) {
         const f = At.querySelector(".tfMoreSideBody");
         f && (f.innerHTML = o), ac = o;
@@ -7592,8 +7592,8 @@ function wb(r, { config: n, getHass: i }) {
   }
   let cc = !1;
   function dc() {
-    To = [], cc = !At.hidden, Va.forEach((t, e) => {
-      e !== ut.id && At.contains(t.el) && (t.destroy(), Va.delete(e));
+    To = [], cc = !At.hidden, ja.forEach((t, e) => {
+      e !== ut.id && At.contains(t.el) && (t.destroy(), ja.delete(e));
     }), qn(), cc = !1;
   }
   function As() {
@@ -7606,8 +7606,8 @@ function wb(r, { config: n, getHass: i }) {
   function pc() {
     var o, s, c, d, f, h, y, _;
     const t = ut == null ? void 0 : ut.opener, e = ut == null ? void 0 : ut.under;
-    ut = null, Va.forEach((x, C) => {
-      At.contains(x.el) && (x.destroy(), Va.delete(C));
+    ut = null, ja.forEach((x, C) => {
+      At.contains(x.el) && (x.destroy(), ja.delete(C));
     }), P.forEach((x, C) => {
       /^more2?:/.test(C) && P.delete(C);
     }), At.hidden = !0, At.innerHTML = "";
@@ -7677,7 +7677,7 @@ function wb(r, { config: n, getHass: i }) {
       const ot = Km(t, G);
       ot && x == null ? x = Math.max(H, d) : !ot && x != null && (_.push([x, Math.max(H, d)]), x = null);
     }), x != null && _.push([x, c]);
-    const C = cl(t) ? "var(--danger)" : t.startsWith("light.") ? "#ffaa00" : "var(--primary)", A = Xm(t), I = "tfDayClip" + ++Jm, F = _.map(([H, G]) => A + (G >= c - 1e3 && H <= d + 1e3 ? " all day" : G >= c - 1e3 ? " since " + ya(H) : H <= d + 1e3 ? " until " + ya(G) : " " + ya(H) + "–" + ya(G)));
+    const C = cl(t) ? "var(--danger)" : t.startsWith("light.") ? "#ffaa00" : "var(--primary)", A = Xm(t), I = "tfDayClip" + ++Jm, F = _.map(([H, G]) => A + (G >= c - 1e3 && H <= d + 1e3 ? " all day" : G >= c - 1e3 ? " since " + xa(H) : H <= d + 1e3 ? " until " + xa(G) : " " + xa(H) + "–" + xa(G)));
     let B = "", L = -1 / 0;
     _.forEach(([H], G) => {
       const ot = F[G].length * 5.4, Mt = Math.min(y(H), f - ot);
@@ -7737,13 +7737,13 @@ function wb(r, { config: n, getHass: i }) {
     hc(t, e, "Solar, last 24 hours: up to " + ze(Math.max(...e.map((a) => a[1])), 1) + " kW", { smooth: !0, zero: !0, colour: "#ffaa00" });
   }
   function t0(t, e) {
-    const a = e.entity_id, o = No.get(a) || {}, s = { open_cover: 100, close_cover: 0, set_cover_position: e.position, toggle: xa(a) > 0 ? 0 : 100 }[t], c = { open_cover_tilt: 100, close_cover_tilt: 0, set_cover_tilt_position: e.tilt_position }[t];
+    const a = e.entity_id, o = No.get(a) || {}, s = { open_cover: 100, close_cover: 0, set_cover_position: e.position, toggle: ka(a) > 0 ? 0 : 100 }[t], c = { open_cover_tilt: 100, close_cover_tilt: 0, set_cover_tilt_position: e.tilt_position }[t];
     s != null && (o.pos = s), c != null && (o.tilt = c), t === "stop_cover" && (delete o.pos, delete o.tilt), t === "stop_cover_tilt" && delete o.tilt, o.at = Date.now(), No.set(a, o);
   }
   function Bp(t, e, a) {
     var s;
     const o = a == null ? void 0 : a.entity_id;
-    return t !== "light" || typeof o != "string" || !Ua[o] || !Wo(o) || a.brightness_pct != null || a.brightness != null ? [e, a] : e !== "turn_on" && !(e === "toggle" && ((s = M[o]) == null ? void 0 : s.state) !== "on") ? [e, a] : ["turn_on", { ...a, brightness_pct: Ua[o] }];
+    return t !== "light" || typeof o != "string" || !Ya[o] || !Wo(o) || a.brightness_pct != null || a.brightness != null ? [e, a] : e !== "turn_on" && !(e === "toggle" && ((s = M[o]) == null ? void 0 : s.state) !== "on") ? [e, a] : ["turn_on", { ...a, brightness_pct: Ya[o] }];
   }
   function Ye(t, e, a, o) {
     let s = { entity_id: a, ...o || {} };
@@ -7755,11 +7755,11 @@ function wb(r, { config: n, getHass: i }) {
     });
   }
   function Ai(t, e) {
-    Wa.set("pos|" + t, e), Vt("pos|" + t), Ea.delete(t), To = To.map(() => ""), [O, At].forEach((o) => o.querySelectorAll('[data-blocks="' + CSS.escape(t) + '"]').forEach((s) => ns(s, e)));
+    qa.set("pos|" + t, e), Vt("pos|" + t), Ba.delete(t), To = To.map(() => ""), [O, At].forEach((o) => o.querySelectorAll('[data-blocks="' + CSS.escape(t) + '"]').forEach((s) => ns(s, e)));
     const a = O.querySelector('.tfAction[data-k="' + CSS.escape(t) + '"] .tfName .activityRowMeta');
     if (a && (a.textContent = Math.round(e) + "%"), (ut == null ? void 0 : ut.id) === t) {
       const o = At.querySelector(".tfMoreState"), s = At.querySelector(".tfMoreSub");
-      o && (o.textContent = Math.round(e) + "%", o.classList.add("live")), s && (s.textContent = "Currently " + xa(t) + "%");
+      o && (o.textContent = Math.round(e) + "%", o.classList.add("live")), s && (s.textContent = "Currently " + ka(t) + "%");
     }
     xp(t).forEach((o) => o.update(Ss(t)));
   }
@@ -7793,15 +7793,15 @@ function wb(r, { config: n, getHass: i }) {
       var s;
       const o = a === t;
       a.classList.toggle("active", o), a.setAttribute("aria-expanded", String(o)), (s = a.querySelector(".panelExpanded")) == null || s.toggleAttribute("inert", !o);
-    }), Ea.set("areas", Dn(((e = O.querySelector('[data-k="areas"]')) == null ? void 0 : e.style.order) || 1)), setTimeout(() => yl(!0), 340);
+    }), Ba.set("areas", Dn(((e = O.querySelector('[data-k="areas"]')) == null ? void 0 : e.style.order) || 1)), setTimeout(() => yl(!0), 340);
   }
   function Rp(t) {
     const e = O.querySelector('.tfAreas[data-k="areas"]');
     if (!e || !t || t === Qt) return;
-    const a = e.querySelector(".tfAreaStage>.tfRoomTile"), o = a && !Ge() ? a.cloneNode(!0) : null, s = Oa().map((y) => y.id), c = s.indexOf(t) > s.indexOf(Qt) ? 1 : -1;
+    const a = e.querySelector(".tfAreaStage>.tfRoomTile"), o = a && !Ge() ? a.cloneNode(!0) : null, s = Na().map((y) => y.id), c = s.indexOf(t) > s.indexOf(Qt) ? 1 : -1;
     Qt = t;
     const d = Dn(e.style.order || 1);
-    Ea.set("areas", d), dp(e, d);
+    Ba.set("areas", d), dp(e, d);
     const f = O.querySelector('.tfAreas[data-k="areas"] .tfAreaStage'), h = f == null ? void 0 : f.querySelector(":scope>.tfRoomTile");
     !f || Ge() || (f.style.setProperty("--dir", c), o && (o.classList.add("tfAreaGoing"), o.inert = !0, o.setAttribute("aria-hidden", "true"), f.appendChild(o), setTimeout(() => o.remove(), 340), clearTimeout(io), io = setTimeout(() => {
       io = 0, yo && Ne();
@@ -7824,7 +7824,7 @@ function wb(r, { config: n, getHass: i }) {
         I.stopPropagation(), I.preventDefault();
       };
       r.addEventListener("click", x, { capture: !0, once: !0 }), setTimeout(() => r.removeEventListener("click", x, !0), 400);
-      const C = Oa(), A = C[C.findIndex((I) => I.id === Qt) + (_ < 0 ? 1 : -1)];
+      const C = Na(), A = C[C.findIndex((I) => I.id === Qt) + (_ < 0 ? 1 : -1)];
       A && Rp(A.id);
     };
     addEventListener("pointermove", c, !0), addEventListener("pointerup", d, !0), addEventListener("pointercancel", d, !0);
@@ -7886,12 +7886,12 @@ function wb(r, { config: n, getHass: i }) {
   function Li(t, e, a, o) {
     var y, _;
     const s = rn[e].value(a, o);
-    Wa.set(e + "|" + a, s), Vt(e + "|" + a);
+    qa.set(e + "|" + a, s), Vt(e + "|" + a);
     const c = Math.round(o * 100) + "%", d = t.querySelector("i");
     if (e === "tilt") {
       d.style.width = "calc((100% - 8px) * " + o + ")";
       const [x, C] = t.querySelectorAll("span");
-      x.classList.toggle("lit", o > 0.08), C.classList.toggle("lit", o > 0.92), Ea.delete(a), To = To.map(() => ""), xp(a).forEach((A) => A.update(Ss(a)));
+      x.classList.toggle("lit", o > 0.08), C.classList.toggle("lit", o > 0.92), Ba.delete(a), To = To.map(() => ""), xp(a).forEach((A) => A.update(Ss(a)));
     } else if (t.classList.contains("tfWheel")) {
       t.style.setProperty("--f", String(Math.round(o * 1e4) / 1e4)), t.style.setProperty("--pick", jo(e, o)), t.classList.remove("tfWheelOff"), t.setAttribute("aria-valuenow", String(Math.round((e === "ctf" ? $r(o) : (o % 1 + 1) % 1) * 100)));
       const x = (y = t.closest(".tfMore")) == null ? void 0 : y.querySelector(".tfMoreState");
@@ -7915,8 +7915,8 @@ function wb(r, { config: n, getHass: i }) {
     h && (h.textContent = rn[e].text(a, s));
   }
   function jn(t, e) {
-    const a = t + "|" + e, o = Wa.get(a), s = qa.get(a), [c, d, f] = rn[t].send(e, o), h = () => setTimeout(() => {
-      qa.get(a) === s && Wa.delete(a), Ne();
+    const a = t + "|" + e, o = qa.get(a), s = Va.get(a), [c, d, f] = rn[t].send(e, o), h = () => setTimeout(() => {
+      Va.get(a) === s && qa.delete(a), Ne();
     }, 1500);
     Ye(c, d, e, f).then(h, h);
   }
@@ -7949,7 +7949,7 @@ function wb(r, { config: n, getHass: i }) {
         e.preventDefault(), Co(!0);
         return;
       }
-      if (e.key === "Escape" && _a && t === O) {
+      if (e.key === "Escape" && Ca && t === O) {
         e.preventDefault(), Cl(!1), (f = l("dashEditNav")) == null || f.focus();
         return;
       }
@@ -7998,7 +7998,7 @@ function wb(r, { config: n, getHass: i }) {
       f || (e.preventDefault(), ct()), G === "dragging" && Li(o, s, c, H(e));
       const Ct = () => {
         var ee, ue;
-        G = "sliding", gn = o, o.classList.add("held"), ct(), (ee = navigator.userActivation) != null && ee.hasBeenActive && ((ue = navigator.vibrate) == null || ue.call(navigator, 8)), ot = h ? Number(o.style.getPropertyValue("--f")) || 0 : _ ? (Ua[c] ?? 100) / 100 : Number(o.getAttribute("aria-valuenow")) / 100;
+        G = "sliding", gn = o, o.classList.add("held"), ct(), (ee = navigator.userActivation) != null && ee.hasBeenActive && ((ue = navigator.vibrate) == null || ue.call(navigator, 8)), ot = h ? Number(o.style.getPropertyValue("--f")) || 0 : _ ? (Ya[c] ?? 100) / 100 : Number(o.getAttribute("aria-valuenow")) / 100;
       }, ae = (ee) => {
         if (G === "waiting" && Ht(ee, ji) ? !d && (A ? Math.abs(ee.clientY - Lt) > Math.abs(ee.clientX - Mt) : Math.abs(ee.clientX - Mt) > Math.abs(ee.clientY - Lt)) ? Ct() : G = "gone" : G === "pressed" && Ht(ee, 4) && (h ? Ct() : G = "dragging"), h) {
           const ue = performance.now();
@@ -8018,7 +8018,7 @@ function wb(r, { config: n, getHass: i }) {
     t.target === At && As();
   }), (Op = r.getElementById("homeNav")) == null || Op.addEventListener("click", () => {
     Me && Ul();
-  }), (Np = r.querySelector(".bottomNav")) == null || Np.insertAdjacentHTML("beforeend", '<button class="navBtn" id="dashEditNav" type="button" title="Edit" aria-label="Edit the dashboard" aria-pressed="false" hidden>' + Fs + "</button>"), (Ip = l("dashEditNav")) == null || Ip.addEventListener("click", () => w ? ql(!Lo) : Cl(!_a)), O.addEventListener("pointerdown", cm), O.addEventListener("pointerdown", Ff), O.addEventListener("click", (t) => {
+  }), (Np = r.querySelector(".bottomNav")) == null || Np.insertAdjacentHTML("beforeend", '<button class="navBtn" id="dashEditNav" type="button" title="Edit" aria-label="Edit the dashboard" aria-pressed="false" hidden>' + Fs + "</button>"), (Ip = l("dashEditNav")) == null || Ip.addEventListener("click", () => w ? ql(!Lo) : Cl(!Ca)), O.addEventListener("pointerdown", cm), O.addEventListener("pointerdown", Ff), O.addEventListener("click", (t) => {
     w && Lo && t.target.closest(".tfBoardItem") && (t.preventDefault(), t.stopPropagation());
   }, !0), O.addEventListener("click", (t) => {
     t.target.closest("[data-hc-home-wx]") && !Lo && $l("weather");
@@ -8052,7 +8052,11 @@ function wb(r, { config: n, getHass: i }) {
       if (!m) return;
       const e = !Object.keys(M).length;
       M = { ...Object.fromEntries(Object.entries(M).filter(([o]) => go(o))), ...t || {} };
-      for (const o in M) o.startsWith("light.") && M[o].state === "on" && Wo(o) && zr(o, so(M[o]));
+      for (const o in M) if (o.startsWith("light.") && M[o].state === "on") {
+        Wo(o) && zr(o, so(M[o]));
+        const s = M[o].attributes;
+        Ra(o, s.color_mode === "color_temp" ? s.color_temp_kelvin : null, ya.includes(s.color_mode) && s.hs_color ? s.hs_color[0] : null);
+      }
       e ? Ja() : Ne();
     },
     // the bento's animation runs while it's mounted, so it goes while the card is away
@@ -8060,7 +8064,7 @@ function wb(r, { config: n, getHass: i }) {
       Rr = !0, Re == null || Re.destroy(), Re = null, He == null || He.forEach((t) => t.destroy()), He = null;
     },
     resume() {
-      Rr = !1, !(!m || !(O != null && O.querySelector("[data-tf]"))) && (Ba.isConnected && Yi(Ba.style.order), Zi());
+      Rr = !1, !(!m || !(O != null && O.querySelector("[data-tf]"))) && (Pa.isConnected && Yi(Pa.style.order), Zi());
     }
   };
 }

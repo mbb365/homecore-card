@@ -5294,7 +5294,12 @@ export function mountTestFocus(root, { config, getHass }) {
       const madeUp = Object.fromEntries(Object.entries(states).filter(([id]) => isMadeUp(id)));
       states = { ...madeUp, ...(next || {}) };
       // every dimmable light that's on, remembered at its brightness for when it next comes on (not only those drawn)
-      for (const id in states) if (id.startsWith('light.') && states[id].state === 'on' && dimmable(id)) noteBright(id, brightnessOf(states[id]));
+      for (const id in states) if (id.startsWith('light.') && states[id].state === 'on') {
+        if (dimmable(id)) noteBright(id, brightnessOf(states[id]));
+        // and its warmth or colour, for the off lines on its bars (Matt, 8 Dec)
+        const a = states[id].attributes;
+        noteLook(id, a.color_mode === 'color_temp' ? a.color_temp_kelvin : null, COLOUR_MODES.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null);
+      }
       if (first) render(); else refresh();
     },
     // the bento's animation runs while it's mounted, so it goes while the card is away
