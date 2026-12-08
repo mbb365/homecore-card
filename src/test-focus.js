@@ -1342,8 +1342,9 @@ export function mountTestFocus(root, { config, getHass }) {
   // a room's key information, each a reading, a control (with what tapping it does) or an alert
   /* an area's device spaces (Matt, 8 Dec: "they get to choose what's in those 4 spaces"): four, eight when its tile is
      Really wide; each its pick in the ⋯ (a group of the area's devices, or one device of its own), Automatic the
-     next of the area's controls not already in a space */
-  const SLOTS = 4, SLOTS_LONG = 8;
+     next of the area's controls not already in a space, None left empty (Matt, 8 Dec). Bigger sizes have more slots,
+     as many as the tile shows (Matt, 8 Dec: "if we go to like a medium size or a large size, we get more slots") */
+  const SLOTS = 4;
   const DEVICE_DOMAINS = /^(light|cover|media_player|switch|climate|humidifier|fan|vacuum)\./;
   const areaDevices = (r) => [...new Set([...r.lights, ...r.actions, ...r.plugs])].filter((id) => DEVICE_DOMAINS.test(id) && states[id]);
   // one device as a space: its icon, its colour while on, and its icon turns it on and off
@@ -1355,11 +1356,15 @@ export function mountTestFocus(root, { config, getHass }) {
   }
   function areaControls(r, keys, n) {
     const auto = keys.filter((k) => k.kind === 'control'), picks = prefs.areaSlots?.[r.id] || [];
-    const chosen = picks.slice(0, n).map((p) => (!p ? null : p.startsWith('id:') ? (states[p.slice(3)] ? deviceKey(p.slice(3)) : null) : auto.find((k) => k.key === p) || null));
+    const chosen = picks.slice(0, n).map((p) => (!p || p === 'none' ? null : p.startsWith('id:') ? (states[p.slice(3)] ? deviceKey(p.slice(3)) : null) : auto.find((k) => k.key === p) || null));
     const rest = auto.filter((k) => !chosen.some((c) => c && c.key === k.key));
-    return [...Array(n)].map((_, i) => chosen[i] || rest.shift()).filter(Boolean);
+    return [...Array(n)].map((_, i) => (picks[i] === 'none' ? null : chosen[i] || rest.shift())).filter(Boolean);
   }
-  const slotsFor = (key) => (key && spanCols(dashPrefs().spans[key] ?? 1) >= 4 ? SLOTS_LONG : SLOTS);
+  // a tile's slots by its width and height, as many as it shows: narrow, its icons four to a row (two beside its name at
+  // XS, two rows from L); wide, its devices as tiles two to a row under the head (one row at S, three at XL); really
+  // wide, four to a row (two rows from L, where the reading leaves room)
+  const SLOT_TABLE = { 1: [2, 4, 4, 8, 8], 2: [4, 2, 4, 4, 6], 4: [4, 4, 4, 8, 8] };
+  const slotsFor = (key) => (key ? SLOT_TABLE[spanCols(dashPrefs().spans[key] ?? 1)][sizeOf(key) - 1] : SLOTS);
   function roomKeys(r) {
     const find = (cls) => r.readings.find((id) => attr(id).device_class === cls);
     const temp = find('temperature'), hum = find('humidity'), num1 = (id) => Number(states[id]?.state);
@@ -2780,10 +2785,10 @@ export function mountTestFocus(root, { config, getHass }) {
     const slotArea = isRoomKey(key) ? roomOf(key) : null;
     const slots = slotArea ? (() => {
       const keys = roomKeys(slotArea), groups = keys.filter((k) => k.kind === 'control'), picks = prefs.areaSlots?.[slotArea.id] || [];
-      const opts = (v) => '<option value="">Automatic</option>' + groups.map((k) => '<option value="' + esc(k.key) + '"' + (v === k.key ? ' selected' : '') + '>' + esc(k.label + ' · ' + k.value) + '</option>').join('') +
+      const opts = (v) => '<option value="">Automatic</option><option value="none"' + (v === 'none' ? ' selected' : '') + '>None</option>' + groups.map((k) => '<option value="' + esc(k.key) + '"' + (v === k.key ? ' selected' : '') + '>' + esc(k.label + ' · ' + k.value) + '</option>').join('') +
         areaDevices(slotArea).map((id) => '<option value="id:' + esc(id) + '"' + (v === 'id:' + id ? ' selected' : '') + '>' + esc(inRoom(slotArea, id) + ' · ' + valueOf(id)) + '</option>').join('');
       return '<div class="tfHeight tfWidth tfSlots" role="group" aria-label="Devices"><span class="tfHeightLabel" aria-hidden="true">Devices</span>' +
-        [...Array(slotsFor(key))].map((_, i) => '<select class="settingsSelect tfCalloutPick" aria-label="' + esc(slotArea.name) + ' device space ' + (i + 1) + '" data-slot-area="' + esc(slotArea.id) + '" data-slot="' + i + '">' + opts(picks[i] || '') + '</select>').join('') + '</div>';
+        [...Array(slotsFor(key))].map((_, i) => '<label class="tfSlotRow"><span>Slot ' + (i + 1) + '</span><select class="settingsSelect tfCalloutPick" aria-label="' + esc(slotArea.name) + ' slot ' + (i + 1) + '" data-slot-area="' + esc(slotArea.id) + '" data-slot="' + i + '">' + opts(picks[i] || '') + '</select></label>').join('') + '</div>';
     })() : '';
     menu.innerHTML = height + width + show + callout + status + slots + source +
       (key === 'energy' ? item('graph', (dash.opts.energy?.graph || 'above') === 'above' ? 'Graph below' : 'Graph above') : '') +
@@ -2863,7 +2868,7 @@ export function mountTestFocus(root, { config, getHass }) {
     } else closeBoardMenu();
     if (act === 'graph') { units.delete('dash:energy'); refresh(); }
     if (act.startsWith('src:')) { dashBentos?.get('radar')?.refresh(); bento?.refresh(); }
-    if (act.startsWith('h:') && key.includes('.')) refresh(); // a room's tile shows what fits by its height alone // a tile's controls change with its height
+    if ((act.startsWith('h:') && key.includes('.')) || (/^[hw]:/.test(act) && isRoomKey(key))) refresh(); // (an area's tile: its slots go with its size) // a room's tile shows what fits by its height alone // a tile's controls change with its height
     layoutBoard();
     if (keep && !tab) { openBoardMenu(key, opener); boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]')?.focus(); }
     else if (keep) { /* drawn again once its highlight has moved */ }
