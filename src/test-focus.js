@@ -4364,7 +4364,9 @@ export function mountTestFocus(root, { config, getHass }) {
       const was = lastLook[id] || {}, kNow = k ?? was.k ?? Math.round((kMin + kMax) / 2), hNow = hue ?? was.h ?? 0;
       const warmF = Math.max(0, Math.min(1, (kNow - kMin) / Math.max(1, kMax - kMin))); // 0 the warmest
       const wheel = (kind, label, f, aria, live) => '<div class="tfBar tfVBar tfWheel ' + kind + (live ? '' : ' tfWheelOff') + '" style="--f:' + Math.round(f * 10000) / 10000 + ';--pick:' + wheelPick(kind, f) + ';background-image:' + wheelStrip(kind) + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' +
-        esc(nameOf(id) + ' ' + label.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(aria) + '" data-drag="' + kind + '|' + esc(id) + '"><b></b></div>';
+        esc(nameOf(id) + ' ' + label.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(aria) + '" data-drag="' + kind + '|' + esc(id) + '"><b></b>' +
+        // off, Warmth keeps the same thin line as Brightness, across its marker where it was last (Matt, 8 Dec)
+        (!live && kind === 'ctf' ? '<span class="tfVWas tfVWasWheel" aria-hidden="true"></span>' : '') + '</div>';
       const warmCol = warmOk ? col('Warmth', wheel('ctf', 'Warmth', warmF, warmF * 100, on && k != null), ' tfVWarm') : '';
       const colourCol = colourOk ? col('Colour', wheel('huev', 'Colour', hNow / 360, hNow / 3.6, on && hue != null), ' tfVColour') : '';
       const cols = '<div class="tfVCols">' + brightCol + (warmCol || colourCol ? '<div class="tfVSwap">' + warmCol + colourCol + '</div>' : '') + '</div>';
