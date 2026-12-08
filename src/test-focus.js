@@ -1340,6 +1340,26 @@ export function mountTestFocus(root, { config, getHass }) {
      room's main thing big (its temperature, unless Matt picks another in edit mode), then its controls as tiles */
   const deg = (v) => (Number.isInteger(Number(v)) ? String(Number(v)) : num(v)) + '°';
   // a room's key information, each a reading, a control (with what tapping it does) or an alert
+  /* an area's device spaces (Matt, 8 Dec: "they get to choose what's in those 4 spaces"): four, eight when its tile is
+     Really wide; each its pick in the ⋯ (a group of the area's devices, or one device of its own), Automatic the
+     next of the area's controls not already in a space */
+  const SLOTS = 4, SLOTS_LONG = 8;
+  const DEVICE_DOMAINS = /^(light|cover|media_player|switch|climate|humidifier|fan|vacuum)\./;
+  const areaDevices = (r) => [...new Set([...r.lights, ...r.actions, ...r.plugs])].filter((id) => DEVICE_DOMAINS.test(id) && states[id]);
+  // one device as a space: its icon, its colour while on, and its icon turns it on and off
+  function deviceKey(id) {
+    const st = states[id], d = id.split('.')[0], on = !['off', 'closed', 'idle', 'standby', 'paused', 'unavailable', 'docked'].includes(st.state);
+    const act = d === 'cover' ? ['cover', on ? 'close_cover' : 'open_cover', id] : d === 'media_player' ? ['media_player', 'media_play_pause', id] : [d, 'toggle', id];
+    return { key: 'id:' + id, id, kind: 'control', tone: d === 'light' ? 'light' : 'blue', light: on ? (d === 'light' ? lightVars(id) : kindRgb(id) ? colourVars(kindRgb(id)) : '') : '',
+      icon: areaGlyph(id), label: nameOf(id), value: valueOf(id), short: valueOf(id), on, acts: [act], aria: 'Turn ' + nameOf(id) + (on ? ' off' : ' on') };
+  }
+  function areaControls(r, keys, n) {
+    const auto = keys.filter((k) => k.kind === 'control'), picks = prefs.areaSlots?.[r.id] || [];
+    const chosen = picks.slice(0, n).map((p) => (!p ? null : p.startsWith('id:') ? (states[p.slice(3)] ? deviceKey(p.slice(3)) : null) : auto.find((k) => k.key === p) || null));
+    const rest = auto.filter((k) => !chosen.some((c) => c && c.key === k.key));
+    return [...Array(n)].map((_, i) => chosen[i] || rest.shift()).filter(Boolean);
+  }
+  const slotsFor = (key) => (key && spanCols(dashPrefs().spans[key] ?? 1) >= 4 ? SLOTS_LONG : SLOTS);
   function roomKeys(r) {
     const find = (cls) => r.readings.find((id) => attr(id).device_class === cls);
     const temp = find('temperature'), hum = find('humidity'), num1 = (id) => Number(states[id]?.state);
@@ -1448,7 +1468,7 @@ export function mountTestFocus(root, { config, getHass }) {
     // a folded card's content can't be reached until it's open. Folded (Matt's Figma "Area card accordions v04" 521:9673,
     // 28 Oct): the room's icon with its name under it, cut with "…" when it doesn't fit; the main; then the room's control
     // icons two by two (an alert after them, in red; an open door or window plain); tapping anywhere opens it
-    const chips = [...keys.filter((k) => k.kind === 'control'), ...keys.filter((k) => k.kind !== 'control' && k.kind !== 'reading')].slice(0, 4);
+    const chips = [...areaControls(r, keys, SLOTS), ...keys.filter((k) => k.kind !== 'control' && k.kind !== 'reading')].slice(0, 4);
     return '<article class="hcAreaPanel tfAreaPanel' + (isActive ? ' active' : '') + '" data-area="' + esc(r.id) + '" tabindex="0" aria-expanded="' + isActive + '" aria-label="' + esc(r.name) + '">' +
       '<div class="panelExpanded"' + (isActive ? '' : ' inert') + '>' + roomTile(r, null, ' data-cols="2" data-rows="' + sizeOf('areas') + '"') + '</div>' +
       '<div class="panelCollapsed tfACollapsed"><div class="tfACTop">' + areaIcon(r, keys, true) + '<span class="tfACName">' + esc(r.name) + '</span></div>' +
@@ -1491,8 +1511,8 @@ export function mountTestFocus(root, { config, getHass }) {
   function roomTile(r, key, attrs = '') {
     const keys = roomKeys(r), main = mainOf(r), h = main && headline(main), sub = main ? mainSub(r, main, keys) : '';
     const big = h ? h.text + (h.unit ? ' ' + h.unit : '') : '';
-    const opens = (k) => { const ids = groupIds(r, k.key); return ids.length === 1 ? ids[0] : 'group:' + r.id + ':' + k.key; };
-    const controls = keys.filter((k) => k.kind === 'control').slice(0, 4), lit = (k) => (k.on && k.light ? ' data-light style="' + k.light + '"' : '');
+    const opens = (k) => { if (k.key.startsWith('id:')) return k.id; const ids = groupIds(r, k.key); return ids.length === 1 ? ids[0] : 'group:' + r.id + ':' + k.key; }; // a device of its own opens itself
+    const controls = areaControls(r, keys, slotsFor(key)), lit = (k) => (k.on && k.light ? ' data-light style="' + k.light + '"' : '');
     // the icon is the button: it turns the device on and off
     const toggle = (k) => '<button class="tfIcon' + (k.on ? ' on' : '') + '" type="button" data-tone="' + k.tone + '"' + lit(k) + ' data-acts="' + acts(k.acts) + '" aria-label="' + esc(k.aria) + '" aria-pressed="' + k.on + '">' + k.icon + '</button>';
     // just an icon opens what controls it, its own more info or its group's (Matt, 20 Nov: "If it is just an icon, it
@@ -1727,7 +1747,7 @@ export function mountTestFocus(root, { config, getHass }) {
     ]);
     // edit mode's old choices (sections, order, sizes…) are left behind: the page is laid out as Home Assistant has it
     const v = mine?.value || {};
-    prefs = { favourites: v.favourites ?? null, sources: v.sources, hiddenSums: v.hiddenSums, shownSums: v.shownSums, home: v.home, dash: v.dash, named: v.named, favHidden: v.favHidden, suggest: v.suggest, favSeeded: v.favSeeded, favsTitle: v.favsTitle, areaOrder: v.areaOrder };
+    prefs = { favourites: v.favourites ?? null, sources: v.sources, hiddenSums: v.hiddenSums, shownSums: v.shownSums, home: v.home, dash: v.dash, named: v.named, favHidden: v.favHidden, suggest: v.suggest, favSeeded: v.favSeeded, favsTitle: v.favsTitle, areaOrder: v.areaOrder, areaMain: v.areaMain, areaSlots: v.areaSlots };
     haHome = home?.value || {};
     haSecurity = security?.value || {};
     predicted = Array.isArray(usage?.entities) ? usage.entities : [];
@@ -2756,11 +2776,32 @@ export function mountTestFocus(root, { config, getHass }) {
     const callout = area ? '<div class="tfHeight tfWidth" role="group" aria-label="Callout"><span class="tfHeightLabel" aria-hidden="true">Callout</span>' +
       '<select class="settingsSelect tfCalloutPick" aria-label="' + esc(area.name) + ' callout" data-callout-area="' + esc(area.id) + '"><option value="">Automatic</option>' +
       areaEntities(area).map((id) => '<option value="' + esc(id) + '"' + (id === picked ? ' selected' : '') + '>' + esc(inRoom(area, id) + ' · ' + valueOf(id)) + '</option>').join('') + '</select></div>' : '';
-    menu.innerHTML = height + width + show + callout + status + source +
+    // its device spaces, each a dropdown (Matt, 8 Dec)
+    const slotArea = isRoomKey(key) ? roomOf(key) : null;
+    const slots = slotArea ? (() => {
+      const keys = roomKeys(slotArea), groups = keys.filter((k) => k.kind === 'control'), picks = prefs.areaSlots?.[slotArea.id] || [];
+      const opts = (v) => '<option value="">Automatic</option>' + groups.map((k) => '<option value="' + esc(k.key) + '"' + (v === k.key ? ' selected' : '') + '>' + esc(k.label + ' · ' + k.value) + '</option>').join('') +
+        areaDevices(slotArea).map((id) => '<option value="id:' + esc(id) + '"' + (v === 'id:' + id ? ' selected' : '') + '>' + esc(inRoom(slotArea, id) + ' · ' + valueOf(id)) + '</option>').join('');
+      return '<div class="tfHeight tfWidth tfSlots" role="group" aria-label="Devices"><span class="tfHeightLabel" aria-hidden="true">Devices</span>' +
+        [...Array(slotsFor(key))].map((_, i) => '<select class="settingsSelect tfCalloutPick" aria-label="' + esc(slotArea.name) + ' device space ' + (i + 1) + '" data-slot-area="' + esc(slotArea.id) + '" data-slot="' + i + '">' + opts(picks[i] || '') + '</select>').join('') + '</div>';
+    })() : '';
+    menu.innerHTML = height + width + show + callout + status + slots + source +
       (key === 'energy' ? item('graph', (dash.opts.energy?.graph || 'above') === 'above' ? 'Graph below' : 'Graph above') : '') +
       item('left', 'Move left', full || p.col === 0) + item('right', 'Move right', full || p.col + p.cols >= n) +
       item('up', 'Move up', p.row <= 0) + item('down', 'Move down') + (tile ? item('remove', 'Remove') : item('hide', 'Hide'));
     grid.appendChild(menu);
+    menu.querySelectorAll('[data-slot-area]').forEach((sel) => sel.addEventListener('change', () => {
+      const id = sel.dataset.slotArea, all = { ...(prefs.areaSlots || {}) }, list = [...(all[id] || [])];
+      list[Number(sel.dataset.slot)] = sel.value;
+      while (list.length && !list[list.length - 1]) list.pop();
+      if (list.length) all[id] = list; else delete all[id];
+      prefs = { ...prefs, areaSlots: all };
+      savePrefs();
+      refresh();
+      layoutBoard();
+      openBoardMenu(key, opener); // it stays open
+      boardOpen?.menu.querySelector('[data-slot="' + sel.dataset.slot + '"]')?.focus();
+    }));
     menu.querySelector('[data-callout-area]')?.addEventListener('change', (ev) => {
       const sel = ev.target, areaMain = { ...(prefs.areaMain || {}) };
       if (sel.value) areaMain[sel.dataset.calloutArea] = sel.value; else delete areaMain[sel.dataset.calloutArea];
