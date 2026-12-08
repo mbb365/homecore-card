@@ -717,9 +717,9 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACMain{display:none}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ha-space-1, 4px);width:100%;height:var(--chip-size);min-height:0;margin-top:0;overflow:hidden}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTile{display:grid;width:auto;height:auto}
-/* the icons at their own 40, 4 apart (Matt, 8 Dec: "just make the gap between them smaller"): four come
-   closer, down to touching, so they fit across a folded room 160 or wider */
-#app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTiles:has(>:nth-child(4)){gap:min(var(--ha-space-1, 4px),max(0px,(100% - 4 * var(--chip-size)) / 3))}
+/* the icons at their own 40, spread evenly (Matt, 8 Dec): the space before the first, between each and after the last
+   is the same, so the end ones sit in matching pockets; one that doesn't fit goes */
+#app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTiles{justify-content:space-evenly;gap:0}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomDevices{display:none}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomHeads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-cols="2"]):not([data-rows="1"]) .tfRoomHeads{grid-template-columns:repeat(4,minmax(0,1fr))}
