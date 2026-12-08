@@ -2305,6 +2305,8 @@ export function mountTestFocus(root, { config, getHass }) {
       // a room's tile, and the Areas card's folded rooms, show their callout (the big reading) or their devices' icons in
       // its place, picked in the ⋯ (Matt, 8 Dec)
       if (isRoomKey(it.key) || it.key === 'areas') it.el.dataset.show = dashPrefs().opts[it.key]?.show || 'callout';
+      // with its devices showing, a room's tile can keep its reading as a status under its name (Matt, 8 Dec)
+      if (isRoomKey(it.key)) it.el.dataset.status = dashPrefs().opts[it.key]?.status || 'off';
       // a DAC's pad takes what its cells leave under its name
       if (it.el.classList.contains('tfDac')) it.el.style.setProperty('--tf-dac-pad', (p.h - DAC_CHROME) + 'px');
       if (it === dragged && !drag.fromTray) return; // the dragged card follows the pointer; where it lands shows instead
@@ -2724,7 +2726,11 @@ export function mountTestFocus(root, { config, getHass }) {
     const xs = isRoomKey(key) || (key === 'areas' && now > 1) ? dash.opts[key]?.show || 'callout' : null;
     const show = xs ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Show"><span class="tfHeightLabel" aria-hidden="true">Show</span><div class="tfHeightTabs">' +
       [['callout', 'Callout'], ['devices', 'Devices']].map(([v, label]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === xs) + '" data-board-act="show:' + v + '">' + label + '</button>').join('') + '</div></div>' : '';
-    menu.innerHTML = height + width + show + source +
+    // with its devices showing, its status under its name: the reading, off or on (Matt, 8 Dec)
+    const st = xs === 'devices' && isRoomKey(key) ? dash.opts[key]?.status || 'off' : null;
+    const status = st ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Status"><span class="tfHeightLabel" aria-hidden="true">Status</span><div class="tfHeightTabs">' +
+      [['off', 'Off'], ['on', 'On']].map(([v, label]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === st) + '" data-board-act="status:' + v + '">' + label + '</button>').join('') + '</div></div>' : '';
+    menu.innerHTML = height + width + show + status + source +
       (key === 'energy' ? item('graph', (dash.opts.energy?.graph || 'above') === 'above' ? 'Graph below' : 'Graph above') : '') +
       item('left', 'Move left', full || p.col === 0) + item('right', 'Move right', full || p.col + p.cols >= n) +
       item('up', 'Move up', p.row <= 0) + item('down', 'Move down') + (tile ? item('remove', 'Remove') : item('hide', 'Hide'));
@@ -2748,6 +2754,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const before = prefs, dash = dashPrefs(), cells = cellsNow(), here = cells[key] || { col: 0, row: 0 };
     if (act.startsWith('w:')) dash.spans = { ...dash.spans, [key]: act === 'w:full' ? 'full' : Number(act.slice(2)) };
     if (act.startsWith('h:')) dash.opts = { ...dash.opts, [key]: { ...(dash.opts[key] || {}), h: Number(act.slice(2)), tall: undefined } };
+    if (act.startsWith('status:')) dash.opts = { ...dash.opts, [key]: { ...(dash.opts[key] || {}), status: act.slice(7) } };
     if (act.startsWith('show:')) dash.opts = { ...dash.opts, [key]: { ...(dash.opts[key] || {}), show: act.slice(5) } };
     if (act.startsWith('src:')) dash.opts = { ...dash.opts, radar: { ...(dash.opts.radar || {}), source: act.slice(4) } };
     if (act === 'graph') dash.opts = { ...dash.opts, energy: { ...(dash.opts.energy || {}), graph: (dash.opts.energy?.graph || 'above') === 'above' ? 'below' : 'above' } };
@@ -2761,7 +2768,7 @@ export function mountTestFocus(root, { config, getHass }) {
     saveCells(dash, cells);
     if (drag) { layoutBoard(); drag = null; saveCells(dashPrefs(), cellsNow()); }
     // a size: the menu stays while its highlight stretches across to the new one (the Motion Lab's tabs), then goes
-    const tab = /^([hw]|show):/.test(act) && !reduced() && boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]');
+    const tab = /^([hw]|show|status):/.test(act) && !reduced() && boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]');
     if (tab) {
       const open = boardOpen;
       tab.parentElement.querySelectorAll('[aria-checked]').forEach((b) => b.setAttribute('aria-checked', String(b === tab)));

@@ -712,6 +712,9 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"]{flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}
 #app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"]>.tfActionHead{flex:1 1 0;min-width:72px;margin-bottom:0}
 #app.tfBoard .tfRoomTile[data-show="devices"] .tfActionHead .activityRowMeta,#app.tfBoard .tfRoomTile[data-show="devices"] .tfRoomReading{display:none}
+/* its status on: the reading back under its name, as a line (Matt, 8 Dec: "the temperature and humidity underneath") */
+#app.tfBoard .tfRoomTile[data-show="devices"][data-status="on"] .tfActionHead .activityRowMeta{display:block}
+#app.tfBoard .tfRoomTile[data-show="devices"][data-status="on"] .tfRoomInline{display:inline}
 #app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"] .tfRoomDevices{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;height:var(--chip-size);overflow:hidden;min-width:var(--chip-size)}
 #app.tfBoard .tfRoomTile[data-cols="1"][data-show="devices"]:not([data-rows="1"]) .tfRoomDevices{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--ha-space-1, 4px);height:var(--chip-size);overflow:hidden;margin-top:auto}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACMain{display:none}
