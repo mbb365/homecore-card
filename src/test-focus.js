@@ -2511,6 +2511,7 @@ export function mountTestFocus(root, { config, getHass }) {
         const big = mixed && i === 0 && c >= 2 && f.cards.length > 1, sc = big ? 2 : 1, sr = big && !phone ? 2 : 1;
         it.el.classList.add('tfBoardItem');
         it.el.dataset.cols = sc; it.el.toggleAttribute('data-narrow', false);
+        it.el.dataset.show = areaShow(); it.el.dataset.status = areaStatus(); // Edit Home page's Show and Status
         for (let r = 0; ; r++) {
           const c0 = [...Array(Math.max(0, c - sc + 1)).keys()].find((x0) => [...Array(sc).keys()].every((dx) => [...Array(sr).keys()].every((dy) => !taken.has((r + dy) + ',' + (x0 + dx)))));
           if (c0 != null) { [...Array(sc).keys()].forEach((dx) => [...Array(sr).keys()].forEach((dy) => taken.add((r + dy) + ',' + (c0 + dx)))); at.push({ it, r, c: c0, sc, sr }); break; }
@@ -3083,6 +3084,7 @@ export function mountTestFocus(root, { config, getHass }) {
   // the summaries as wide as the cards (as drawn) or as wide as their own tiles; Favourites as its card or a strip under
   // the summaries, the same pattern as theirs (Matt, 12 Nov)
   const sumsFit = () => prefs.home?.sumsWidth === 'fit';
+  const areaShow = () => prefs.home?.areaShow || 'callout', areaStatus = () => prefs.home?.areaStatus || 'off';
   const favsStrip = () => prefs.home?.favsAs === 'strip';
   const homeSeg = (label, attr, value, opts) => '<div class="hcHeLine hcHeChoiceLine"><span class="activityRowName">' + label + '</span><div class="themeChoice hcHeChoice" role="group" aria-label="' + esc(label) + '">' +
     opts.map(([v, text]) => '<button class="wxLayoutBtn" type="button" ' + attr + '="' + v + '" aria-pressed="' + (value === v) + '">' + text + '</button>').join('') + '</div></div>';
@@ -3113,6 +3115,10 @@ export function mountTestFocus(root, { config, getHass }) {
         (areaLayout() === 'bento' ? '<div class="hcHeLine"><span class="activityRowName">Floors as boxes</span>' + sw(homeFlag('bentoBoxes'), 'Floors as boxes', 'data-he-flag="bentoBoxes"') + '</div>' +
           '<div class="hcHeLine"><span class="activityRowName">Mixed sizes</span>' + sw(homeFlag('bentoMixed'), 'Mixed sizes', 'data-he-flag="bentoMixed"') + '</div>' : '') +
         homeSeg('Area cards', 'data-he-area-size', areaSize(), [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]) +
+        // the areas' callout (the big reading) or their devices' icons in its place, and then their reading as a status
+        // under the name, as the custom dashboard's ⋯ has them (Matt, 8 Dec)
+        homeSeg('Show', 'data-he-area-show', areaShow(), [['callout', 'Callout'], ['devices', 'Devices']]) +
+        (areaShow() === 'devices' ? homeSeg('Status', 'data-he-area-status', areaStatus(), [['off', 'Off'], ['on', 'On']]) : '') +
         // Fit together (Matt, 17 Nov): the areas as a neat block, not spread over every column that fits
         '<div class="hcHeLine"><span class="activityRowName">Fit together</span>' + sw(!!prefs.home?.fitTogether, 'Fit together', 'data-he-fit') + '</div>',
       favs: '<div class="hcHeLine"><span class="activityRowName">Show favourites</span>' + sw(prefs.home?.favs !== false, 'Show favourites', 'data-he-card="favs"') + '</div>' +
@@ -3216,6 +3222,8 @@ export function mountTestFocus(root, { config, getHass }) {
     const fa = t.closest('[data-he-favs-as]'); if (fa) { homePrefs({ favsAs: fa.dataset.heFavsAs }); return; }
     const sw2 = t.closest('[data-he-sums-width]'); if (sw2) { homePrefs({ sumsWidth: sw2.dataset.heSumsWidth }); return; }
     const as = t.closest('[data-he-area-size]'); if (as) { homePrefs({ areaSize: as.dataset.heAreaSize }); return; }
+    const ash = t.closest('[data-he-area-show]'); if (ash) { homePrefs({ areaShow: ash.dataset.heAreaShow }); return; }
+    const ast = t.closest('[data-he-area-status]'); if (ast) { homePrefs({ areaStatus: ast.dataset.heAreaStatus }); return; }
     const al = t.closest('[data-he-area-layout]'); if (al) { homePrefs({ areaLayout: al.dataset.heAreaLayout }); return; }
     if (t.closest('[data-he-fit]')) { homePrefs({ fitTogether: !prefs.home?.fitTogether }); return; }
     const ca = t.closest('[data-he-cards-as]'); if (ca) { homePrefs({ cardsAs: ca.dataset.heCardsAs }); return; }
