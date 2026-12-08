@@ -647,6 +647,8 @@ button.tfAreaIcon{cursor:pointer}
 .tfWidth .tfHeightTabs{grid-template-columns:repeat(3,auto)}
 .tfShow .tfHeightTabs{grid-template-columns:repeat(2,1fr)}
 .tfBoardMenu .tfCalloutPick{width:100%;max-width:240px}
+.tfSlots{gap:var(--ha-space-1, 4px)}
+.tfBoardMenu{max-height:calc(100vh - 32px);overflow-y:auto}
 /* the Rain radar's sources as rows, the chosen one filled (Matt, 16 Nov) */
 .tfSourceList{display:grid;gap:2px}
 .tfBoardMenu .tfSourceList button[aria-checked="true"]{background:var(--bright);color:var(--on-bright)}
