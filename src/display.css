@@ -643,6 +643,7 @@ button.tfAreaIcon{cursor:pointer}
 .tfBoardMenu .tfHeightTabs button:disabled{opacity:.35}
 .tfWidth{padding-top:0}
 .tfWidth .tfHeightTabs{grid-template-columns:repeat(3,auto)}
+.tfShow .tfHeightTabs{grid-template-columns:repeat(2,1fr)}
 /* the Rain radar's sources as rows, the chosen one filled (Matt, 16 Nov) */
 .tfSourceList{display:grid;gap:2px}
 .tfBoardMenu .tfSourceList button[aria-checked="true"]{background:var(--bright);color:var(--on-bright)}
@@ -705,7 +706,12 @@ button.tfAreaIcon{cursor:pointer}
 .tfRoomDevName>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"]){flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}
 #app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"])>.tfActionHead{flex:1;margin-bottom:0}
-#app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"]) .tfRoomDevices{display:flex}
+/* XS shows the callout or the devices' icons, picked in the ⋯ (Matt, 8 Dec): devices, the icons on the right of the
+   head at any width, as many as fit; callout, the reading in the head and no icons */
+#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"]{flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}
+#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"]>.tfActionHead{flex:1 1 0;min-width:72px;margin-bottom:0}
+#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"] .tfActionHead .activityRowMeta{display:none}
+#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"] .tfRoomDevices{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;height:var(--chip-size);overflow:hidden;min-width:var(--chip-size)}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomDevices{display:none}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomHeads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-cols="2"]):not([data-rows="1"]) .tfRoomHeads{grid-template-columns:repeat(4,minmax(0,1fr))}

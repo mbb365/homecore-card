@@ -1,7 +1,7 @@
 var s0 = Object.defineProperty;
 var l0 = (r, n, i) => n in r ? s0(r, n, { enumerable: !0, configurable: !0, writable: !0, value: i }) : r[n] = i;
 var qp = (r, n, i) => l0(r, typeof n != "symbol" ? n + "" : n, i);
-const c0 = ':host{display:flex;flex-direction:column;min-height:calc(100dvh - var(--header-height,0px));position:relative;background:#050505;color-scheme:dark;--color-bg-ground:#090909;--color-bg-card:#222222;--color-bg-tile:#2b2b2b;--color-fill-bright:#f1f1f1;--color-text-primary:#d9d9d9;--color-text-muted:#969696;--color-text-on-bright:#090909;--color-line:rgba(255,255,255,.14);--color-border-focus:#03a9f4;--color-accent-primary:#03a9f4;--color-text-on-accent:#090909;--color-bg-danger:#311313;--color-bg-danger-fill:#d53d3d;--color-border-danger:#8c2e2e;--color-text-danger:#ff7777;--color-text-on-danger:#ffffff;--color-state-hover:rgba(255,255,255,.08);--color-bg-chip:#090909;--color-fill-selected:#f1f1f1;--color-text-on-selected:#090909;--color-bg-segment-selected:#2b2b2b;--wx-clear:#03a9f4;--wx-cloudy:#d8d6d6;--wx-night:#1d2b4f;--wx-cloud-bright:#f1f1f1;--color-state-pressed:rgba(255,255,255,.14);--color-state-hover-on-bright:rgba(0,0,0,.06);--color-state-pressed-on-bright:rgba(0,0,0,.12);--scrim:rgba(0,0,0,.66);--lift:rgba(0,0,0,.5)}*{box-sizing:border-box}#app{color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;transition:background .25s ease,color .25s ease;-webkit-font-smoothing:antialiased}[hidden]{display:none!important}button,input{font:inherit}#app{flex:1;display:flex;flex-direction:column;width:100%;margin:0;padding:0;background:var(--bg);text-align:left}#app{--bg:var(--color-bg-ground);--page:var(--color-bg-ground);--card:var(--color-bg-card);--card2:var(--color-bg-card);--modal:var(--color-bg-card);--timer:var(--color-bg-ground);--tile:var(--color-bg-tile);--tile-2:var(--color-bg-tile);--row:var(--color-bg-tile);--row-rest:var(--color-bg-tile);--raised:var(--color-bg-tile);--chip:var(--color-bg-tile);--segment:var(--color-bg-tile);--seg-on:var(--color-bg-segment-selected);--scroll-thumb:var(--color-bg-tile);--control:var(--color-bg-ground);--control-2:var(--color-bg-ground);--sunken:var(--color-bg-ground);--input:var(--color-bg-ground);--track:var(--color-bg-ground);--icon-bg:var(--color-bg-chip);--seg-bg:var(--color-bg-ground);--switch-off:var(--color-bg-ground);--stage:var(--color-bg-ground);--text:var(--color-text-primary);--soft:var(--color-text-primary);--muted:var(--color-text-muted);--border-hover:var(--color-text-muted);--knob-off:var(--color-text-muted);--today-ring:var(--color-text-muted);--line:var(--color-line);--lineb:var(--color-line);--field-line:var(--color-line);--divider:var(--color-line);--bright:var(--color-fill-bright);--slider-fill:var(--color-fill-bright);--segment-fill:var(--color-fill-bright);--timer-fill:var(--color-fill-bright);--on-bright:var(--color-text-on-bright);--hover:var(--color-state-hover);--wash-2:var(--color-state-hover);--danger:var(--color-text-danger);--danger-bg:var(--color-bg-danger);--danger-line:var(--color-border-danger);--danger-fill:var(--color-bg-danger-fill);--on-danger-fill:var(--color-text-on-danger);--primary:var(--color-accent-primary)}.shell{flex:1;display:flex;flex-direction:column;position:relative;width:100%;background:var(--page);border-radius:0;overflow:visible;transition:background .28s ease}#app.paused .shell{background:var(--primary)}#app.light.paused .shell{background:color-mix(in srgb,var(--primary) 55%,var(--color-bg-card))}#app.light{--color-bg-ground:#eeebe8;--color-bg-card:#fbf9f6;--color-bg-tile:#f3efea;--color-fill-bright:#26221e;--color-text-primary:#26221e;--color-text-muted:#6a625a;--color-text-on-bright:#fbf9f6;--color-text-on-accent:#26221e;--color-line:rgba(38,34,30,.12);--color-bg-danger:#f5dede;--color-border-danger:#e3a0a0;--color-text-danger:#b42a2a;--color-state-hover:rgba(38,34,30,.06);--color-state-pressed:rgba(38,34,30,.12);--color-bg-chip:#fbf9f6;--color-fill-selected:#26221e;--color-text-on-selected:#fbf9f6;--color-bg-segment-selected:#fbf9f6;--color-accent-primary:#03a9f4;--color-border-focus:#03a9f4;--scrim:rgba(38,34,30,.32);--lift:rgba(38,34,30,.16)}.view{display:none;width:100%;max-width:1184px;margin:0 auto;padding:var(--ha-space-6, 24px) var(--ha-space-6, 24px) 76.8px}.view.active{display:block;flex:1 0 auto}.card,.panel,.tile{position:relative;background:var(--card);border-radius:36px;padding:var(--ha-space-6, 24px);border-top:.32px solid var(--line);border-left:.32px solid var(--line);border-right:.32px solid var(--line);border-bottom:.16px solid var(--lineb)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--ha-space-4, 16px)}.pill,.primary,.navBtn,.tab,.back{cursor:pointer}.pill{min-height:0;padding:var(--ha-space-1, 4px) 0;border:0;border-radius:0;background:transparent;color:var(--text);text-decoration-line:underline;text-decoration-thickness:.8px;text-underline-offset:3.2px}.tab,.back{border-radius:799.2px;min-height:44px;padding:0 var(--ha-space-4, 16px);background:var(--control);border:.32px solid var(--line);color:var(--text)}.primary{border-radius:799.2px;min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;background:var(--bright);color:var(--on-bright)}.hcAreaGallery{grid-column:span 12;display:flex;gap:var(--ha-space-4, 16px);height:288px;overflow:hidden}.hcAreaPanel{position:relative;height:288px;flex:1 1 72px;min-width:70.4px;background:var(--card);border-radius:28.8px;padding:var(--ha-space-6, 24px);border-top:.32px solid var(--line);border-left:.32px solid var(--line);border-right:.32px solid var(--line);border-bottom:.16px solid var(--lineb);overflow:hidden;box-sizing:border-box;transition:flex .32s ease;cursor:pointer}.hcAreaPanel.active{flex:7 1 0;min-width:0;cursor:default}.hcAreaPanel{--edge-proximity:0;--cursor-angle:45deg;--edge-sensitivity:36;--color-sensitivity:56;--cone-spread:25;--fill-opacity:.18;--glow-color-60:hsl(199deg 97% 68% / 60%);--glow-color-40:hsl(199deg 97% 68% / 40%);--glow-color-30:hsl(199deg 97% 68% / 30%);--glow-color-20:hsl(199deg 97% 68% / 20%);--glow-color-10:hsl(199deg 97% 68% / 10%);--gradient-one:radial-gradient(at 80% 55%,#c084fc 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#f472b6 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#38bdf8 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#c084fc 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#f472b6 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#38bdf8 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#f472b6 0px,transparent 50%);isolation:isolate}.hcAreaPanel:before,.hcAreaPanel:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;transition:opacity .18s ease-out}.hcAreaPanel:before{z-index:2;border:.8px solid transparent;background:linear-gradient(var(--card) 0 100%) padding-box,linear-gradient(#fff0 0,#fff0) border-box,var(--gradient-one) border-box,var(--gradient-two) border-box,var(--gradient-three) border-box,var(--gradient-four) border-box,var(--gradient-five) border-box,var(--gradient-six) border-box,var(--gradient-seven) border-box;opacity:clamp(0,calc(.72 * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity))),.72);-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%));mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%))}.hcAreaPanel:after{z-index:1;border:.8px solid transparent;background:var(--gradient-one) padding-box,var(--gradient-two) padding-box,var(--gradient-three) padding-box,var(--gradient-four) padding-box,var(--gradient-five) padding-box,var(--gradient-six) padding-box,var(--gradient-seven) padding-box;opacity:clamp(0,calc(var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity))),.18);mix-blend-mode:soft-light;-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%);mask-image:conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%)}#app.light .hcAreaPanel{--glow-color-40:hsl(199deg 97% 48% / 40%);--glow-color-30:hsl(199deg 97% 48% / 30%);--glow-color-20:hsl(199deg 97% 48% / 20%);--glow-color-10:hsl(199deg 97% 48% / 10%)}.hcAreaPanel:not(.active) .panelExpanded{opacity:0;filter:blur(8px);pointer-events:none}.hcAreaPanel:not(.active) .panelCollapsed{opacity:1;filter:blur(0)}.hcAreaPanel.active .panelExpanded{opacity:1;filter:blur(0);pointer-events:auto}.hcAreaPanel.active .panelCollapsed{opacity:0;filter:blur(6.4px);pointer-events:none}.panelExpanded{position:relative;z-index:4;width:100%;height:100%;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .22s ease,filter .22s ease}.panelCollapsed{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;display:flex;align-items:center;justify-content:center;opacity:0;filter:blur(6.4px);transition:opacity .22s ease,filter .22s ease}.hcAreaPanelTop{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-6, 24px);width:100%;min-width:0;box-sizing:border-box}@media (max-width:900px){.hcAreaGallery{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--ha-space-1, 4px)}.hcAreaPanel,.hcAreaPanel.active{height:288px;flex:0 0 min(68.8vw,544px);min-width:min(68.8vw,544px);scroll-snap-align:start}.panelCollapsed{display:none}.hcAreaPanel:not(.active) .panelExpanded{opacity:1;filter:none;pointer-events:auto}}.activityHeader{display:flex;align-items:center;gap:var(--inset);margin-bottom:var(--inset)}.icon{width:var(--glyph-size);height:var(--glyph-size);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon *{vector-effect:non-scaling-stroke}.activityRows{display:grid;gap:var(--ha-space-2, 8px)}.activityRow{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:var(--ha-space-3, 12px);background:var(--tile-2);border-radius:24px;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px)}.activityRowMeta{color:var(--soft);margin-top:var(--ha-space-1, 4px)}.toast{position:absolute;right:20.8px;top:20.8px;z-index:60;background:var(--bright);color:var(--on-bright);border-radius:799.2px;padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);opacity:0;transform:translateY(-6.4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}.toast.show{opacity:1;transform:none}.sectionLabel{margin:0 0 var(--ha-space-2, 8px) var(--ha-space-6, 24px)}.settingsHeader{display:flex;align-items:center;gap:var(--ha-space-3, 12px);margin-bottom:var(--ha-space-6, 24px)}.back{width:44px;padding:0;font-size:24px}.tabs.rubberTabs{position:relative;display:inline-flex;gap:0;padding:var(--ha-space-1, 4px);margin-bottom:var(--ha-space-4, 16px);border-radius:12.8px;background:var(--control);border:.32px solid var(--line);overflow:hidden}.rubberIndicator{position:absolute;top:3.2px;left:3.2px;height:calc(100% - 6.4px);width:0;border-radius:12.8px;background:var(--bright);transition:left .34s cubic-bezier(.2,1.35,.4,1),width .34s cubic-bezier(.2,1.35,.4,1),transform .18s ease;transform-origin:center;z-index:0}.tabs.rubberTabs .tab{position:relative;z-index:1;min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;background:transparent;color:var(--text)}.tabs.rubberTabs .tab.active{color:var(--on-bright)}.settingsPane{display:none}.settingsPane.active{display:block}.toggleList{display:grid;gap:var(--ha-space-2, 8px)}.toggleRow{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4, 16px);background:var(--raised);border-radius:22.4px;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px)}.status{color:var(--muted);margin-top:var(--ha-space-1, 4px)}.note{color:var(--muted);line-height:1.5;max-width:688px}.switch{position:relative;width:40px;height:24px;padding:0;border-radius:var(--r-inner);background:var(--line);border:.4px solid var(--line);opacity:1;flex:0 0 auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}.switch:after{content:"";position:absolute;width:20px;height:20px;top:50%;left:1.6px;border-radius:10px 4px 4px 10px;background:var(--text);transform:translateY(-50%);transition:left .18s ease,border-radius .18s ease,background .18s ease}.switch.on{background:var(--color-accent-primary);opacity:1}.switch.on:after{left:calc(100% - 21.6px);border-radius:4px 10px 10px 4px;background:#fff}.themeChoice{display:flex;gap:var(--ha-space-2, 8px);flex-wrap:wrap;align-items:center;margin:0}.themeBtn{min-height:32px;padding:0 var(--ha-space-3, 12px);border:.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}.themeBtn.active{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}.wxLayoutBtn{min-height:32px;padding:0 var(--ha-space-3, 12px);border:.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}.wxLayoutBtn[aria-pressed=true]{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}.settingsSelect{min-width:96px;min-height:32px;padding:0 var(--ha-space-6, 24px) 0 var(--ha-space-3, 12px);border-radius:var(--r-inner);border:.32px solid var(--field-line);background:var(--control-2);color:var(--text);font:inherit}.bottomNav{position:sticky;bottom:22.4px;display:flex;gap:var(--ha-space-6, 24px);z-index:100;width:max-content;margin:-65.6px 0 0 22.4px}.navBtn{width:44px;height:44px;padding:0;border-radius:16px;background:var(--control);border:.32px solid var(--line);color:var(--text)}.navBtn.active{background:var(--color-fill-selected);color:var(--color-text-on-selected)}@media (max-width:900px){.grid{grid-template-columns:1fr}}@media (max-width:620px){#app{padding:0}.shell{border-radius:0}.view{padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) 75.2px}}.card,.panel,.tile{border-radius:var(--r-card)}:host(:fullscreen){overflow:auto;width:100vw;height:100vh}#app :focus{outline:none}#app :focus-visible{outline:2.4px solid var(--primary);outline-offset:2.4px}#app .hcAreaPanel:focus-visible{outline-offset:-2.4px}@media (max-width:620px){.bottomNav{margin-left:var(--ha-space-4, 16px)}}.grid>*{min-width:0}.activityRowMeta{color:var(--text);margin-top:1.6px;font-variant-numeric:tabular-nums}:host{--primary:#03A9F4;--font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-tile:Geist,var(--font);--w-regular:400;--w-medium:500;--w-semibold:600;--w-bold:700;--w-heavy:800;--t-display:52px;--t-title:22px;--t-card-title:18px;--t-value:16px;--t-section:18px;--t-strong:14px;--t-body:12px;--t-caption:12px;--lh-display:1.05;--lh-title:1;--t-wx-temp:64px;--t-wx-range:24px;--t-tile-title:14px;--lh-tile-title:20px;--t-tile-detail:16px;--lh-tile-detail:20px;--inset:var(--ha-space-3, 12px);--r-card:36px;--r-tile:24px;--r-inner:16px;--r-fine:12px;--tile-min:56px;--chip-size:40px;--glyph-size:32px;--gutter:var(--ha-space-6, 24px);--grid-gap:var(--ha-space-4, 16px)}@media (max-width:620px){:host{--t-display:46px;--t-title:20px;--t-value:20px;--t-section:16px;--t-strong:15px;--t-body:14px;--t-caption:11px;--lh-display:.92;--lh-title:1.05}}#app{font-family:var(--font);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4}#app button,#app input,#app select,#app textarea{font-family:inherit}:where(#app) strong,:where(#app) b{font-weight:var(--w-bold)}.settingsTitle{font-size:var(--t-display);font-weight:var(--w-heavy);line-height:var(--lh-display);letter-spacing:-.055em}.activityTitle{font-size:var(--t-card-title);font-weight:var(--w-medium);font-style:italic;line-height:1.1;letter-spacing:-.02em;text-box:trim-both cap alphabetic}.activityRowMeta{font-size:var(--t-value);font-weight:var(--w-regular);line-height:1.15;letter-spacing:-.02em}.sectionLabel{font-size:var(--t-section);font-weight:var(--w-regular);line-height:1.2;letter-spacing:-.01em}.activityRowName,.timeLabel{font-family:var(--font-tile);font-size:var(--t-tile-title);font-weight:var(--w-semibold);line-height:var(--lh-tile-title);letter-spacing:0}.toggleRow strong,.primary,.tab,.themeBtn,.wxLayoutBtn,.toast{font-size:var(--t-strong);font-weight:var(--w-semibold);line-height:1.25;letter-spacing:-.01em}.status,.note,.settingsSelect,.pill{font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;letter-spacing:0}.metaTable th,#app code{font-size:var(--t-caption);font-weight:var(--w-regular);line-height:1.35;letter-spacing:0}.hcAreaGallery,.hcAreaPanel{height:340px}@media (max-width:900px){.hcAreaPanel,.hcAreaPanel.active{height:320px}}@media (max-width:900px){.hcAreaGallery{height:auto}.hcAreaPanel,.hcAreaPanel.active{height:auto;min-height:320px}}@media (max-width:620px){.view{padding-left:0;padding-right:0}.settingsHeader{margin-left:var(--ha-space-4, 16px);margin-right:var(--ha-space-4, 16px)}.tabs.rubberTabs,.sectionLabel{margin-left:var(--ha-space-4, 16px)}.grid{gap:var(--ha-space-2, 8px)}.sectionLabel{margin-bottom:var(--ha-space-2, 8px)}.hcAreaGallery{gap:var(--ha-space-2, 8px)}.hcAreaPanel,.hcAreaPanel.active{flex:0 0 100%;min-width:100%}.card,.hcAreaPanel{padding:var(--ha-space-4, 16px)}.activityRows{gap:var(--ha-space-2, 8px)}.activityRow{padding:var(--ha-space-3, 12px) var(--ha-space-3, 12px)}}.tabs.rubberTabs .tab{white-space:nowrap}@media (max-width:620px){.tabs.rubberTabs{display:flex;width:max-content;max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}.tabs.rubberTabs::-webkit-scrollbar{display:none}.tabs.rubberTabs .tab{flex:0 0 auto}}.toast{position:fixed;z-index:400;display:flex;align-items:center;gap:var(--ha-space-3, 12px)}.toast.withAction{pointer-events:auto}.toastAction{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.metaTableWrap{overflow-x:auto}.metaTable{width:100%;border-collapse:collapse}.metaTable th{text-align:left;color:var(--muted);padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-bottom:.32px solid var(--divider);text-transform:uppercase;letter-spacing:.1em}.metaTable td{padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-top:.32px solid var(--divider);vertical-align:middle;color:var(--soft)}.metaTable tbody tr:first-child td{border-top:0}.metaTable :is(th,td):first-child{padding-left:var(--ha-space-1, 4px)}.metaTable :is(th,td):last-child{padding-right:var(--ha-space-1, 4px)}.metaTable .metaSwitchCol{width:1%;white-space:nowrap;text-align:right}.metaTable .metaSwitchCol .switch{display:inline-block;vertical-align:middle}.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;display:grid;gap:var(--ha-space-4, 16px);max-height:88%;overflow-y:auto;overscroll-behavior:contain;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px) calc(var(--ha-space-6, 24px) + env(safe-area-inset-bottom,0px));border-radius:var(--r-card) var(--r-card) 0 0;background:var(--modal);box-shadow:0 -.5px 0 var(--divider),0 -18px 40px var(--lift);transform:translateY(105%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.9,.25,1.06),visibility 0s linear .42s}.sheet.open{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.9,.25,1.06)}@media (prefers-reduced-motion: reduce){.sheet{transition:none}}.card,.panel,.hcAreaPanel.active{padding:var(--inset)}.hcAreaPanel{border-radius:var(--r-tile);padding:var(--inset)}.hcAreaPanel.active,.activityRow{border-radius:var(--r-tile)}.activityRow{min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--inset);gap:var(--inset)}.activityRow{grid-template-columns:var(--chip-size) minmax(0,1fr)}.activityRows{gap:var(--ha-space-3, 12px)}.activityRowMeta{color:var(--text)}.activityRowMeta{margin-top:0}.navBtn,.back{display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);min-height:0;padding:0;border-radius:var(--r-inner)}.segBtn{min-height:40px;padding:0 var(--ha-space-6, 24px);border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}.segBtn:hover{background:var(--hover)}.tabs.rubberTabs{padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);border:0;border-radius:var(--r-inner);background:var(--seg-bg)}.rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:var(--r-fine);background:var(--seg-on)}.tabs.rubberTabs .tab{min-height:40px;padding:0 var(--ha-space-6, 24px)}.tabs.rubberTabs .tab.active{color:var(--text)}#app.light .rubberIndicator{box-shadow:0 1px 3px var(--lift)}@media (max-width:620px){:host{--gutter:0px;--grid-gap:var(--ha-space-4, 16px)}}#app{--group-bg:var(--card)}.sheet{--group-bg:var(--tile)}.view{padding-left:var(--gutter);padding-right:var(--gutter)}.grid{gap:var(--grid-gap)}#settingsView .toggleList{display:grid;gap:0;border-radius:var(--r-tile);background:var(--group-bg);overflow:hidden}#settingsView .toggleRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-4, 16px);min-height:56px;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:0;background:transparent}#settingsView .status{color:var(--muted);margin-top:0;font-variant-numeric:tabular-nums}#settingsView .card{display:grid;gap:var(--ha-space-3, 12px);padding:0;border:0;border-radius:0;background:none}#settingsView .card+.card{margin-top:var(--ha-space-8, 32px)}#settingsView .note{margin:0 var(--ha-space-1, 4px) var(--ha-space-1, 4px)}#settingsView .toggleRow>div:first-child{display:grid;gap:2px;min-width:0}@keyframes wxBreathe{50%{transform:scale(1.03)}}@keyframes wxBob{50%{transform:translateY(-1px)}}@keyframes wxDrift{0%,to{transform:translate(-1.5px)}50%{transform:translate(1.5px)}}@keyframes wxFall{0%{transform:translateY(-5px);opacity:0}18%,72%{opacity:1}to{transform:translateY(9px);opacity:0}}@keyframes wxSnow{0%{transform:translateY(-6px);opacity:0}20%,75%{opacity:1}to{transform:translate(1.5px,8px);opacity:0}}@keyframes wxTwinkle{50%{opacity:.35}}.segBtn{transition:background .15s ease,transform .18s cubic-bezier(.34,1.46,.64,1),box-shadow .15s ease,color .15s ease}.segBtn:hover{background:transparent}@media (hover:hover){.segBtn:hover{background:var(--color-state-hover)}}.tabs.rubberTabs .tab.active:hover{background:transparent}.segBtn:active{background:var(--color-state-pressed);transform:scale(.97)}.segBtn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-border-focus)}.segBtn:disabled{opacity:.4;cursor:default}', d0 = `#app{--hc-on-accent:#f4f3f3;--hc-open-edge:rgba(255,255,255,.1);--hc-hair:inset 0 0 0 .2px var(--line),inset 0 -.2px 0 var(--line);--hc-hair-all:inset 0 0 0 .4px var(--line)}#app.light{--hc-open-edge:#e3e3e3}#homeView .card{padding:var(--inset);border-radius:var(--r-card);box-shadow:var(--hc-hair)}#homeView .card:has(>.activityHeader){padding-top:var(--ha-space-4, 16px);box-shadow:var(--hc-hair-all)}#homeView .activityHeader{height:28px;padding:0 var(--ha-space-4, 16px);gap:var(--ha-space-6, 24px);margin-bottom:var(--ha-space-4, 16px)}#homeView .activityHeader .activityIcon{display:none}:is(#homeView,.tfMoreBackdrop,.tfEditTray,.tfMiniPhone) .activityTitle{font:italic 500 18px/1.1 var(--font-tile);letter-spacing:-.02em;text-box:none}#homeView .card .activityRows{gap:0}#homeView .card .jointRows{padding:0;background:transparent}#homeView .card .activityRow{min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--inset);gap:var(--ha-space-3, 12px);border-radius:var(--r-tile);grid-template-columns:var(--chip-size) minmax(0,1fr);background:transparent}#homeView .activityRowName{font:600 14px/20px var(--font-tile)}#homeView .activityRowMeta{font:400 16px/1.15 var(--font);margin:0}#homeView .card .activityRow.tap{cursor:pointer}#homeView .card .activityRow:is(.tap,:has(.tfName)){transition:background .15s ease,box-shadow .15s ease}#homeView .card .activityRow:is(.tap,:has(.tfName)):hover{background:var(--tile)}#homeView .wxWide{gap:var(--ha-space-4, 16px)}#homeView .wxCondition{display:flex;flex-direction:column;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:28px}#homeView .wxCondName{font:400 18px/1.2 var(--font)}@media (max-width:620px){#homeView .wxDeg{font-size:46px}#homeView .wxRange{font-size:20px}}.tfLabel{grid-column:1/-1}.tfCard{grid-column:span 6;align-self:start;display:flex;flex-direction:column}.tfIcon{display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);border-radius:var(--r-inner);flex:none;--mdc-icon-size:var(--glyph-size)}#app.house{--hc-icon:#3a3a3a;--hc-icon-ink:var(--text)}#app.house.light{--hc-icon:#e6e6e6;--hc-icon-ink:var(--title)}@media (max-width:620px){#app.house{--grid-gap:var(--ha-space-4, 16px)}#app.house .settingsTitle{font-size:32px}#app.house :is(.tfAreaHead,#settingsView>.settingsHeader) .back{margin-block:calc((32px * .92 - 40px) / 2)}#app.house :is(.tfAreaHead,#settingsView>.settingsHeader) .back svg{width:24px;height:24px}}@container wb-bento (width < 652px){#app.house .wbBento{gap:var(--grid-gap)}#app.house .wbItem[data-size=tile]{width:calc((100% - var(--grid-gap)) / 2)}}#app.house #homeView{overflow-anchor:none}.tfCard .activityRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfCard .activityRow{display:grid;align-items:center}.tfBack{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}.tfBack .icon{width:36px;height:36px}.tfGraph{display:block;width:100%;flex:1;min-height:80px}.tfGraph text{fill:var(--muted);font:400 11px var(--font)}.tfAction{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px);border-radius:28px;background:var(--card);box-shadow:var(--hc-hair)}.tfActionHead{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0}.tfAction>.tfActionHead{margin-bottom:auto}.tfActionHead>:is(div,.tfName){min-width:0}.tfAction .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfAction.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}.tfBar{position:relative;height:44px;border-radius:16px;background:var(--tile);overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}:is(.tfBar,.tfTilt).held{outline:2px solid var(--primary);outline-offset:-2px}.tfBar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffc247,#fa0)}.tfBar .was{position:absolute;top:12px;bottom:12px;width:2px;margin-left:-1px;border-radius:1px;background:var(--text);opacity:.22}.tfBar:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.tfBlock{grid-column:span 6;align-self:start;display:grid;align-content:start;min-width:0;container-type:inline-size}.tfActions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ha-space-3, 12px)}.tfAction{grid-column:span 2}@container (max-width:289px){.tfActions{grid-template-columns:1fr}.tfAction{grid-column:auto}}.tfBar:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;box-shadow:var(--hc-hair-all);pointer-events:none}.tfAction :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.house #settingsView :is(.rubberTabs:not(.houseTabs),.settingsPane:not(#housePane)){display:none}#app.house #housePane{display:block}#housePane .houseTab{display:none}#housePane .houseTab.active{display:block}#housePane .toggleRow:has(>.switch){flex-direction:row-reverse;justify-content:flex-end}#housePane .toggleRow:has(>.switch)>div:first-child{flex:1}#housePane .toggleRow:has(>.themeChoice,>.settingsSelect){flex-direction:column;align-items:stretch;gap:var(--ha-space-3, 12px)}#housePane .toggleRow>.settingsSelect{width:100%}#housePane .themeChoice[hidden]{display:none}#housePane .houseTab>.card:has(>.tfSetGroup){gap:var(--ha-space-6, 24px)}#housePane .tfSetGroup{display:grid;gap:var(--ha-space-2, 8px)}#housePane .tfSetGroup>.sectionLabel{margin:0 var(--ha-space-4, 16px)}#housePane{container:housepane/inline-size}#housePane .tfLightCards{display:none}@container housepane (width < 720px){#housePane .houseTab .metaTableWrap{display:none}#housePane .tfLightCards{display:grid;gap:var(--ha-space-2, 8px)}}#housePane .wxLayoutBtn:disabled{opacity:.4;cursor:default}.tfTableNote{margin:0 0 var(--ha-space-3, 12px);padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:var(--r-inner);background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--text)}.tfLightTable td{white-space:nowrap}.tfLightTable td strong{font:600 14px/20px var(--font-tile)}.tfLightTable .settingsSelect{min-width:150px}.tfLightTable .settingsSelect:disabled{opacity:.4}.tfDacPad{min-width:0}.tfDacPad>dual-controller-v3{display:block}.tfBento{grid-column:1/-1;min-width:0}.tfIcon.art{background-size:cover;background-position:center}.tfBar.ct{background:linear-gradient(90deg,#ff9e45,#ffd3a3 32%,#fff7ee 55%,#d7e7ff)}.tfBar.hue{background:linear-gradient(90deg,red,#ff0 17%,#0f0 33%,#0ff,#00f 67%,#f0f 83%,red)}.tfBar b{position:absolute;top:8px;bottom:8px;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 .5px #0006,0 1px 3px #00000040}.tfAction:not(.on) .tfBar:is(.ct,.hue){opacity:.45}.tfBar:is(.pos,.vol) i{background:var(--primary)}:is(.tfStep,.tfSeg,.tfBlocks,.tfTilt,.tfChips){font-family:var(--font-tile)}.tfStep{display:flex;align-items:center;height:44px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}.tfStep button{flex:0 1 44px;min-width:32px;height:44px;min-height:0;padding:0;border:0;border-radius:16px;background:transparent;color:var(--text);cursor:pointer}.tfStep svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}.tfStep output{flex:1 0 auto;white-space:nowrap;text-align:center;font:500 20px/1.2 var(--font-tile);font-variant-numeric:tabular-nums}.tfSeg{display:flex;gap:var(--ha-space-1, 4px);height:44px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}.tfSeg button{flex:1;min-width:0;min-height:0;padding:0 var(--ha-space-2, 8px);border:0;border-radius:12px;background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfSeg button[aria-pressed=true]{background:var(--bright);color:var(--on-bright)}.tfSeg button:not([aria-pressed]){color:var(--text)}.tfSeg button:disabled{opacity:.4;cursor:default}.tfSeg svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}#housePane .themeChoice,.tfBoardMenu .tfHeightTabs,.wb .wbSegments{gap:var(--ha-space-1, 4px);padding:var(--ha-space-1, 4px);border:0;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}#housePane .themeChoice{display:flex;flex-wrap:nowrap;width:100%}#housePane .themeChoice>button{flex:1 1 0;overflow:hidden;text-overflow:ellipsis}:is(#housePane .themeChoice :is(.wxLayoutBtn,.themeBtn),.tfBoardMenu .tfHeightTabs button,.wb .wbSegments button){height:32px;min-width:0;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile)!important;white-space:nowrap;cursor:pointer}:is(#housePane .themeChoice :is(.wxLayoutBtn,.themeBtn),.tfBoardMenu .tfHeightTabs button,.wb .wbSegments button):hover:not(:disabled):not([aria-pressed=true]):not([aria-checked=true]):not(.active){background:transparent;color:var(--text)}:is(#housePane .themeChoice :is(.wxLayoutBtn[aria-pressed=true],.themeBtn.active),.tfBoardMenu .tfHeightTabs button[aria-checked=true],.wb .wbSegments button[aria-pressed=true]){background:var(--bright);color:var(--on-bright)}.tfChips{display:flex;flex-wrap:wrap;gap:var(--ha-space-2, 8px)}.tfChips button{height:40px;min-height:0;padding:0 var(--ha-space-4, 16px);border:0;border-radius:16px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer;box-shadow:var(--hc-hair-all)}.tfChips button[aria-pressed=true]{background:var(--bright);color:var(--on-bright)}.tfCard .tfPlug .tfIcon{border:0;padding:0;cursor:pointer}.tfCardGraph{height:120px;padding:0 var(--inset)}.tfCardGraph .tfGraph{height:100%}.tfAction.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}.tfName{flex:1;display:block;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.tfName>span{display:block}.tfTitleBtn{min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}.tfAreas{grid-column:1/-1;min-width:0}.tfBlocks{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ha-space-1, 4px);height:44px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;container:blocks/inline-size}.tfBlocks>span{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:4px;transition:background .12s}.tfBlocks>span:first-child{border-radius:12px 4px 4px 12px}.tfBlocks>span:nth-child(4){border-radius:4px 12px 12px 4px}.tfBlocks:not(.fine)>span:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}.tfBlocks i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--primary)}.tfBlocks b{position:relative;color:var(--text);font:600 14px/1 var(--font-tile);transition:opacity .15s}.tfBlocks b small{font:inherit}@container blocks (width < 164px){.tfBlocks b small{display:none}}.tfBlocks b.lit{color:#fff}.tfBlocks.fine b{opacity:0}.tfTip{position:absolute;bottom:calc(100% + 8px);z-index:2;transform:translate(-50%);padding:var(--ha-space-1, 4px) var(--ha-space-2, 8px);border-radius:7px;background:var(--text);color:var(--card);font:700 12px/16px var(--font-tile);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}.tfBlocks.fine .tfTip{opacity:1}.tfTilt{position:relative;display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tfTilt i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:12px;background:var(--primary)}.tfTilt span{position:relative;padding:0 var(--ha-space-4, 16px);color:var(--text);font:600 14px/1 var(--font-tile)}.tfTilt span.lit{color:#fff}:is(.tfBlocks,.tfTilt):focus-visible{outline:2px solid var(--primary);outline-offset:2px}.tfCoverBtns svg{fill:none}.tfCoverArt{align-self:center;width:min(294px,100%,max(150px,100vh - 520px));aspect-ratio:1;border-radius:24px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.tfCoverArt.x{cursor:ew-resize}.tfCoverArt.y{cursor:ns-resize}.tfCoverArt:focus-visible{outline:none;box-shadow:0 0 0 3px var(--primary)}.tfCoverArt svg{display:block;width:100%;height:100%}.tfSide{grid-column:1/-1;align-self:start;min-width:0}.tfSideLabel{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ha-space-4, 16px);margin-right:var(--ha-space-6, 24px)}#homeView .tfSide.tfSums .card .activityRows{grid-template-columns:repeat(auto-fill,minmax(min(150px,calc(50% - 10px)),1fr))}#homeView .tfSide.tfFavs .card .activityRows{grid-template-columns:repeat(auto-fill,minmax(min(240px,calc(50% - 10px)),1fr))}#homeView .tfSum .tfIcon{background:var(--sum,var(--hc-icon));color:var(--sum-ink,var(--hc-icon-ink))}#app.house .tfSum{--sum-ink:var(--sum-d,var(--hc-icon-ink))}#app.house.light .tfSum{--sum-ink:var(--sum-l,var(--hc-icon-ink))}#app.house .tfSum[data-summary=climate]{--g0:var(--g0-d);--g1:var(--g1-d);--g2:var(--g2-d)}#app.house.light .tfSum[data-summary=climate]{--g0:var(--g0-l);--g1:var(--g1-l);--g2:var(--g2-l)}#app.house .tfSum[data-summary=climate] .tfIcon svg :is(path,circle,rect):not(mask *){fill:url(#hcClimateGrad)}.tfGradDefs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}.tfSide :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfSide .activityRow>div{min-width:0}:is(.tfCard,.tfMoreList,.tfMoreActions) .tfPlug.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}:is(.tfCard,.tfMoreList,.tfMoreActions) .tfPlug.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}.tfMoreList{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px)}.tfMoreGroupName{margin:0 0 var(--ha-space-1, 4px) var(--ha-space-3, 12px);color:var(--muted);font:500 13px/18px var(--font)}.tfMoreTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tfMoreTiles.single{grid-template-columns:1fr}.tfMoreList .activityRow{display:grid;grid-template-columns:var(--chip-size) minmax(0,1fr);align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--inset);border-radius:var(--r-tile);transition:background .15s ease}.tfMoreList .activityRow:hover{background:var(--tile)}.tfMoreList .activityRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfMoreList .tfPlug .tfIcon{border:0;padding:0;cursor:pointer}.tfMoreList .tfPick{grid-template-columns:var(--chip-size) minmax(0,1fr) auto}.tfMoreList :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfStar{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}.tfStar[aria-pressed=true]{color:#fa0}.tfStar svg{width:24px;height:24px}.tfMoreHead .activityTitle{flex:1;min-width:0}.tfMoreBackdrop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:180;display:grid;place-items:center;padding:var(--ha-space-4, 16px);background:#00000073}.tfMoreBackdrop,.tfMore,.tfMoreSideInner,.tfMoreSideBody{overscroll-behavior:contain}.tfMoreBackdrop[hidden]{display:none}.tfMoreBackdrop.tfMoreUnder{z-index:179;pointer-events:none}.tfMore{flex:none;width:440px;max-width:100%;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);padding:var(--ha-space-5, 20px);border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}.tfMoreHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);min-height:36px}.tfMoreState{font:500 28px/1.15 var(--font-tile);letter-spacing:-.01em}.tfMoreSub{margin-top:var(--ha-space-1, 4px);color:var(--muted);font:500 13px/18px var(--font)}.tfMoreState.live{color:var(--primary)}.tfMoreRows{display:flex;flex-direction:column}.tfMoreRow{display:flex;justify-content:space-between;gap:var(--ha-space-4, 16px);padding:var(--ha-space-3, 12px) 0;box-shadow:inset 0 -.4px 0 var(--line);font:400 14px/20px var(--font)}.tfMoreRow span:first-child{color:var(--muted)}.tfMoreNote{color:var(--muted);font:400 12px/16px var(--font)}@media (max-width:1199px) and (min-width:901px){.tfCard{grid-column:span 6}.tfBlock{grid-column:span 12}}@media (max-width:900px){.tfCard,.tfBlock{grid-column:auto}}.tfMoreTileHead .tfName{display:grid;flex:1;min-width:0;cursor:default}.tfMoreTileHead :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfMoreTileHead .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfMoreTileHead div.tfIcon{cursor:default}.tfMoreTileHead.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}.tfMoreTileHead.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}.tfMorePages{display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:start;gap:var(--ha-space-4, 16px);flex:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .25s cubic-bezier(.2,.7,.3,1)}@media (prefers-reduced-motion:reduce){.tfMorePages{transition:none}}.tfMorePages::-webkit-scrollbar{display:none}.tfMorePage{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always}.tfMoreSpace{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:var(--ha-space-3, 12px);height:224px;padding:var(--ha-space-4, 16px);border-radius:16px;background:var(--tile);overflow:hidden}.tfMoreSpace.tfMoreFill{justify-content:center;align-items:center;height:auto;padding:0;background:none;border-radius:0}.tfMoreSpace.tfMoreFill>.tfCoverArt{width:100%;height:auto;max-width:none;align-self:center}.tfMoreSpace.tfMoreFill>.tfDacPad{width:100%;height:100%}.tfMoreBig{display:flex;align-items:baseline;min-width:0;font:500 64px/1 var(--font-tile);letter-spacing:-.03em;white-space:nowrap}.tfMoreBig.live{color:var(--primary)}.tfMoreNum{overflow:hidden;text-overflow:ellipsis}.tfMoreUnit{margin-inline-start:var(--ha-space-2, 8px);font-size:24px;letter-spacing:0}.tfMoreFacts{display:flex;flex:1;flex-direction:column;justify-content:space-evenly;min-height:0}.tfMoreFact{display:flex;justify-content:space-between;gap:var(--ha-space-4, 16px);font:400 14px/20px var(--font)}.tfMoreFact span:first-child{color:var(--muted)}.tfMoreFact span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfMoreGraph{display:flex;flex:none;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfMoreGraph .tfMoreGroupName{margin:0}.tfMoreGraph .tfGraph.tfDay{width:100%}.tfMoreDots{display:flex;flex:none;justify-content:center;gap:var(--ha-space-1, 4px);margin-top:calc(var(--ha-space-1, 4px) * -1)}.tfMoreDots button{display:grid;place-items:center;width:24px;height:24px;min-height:0;padding:0;border:0;background:none;cursor:pointer}.tfMoreDots button:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.45;transition:opacity .15s ease,background .15s ease}.tfMoreDots button[aria-selected=true]:before{background:var(--text);opacity:1}.tfMoreDots.tfMorePageIcons{gap:var(--ha-space-1, 4px);align-self:center;margin-top:0;padding:var(--ha-space-1, 4px);border-radius:20px;background:var(--tile)}.tfMoreDots.tfMorePageIcons button{width:48px;height:32px;border-radius:16px;color:var(--muted);transition:background .15s ease,color .15s ease}.tfMoreDots.tfMorePageIcons button:before{display:none}.tfMoreDots.tfMorePageIcons button svg{width:20px;height:20px;fill:currentColor}.tfMoreDots.tfMorePageIcons button[aria-selected=true]{background:var(--text);color:var(--card)}.tfMoreDots.tfMorePageIcons button:not([aria-selected=true]):hover{color:var(--text)}#homeView .grid>.tfDashTiles>.tfAction.tfHeadOnly,#homeView .grid .tfAction.tfHeadOnly{align-self:start}.tfMoreLink{margin-top:auto}.tfMoreLink svg{transform:none!important}.tfMorePage .tfMoreRows{flex:none}#app.showDensity #homeView :is(.card,.tfAction){position:relative;outline:1px dashed color-mix(in srgb,var(--primary) 70%,transparent);outline-offset:-1px}#app.showDensity #homeView :is(.card,.tfAction):after{content:attr(data-h);position:absolute;top:6px;right:12px;z-index:5;padding:2px var(--ha-space-2, 8px);border-radius:99px;background:var(--primary);color:#fff;font:600 11px/16px var(--font);pointer-events:none}.densityBadge{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;transform:translate(-50%);display:flex;align-items:center;gap:var(--ha-space-3, 12px);padding:var(--ha-space-2, 8px) var(--ha-space-4, 16px);border-radius:99px;background:var(--bright);color:var(--on-bright);font:600 13px/18px var(--font);box-shadow:0 6px 20px #00000040;pointer-events:none;white-space:nowrap}.densityBadge[hidden]{display:none}.densityBadge b{font-variant-numeric:tabular-nums}.densityBadge small{font-weight:400;opacity:.75}#homeView .card.tfCard{container-type:inline-size}#homeView .card.tfCard .activityRows{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}@container (max-width:279px){#homeView .card .activityRows{grid-template-columns:1fr}}.tfMorePair{position:relative;display:flex;align-items:stretch;max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}#app[data-more=sheet] .tfMoreBackdrop{place-items:end center;padding:0}#app[data-more=sheet] .tfMorePair{max-height:85vh;animation:tfSheetIn .28s cubic-bezier(.2,.7,.3,1)}#app[data-more=sheet] .tfMorePair.still{animation:none}#app[data-more=sheet] .tfMore{width:min(640px,100vw)}#app[data-more=sheet] :is(.tfMore,.tfMoreSideInner){border-radius:var(--r-card) var(--r-card) 0 0}@keyframes tfSheetIn{0%{transform:translateY(100%)}}.tfDetailsBtn{display:flex;flex:none;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);width:100%;height:44px;min-height:0;padding:0 var(--ha-space-3, 12px) 0 var(--ha-space-4, 16px);border:0;border-radius:16px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}.tfDetailsBtn svg{width:20px;height:20px;transition:transform .2s ease}.tfDetailsBtn[aria-expanded=true] svg{transform:rotate(180deg)}.tfMoreSide{position:absolute;top:0;bottom:0;left:100%;width:0;overflow:hidden;visibility:hidden;transition:width .28s cubic-bezier(.2,.7,.3,1),visibility 0s linear .28s}.tfMorePair.details .tfMoreSide{width:312px;visibility:visible;transition:width .28s cubic-bezier(.2,.7,.3,1)}.tfMoreSideInner{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);width:300px;height:100%;margin-left:var(--ha-space-3, 12px);padding:var(--ha-space-5, 20px);overflow:auto;border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}.tfMoreSideInner .tfMoreHead{justify-content:flex-start}.tfMorePair.over .tfMoreSide{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;width:auto;transform:translate(24px);opacity:0;transition:transform .25s cubic-bezier(.2,.7,.3,1),opacity .2s ease,visibility 0s linear .25s}.tfMorePair.over.details .tfMoreSide{width:auto;transform:none;opacity:1;transition:transform .25s cubic-bezier(.2,.7,.3,1),opacity .2s ease}.tfMorePair.over .tfMoreSideInner{width:100%;margin:0}@media (max-width:620px){.tfMoreSideInner{border-radius:var(--r-card) var(--r-card) 0 0}}@media (prefers-reduced-motion:reduce){.tfMorePair,.tfMoreSide{animation:none!important;transition:none!important}}.tfAreaPanel .icon{width:22px;height:22px}#app .hcAreaPanel.tfAreaPanel{padding:0}#app .hcAreaPanel.tfAreaPanel.active{border-radius:28px}.tfAreaPanel .panelExpanded>.tfRoomTile{height:100%;box-sizing:border-box;background:none;box-shadow:none}#app.tfBoard .tfAreaPanel .tfRoomTile[data-rows="1"]{padding:var(--ha-space-2, 8px)}#app.tfBoard .tfAreas[data-rows="1"] .hcAreaPanel.tfAreaPanel.active{border-radius:24px}.tfAreaIcon{flex:none;border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);--mdc-icon-size:22px}button.tfAreaIcon{cursor:pointer}.tfAreaGlyph{display:grid;place-items:center}.tfAreaHead{grid-column:1/-1;margin-bottom:0}#app.tfAreaOpen:not(.tfWeatherOpen) #homeView .grid>.tfBento{display:none}#app.tfWeatherOpen #homeView .grid>.tfBento .wbBento{margin:0;padding:0;justify-content:flex-start}#app.tfWeatherOpen .tfBento.tfPegs .wbBento{display:grid;grid-template-columns:repeat(var(--peg-n),var(--peg-w));grid-auto-rows:var(--tile-min);grid-auto-flow:row dense;align-items:stretch;gap:var(--ha-space-4, 16px);max-width:none}#app.tfWeatherOpen .tfBento.tfPegs .wbItem{width:auto;min-height:0;align-self:stretch;display:flex;flex-direction:column}#app.tfWeatherOpen .tfBento.tfPegs .wbItem>*{flex:1;min-height:0}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size=wide]{grid-column:span 2;grid-row:span 5}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size=double]{grid-column:span 2;grid-row:span 4}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size=tile]{grid-column:span 1;grid-row:span 4}#app.tfWeatherOpen .tfBento.tfPegs .wbCard.wbSquare{aspect-ratio:auto}#app.tfWeatherOpen .tfBento.tfPegs .wbWeather .wbNow{margin-bottom:auto}#app.tfWeatherOpen .tfBento.tfPegs :is(.wbStripScroll,.wbBars .wbDayBars,.wbBars.wbTabbed .wbDayBars){min-height:0}#app.tfBoard .tfAreas[data-rows="5"] .tfACMain{position:absolute;left:10px;right:10px;bottom:170.3px;max-width:none;text-align:center}#app.tfBoard .tfAreas[data-rows="4"] .tfACMain{position:absolute;left:10px;right:10px;bottom:164.1px;max-width:none;text-align:center}.tfACollapsed{flex-direction:column;justify-content:space-between;padding:var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);container-type:inline-size}.tfACTop{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2, 8px);max-width:calc(100% - 20px)}.tfACMain{max-width:calc(100% - 20px);font:200 32px/1.2 var(--font-tile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfACName{max-width:100%;font:600 16px/17.5px var(--font);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfACTiles{display:grid;grid-template-columns:repeat(2,var(--tile-min));min-height:var(--tile-min)}.tfACTiles:has(>:nth-child(3)){margin-top:calc(var(--tile-min) * -1)}.tfACTile{display:grid;place-items:center;width:var(--tile-min);height:var(--tile-min)}.tfACTile .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfACTile .tfIcon[data-light]{background:var(--light-soft);color:var(--light-ink)}.tfACTile .tfIcon.alert{background:#e53935;color:#fff}@container (max-width:119px){.tfACTiles{grid-template-columns:var(--tile-min)}.tfACTile:nth-child(n+3){display:none}.tfACTiles:has(>:nth-child(2)){margin-top:calc(var(--tile-min) * -1)}}.tfMore.wide{width:min(1040px,100vw - 32px);padding:40px;gap:var(--ha-space-8, 32px);background:var(--bg)}#app[data-more=sheet] .tfMore.wide{width:min(1040px,100vw)}.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{gap:var(--ha-space-8, 32px);padding:40px;background:var(--bg)}#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead){margin:-20px -20px 0 0}#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead) .activityTitle{font-size:24px}@media (max-width:620px){#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead){margin:0}}@media (min-width:621px){#app:not([data-more=sheet]) .tfMoreBackdrop.wide{place-items:start center}}.tfMoreNowRow{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-4, 16px)}.tfMore.wide .tfMoreGroup{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px)}.tfMore.wide .tfMoreGroupName{margin:0;color:var(--text);font:400 18px/1.2 var(--font);letter-spacing:-.01em}.tfMoreActions{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:var(--ha-space-4, 16px)}.tfMoreActions .tfAction{grid-column:auto}.tfMoreBackdrop{grid-template-columns:minmax(0,1fr)}.tfMoreActions .tfAction{min-width:0}.tfMoreActions>.activityRow{align-self:start;display:grid;grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:start;gap:var(--ha-space-3, 12px);min-width:0;padding:var(--ha-space-4, 16px);border-radius:28px;background:var(--card);box-shadow:var(--hc-hair)}.tfMoreActions>.activityRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfMoreActions>.tfPlug .tfIcon{border:0;padding:0;cursor:pointer}.tfMoreActions>.activityRow :is(.activityRowName,.activityRowMeta){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfMoreActions>.activityRow.alert .activityRowMeta{color:var(--danger)}@media (max-width:620px){.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{width:100%;padding:var(--ha-space-5, 20px) var(--ha-space-4, 16px);gap:var(--ha-space-6, 24px)}}#app.tfDash #homeView{max-width:none;container:tfdash/inline-size}#app.tfDash #homeView .grid{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start}#app.tfDash .tfDashTitle{order:1!important;flex:0 0 100%;margin:0}#app.tfDash .tfDashBarRow{order:2!important;flex:0 0 100%;display:flex;min-width:0}#app.tfDash .tfDash-wx{order:var(--o,3)!important}#app.tfDash .tfAreas{order:var(--o,4)!important}#app.tfDash .tfDash-favs{order:var(--o,5)!important}#app.tfDash .tfDash-act{order:var(--o,6)!important}#app.tfDash .tfDash-energy{order:var(--o,7)!important}#app.tfDash .tfDash-avg{order:var(--o,8)!important}#app.tfDash :is(.tfDash-aq,.tfDash-pollen,.tfDash-radar,.tfDash-hourly,.tfDash-sun,.tfDash-moon,.tfDash-uv,.tfDash-humidity,.tfDash-pressure,.tfDash-wind,.tfDash-visibility){order:var(--o,8)!important}#app.tfDash .tfDashTiles>*{order:var(--o,9)}#app.tfDash :is(.tfDash-wx,.tfDash-favs,.tfDash-act,.tfDash-energy,.tfDash-avg){flex:1 1 460px;max-width:520px;min-width:0}@container tfdash (width < 640px){#app.tfDash :is(.tfDash-wx,.tfDash-favs,.tfDash-act,.tfDash-energy,.tfDash-avg){flex-basis:100%;max-width:none}}#app .tfNotAdded{display:none!important}#app.tfDash .tfAreas{flex:none;width:min(var(--areas-w,1131px),100%)}@media (min-width:901px){#app.tfDash .tfAreaGallery{overflow-x:auto;scrollbar-width:none}#app.tfDash .tfAreaGallery::-webkit-scrollbar{display:none}#app.tfDash .tfAreaPanel.active{flex:0 0 var(--area-open,409px)}#app.tfDash .tfAreaPanel:not(.active){flex:1 0 128px}}.tfAreaPhone{display:none}@media (max-width:620px){#app .tfAreas .tfAreaGallery{display:none}#app .tfAreas .tfAreaPhone{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px)}.tfAreaStage{position:relative;flex:none;aspect-ratio:1325/982;min-height:0;overflow:clip;touch-action:pan-y}.tfAreaStage>.tfRoomTile{height:100%;box-sizing:border-box;overflow:hidden}.tfAreaPicks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--ha-space-2, 8px);padding:0 var(--ha-space-4, 16px)}#app .tfAreaPick{width:100%;height:auto;aspect-ratio:1;border:0;padding:0;border-radius:40%;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}#app .tfAreaPick.on[data-light]{background:var(--light-soft);color:var(--light-ink)}.tfAreaStage>.tfAreaGoing{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;animation:tfAreaOut .32s cubic-bezier(.2,.7,.3,1) forwards}.tfAreaStage>.tfAreaLand{animation:tfAreaIn .32s cubic-bezier(.2,.7,.3,1) backwards}}@keyframes tfAreaOut{to{translate:calc(var(--dir,1) * (-100% - 16px)) 0}}@keyframes tfAreaIn{0%{translate:calc(var(--dir,1) * (100% + 16px)) 0}}@media (prefers-reduced-motion:reduce){.tfAreaStage>*{animation:none!important}}#app.tfDash .tfDash-bar{flex:none;max-width:100%}#app.tfDash #homeView .card.tfDash-bar{container-type:normal}#homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(var(--bar-cols,6),240px);gap:var(--ha-space-2, 8px)}#homeView .card.tfDash-bar .activityRow{min-width:0}@container tfdash (width < 640px){#app.tfDash .tfDash-bar{width:100%}#homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2, 8px)}#homeView .card.tfDash-bar .activityRow{min-width:0}#app.tfDash .tfDash-bar :is(.activityRowName,.activityRowMeta){overflow:hidden;text-overflow:ellipsis}#app.tfDash .tfDashTitle{padding:0 var(--ha-space-4, 16px);box-sizing:border-box}}#app.tfDash .tfDashCard:not(.tfDash-bar){container-type:inline-size}#homeView .card.tfDash-act .activityRows{grid-template-columns:minmax(0,1fr)}#homeView .card.tfDash-act>.activityRows{flex:none;margin-top:auto;max-height:300px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 25%,transparent) transparent}#homeView .card.tfDash-act>.activityRows>.activityRow{scroll-snap-align:start}#homeView .card.tfDash-energy .activityRows{grid-template-columns:repeat(2,minmax(0,1fr))}.tfDashCard :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfDashCard .activityRow>*{min-width:0}.tfDashNone{margin:0;padding:var(--inset) var(--ha-space-4, 16px);color:var(--muted)}.tfDashBento{display:flex;flex-direction:column;min-width:0}#app:not(.tfDash) .tfDashBento{display:none}.tfDashBento:not(:has(.wbItem:not([hidden]))){display:none}.tfDashBento .wb{flex:1;display:flex;flex-direction:column;min-width:0}.tfDashBento .wbBento{flex:1;max-width:none;margin:0;padding:0;display:flex;align-items:stretch}#app .tfDashBento .wbItem{width:100%;align-self:stretch;display:flex;flex-direction:column}#app.house .tfDashBento .wbItem[data-size]{width:100%}#app .tfDashBento .wbItem>.wbCard{flex:1;min-height:0}.tfDash-wx .wbCondition{display:none}#app.tfDash .tfDashTiles{display:contents}.tfDashTiles>:is(.tfAction,.tfDac){flex:none;align-self:stretch;width:calc((100% - var(--grid-gap,8px)) / 2);min-width:0;grid-column:auto}#app.tfBoard #homeView .grid{display:block;position:relative}#app.tfBoard .tfBoardItem{position:absolute;z-index:1;margin:0;max-width:none;min-height:0;box-sizing:border-box}#app.tfEditing.tfBoardReady .tfBoardItem{transition:left .25s cubic-bezier(.2,.7,.3,1),top .25s cubic-bezier(.2,.7,.3,1),height .25s cubic-bezier(.2,.7,.3,1)}#app.tfBoard .tfBoardHidden{display:none!important}#app.tfBoard .tfDashBento .wbWeather .wbNow{margin-bottom:auto}#app.tfBoard .tfDashBento .wbCard.wbSquare{aspect-ratio:auto}#app.tfBoard .tfAreas .hcAreaGallery,#app.tfBoard .tfAreas .hcAreaPanel{height:100%;min-height:0}.tfBoardCells{position:absolute;top:0;left:0;z-index:0;pointer-events:none;color:var(--text)}.tfBoardCells svg{display:block;overflow:visible}.tfBoardCells pattern circle{fill:currentColor;fill-opacity:.16}.tfBoardCells .tfGridCross{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.5;stroke-linecap:round}#app.tfEditing .tfBoardItem:not(.tfDashTitle,.tfDashBarRow,.tfDashBento){outline:1.5px solid var(--primary);outline-offset:-1.5px;border-radius:var(--r-card)}#app.tfEditing .tfBoardItem:is(.tfAction,.tfDac){border-radius:28px}#app.tfEditing .tfAreas{border-radius:24px}#app.tfEditing .tfDashBento .wbCard{outline:1.5px solid var(--primary);outline-offset:-1.5px}#app.tfEditing .tfBoardItem:not(.tfDashTitle,.tfDashBarRow){cursor:grab;overflow:visible;-webkit-user-select:none;user-select:none;touch-action:none}.tfEditChips{position:absolute;inset:-8px -8px auto -8px;z-index:5;height:40px;display:flex;justify-content:flex-end;pointer-events:none}.tfEditGrip{position:absolute;top:-10px;left:50%;display:grid;place-items:center;width:80px;height:40px;border-radius:var(--r-inner);background:var(--text);color:var(--card);transform:translate(-50%);pointer-events:auto;cursor:grab}.tfEditGrip svg{width:24px;height:24px;fill:currentColor}.tfEditChip{display:grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--text);color:var(--card);pointer-events:auto;cursor:pointer}.tfEditChip svg{width:18px;height:18px;fill:currentColor}.tfEditChip:focus-visible{outline:2px solid var(--primary);outline-offset:2px}#app.tfEditing .tfBoardItem.tfDragging{z-index:20;transition:none!important;scale:1.02;cursor:grabbing;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}.tfBoardLand{position:absolute;z-index:1;box-sizing:border-box;border:1.5px dashed var(--primary);border-radius:28px;background:color-mix(in srgb,var(--primary) 8%,transparent);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}.tfBoardMenu{position:absolute;z-index:30;display:grid;gap:2px;min-width:200px;padding:var(--ha-space-2, 8px);border-radius:var(--r-tile);background:var(--card);box-shadow:var(--hc-hair-all),0 10px 30px #00000059}.tfBoardMenu button{display:flex;align-items:center;min-height:40px;padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner);background:transparent;color:var(--text);font:500 14px/20px var(--font);text-align:start;cursor:pointer}.tfBoardMenu button:hover:not(:disabled),.tfBoardMenu button:focus-visible{background:var(--tile);outline:none}.tfBoardMenu button:disabled{opacity:.4;cursor:default}.tfHeight{display:grid;gap:var(--ha-space-2, 8px);padding:var(--ha-space-2, 8px) var(--ha-space-2, 8px) var(--ha-space-2, 8px)}.tfHeightLabel{padding:0 var(--ha-space-2, 8px);color:var(--muted);font:500 12px/16px var(--font)}.tfHeightTabs{display:grid;grid-template-columns:repeat(5,1fr)}.tfBoardMenu .tfHeightTabs button{justify-content:center}.tfBoardMenu .tfHeightTabs button:disabled{opacity:.35}.tfWidth{padding-top:0}.tfWidth .tfHeightTabs{grid-template-columns:repeat(3,auto)}.tfSourceList{display:grid;gap:2px}.tfBoardMenu .tfSourceList button[aria-checked=true]{background:var(--bright);color:var(--on-bright)}.tfBoardMenu .tfSourceList button[aria-checked=true]:hover{background:var(--bright)}.tfBoardMenu .tfWidth .tfHeightTabs button{white-space:nowrap}#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows{grid-auto-rows:var(--fill-row,var(--tile-min));row-gap:var(--fill-gap,0px);column-gap:var(--ha-space-2, 8px);margin-top:0}#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows>.activityRow{min-height:0;height:var(--fill-row,var(--tile-min));box-sizing:border-box}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]{padding:0;gap:0}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityHeader,#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.tfDashGraph{display:none}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows{margin:0;flex:1;grid-auto-rows:100%}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows>.activityRow{height:100%;min-height:0;padding-block:0}#app.tfBoard .tfBoardItem.tfAction[data-rows="1"]{padding:var(--ha-space-2, 8px);border-radius:24px}.tfRoomTile{cursor:pointer}.tfRoomTile .tfRoomIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink)}.tfRoomTile button.tfRoomIcon{cursor:pointer}#app .tfRoomTile .tfIcon.tfIconOpen{border:0;padding:0;background-color:transparent!important;color:var(--hc-icon-ink);cursor:pointer}.tfRoomInline,.tfRoomSub{display:none}.tfRoomReading{display:flex;flex-direction:column;align-items:flex-start;align-self:flex-start;gap:var(--ha-space-1, 4px);min-width:0;max-width:100%;padding:0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.tfRoomBig{overflow:hidden;color:var(--text);font:300 36.8px/36.8px var(--font-tile);letter-spacing:-.74px;white-space:nowrap;text-overflow:ellipsis}#app.tfBoard .tfRoomTile[data-rows="4"] .tfRoomBig{font-size:41.6px;line-height:41.6px;letter-spacing:-1.54px}#app.tfBoard .tfRoomTile[data-rows="5"] .tfRoomBig{font-size:51.2px;line-height:51.2px;letter-spacing:-1.54px}.tfRoomTile:not([data-rows="1"]) :is(.tfRoomDevices,.tfRoomHeads){margin-top:auto}.tfRoomTile>.tfActionHead{margin-bottom:0}.tfRoomSub{overflow:hidden;color:var(--text);font:400 16px/1.15 var(--font);letter-spacing:-.02em;white-space:nowrap;text-overflow:ellipsis}.tfRoomDevices{display:flex;gap:var(--ha-space-3, 12px)}.tfRoomDevices .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfRoomDevices .tfIcon.on[data-light]{background:var(--light-soft);color:var(--light-ink)}#app.tfBoard .tfRoomTile[data-rows="1"] .tfRoomInline{display:inline}#app.tfBoard .tfRoomTile[data-rows="1"] :is(.tfRoomReading,.tfRoomDevices),#app.tfBoard .tfRoomTile[data-rows="2"] .tfRoomDevices{display:none}#app.tfBoard .tfRoomTile:is([data-rows="4"],[data-rows="5"]) .tfActionHead .activityRowMeta{display:none}#app.tfBoard .tfRoomTile:is([data-rows="4"],[data-rows="5"]) .tfRoomSub{display:block}#app.tfBoard .tfRoomTile[data-cols="1"]:is([data-rows="3"],[data-rows="4"],[data-rows="5"]) .tfRoomDevices{display:flex;flex-wrap:wrap}.tfRoomHeads{display:none;gap:0;margin:auto calc(var(--ha-space-3, 12px) * -1) calc(var(--ha-space-3, 12px) * -1)}.tfRoomDev{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0;height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);box-sizing:border-box;border-radius:var(--r-tile);cursor:pointer}.tfRoomDev:before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;transition:background .15s ease,box-shadow .15s ease}#app.tfBoard .tfRoomTile:not([data-cols="1"])[data-rows="2"]{gap:var(--ha-space-3, 12px)}@media (hover:hover){.tfRoomDev:hover:before{background:var(--tile)}}.tfRoomDevName{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.tfRoomDev .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfRoomDev .tfIcon.on[data-light]{background:var(--light-soft);color:var(--light-ink)}.tfRoomDevName{display:flex;flex-direction:column;min-width:0}.tfRoomDevName>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"]){flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}#app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"])>.tfActionHead{flex:1;margin-bottom:0}#app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"]) .tfRoomDevices{display:flex}#app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomDevices{display:none}#app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomHeads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-cols="2"]):not([data-rows="1"]) .tfRoomHeads{grid-template-columns:repeat(4,minmax(0,1fr))}#app.tfBoard .tfRoomTile[data-cols="2"][data-rows="2"] .tfRoomDev:nth-child(n+3){display:none}#app.tfBoard .tfRoomTile:not([data-cols="1"]):is([data-rows="2"],[data-cols="2"][data-rows="3"]):has(.tfRoomDevices) .tfRoomInline{display:inline}#app.tfBoard .tfRoomTile:not([data-cols="1"]):is([data-rows="2"],[data-cols="2"][data-rows="3"]):has(.tfRoomDevices) .tfRoomReading{display:none}#app.tfBoard .tfDashBento[data-rows="1"] .wbCard{padding:var(--ha-space-2, 8px);border-radius:24px}#app.tfBoard .tfDashBento[data-rows="1"] .wbVisual{display:none}#app.tfBoard .tfDash-wx[data-rows="1"] .wbNow{margin:0}#app.tfBoard .tfDash-wx[data-rows="1"] .wbWx.wbS90{width:var(--chip-size);height:var(--chip-size);border-radius:var(--r-inner)}#app.tfBoard .tfDashBento[data-rows] :is(.wb,.wbBento,.wbItem){height:100%;min-height:0}#app.tfBoard .tfDashBento[data-rows] .wbCard{height:100%;min-height:0;box-sizing:border-box;aspect-ratio:auto}#app.tfBoard .tfDash-wx[data-rows="1"] .wbTempBlock{display:flex;flex-direction:column;gap:0;min-width:0}#app.tfBoard .tfDash-wx[data-rows="1"] .wbPlace{order:-1;font:600 var(--t-tile-title)/var(--lh-tile-title) var(--font-tile);letter-spacing:0;color:var(--title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.tfBoard .tfDash-wx[data-rows="1"] :is(.wbDeg,.wbUnit){font:400 16px/1.15 var(--font);letter-spacing:-.02em}#app.tfBoard .tfDash-wx[data-rows="2"] .wbWx.wbS90{width:100px;height:100px;border-radius:31px}#app.tfBoard .tfDash-wx[data-rows="2"] .wbDeg{font-size:80px;line-height:80px}#app.tfBoard .tfDash-wx[data-rows="2"] .wbUnit{font-size:30px;line-height:38px}#app.tfBoard .tfDash-wx[data-rows="2"] .wbTempBlock{gap:0}#app.tfBoard .tfDash-wx[data-rows="2"]:not([data-narrow]) .wbWeather{flex-direction:row;align-items:center;gap:var(--ha-space-4, 16px)}#app.tfBoard .tfDash-wx[data-rows="2"]:not([data-narrow]) .wbNow{flex:none}#app.tfBoard .tfDash-wx[data-rows="2"]:not([data-narrow]) .wbNextHours{display:flex;flex:1 1 0}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbWeather{justify-content:center;padding-top:0;padding-bottom:0}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) :is(.wbNow,.wbSummary){display:none}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbColumns{display:flex;flex:none;height:185px}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbAsDay{display:none}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbAsNow{display:inline}#app.tfBoard .tfDash-wx[data-narrow] .wbCard.wbWeather{gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px)}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbWx.wbS90{width:64px;height:64px;border-radius:20px}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbDeg{font-size:46px;line-height:46px;letter-spacing:-.92px}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbUnit{font-size:20px;line-height:26px}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbTempBlock{gap:0}#app.tfBoard .tfDash-wx[data-narrow] .wbHalves{display:none}#app.tfBoard .tfDash-wx[data-narrow][data-rows="3"] .wbNextHours{display:flex;margin-top:auto}#app.tfBoard .tfDash-wx[data-narrow] .wbHour:nth-child(n+4){display:none}#app.tfBoard .tfDash-wx[data-narrow]:is([data-rows="4"],[data-rows="5"]) .wbColumns{display:flex;flex:none;height:auto;margin-top:auto}#app.tfBoard .tfDash-wx[data-narrow]:is([data-rows="4"],[data-rows="5"]) .wbColumn:nth-child(n+4){display:none}#app.tfBoard .tfDash-wx[data-narrow][data-rows="5"] .wbSummary{display:block}#app.tfBoard .tfDash-wx:not([data-narrow]):is([data-rows="4"],[data-rows="5"]) .wbHalves{display:none}#app.tfBoard .tfDash-wx:not([data-narrow]):is([data-rows="4"],[data-rows="5"]) .wbColumns{display:flex;margin-top:auto}#app.tfBoard .tfDash-wx:not([data-narrow])[data-rows="5"] .wbSummary{display:block}#app.tfBoard .tfDash-wx:is([data-rows="1"],[data-rows="2"],[data-rows="4"]) .wbSummary{display:none}#app.tfBoard .tfDash-wx:is([data-rows="1"],[data-rows="2"],[data-rows="3"]) :is(.wbColumns,.wbHalves){display:none}#app.tfBoard .tfDash-wx[data-rows="4"] .wbColumns{flex:1 1 0;height:auto;min-height:0;margin-top:0}#app.tfBoard .tfDash-wx:is([data-rows="4"],[data-narrow][data-rows="5"]) .wbColumn{justify-content:flex-start;gap:var(--ha-space-2, 8px);padding:var(--ha-space-3, 12px) 0 var(--ha-space-4, 16px)}#app.tfBoard .tfDash-wx:is([data-rows="4"],[data-narrow][data-rows="5"]) .wbColumn .wbWx{width:40px;height:40px;border-radius:16px}#app.tfBoard .tfDash-wx:is([data-rows="4"],[data-narrow][data-rows="5"]) .wbTemps{gap:var(--ha-space-1, 4px)}#app.tfBoard .tfDash-wx[data-rows="4"] .wbHalves>:nth-child(n+5){display:none}#app.tfBoard .tfDash-energy[data-rows="2"] .tfDashGraph{display:none}#app.tfBoard .tfDash-energy:is([data-rows="1"],[data-rows="2"],[data-rows="3"]) .activityRows{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#app.tfBoard .tfDash-energy[data-rows="3"] .tfDashGraph{min-height:0}#app.tfBoard .tfDashBento[data-rows="2"] .wbBaseRows{display:none}#app.tfBoard .tfDashBento[data-rows="2"] :is(.wbRadar,.wbCompareBars,.wbCompareWords,.wbCompareTemps){display:none}#app.tfBoard .tfDashBento[data-rows="3"] :is(.wbCompareWords,.wbCompareTemps){display:none}#app.tfBoard .tfAreas[data-rows="1"] .tfACTop{display:contents}#app.tfBoard .tfAreas[data-rows="1"] .tfACTiles{display:none}#app.tfBoard .tfAreas[data-rows="1"] .tfACollapsed{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:var(--ha-space-3, 12px);align-content:center;padding:0}#app.tfBoard .tfAreas[data-rows="1"] .tfACollapsed .tfAreaIcon{grid-row:span 2}#app.tfBoard .tfAreas[data-rows="1"] :is(.tfACName,.tfACMain){margin:0;font-size:14px;line-height:18px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.tfBoard .tfAreas[data-rows="2"] .tfACTiles{display:none}#app.tfBoard .tfAreas:is([data-rows="3"],[data-rows="4"]) .tfACTile:nth-child(n+3){display:none}#app.tfBoard .tfAreas:is([data-rows="3"],[data-rows="4"]) .tfACollapsed{justify-content:flex-start;gap:var(--ha-space-3, 12px)}#app.tfBoard .tfAreas:is([data-rows="3"],[data-rows="4"]) .tfACTiles{margin-top:auto}.tfEditTray{position:fixed;top:calc(var(--header-height,0px) + env(safe-area-inset-top,0px));right:0;bottom:0;z-index:160;display:flex;width:576px;max-width:calc(100vw - 56px);transform:translate(100%);transition:transform .25s cubic-bezier(.2,.7,.3,1);pointer-events:none}.tfEditTray.open{transform:none}.tfEditTray.open.tucked{transform:translate(100%)}.tfEditTray.open :is(.tfTrayInner,.tfTrayTuck){pointer-events:auto}.tfTrayTuck{position:absolute;top:20px;left:-52px;display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);min-height:0;padding:0;border:0;border-radius:var(--r-inner);background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);cursor:pointer;--mdc-icon-size:22px}.tfTrayTuck svg{width:22px;height:22px}.tfEditTray:not(.open) .tfTrayTuck{visibility:hidden}.tfTrayInner{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);overflow:auto;overscroll-behavior:contain;padding:var(--ha-space-4, 16px);border-radius:var(--r-card) 0 0 var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all),0 0 40px #0000004d}.tfTrayHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px)}.tfTraySection{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfTraySection .sectionLabel{margin:0}.tfTrayNote{margin:0;color:var(--muted);font:400 14px/1.3 var(--font)}.tfTrayCards{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfTrayCard{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:0 var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-tile);background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:grab;touch-action:none}.tfTrayList{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.tfTrayFav{display:grid;grid-template-columns:22px var(--chip-size) minmax(0,1fr) 36px 36px;align-items:center;gap:var(--ha-space-2, 8px);min-height:var(--tile-min);padding:0 var(--ha-space-1, 4px) 0 var(--ha-space-2, 8px);border-radius:var(--r-tile)}.tfTrayFav.off{cursor:grab;touch-action:none}.tfTrayFav.off :is(.tfIcon,.tfTrayName){opacity:.5}.tfTrayFav.moving{background:var(--tile)}.tfTrayGrip{display:grid;place-items:center;color:var(--muted);cursor:grab;touch-action:none}.tfTrayGrip svg{width:20px;height:20px;fill:currentColor}:is(.tfTrayFav,.tfTrayPickItem) .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfTrayName{display:flex;flex-direction:column;min-width:0}.tfTrayName>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfTrayBtn{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:12px;background:none;color:var(--text);cursor:pointer}.tfTrayBtn svg{width:20px;height:20px;fill:currentColor}.tfTrayBtn:hover{background:var(--tile)}.tfTrayAdd{align-self:flex-start}.tfTrayPick{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfTrayPick[hidden]{display:none}.tfTrayPickItem{display:grid;grid-template-columns:var(--chip-size) minmax(0,1fr);align-items:center;gap:var(--ha-space-3, 12px);width:100%;min-height:var(--tile-min);padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-tile);background:none;color:var(--text);text-align:start;cursor:pointer}.tfTrayPickItem:hover{background:var(--tile)}.tfTraySuggest{margin-top:var(--ha-space-2, 8px)}.tfMiniPhone{position:fixed;top:calc(var(--header-height,0px) + env(safe-area-inset-top,0px) + 20px);bottom:20px;left:max(16px,calc(100vw - min(608px,100vw - 56px) - 380px));z-index:160;display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);width:324px;padding:var(--ha-space-3, 12px);border-radius:44px;background:var(--card);box-shadow:var(--hc-hair-all),0 0 40px #0000004d;opacity:0;transform:translate(16px);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.7,.3,1);pointer-events:none}.tfMiniPhone.open{opacity:1;transform:none;pointer-events:auto}.tfPhoneHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-2, 8px) var(--ha-space-1, 4px) 0 var(--ha-space-3, 12px)}.tfMiniPhone>.tfTrayNote{padding:0 var(--ha-space-3, 12px) var(--ha-space-1, 4px)}.tfLinkBtn{min-height:0;padding:0;border:0;background:none;color:var(--primary);font:inherit;text-decoration:underline;cursor:pointer}.tfPhoneScreen{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:32px;background:var(--bg);box-shadow:var(--hc-hair-all);padding:var(--ha-space-4, 16px) 0 var(--ha-space-6, 24px)}.tfPhoneList{display:flex;flex-wrap:wrap;gap:var(--ha-space-3, 12px)}.tfPhoneTitle{width:100%;padding:0 var(--ha-space-3, 12px);color:var(--text);font:800 25.6px/1 var(--font);letter-spacing:-.055em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfPhoneBlock{display:flex;align-items:flex-start;gap:var(--ha-space-3, 12px);width:100%;min-height:0;padding:var(--ha-space-3, 12px);border:0;border-radius:27px;background:var(--card);box-shadow:var(--hc-hair);color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.tfPhoneBlock.tile{width:calc((100% - 12.8px)/2);border-radius:22.4px}.tfPhoneBlock.fixed{align-items:center;color:var(--muted);cursor:default}.tfPhoneBlock.moving{box-shadow:var(--hc-hair),0 0 0 2px var(--primary);cursor:grabbing}.tfPhoneBlock:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.tfPhoneBlock .tfIcon{width:32px;height:32px;border-radius:13px;background:var(--hc-icon);color:var(--hc-icon-ink);--mdc-icon-size:22px}.tfPhoneName{min-width:0;padding-top:var(--ha-space-2, 8px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tfTrayGhost{position:fixed;top:0;left:0;z-index:200;margin:0;pointer-events:none;opacity:.9;background:var(--tile);border-radius:var(--r-tile);box-shadow:0 8px 24px #00000059}.tfFavDrop{position:fixed;z-index:200;width:4px;border-radius:2px;background:var(--primary);pointer-events:none}.tfFavHides{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;pointer-events:none}.tfFavHide{position:absolute;display:grid;place-items:center;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);cursor:pointer;pointer-events:auto}.tfFavHide svg{width:18px;height:18px;fill:currentColor}.tfDash-energy .tfDashGraph{flex:1;min-height:80px;height:auto;margin:var(--inset) 0 0}.tfDash-energy.graphAbove>.activityHeader{order:-2}.tfDash-energy.graphAbove>.tfDashGraph{order:-1;margin:0 0 var(--inset)}#homeView .card.tfDash-energy .activityRow.picked{background:var(--tile);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line)}.toast.tfToast{top:auto;right:auto;max-width:calc(100vw - 32px);transform:translate(-50%,6px)}.toast.tfToast.show{transform:translate(-50%)}.tfDash-act .activityRow.alert .activityRowName{color:var(--danger)}.activityRow .tfIcon.alert{background:#e53935;color:#fff}.tfGraph.tfDay{flex:none;height:62px;min-height:0}.tfGraph.tfDay text{font-size:10px}#housePane .rubberIndicator{background:var(--bright)}#housePane .tab.active{color:var(--on-bright)}#app.house .settingsSelect{border:1px solid var(--muted)}#app.house .addInput{display:block;width:100%;height:44px;min-height:0;box-sizing:border-box;margin:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner)!important;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:400 16px/18.4px Inter,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;letter-spacing:-.32px;-webkit-appearance:none;-moz-appearance:none;appearance:none;outline:none}#app.house .addInput:hover{background:color-mix(in srgb,var(--text) 6%,var(--tile))}#app.house .addInput:focus-visible,#app.house .addInput:focus{background:var(--tile);box-shadow:inset 0 0 0 1.6px var(--primary)}#app.house .addInput::-webkit-search-decoration,#app.house .addInput::-webkit-search-cancel-button{-webkit-appearance:none;-moz-appearance:none;appearance:none}#app.house{--select-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23d9d9d9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}#app.house.light{--select-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%2326221e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}#app.house select.settingsSelect{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0 var(--ha-space-12, 48px) 0 var(--ha-space-4, 16px);background-image:var(--select-chev);background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px}#app.house .addInput::placeholder{color:var(--muted);opacity:1}#app .activityRows :focus-visible{outline-offset:-2.4px}#app.house :is(button,a,input,select,[tabindex]){scroll-margin-bottom:96px}@media (max-width:620px){#app.house :is(.activityRowName,.activityRowMeta){white-space:normal;text-overflow:clip;overflow:visible;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}}.tfTooltip{position:fixed;z-index:500;max-width:min(320px,calc(100vw - 16px));padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);border-radius:10px;background:var(--bright);color:var(--on-bright);font:500 14px/18px var(--font);overflow-wrap:break-word;box-shadow:0 4px 16px #00000040}.tfTooltip[hidden]{display:none}.tfDashGraph rect{transform-box:fill-box;transform-origin:50% 100%}#app.house:is([data-names=cut],[data-names=scroll]) :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}#app.house[data-names=wrap] :is(.activityRowName,.activityRowMeta){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}#app.tfBoard .tfDash-favs>.activityRows{min-height:0;overflow-y:auto;scrollbar-width:thin}#app.house :is(.tfIcon,.tfAreaIcon,.tfRoomIcon){--chip-hi:.0375;background-image:linear-gradient(180deg,#ffffff08,#fff0)!important;box-shadow:inset 0 1px rgba(255,255,255,var(--chip-hi)),inset 0 -1px color-mix(in srgb,currentColor 3%,transparent),inset 0 -3px 6px color-mix(in srgb,currentColor 3.5%,transparent)}#app.house :is(.on[data-light] .tfIcon,.tfIcon.on[data-light],.tfACTile .tfIcon[data-light],.on[data-tone=alarm] .tfIcon,.tfIcon[data-light]){--chip-hi:.1375}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-xl]{grid-row:span 5}#app.tfBoard .tfDashBento:not([data-rows="5"]) .wbItem[data-xl] .wbCallouts{display:none}#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]) .wbZone{flex:1;height:auto;background:none;box-shadow:none;padding:0;align-items:flex-start}#app.tfBoard .tfDashBento[data-rows="3"] .wbItem[data-xl] .wbCallouts{display:flex;margin-top:0}#app.tfBoard .tfDashBento[data-rows="1"] :is(.wbZone,.wbCallouts){display:none}#app .wbZoneM{display:none}:is(#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]),#app.tfWeatherOpen .tfBento.tfPhonePegs) .wbZone:has(>.wbZoneM){display:flex;align-items:flex-start;justify-content:flex-start}:is(#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]),#app.tfWeatherOpen .tfBento.tfPhonePegs) .wbZone:has(>.wbZoneM)>:not(.wbZoneM){display:none}:is(#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]),#app.tfWeatherOpen .tfBento.tfPhonePegs) .wbZoneM{display:flex}#app.tfWeatherOpen .tfBento.tfPegs .wbBento{grid-auto-flow:row}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-break]{grid-column-start:1}#app.house.tfWeatherOpen #homeView{max-width:none}#app.house #settingsView .toggleList{border-radius:var(--r-card);padding-block:var(--ha-space-1, 4px)}#app.house #settingsView .toggleRow{padding-left:var(--ha-space-4, 16px);padding-right:var(--ha-space-4, 16px)}#app.house #settingsView .toggleRow:not([hidden])~.toggleRow:before{left:18px}#app.house .view{margin-left:0}#app.house #settingsView .toggleList>.tfCardTitle{display:flex;align-items:center;min-height:28px;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) 2px;font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em;color:var(--text)}.tfLightView{display:flex;padding:var(--ha-space-1, 4px) 0 var(--ha-space-4, 16px)}#housePane.tfLightCardsOn .houseTab .metaTableWrap,#housePane.tfLightCardsOn .houseTab .tfTableNote{display:none}#housePane.tfLightCardsOn .tfLightCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--ha-space-2, 8px)}#housePane:not(.tfLightCardsOn) .tfLightCards{display:none}@container housepane (width < 720px){#housePane:not(.tfLightCardsOn) .houseTab .metaTableWrap{display:none}#housePane:not(.tfLightCardsOn) .tfLightCards{display:grid}}#app.house.light .tfSum{--sum-ink:var(--sum-d,var(--hc-icon-ink))}#app.house.light .tfSum[data-summary=climate]{--g0:var(--g0-d);--g1:var(--g1-d);--g2:var(--g2-d)}#app.house .tfTrayInner{gap:var(--ha-space-8, 32px)}#app.house .tfTraySection{gap:var(--ha-space-3, 12px)}#app.house{--font:Geist,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-family:var(--font)}#app.house #housePane .toggleRow>:is(.themeChoice,.settingsSelect){align-self:flex-start;width:auto;max-width:100%}#app.house #housePane .themeChoice{display:inline-flex}#app.house #housePane .themeChoice>button{flex:0 1 auto;min-width:0;padding:0 var(--ha-space-4, 16px);overflow:hidden;text-overflow:ellipsis}#app.house #housePane .toggleRow{min-width:0}#app.house #housePane .toggleRow>.settingsSelect{min-width:200px}#app.house :is(.tfBoardMenu .tfHeightTabs,.wb .wbSegments){display:inline-flex;width:auto;align-self:flex-start}#app.house :is(.tfBoardMenu .tfHeightTabs,.wb .wbSegments) button{flex:0 0 auto;padding:0 var(--ha-space-4, 16px)}@media (max-width:620px){#app.house.tfDash:not(.tfEditing):not(.tfOverview) #homeView>.grid{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:var(--grid-gap);height:auto!important}#app.house.tfDash:not(.tfEditing):not(.tfOverview) #homeView>.grid .tfBoardItem{position:relative!important;left:auto!important;top:auto!important}#app.house.tfDash:not(.tfEditing):not(.tfOverview) #homeView>.grid>.tfBoardItem:not(.tfDash-favs){height:auto!important}#app.house.tfDash:not(.tfEditing) .tfDash-wx .wbSummary{flex:none;margin-top:0;container-type:normal}#app.house.tfDash:not(.tfEditing) .tfDash-wx .wbSummaryText{position:static}}#app.house :is(#housePane .themeChoice,.wb .wbSegments,.tfBoardMenu .tfHeightTabs){height:32px;padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);box-sizing:border-box}#app.house :is(#housePane .themeChoice>button,.wb .wbSegments button,.tfBoardMenu .tfHeightTabs button){height:24px!important;padding:0 var(--ha-space-3, 12px);border-radius:12px!important;font:600 12px/16px var(--font-tile)!important}.tfPlantProblem{flex:1 1 0;min-height:184px;flex-direction:column}.tfGraph.tfPlantGraph{flex:1 1 0;width:calc(100% - 20px);height:auto;min-height:160px;margin:0 var(--ha-space-3, 12px)}.tfGraph .tfGuide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}.tfGraph .tfGuideWord{font-size:11px}#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){box-shadow:inset 0 0 0 1px var(--line)}.tfDashTitle .tfGreeting{display:block;margin-bottom:var(--ha-space-2, 8px);font:400 16px/18px var(--font-tile);letter-spacing:0;color:var(--muted)}#app.light{--title:#55504a}#app.light :is(.activityTitle,.hcCardTitle,.wbTitle,.activityRowName,.hcRowName,.wbName){color:var(--title)}#app.light .tfRoomTile .tfActionHead .activityRowName{color:var(--text)}#app.light .tfRoomBig{color:var(--title)}#app.tfOverview.tfDash #homeView .tfSum:not([data-summary=alerts]) .tfIcon{background:none}#app.tfOverview.tfDash #homeView .card.tfDash-bar{width:100%;max-width:none}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:flex;justify-content:space-between;gap:var(--ha-space-2, 8px)}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRow{flex:none}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows{display:grid;grid-template-columns:repeat(var(--bar-cols,3),minmax(0,1fr))}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows>.activityRow{min-width:0}@media (max-width:620px){#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2, 8px)}}#app.tfOverview.tfDash #homeView .tfDash-favs{padding:var(--ha-space-3, 12px);border-radius:var(--r-card)}#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--tile-min);gap:var(--ha-space-2, 8px);max-height:100%;margin:0;overflow-y:auto;scrollbar-width:none}#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows::-webkit-scrollbar{display:none}.hcFadeList.hcMore{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{height:var(--tile-min);min-height:0;padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);box-sizing:border-box}#app.tfOverview.tfDash #homeView .tfDash-wx .wbCard.wbWeather{gap:0;padding:var(--ha-space-4, 16px)}#app.tfOverview.tfDash #homeView .tfDash-wx .wbCondition,#app.tfOverview.tfDash #homeView .tfDash-wx .wbNextHours,#app.tfOverview.tfDash #homeView .tfDash-wx .wbHalves{display:none!important}#app.tfOverview.tfDash #homeView .tfDash-wx .wbSummary{flex:none;height:auto;margin:var(--ha-space-4, 16px) 0 0;container:none}#app.tfOverview.tfDash #homeView .tfDash-wx .wbSummaryText{position:static;-webkit-line-clamp:1}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumns{display:flex!important;height:159px;margin-top:auto;border-radius:var(--r-tile)}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumn{padding:var(--ha-space-2, 8px) 0;background:none}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumn:hover{background:var(--tile)}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumn .wbWx.wbS60{width:60px;height:60px;border-radius:20px}#app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar{width:max-content;max-width:100%}#app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar .activityRows{justify-content:flex-start}#app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows{grid-template-columns:repeat(var(--bar-cols,3),auto)}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs{height:auto!important;padding:var(--ha-space-3, 12px);container-type:normal}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows{display:flex;justify-content:space-between;grid-auto-rows:auto;gap:var(--ha-space-2, 8px);max-height:none}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{flex:none;width:240px;height:var(--tile-min)}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows{display:grid;grid-template-columns:repeat(var(--bar-cols,3),minmax(0,1fr))}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows>.activityRow{width:auto;min-width:0}#app.tfOverview.hcFavStrip.hcSumsFit.tfDash #homeView .tfDash-favs{width:max-content!important;max-width:100%}#app.tfOverview.hcFavStrip.hcSumsFit.tfDash #homeView .tfDash-favs>.activityRows{justify-content:flex-start}#app.tfOverview.hcFavStrip.hcSumsFit.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows{grid-template-columns:repeat(var(--bar-cols,3),240px)}@media (max-width:620px){#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{width:auto;min-width:0}}#app.tfOverview.tfBoard #homeView .hcFloor{position:absolute;z-index:1;display:flex;align-items:center;height:24px;margin:0;box-sizing:border-box}#app.tfOverview.tfBoard #homeView .hcFloorBox{position:absolute;z-index:0;border-radius:40px;background:color-mix(in srgb,var(--text) 5%,transparent);box-sizing:border-box;pointer-events:none}#app.tfOverview #homeView .hcFloorName{margin:0;font:500 16px/24px var(--font);color:var(--title,var(--text));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.hcHomeEditing.tfOverview #homeView .tfBoardItem.tfRoomTile{cursor:default;outline:0}#app.hcHomeEditing.tfOverview #homeView .tfBoardItem:not(.tfDashTitle,.tfDashBarRow,.tfRoomTile){cursor:grab;-webkit-user-select:none;user-select:none;touch-action:none;outline:1.5px solid var(--primary);outline-offset:-1.5px}#app.hcHomeEditing.tfBoardReady #homeView .tfBoardItem{transition:left .34s cubic-bezier(.2,1.35,.4,1),top .34s cubic-bezier(.2,1.35,.4,1)}@media (prefers-reduced-motion:reduce){#app.hcHomeEditing.tfBoardReady #homeView .tfBoardItem{transition:none}}#app.hcHomeEditing #homeView .tfBoardItem.tfDragging{z-index:20;transition:none!important;scale:1.02;cursor:grabbing;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}.tfEditTray .tfTrayInner{scrollbar-width:none}.tfEditTray .tfTrayInner::-webkit-scrollbar{display:none}.hcHeChoiceLine{flex-wrap:wrap;gap:var(--ha-space-2, 8px) var(--ha-space-3, 12px)}.hcHeChoiceLine>.hcHeChoice{margin-left:auto}.hcHeChoice.themeChoice{display:inline-flex;flex-wrap:nowrap;height:32px;padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);box-sizing:border-box;border-radius:16px;background:var(--control-2,var(--hc-icon))}#app .hcHeChoice>button{height:24px!important;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:none;color:var(--text);font:600 12px/16px var(--font-tile)!important;white-space:nowrap}#app .hcHeChoice>button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all)}.hcHeBody{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px)}.hcHeBody>.tfTrayNote{margin:0 0 var(--ha-space-2, 8px)}.hcHeLabel{display:flex;align-items:center;gap:var(--ha-space-1, 4px)}.hcHeLine{display:flex;align-items:center;gap:var(--ha-space-1, 4px);min-height:44px}.hcHeLine>.activityRowName{min-width:0}.hcHeLine>.switch{margin-left:auto}.hcHeLink{display:inline;min-height:0;padding:0;border:0;background:none;font:inherit;color:var(--primary);text-decoration:underline;cursor:pointer}.hcHeList{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}.hcHeRow{display:grid;grid-template-columns:36px var(--chip-size) minmax(0,1fr) auto;align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:0 var(--ha-space-1, 4px);border-radius:var(--r-tile)}.hcHeRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.hcHeRow.moving{background:var(--card);box-shadow:var(--hc-hair-all)}:is(.hcHeRow,.tfTrayFav):is(.hcListDragging,.hcListLanding){position:relative;z-index:5;background:var(--card)}:is(.hcHeRow,.tfTrayFav).hcListDragging{filter:drop-shadow(0 10px 30px rgba(0,0,0,.35));cursor:grabbing}.hcHeGrip{color:var(--muted);cursor:grab;touch-action:none}.hcHeSum .tfIcon{color:var(--sum-ink,var(--hc-icon-ink))}#app .hcHeRow.hcHeSum .tfIcon{background-color:transparent}#app.house .hcHeSum{--sum-ink:var(--sum-d,var(--hc-icon-ink))}#app.house.light .hcHeSum{--sum-ink:var(--sum-l,var(--hc-icon-ink))}.hcInfoBtn{display:grid;place-items:center;flex:none;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:var(--r-fine,12px);background:none;color:var(--muted);cursor:pointer}.hcInfoBtn svg{width:18px;height:18px;fill:currentColor}.hcInfoBtn:hover,.hcInfoBtn[aria-expanded=true]{background:var(--tile);color:var(--text)}.hcInfoPop{position:fixed;z-index:320;width:280px;max-width:calc(100vw - 16px);display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);padding:var(--ha-space-4, 16px);border-radius:var(--r-inner);box-shadow:var(--hc-hair-all),0 8px 28px #0000002e}.hcInfoPop[hidden]{display:none}.hcInfoTitle{font:600 14px/20px var(--font-tile);color:var(--text)}.hcInfoText{font:400 14px/1.45 var(--font);color:var(--text)}.hcInfoText p{margin:0}.hcInfoText ul{margin:var(--ha-space-2, 8px) 0 0;padding-left:var(--ha-space-4, 16px)}.hcInfoMore{align-self:flex-start;font:600 14px/20px var(--font-tile);color:var(--primary);text-decoration:underline}#app .tfTrayAdd.hcAddBtn{display:inline-flex;align-items:center;gap:var(--ha-space-2, 8px);height:32px;min-height:0;margin:var(--ha-space-3, 12px) 0 var(--ha-space-3, 12px);padding:0 var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);border:0;border-radius:16px!important;background:#03a9f4;color:#fff;font:600 14px/20px var(--font-tile);text-decoration:none!important}#app .tfTrayAdd.hcAddBtn svg{width:18px;height:18px;flex:none;fill:currentColor}#app .tfTrayAdd.hcAddBtn:hover{background:#0398dc}#app .tfTrayAdd.hcAddBtn[aria-expanded=true]{background:#0288d1}.tfEditTray:not(.hcHomeTray) .tfTraySection:not(.hcFirst){padding-top:var(--ha-space-4, 16px);border-top:1px solid var(--line)}#app.house .tfEditTray:not(.hcHomeTray) .tfTrayInner{gap:var(--ha-space-6, 24px)}.hcHeRule{width:100%;height:0;margin:var(--ha-space-2, 8px) 0;border:0;border-top:1px solid var(--line)}.tfEditTray .hcTrayTabs{display:flex;align-self:stretch;margin:0 0 var(--ha-space-1, 4px);flex:none}.tfEditTray .hcTrayTabs .tab{flex:1 1 0;min-height:36px;padding:0 var(--ha-space-3, 12px);font:600 14px/20px var(--font-tile)}.tfEditTray .hcTrayTabs .rubberIndicator{background:var(--text)}.tfEditTray .hcTrayTabs .tab.active{color:var(--card)}.tfEditTray .tfTraySection[hidden]{display:none!important}.hcTrayList{display:grid;gap:0;padding:0}.hcTrayList .hcRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--ha-space-3, 12px);width:100%;min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--ha-space-4, 16px);border:0;border-radius:0;background:transparent;color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:pointer;box-sizing:border-box}.hcTrayList .hcRow+.hcRow{box-shadow:inset 0 1px var(--line)}.hcTrayList .hcRowText{display:grid;min-width:0}.hcTrayList .hcRowName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcTrayList .hcRowEnd{display:grid;place-items:center;width:24px;height:24px;color:var(--muted)}.hcTrayList .hcRowEnd svg{display:block;width:20px;height:20px}#app .tfEditTray :is(.hcTrayList,.hcTrayBack){display:none}@media (max-width:620px){#app .tfEditTray .hcTrayTabs{display:none}#app .tfEditTray:not(.hcTrayIn) .hcTrayList{display:grid;flex:none;padding:0}#app .tfEditTray .hcTrayList .hcConfigRow{grid-template-columns:minmax(0,1fr) auto;margin-inline:calc(var(--ha-space-3, 12px) * -1);width:calc(100% + 2 * var(--inset))}#app .tfEditTray:not(.hcTrayIn) :is(.tfTraySection,.hcHeTabBody){display:none!important}#app .tfEditTray.hcTrayIn .hcHeAreasNote{display:none}#app .tfEditTray.hcTrayIn .hcTrayBack{display:inline-flex;flex:none;width:40px;height:40px;margin-block:calc(var(--ha-space-1, 4px) * -1)}#app .tfEditTray.hcTrayIn .tfTrayHead{justify-content:flex-start;gap:var(--ha-space-3, 12px)}#app .tfEditTray.hcTrayIn .tfTrayHead>:last-child:not(.activityTitle){margin-left:auto}}.hcHeTabBody{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.hcHomeTray .hcTrayTabs{margin:0 0 var(--ha-space-2, 8px)}#homeView .grid.tfStack{grid-auto-rows:1px;row-gap:0}#homeView .grid.tfStack>*{align-self:start}.tfTrayPop{position:fixed;z-index:260;right:calc(min(608px,100vw - 56px) + 12px);width:300px;max-width:calc(100vw - 80px);display:grid;gap:2px;padding:var(--ha-space-3, 12px)!important;background:var(--card);box-shadow:var(--hc-hair-all),0 10px 30px #00000059}.tfTrayPop[hidden]{display:none}.tfTrayPopTitle{padding:var(--ha-space-1, 4px) var(--ha-space-2, 8px) var(--ha-space-2, 8px);font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em;color:var(--text)}.tfTrayPopRow{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:0 var(--ha-space-2, 8px)}.tfTrayPopRow .tfIcon{background-color:var(--hc-icon)}.tfTrayPopName{flex:1;min-width:0;font:600 14px/20px var(--font-tile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app .tfMoreBackdrop:not(.wide) .tfMore{height:min(600px,85dvh)}#app .tfMoreBackdrop:not(.wide) .tfMorePages{flex:1 1 auto;min-height:0;height:auto!important;align-items:stretch}#app .tfMoreBackdrop:not(.wide) .tfMorePage{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#app .tfMoreBackdrop:not(.wide) .tfMorePage[aria-label=Control]>:first-child{margin-top:auto}#app .tfMoreBackdrop:not(.wide) .tfMoreSpace{flex:1 1 auto;height:auto;min-height:224px}#app .tfMoreBackdrop:not(.wide) .tfMoreSpace.tfMoreFill{min-height:0;container-type:size}#app .tfMoreBackdrop:not(.wide) .tfMoreSpace.tfMoreFill>.tfCoverArt{width:min(100%,100cqh);height:auto}.tfMorePage[aria-label=Control]>:not(.tfMoreSpace,.tfPlantProblem,.tfMoreLink)+:not(.tfMoreSpace,.tfPlantProblem,.tfMoreLink){margin-top:var(--ha-space-4, 16px)}.tfMoreSwitch{display:flex;align-items:center;justify-content:center;min-height:0;padding:0;border-radius:0;background:none}.tfMoreSwitch .tfIcon{width:min(240px,100%);height:min(240px,100%);aspect-ratio:1;min-height:0;border:0;padding:0;border-radius:40%;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer;--mdc-icon-size:204px}.tfMoreSwitch.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}.tfMoreSwitch.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}@media (max-width:620px){#app .tfMoreBackdrop{place-items:end center;padding:0 var(--ha-space-4, 16px) max(var(--ha-space-4, 16px),env(safe-area-inset-bottom,0px))}#app .tfMoreBackdrop .tfMorePair{width:100%;max-height:85dvh}#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){width:100%;border-radius:var(--r-card);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px #00000047}#app .tfMoreBackdrop .tfMore{padding-top:var(--ha-space-3, 12px);outline:none}#app .tfMoreBackdrop .tfMore:before{content:"";display:block;position:sticky;top:10px;z-index:2;flex:none;width:36px;height:5px;margin:0 auto;border-radius:3px;background:var(--line)}#app .tfMoreBackdrop .tfMore [data-more-close]{display:none}}#app .tfMoreBackdrop:not(.wide) .tfMore{height:min(604.4px,calc(100dvh - 32px))}#app .tfMoreBackdrop:not(.wide) .tfMorePages{transition:none}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage:not([aria-label=Info]){display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);overflow:hidden}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage>.tfMoreSpace{flex:1 0 224px;min-height:224px;margin-top:0}.tfMoreCtl{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.tfMoreCtl::-webkit-scrollbar{display:none}.tfMoreCtl:empty{display:none}#app .tfMoreBackdrop:not(.wide) .tfMorePages{margin:calc(var(--ha-space-4, 16px) * -1);padding:var(--ha-space-4, 16px);gap:var(--ha-space-8, 32px);scroll-padding-inline:var(--ha-space-4, 16px)}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage:not([aria-label=Info]){overflow:visible;min-height:0}#app .tfMoreBackdrop:not(.wide) :is(.tfMorePages:not(.tfMorePop)>.tfMorePage,.tfMorePop>.tfMorePage[aria-label=Info]){margin:calc(var(--ha-space-4, 16px) * -1);padding:var(--ha-space-4, 16px)}.tfMoreCtl{margin:calc(var(--ha-space-4, 16px) * -1);padding:var(--ha-space-4, 16px)}.tfMoreSwap{display:grid}.tfMoreSwap>*{grid-area:1/1}#app .tfMoreSwap>.tfBar{transition:opacity .26s cubic-bezier(.2,0,0,1),translate .32s cubic-bezier(.34,1.2,.64,1),visibility .32s,box-shadow var(--ab-out) var(--ab-ease),transform var(--ab-out) var(--ab-ease)}.tfMorePage[data-mode=colour] .tfMoreSwap>:not(.hue){opacity:0;translate:28px 0;visibility:hidden;pointer-events:none}.tfMorePage:not([data-mode=colour]) .tfMoreSwap>.hue{opacity:0;translate:-28px 0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){#app .tfMoreSwap>.tfBar{transition:none}}#app .tfMorePages.tfMoreHold{overflow-x:hidden}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage>.tfMoreSpace.tfLightSpace{position:relative;flex:1 0 224px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:0;background:none;overflow:visible}.tfVCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-4, 16px);width:calc((100% - 16px)*.7 + 16px);height:70%;transition:opacity .22s ease,visibility .22s}.tfVCols:has(>:only-child){width:calc((100% - 16px)*.35)}.tfVCols:has(>:only-child){grid-template-columns:minmax(0,1fr)}.tfVCol,.tfVSwap>*{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);min-height:0}.tfVSwap{display:grid;min-height:0}.tfVSwap>*{grid-area:1/1}#app .tfVBar{flex:1;height:auto;min-height:0;border-radius:24px;touch-action:none;box-shadow:var(--hc-hair-all)}#app .tfVBar.bright{background:var(--tile)}#app .tfVBar.bright i{inset:auto 0 0 0;width:auto;background:linear-gradient(180deg,#ffc247,#fa0)}.tfVBar .tfBarIcon{position:absolute;left:14px;top:14px;width:22px;height:22px;color:var(--text);pointer-events:none;--mdc-icon-size:22px}.tfVBar .tfBarIcon>*{width:22px;height:22px}#app .tfVBar.ctf{background:linear-gradient(180deg,#fa0,#ffc247 25%,#fff7ee 55%,#d7e7ff)}#app .tfVBar.huev{background:linear-gradient(180deg,red,#ff0 17%,#0f0 33%,#0ff,#00f 67%,#f0f 83%,red)}#app .tfVBar b{left:50%;right:auto;bottom:auto;width:32px;height:4px;margin:-2px 0 0 -16px;border-radius:2px}#app .tfVSwap>*{transition:opacity .18s ease,visibility .18s}.tfMorePage[data-mode=colour] .tfVSwap>.tfVWarm{opacity:0;visibility:hidden;pointer-events:none}.tfMorePage:not([data-mode=colour]) .tfVSwap>.tfVColour{opacity:0;visibility:hidden;pointer-events:none}@keyframes tfVLand{0%{opacity:0;scale:.94}55%{opacity:1;scale:1.035}to{opacity:1;scale:1}}.tfMorePage[data-mode=colour] .tfVSwap>.tfVColour,.tfMorePage:not([data-mode=colour]):not([data-mode=dac]) .tfVSwap>.tfVWarm,.tfMorePage[data-mode=dac] .tfLightPad,.tfMorePage:not([data-mode=dac]) .tfVCols{animation:tfVLand .42s cubic-bezier(.34,1.46,.64,1) backwards}.tfVSwap>.tfVColour:only-child{opacity:1!important;translate:0 0!important;visibility:visible!important;pointer-events:auto!important}.tfLightPad{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:24px;overflow:hidden;--tf-dac-pad:100cqh;--tf-dac-max:none;container-type:size;transition:opacity .22s ease,visibility .22s}.tfLightPad>.tfDacPad{width:100%;height:100%}.tfMorePage:not([data-mode=dac]) .tfLightPad,.tfMorePage[data-mode=dac] .tfVCols{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){#app .tfVSwap>*,.tfVCols,.tfLightPad{transition:none;animation:none!important}}.tfMoreFoot{display:flex;flex:none;align-items:center;justify-content:space-between;height:40px;container-type:inline-size}.tfMoreFootGap{flex:none;width:40px}.tfMoreFoot .tfMoreDots{margin:0}.tfMoreDrop{display:none;position:relative;flex:none}@container (max-width:263.98px){.tfMoreFoot .tfMorePageIcons[data-n="3"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="3"]{display:block}}@container (max-width:315.98px){.tfMoreFoot .tfMorePageIcons[data-n="4"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="4"]{display:block}}@container (max-width:367.98px){.tfMoreFoot .tfMorePageIcons[data-n="5"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="5"]{display:block}}@container (max-width:419.98px){.tfMoreFoot .tfMorePageIcons[data-n="6"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="6"]{display:block}}#app .tfMoreDropBtn{display:flex;align-items:center;gap:var(--ha-space-1, 4px);height:40px;min-height:0;padding:var(--ha-space-1, 4px);border:0;border-radius:20px;background:var(--tile);color:var(--text);cursor:pointer}.tfMoreDropNow{display:grid;place-items:center;width:48px;height:32px;border-radius:16px;background:var(--text);color:var(--card)}.tfMoreDropBtn svg{width:20px;height:20px;fill:currentColor}.tfMoreDropBtn .tfMoreDropArrow{width:24px;height:24px;margin-right:var(--ha-space-1, 4px);fill:none;color:var(--muted);transition:rotate .2s ease}.tfMoreDrop.open .tfMoreDropArrow{rotate:180deg}.tfMoreDropMenu{position:absolute;z-index:5;bottom:calc(100% + var(--ha-space-2, 8px));left:50%;display:flex;flex-direction:column;gap:var(--ha-space-1, 4px);min-width:200px;padding:var(--ha-space-1, 4px);border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 24px var(--lift);translate:-50% 8px;opacity:0;visibility:hidden;transition:opacity .15s ease,translate .2s ease,visibility 0s .2s}.tfMoreDrop.open .tfMoreDropMenu{translate:-50% 0;opacity:1;visibility:visible;transition:opacity .15s ease,translate .2s ease}#app .tfMoreDropMenu button{display:flex;align-items:center;gap:var(--ha-space-3, 12px);height:44px;min-height:0;padding:0 var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);border:0;border-radius:20px;background:none;color:var(--text);font:500 14px/1.2 var(--font);text-align:left;white-space:nowrap;cursor:pointer}.tfMoreDropMenu button svg{flex:none;width:20px;height:20px;fill:currentColor;color:var(--muted)}#app .tfMoreDropMenu button:hover{background:var(--tile)}#app .tfMoreDropMenu button[aria-selected=true]{background:var(--text);color:var(--card)}.tfMoreDropMenu button[aria-selected=true] svg{color:var(--card)}@media (prefers-reduced-motion:reduce){.tfMoreDropMenu,.tfMoreDropArrow{transition:none}}#app .tfMoreInfoBtn{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:20px;background:none;color:var(--muted);cursor:pointer}.tfMoreInfoBtn svg{width:20px;height:20px;fill:currentColor}#app .tfMoreInfoBtn[aria-pressed=true]{background:var(--tile);color:var(--text)}.tfMoreCtl>*{flex:none}.tfMoreField{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfMoreLabel{color:var(--muted);font:400 14px/20px var(--font)}.tfMoreRange{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2, 8px)}@media (max-width:620px){.tfMoreRange{grid-template-columns:1fr;gap:var(--ha-space-4, 16px)}}.tfPopBar{box-shadow:var(--hc-hair-all)}.tfPopBar i{overflow:visible}.tfPopBar .tfBarVal{position:absolute;right:14px;top:50%;translate:0 -50%;color:#26221e;font:600 15px/20px var(--font-tile);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}.tfPopBar .tfBarVal.mid{left:50%;right:auto;translate:-50% -50%;z-index:1}.tfPopBar .tfBarIcon{position:absolute;left:13px;top:12px;width:22px;height:22px;color:#26221e;pointer-events:none;--mdc-icon-size:22px}.tfPopBar .tfBarIcon>*{width:22px;height:22px}.tfPopBar.fan i{background:linear-gradient(90deg,#4dd4ec,#00b2d6)}.tfPopBar.valve i{background:linear-gradient(90deg,#4aa8ff,#1a7fe6)}.tfPopBar.tiltp i{background:linear-gradient(90deg,#c9a7ef,#8e5cd9)}.tfPopBar.ctf{background:linear-gradient(90deg,#d7e7ff,#fff7ee 45%,#ffc247 75%,#fa0)}.tfPopBar.hue{background:linear-gradient(90deg,red,#ff0 17%,#0f0 33%,#0ff,#00f 67%,#f0f 83%,red)}.tfMoreSwitch .tfIcon{width:min(224px,100%);height:min(224px,100%);border-radius:88px;--mdc-icon-size:192px}.tfMoreSwitch:not(.on) .tfIcon{box-shadow:var(--hc-hair-all);color:var(--text)}.tfMorePad{--tf-dac-pad:337px;--tf-dac-max:none}.tfAction.tfDac{--tf-dac-max:none}.tfMoreSpace.tfMoreArt{justify-content:center;align-items:center;padding:var(--ha-space-2, 8px);container-type:size}.tfMoreArt>.tfCoverArt{width:min(100%,100cqh);height:auto;max-width:none}#app .tfMoreCode{width:100%;height:44px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:400 16px/20px var(--font);box-sizing:border-box}#app .tfMoreCode::placeholder{color:var(--muted);opacity:1}#app .tfMoreCode:focus{outline:2px solid var(--primary);outline-offset:-1px}.tfMoreSpace.tfMoreKeypad{justify-content:flex-start;gap:var(--ha-space-2, 8px);padding:var(--ha-space-3, 12px)}.tfMoreKeypad .tfMoreCode{flex:none;background:var(--card)}.tfKeypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ha-space-2, 8px)}.tfKeypad button{height:44px;min-height:0;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);font:500 18px/1 var(--font-tile);cursor:pointer}.tfKeypad button[data-key=clear]{color:var(--muted);font:400 14px/1 var(--font)}.tfKeypad svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}.tfKeypad button:active{scale:.96}@media (max-width:620px){.tfMorePop .tfSeg:has(>:nth-child(5)){flex-wrap:wrap;height:auto}.tfMorePop .tfSeg:has(>:nth-child(5)) button{flex:0 0 auto;height:36px;padding:0 var(--ha-space-4, 16px)}}[data-icon-for]>svg.hcGlyph{display:block;flex:none;width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);overflow:visible}.tfMore,.tfMoreSideInner{--hc-pop-bg:var(--card);--hc-head-top:0px}.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{--hc-pop-bg:var(--bg);--hc-head-top:-20px}@media (max-width:620px){#app .tfMoreBackdrop .tfMore{--hc-head-top:19px}#app .tfMoreBackdrop .tfMore.wide{--hc-head-top:25px}#app .tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{--hc-head-top:0px}}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead{position:sticky;top:var(--hc-head-top);z-index:1;flex:none;background:var(--hc-pop-bg)}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:before,:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:after{content:"";position:absolute;left:0;right:0;pointer-events:none}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:before{bottom:100%;height:80px;background:var(--hc-pop-bg);box-shadow:-40px 0 0 var(--hc-pop-bg),40px 0 0 var(--hc-pop-bg)}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:after{top:100%;height:24px;background:linear-gradient(var(--hc-pop-bg),color-mix(in srgb,var(--hc-pop-bg) 0%,transparent));opacity:0}@keyframes hcHeadFade{to{opacity:1}}@supports (animation-timeline:scroll()){:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:after{animation:hcHeadFade linear both;animation-timeline:scroll(nearest block);animation-range:0 24px}}@media (min-width:621px){#app .tfMoreBackdrop:not(.wide,.hcOops,.hcSearchPop) .tfMore{width:480px;height:min(660px,calc(100dvh - 32px))}}@media (max-width:620px){#app .tfMoreBackdrop:not(.wide,.hcOops,.hcSearchPop) .tfMore{height:85dvh}}#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){box-shadow:none;border:1px solid var(--line)}@media (max-width:620px){#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){box-shadow:0 10px 30px #00000047}}#app .tfMoreSpace.tfPhys{position:relative;padding:0;display:block;background:none;border-radius:0;--face:var(--card);--shade:var(--muted);--phys-accent:#d0ff00}#app.light .tfMoreSpace.tfPhys{--phys-accent:var(--text)}.tfPhys .iso{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;color:var(--text);touch-action:none;outline:none;-webkit-user-select:none;user-select:none}.tfPhys .iso:focus-visible{box-shadow:inset 0 0 0 2px var(--text);border-radius:16px}.tfPhys .iso .face{fill:var(--face);stroke:var(--face);stroke-width:.9;stroke-linejoin:round}.tfPhys .iso .edge,.tfPhys .iso .accent{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.tfPhys .iso .accent{stroke:var(--phys-accent);stroke-width:1.6}.tfPhys .iso .mark{stroke-width:1.6}.tfPhys .iso .pointer{stroke-width:2}.tfPhys .iso .hatch{stroke:var(--shade);stroke-width:.8}.tfPhys .iso .level,.tfPhys .iso .dotfill{fill:currentColor;stroke:currentColor;stroke-width:1}.tfPhys .iso .st{fill:currentColor;font-family:inherit;font-weight:500}.tfPhys .iso .st.sel{font-weight:600;fill:var(--phys-accent)}.tfPhys .iso [data-part]{cursor:pointer}.tfPhys .iso .deco{pointer-events:none}#app .tfMorePage[data-mode^=phys]>.tfMoreSpace:not(.tfPhys),#app .tfMorePage>.tfMoreSpace.tfPhys{display:none!important}#app .tfMorePage[data-mode=phys]>.tfMoreSpace.tfPhys[data-pv=phys],#app .tfMorePage[data-mode=physon]>.tfMoreSpace.tfPhys[data-pv=physon]{display:block!important}#app .tfPhysPreview{position:fixed;left:50%;bottom:96px;z-index:30;width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:var(--ha-space-3, 12px);border-radius:var(--r-card);background:var(--card);border:.4px solid var(--line);box-shadow:0 18px 48px #00000059;transform:translate(-50%,16px);opacity:0;transition:opacity .2s ease,transform .26s cubic-bezier(.34,1.3,.64,1)}#app .tfPhysPreview.in{opacity:1;transform:translate(-50%)}#app .tfPhysPreview[hidden]{display:none}.tfPhysPreviewHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-1, 4px) var(--ha-space-1, 4px) var(--ha-space-3, 12px) var(--ha-space-4, 16px)}.tfPhysPreviewRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ha-space-3, 12px);transition:opacity .2s ease,filter .2s ease}.tfPhysPreviewCell{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);min-width:0}.tfPhysPreviewCell>span{font-size:12px;line-height:16px;color:var(--muted);text-align:center}#app .tfPhysPreview .tfMoreSpace.tfPhys{flex:none;height:auto;min-height:0;aspect-ratio:1/1;width:100%;border-radius:16px}.tfPhysPreviewNote{display:none;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px) var(--ha-space-1, 4px);font-size:13px;line-height:18px;color:var(--muted)}#app .tfPhysPreview.off .tfPhysPreviewRow{opacity:.3;filter:grayscale(1);pointer-events:none}#app .tfPhysPreview.off .tfPhysPreviewNote{display:block}@media (prefers-reduced-motion:reduce){#app .tfPhysPreview{transition:none}}#app .tfPhysPreview.placed{bottom:auto;transform:translateY(16px)}#app .tfPhysPreview.placed.in{transform:none}#app .tfPhysPreview.dragging{transition:none;box-shadow:0 24px 60px #00000073}.tfPhysPreviewHead{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.tfPhysPreview.dragging .tfPhysPreviewHead{cursor:grabbing}.tfPhysPreviewHead .activityTitle{flex:1}.tfPhysGrip{width:10px;height:16px;flex:none;margin-left:calc(var(--ha-space-1, 4px) * -1);background:radial-gradient(circle,var(--muted) 1.3px,transparent 1.6px) 0 0/5px 5.33px}.tfPhysGrid{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--ha-space-1, 4px)}.tfPhysGrid.two{grid-template-rows:1fr}.tfPhysCell{position:relative;min-width:0;min-height:0}.tfPhysCell.bright{grid-row:1/-1}.tfPhys .iso .tint{stroke-width:2.4}.tfPhys .iso .swatch{stroke:currentColor;stroke-width:1}.tfPhysLightDial{position:absolute;top:0;right:0;bottom:0;left:0}.tfPhysLightDial>.tfPhysCell.dial{position:absolute;top:0;right:0;bottom:0;left:0}.tfPhysLightDial>.tfPhysCell.mini{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:1/1;min-width:84px}.tfPhys .iso .dim{opacity:.38}#app.tfOverview .tfDashTitle .hcTitleLine{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ha-space-4, 16px)}#app.tfOverview .tfDashTitle .hcHomeClock{margin-inline-end:var(--sums-end,0px);font:300 20px/1.2 var(--font-tile);letter-spacing:0;white-space:pre;font-variant-numeric:tabular-nums;color:var(--text)}#app.tfOverview .tfDashTitle .hcHomeWx{position:absolute;right:var(--sums-end,0px);bottom:var(--wx-above,40px);display:flex;align-items:center;gap:var(--ha-space-3, 12px);font:300 20px/24px var(--font-tile);letter-spacing:0;color:var(--text);white-space:nowrap}#app.tfOverview .tfDashTitle .hcHomeWxIcon{flex:none;display:block;width:40px;height:40px;border:0;padding:0;border-radius:12px;background:none;cursor:pointer}#app.tfOverview .tfDashTitle .hcHomeWxIcon .wbWx{width:40px;height:40px;border-radius:12px}#app.tfOverview .tfDashTitle .hcHomeWxIcon:focus-visible{outline:2px solid var(--primary);outline-offset:2px}#app.tfOverview .tfDashTitle .hcHomeWxTemp{font-variant-numeric:tabular-nums}@media (max-width:620px){#app .tfDashTitle :is(.hcHomeWx,.hcHomeClock){display:none!important}}.hcBang{display:inline-block;width:auto;height:.8em;fill:currentColor;vertical-align:baseline}.hcSecBack{position:fixed;top:0;right:0;bottom:0;left:0;z-index:300;display:grid;place-items:center;padding:var(--ha-space-4, 16px);background:#00000073}.hcSecDialog{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);background:var(--card);color:var(--text);box-shadow:0 20px 60px #0000004d;overflow:hidden}.hcLeCancel{min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:999px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}#app .hcSecDialog.hcSecConfirm{width:min(360px,100%);height:auto;gap:var(--ha-space-4, 16px);padding:var(--ha-space-4, 16px);border-radius:28px}#app .hcSecConfirm .hcSecConfirmBody{display:grid;gap:var(--ha-space-2, 8px);padding:0}#app .hcSecConfirm .hcSecConfirmBody .activityTitle{font:500 18px/1.2 var(--font-tile);font-style:normal;letter-spacing:-.01em;text-box:none}#app .hcSecConfirm .hcSecConfirmBody p{margin:0;color:var(--muted);font:400 14px/20px var(--font)}#app .hcSecConfirm .hcLeFoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-3, 12px);padding:0}#app .hcSecConfirm .hcLeFoot>button{width:100%;min-width:0;min-height:44px;border-radius:16px!important}#app .hcSecHold{position:relative;overflow:hidden;min-width:150px;min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;background:color-mix(in srgb,#d32f2f 16%,var(--card));color:#b71c1c;font:600 14px/20px var(--font-tile);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}.hcSecHoldFill{position:absolute;inset:0 auto 0 0;width:0;background:#d32f2f;pointer-events:none}.hcSecHoldLabel{position:relative;z-index:1}.hcSecHold.holding .hcSecHoldLabel{color:#fff}.tfFxSpace{display:grid;gap:var(--ha-space-4, 16px);padding:2px 0 var(--ha-space-2, 8px)}.tfFxGroup .tfMoreGroupName{margin:0 0 var(--ha-space-2, 8px) 2px}.tfFxGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--ha-space-3, 12px)}.tfFx{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-2, 8px);aspect-ratio:1;min-width:0;min-height:0;padding:var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner);background:var(--tile);color:var(--text);text-align:left;cursor:pointer;transition:background .15s ease,color .15s ease,transform .18s cubic-bezier(.34,1.46,.64,1)}.tfFx:active{transform:scale(.96)}.tfFx:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-border-focus,var(--primary))}.tfFx .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfFxName{display:-webkit-box;width:100%;overflow:hidden;font:600 13px/17px var(--font-tile);-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.tfFx[aria-pressed=true]{background:var(--text);color:var(--card)}@media (prefers-reduced-motion:reduce){.tfFx{transition:none}.tfFx:active{transform:none}}.tfMoreDots.tfMorePageIcons{position:relative}.tfMorePageIcons>.rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:16px;background:var(--text);box-shadow:none}.tfMoreDots.tfMorePageIcons button{position:relative;z-index:1}.tfMoreDots.tfMorePageIcons button[aria-selected=true]{background:transparent}#app .tfVBar.tfWheel{background-repeat:repeat-y;background-size:100% 400%;background-position:0 calc((var(--f,0) * 2 - .5) / 3 * 100%)}#app .tfVBar.tfWheel.huev{background-repeat:repeat-y;background-size:100% 200%;background-position:0 calc((var(--f,0) * 2 - .5) * 100%)}#app .tfVBar.tfWheel:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.16) 14%,rgba(0,0,0,.05) 30%,transparent 40% 60%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.16) 86%,rgba(0,0,0,.34)),linear-gradient(90deg,rgba(0,0,0,.06),transparent 18% 82%,rgba(0,0,0,.06))}#app .tfVBar.tfWheel b{z-index:1;top:50%;bottom:auto;left:6px;right:6px;width:auto;height:52px;margin:-26px 0 0;border-radius:18px;background:var(--pick,#fff);border:3px solid #fff;box-shadow:0 0 0 .5px #0000002e,0 4px 14px #00000038;transition:background .08s linear}#app .tfVBar.tfWheel:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;border-radius:inherit;pointer-events:none;--groove:repeating-linear-gradient(180deg,transparent 0 38%,rgba(0,0,0,.2) 38% 54%,rgba(255,255,255,.45) 54% 68%,transparent 68% 100%);background:var(--groove),var(--groove);background-repeat:repeat-y;background-size:8px calc(100% / 24);background-position:left 4px top calc(var(--f,0) * -4800% / 23),right 4px top calc(var(--f,0) * -4800% / 23)}#app .tfVBar.tfWheel.held{cursor:grabbing}#app .tfVBar.tfWheelOff{filter:saturate(.25);opacity:.55}#app .tfVBar.tfWheelOff b{opacity:.6}.tfVBar .tfVWas{position:absolute;left:12px;right:12px;height:3px;margin-bottom:-1.5px;border-radius:2px;background:var(--text);opacity:.28;pointer-events:none}.tfMoreFoot>.tfMoreFootSwitch{flex:none}`, p0 = `.wb{container:wb-bento/inline-size;display:block;color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}.wbBento{box-sizing:content-box;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:var(--ha-space-4, 16px);max-width:1056px;margin:0 auto;padding:var(--ha-space-3, 12px)}.wbItem{container:wb-card/inline-size;min-width:0}.wbItem[hidden]{display:none!important}.wbItem[data-size=wide]{width:520px;align-self:stretch;display:flex;flex-direction:column}.wbItem[data-size=wide]>*{flex:1}.wbItem[data-size=wide]>.wbWeather{flex:none}.wbItem[data-size=tile]{width:252px}.wbItem[data-size=double]{width:520px}@container wb-bento (width < 652px){.wbBento{gap:var(--ha-space-3, 12px);padding:var(--ha-space-3, 12px)}.wbItem:is([data-size=wide],[data-size=double]){width:100%}.wbItem[data-size=tile]{width:calc(50% - 5px)}}.wbCard{position:relative;display:block;box-sizing:border-box;border:0;border-radius:var(--r-card);background:var(--card);color:var(--text);font-family:var(--font);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line);transition:all .3s ease-out}.wbCard.wbHc{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px) var(--inset) var(--inset);box-shadow:var(--hc-hair-all)}.wbHeader{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);min-height:28px;padding:0 var(--ha-space-4, 16px)}.wbTitle{margin:0;font:500 18px/1.2 var(--font-tile);letter-spacing:-.18px;color:var(--text);white-space:nowrap}.wbIcon{display:block;flex:none;width:var(--wb-icon,24px);height:var(--wb-icon,24px);fill:currentColor;pointer-events:none}.wbTile{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0;min-height:var(--tile-min);box-sizing:border-box;padding:var(--inset);border:0;border-radius:var(--r-tile);background:transparent;color:inherit;font:inherit;text-align:start}.wb button.wbTile{border-radius:var(--r-tile)!important;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease}.wb button.wbTile:hover{background:var(--tile);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line)}.wb button.wbTile:focus-visible{outline:2px solid var(--primary)!important;outline-offset:2px!important}.wbChip{flex:none;display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);border-radius:var(--r-inner);background:var(--primary);color:var(--hc-on-accent);--wb-icon:24px}.wbChip.wbPlain{background:var(--icon-bg);color:var(--text)}.wbText{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;align-self:stretch;overflow:hidden;white-space:nowrap}.wbName{font:600 14px/20px var(--font-tile);overflow:hidden;text-overflow:ellipsis}.wbSub{font:400 16px/1.15 var(--font);letter-spacing:-.32px;overflow:hidden;text-overflow:ellipsis}.wbCard.wbSquare{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);aspect-ratio:1;--wb-k:1;box-sizing:border-box;padding:var(--ha-space-4, 16px);border-radius:28px;overflow:hidden}.wbHead{display:flex;align-items:flex-start;gap:var(--ha-space-3, 12px);min-width:0}.wbSquare .wbChip{width:40px;height:40px;border-radius:16px}.wbSquare .wbName{font-size:14px;line-height:1.4}.wbSquare .wbSub{font-size:16px}.wbVisual{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--ha-space-3, 12px)}.wbCard.wbSquare.wbDouble{aspect-ratio:520/252;--wb-k:.4846;border-radius:var(--r-card)}.wbVisual>svg{display:block;width:100%;height:100%;min-height:0}.wbVisual svg text{font-family:var(--font-tile)}.wbValue{display:flex;align-items:flex-start;gap:2px;white-space:nowrap}.wbValue .wbNum{font:500 clamp(30px,calc(17.5cqw * var(--wb-k,1)),44px)/1 var(--font-tile);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.wbValue .wbUnitV{font:300 clamp(13px,calc(7.1cqw * var(--wb-k,1)),18px)/1.25 var(--font-tile);color:var(--muted)}.wbScaleNote{display:flex;justify-content:space-between;color:var(--muted);font:400 clamp(10px,calc(4.4cqw * var(--wb-k,1)),12px)/1.3 var(--font)}.wbCard.wbSquare.wbHasBackdrop{position:relative;isolation:isolate}.wbBackdrop{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}.wbBackdrop~*{position:relative;z-index:1}.wbGraph{position:relative;display:flex;flex-direction:column;justify-content:center;height:120px;box-sizing:border-box;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:10px 10px 18px 18px;background:var(--tile);overflow:hidden;--wb-scale-edge:var(--tile)}.wbChart{display:block;width:100%;height:100%;overflow:visible}.wbChart .wbLine{fill:none;stroke:var(--primary);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.wbChart .wbArea{fill:var(--primary);fill-opacity:.14}.wbChart .mvGrid{stroke:var(--divider,rgba(127,127,127,.25));stroke-width:1;vector-effect:non-scaling-stroke}.wbChart .wbBar{fill:var(--muted);opacity:.45}.wbChart .wbBar.wbNowBar{fill:var(--primary);opacity:1}.wbChart .wbGuide{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}.wbChart text{fill:var(--muted);font:400 11px var(--font)}.wbGraphNote{display:flex;justify-content:space-between;gap:var(--ha-space-2, 8px);color:var(--muted);font:400 12px/1.4 var(--font)}.wbDayChart{flex:1;min-height:0;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:24px minmax(0,1fr) 22px;grid-template-areas:". sun" "y plot" ". x";column-gap:var(--ha-space-2, 8px);color:var(--muted);font:400 11px/14px var(--font);font-variant-numeric:tabular-nums}.wbDcSun,.wbDcX,.wbDcY,.wbDcPlot{position:relative;min-width:0}.wbDcSun{grid-area:sun}.wbDcY{grid-area:y}.wbDcPlot{grid-area:plot}.wbDcX{grid-area:x}.wbDcSunMark,.wbDcX span{position:absolute;bottom:0;transform:translate(-50%);white-space:nowrap}.wbDcSunMark{display:flex;align-items:center;gap:2px;bottom:4px;--wb-icon:14px}.wbDcSunMark .wbIcon{fill:#fea916}.wbDcX span{top:4px;bottom:auto}.wbDcY span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}.wbDcPlot svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}.wbDcNight{fill:var(--page);opacity:.6}.wbDcGrid{stroke:var(--line);stroke-width:1}.wbDcSunLine{stroke:#fea916;stroke-width:1;stroke-dasharray:2 4;opacity:.7}.wbDcNow{stroke:var(--text);stroke-width:1;opacity:.4}.wbDcLine,.wbDcPast{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wbDcPast{stroke:var(--muted);stroke-width:2}.wbDcArea{fill:var(--primary);opacity:.14}.wbDcBar{position:absolute;bottom:0;min-height:3px;border-radius:4px 4px 1px 1px;background:var(--primary)}.wbDcDot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 2px var(--card)}.wbDcPeak{position:absolute;transform:translate(-50%,calc(-100% - 6px));color:var(--text);font-weight:500;white-space:nowrap}.wbDcNote{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:0 var(--ha-space-2, 8px);text-align:center;color:var(--muted);font:400 13px/1.4 var(--font)}.wbOpen{flex:1;display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--inset);border-radius:28px;background:var(--tile);box-shadow:inset 0 0 0 .4px var(--hc-open-edge)}.wbOpenHead{display:flex;align-items:center;gap:var(--ha-space-3, 12px)}.wbBack{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer;--wb-icon:24px}.wb button.wbBack{border-radius:var(--r-fine)!important}.wbBack:hover{background:var(--hover)}.wbOpen .wbGraph{flex:1;height:auto;min-height:152.2px;background:var(--card);--wb-scale-edge:var(--tile)}.wbSegments{display:inline-flex;gap:0;padding:var(--ha-space-1, 4px);border-radius:var(--r-inner);background:var(--page)}.wbSegments button{padding:var(--ha-space-1, 4px) var(--ha-space-3, 12px);border:0;border-radius:var(--r-fine);background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile);cursor:pointer}.wb .wbSegments button{border-radius:var(--r-fine)!important;font-family:var(--font-tile)!important}.wbSegments button[aria-pressed=true]{background:var(--tile);color:var(--text)}.wbWx{position:relative;display:block;flex:none;width:40px;height:40px;border-radius:var(--r-inner);background:var(--icon-bg);overflow:hidden}.wbWx>svg,.wbWx>canvas{display:block;width:100%;height:100%}.wbWx>canvas{image-rendering:pixelated}.wbWx.wbS60{width:60px;height:60px;border-radius:20px}.wbWx.wbS90{width:88px;height:88px;border-radius:28px}.wb[data-style=smooth] :is(.wbWx,.wbSky):after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.3 0 0 0 -.15 1.3 0 0 0 -.15 1.3 0 0 0 -.15 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px 140px;mix-blend-mode:overlay;opacity:.3}.wbBaseRows{display:flex;flex-direction:column;gap:var(--ha-space-1, 4px);width:100%}.wbBaseRow{display:flex;justify-content:space-between;gap:var(--ha-space-3, 12px);color:var(--muted);font:400 14px/20px var(--font)}.wbBaseRow>span:last-child{color:var(--text);white-space:nowrap}.wbBaseRow>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbRadar{position:relative;flex:1;align-self:stretch;min-height:80px;border-radius:var(--r-inner);overflow:hidden;background-color:var(--tile);background-image:linear-gradient(color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px);background-size:24px 24px;background-position:center}.wbRadarRing{position:absolute;left:50%;top:50%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 20%,transparent)}.wbRadarRing:after{content:"";position:absolute;top:25%;right:25%;bottom:25%;left:25%;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 14%,transparent)}.wbRadarHome{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px var(--tile)}.wbRadarMap,.wbRadarCam{background-image:none}.wbRadarLayer{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}.wbRadarLayer img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.wbRadarLayer[hidden]{display:none}.wbRadarRain{opacity:.85}.wbRadarMap .wbRadarHome{z-index:2}.wbRadarTime,.wbRadarCredit{position:absolute;z-index:2;white-space:nowrap}.wbRadarTime{left:8px;bottom:6px;padding:1px var(--ha-space-2, 8px);border-radius:8px;background:color-mix(in srgb,var(--tile) 78%,transparent);color:var(--text);font:600 11px/16px var(--font-tile)}.wbRadarTime:empty{display:none}.wbRadarCredit{right:6px;top:4px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;color:var(--muted);font:400 9px/12px var(--font)}.wbRadarNote{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:grid;place-items:center;padding:0 var(--ha-space-3, 12px);text-align:center;color:var(--muted);font:400 13px/1.4 var(--font)}.wbRadarCam img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}.wbWx.wbLineIcon{display:grid;place-items:center;background:var(--tile);color:var(--text)}.wbWx.wbLineIcon>svg{width:64%;height:64%}.wbWx.wbClear,.wbWx.wbPartly{background:var(--wx-clear)}.wbWx.wbCloudy{background:var(--wx-cloudy)}.wbWx.wbRain,.wbWx.wbSnow{background:#969696}.wbWx.wbNight{background:var(--wx-night)}.wbWx .wbBright{fill:var(--wx-cloud-bright)}.wbWx .wbCloudLight{fill:var(--wx-cloudy)}.wbWx .wbAccent{fill:var(--primary)}.wbWx :is(.wbSunDisc,.wbMoonPath,.wbBright,.wbCloudLight,.wbDrop,.wbFlake,.wbTwinkle){transform-box:fill-box;transform-origin:center}.wbMotion .wbWx .wbSunDisc{animation:wxBreathe 3.6s ease-in-out infinite}.wbMotion .wbWx .wbMoonPath{animation:wxBob 5.2s ease-in-out infinite}.wbMotion .wbWx :is(.wbBright,.wbCloudLight){animation:wxDrift 6.4s ease-in-out infinite}.wbMotion .wbWx .wbDrop{animation:wxFall .95s linear infinite}.wbMotion .wbWx .wbFlake{animation:wxSnow 3.2s linear infinite}.wbMotion .wbWx .wbTwinkle{animation:wxTwinkle 2.4s ease-in-out infinite}.wbCard.wbWeather{position:relative;display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px)}.wbClosed{display:contents}.wbWeather.wbIsOpen .wbClosed{visibility:hidden}.wbWeather .wbOpen{position:absolute;top:10px;right:10px;bottom:10px;left:10px;min-height:0}.wbWeather .wbOpen .wbGraph{min-height:0;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-3, 12px) var(--ha-space-3, 12px)}.wbDayTabs{display:flex}.wbNow{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ha-space-4, 16px)}.wbCurrent{display:flex;align-items:flex-start;gap:var(--ha-space-4, 16px);min-width:0}.wb button.wbOpenPage{padding:0;border:0;border-radius:var(--r-tile)!important;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.wb button.wbOpenPage:focus-visible{outline:2px solid var(--primary)!important;outline-offset:4px!important}.wbTempBlock{display:flex;flex-direction:column;gap:var(--ha-space-1, 4px);min-width:0}.wbTemp{display:flex;align-items:flex-start;gap:2px;white-space:nowrap}.wbDeg{font:500 64px/1 var(--font-tile);letter-spacing:-1.28px}.wbUnit,.wbRange{font:300 24px/1.25 var(--font-tile);white-space:nowrap}.wbPlace{color:var(--muted);font:600 14px/20px var(--font-tile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wbCondition{flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:var(--r-tile);background:var(--tile)}.wbCondName{font:400 18px/1.2 var(--font);letter-spacing:-.18px;white-space:nowrap}.wbColumns{display:flex;height:185px;border-radius:28px;overflow:hidden}.wbColumn{flex:1 0 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:var(--ha-space-4, 16px) 0;border:0;border-radius:var(--r-tile);background:var(--tile);color:var(--text);font:inherit;cursor:pointer}.wb button.wbColumn{border-radius:var(--r-tile)!important}.wbColumn:hover{background:var(--hover);box-shadow:inset 0 0 0 .4px var(--line)}.wb button.wbColumn:focus-visible{outline:2px solid var(--primary)!important;outline-offset:-2px!important}.wbDay{font:400 14px/1.4 var(--font);white-space:nowrap}.wbTemps{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2, 8px)}.wbHi{font:400 18px/20px var(--font-tile)}.wbLo{color:var(--muted);font:400 18px/1.2 var(--font);letter-spacing:-.18px}.wbAsNow{display:none}.wbHalves{display:none;grid-template-columns:repeat(2,minmax(0,1fr))}.wbNextHours{display:none;justify-content:space-between;align-items:center;gap:var(--ha-space-2, 8px);min-width:0}.wbHour{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2, 8px);min-width:0}.wbHourTime{color:var(--muted);font:400 14px/20px var(--font);white-space:nowrap}.wbHourTemp{font:400 18px/20px var(--font-tile);white-space:nowrap}.wbHour .wbWx.wbS40{width:40px;height:40px;border-radius:16px}.wbSummary{position:relative;flex:1 1 0;min-height:0;margin-top:calc(var(--ha-space-3, 12px) * -1);container:wbsum/size}.wbSummaryText{position:absolute;top:12px;left:0;right:0;margin:0;color:var(--text);font:400 16px/22px var(--font);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}@container wbsum (height < 56px){.wbSummaryText{-webkit-line-clamp:1}}@container wbsum (height < 34px){.wbSummaryText{display:none}}@container wb-card (width < 480px){.wbColumn .wbWx.wbS60{width:48px;height:48px;border-radius:16px}}@container wb-card (width < 400px){.wbCard.wbWeather{gap:var(--ha-space-4, 16px);padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-3, 12px)}.wbWeather .wbWx.wbS90{width:60px;height:60px;border-radius:20px}.wbDeg{font-size:46px;letter-spacing:-.92px}.wbRange{font-size:20px}.wbCondition{align-self:flex-start;gap:0;border-radius:28px}.wbColumn .wbWx.wbS60{width:40px;height:40px;border-radius:14px}.wbWeather .wbDcX .wbMinor{display:none}}@container wb-card (width < 280px){.wbHalves{grid-template-columns:1fr}}.wbCard.wbHourly{flex:1}.wbTabs{padding:0 var(--ha-space-4, 16px)}.wbStripScroll{flex:1;min-height:160px;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-radius:var(--r-tile);-webkit-user-select:none;user-select:none}.wbStripScroll::-webkit-scrollbar{display:none}.wbStripScroll.wbDragging{cursor:grabbing}.wbStrip{flex:none;display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);min-width:100%;box-sizing:border-box;padding:0 var(--ha-space-3, 12px)}.wbRow{position:relative;flex:none}.wbTimes{height:20px}.wbValues{height:44px}.wbMark{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform:translate(-50%);white-space:nowrap}.wbMark.wbFirst{align-items:flex-start;transform:none}.wbTimes .wbMark{font:400 14px/20px var(--font);font-variant-numeric:tabular-nums}.wbTimes .wbMark.wbFirst{font:600 14px/20px var(--font-tile)}.wbSky{position:relative;flex:1;min-height:72px;border-radius:var(--r-inner);overflow:hidden}.wbStripScroll.wbPaged{container-type:inline-size;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.wbStripScroll.wbPaged.wbHeld{scroll-snap-type:none}.wbPaged .wbStrip{position:relative;min-width:0;padding:0}.wbSnap{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}.wbMark.wbLast{align-items:flex-end;transform:translate(-100%)}.wbPaged .wbTimes .wbMark.wbFirst{font:400 14px/20px var(--font)}.wbPaged .wbTimes .wbMark.wbNowMark{font:600 14px/20px var(--font-tile)}.wbSky .wbPast{position:absolute;top:0;bottom:0;left:0;background:var(--card);opacity:.45;pointer-events:none}.wbSky .wbNowLine{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--text);opacity:.55;pointer-events:none}.wbSky.wbLineSky{background:var(--tile);color:var(--text)}.wbLineArt{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}.wbLineArt .wbLineArc{fill:none;stroke:var(--text);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.7}.wbLineArt .wbLineHorizon{stroke:var(--text);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.35}.wbLineArt .wbLineNight{fill:var(--text);opacity:.07}.wbLineArt .wbLineEdge{stroke:var(--text);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.3}.wbLineTime{position:absolute;top:calc(80% + 4px);transform:translate(-50%);color:var(--muted);font:400 11px/14px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}.wbLineNow{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:var(--tile);pointer-events:none}.wbLineNow>svg,.wbLineGlyph>svg{display:block;width:100%;height:100%}.wbLineGlyph{position:absolute;top:calc(50% - 14px);width:28px;height:28px;transform:translate(-50%);pointer-events:none}.wbLineGlyph.wbFirst{transform:none}.wbLineGlyph.wbLast{transform:translate(-100%)}.wbSky .wbMidnight{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--text);opacity:.5;pointer-events:none}.wbDays{position:absolute;top:36px;left:0;z-index:1;display:flex;pointer-events:none}.wbDaySpan{flex:none;min-width:0}.wbDayName{position:sticky;left:8px;margin-left:var(--ha-space-2, 8px);height:26px;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--text);font:600 13px/26px var(--font-tile);white-space:nowrap;cursor:pointer;pointer-events:auto}.wb .wbDayName{border-radius:13px!important;font-family:var(--font-tile)!important}.wbViews button{padding:2px var(--ha-space-3, 12px);font-size:13px}.wbBars .wbDayBars{flex:1 1 0;min-height:160px;display:flex;flex-direction:column;padding:0 var(--ha-space-4, 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.wbBars.wbTabbed .wbDayBars{min-height:206px}.wbDayBar{flex:1 0 auto;display:grid;grid-template-columns:minmax(56px,auto) 40px 36px minmax(0,1fr) 36px;align-items:center;column-gap:var(--ha-space-3, 12px);min-height:48px;box-shadow:inset 0 -.4px 0 var(--line)}.wbDayBar:last-child{box-shadow:none}.wbRangeDay{color:var(--text);font:600 14px/20px var(--font-tile);white-space:nowrap}.wbRangeLo{color:var(--muted);text-align:right;font:400 16px/20px var(--font);font-variant-numeric:tabular-nums}.wbRangeHi{color:var(--text);text-align:right;font:400 16px/20px var(--font-tile);font-variant-numeric:tabular-nums}.wbRangeTrack{position:relative;height:6px;border-radius:3px;background:var(--tile)}.wbRangeFill{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:3px}.wbRangeNow{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--card)}.wbSkyArt{position:absolute;top:0;height:100%}.wbSkyArt>canvas{display:block;width:100%;height:100%}.wbSkyArt>canvas.wbPixels{image-rendering:pixelated}.wbPrimaryV{font:400 18px/20px var(--font-tile);font-variant-numeric:tabular-nums}.wbSecondary{min-height:20px;color:var(--muted);font:400 15px/20px var(--font)}@container wb-card (width < 480px){.wbHourly :is(.wbHeader,.wbTabs){padding:0 var(--ha-space-2, 8px)}.wbBars .wbDayBars{padding:0 var(--ha-space-2, 8px);min-height:380px}.wbBars.wbTabbed .wbDayBars{min-height:426px}.wbDayBar{column-gap:var(--ha-space-2, 8px)}.wbStripScroll{min-height:380px}}.wbSunSky{flex:1;min-height:0;display:flex;border-radius:16px;overflow:hidden;transition:background 1s ease}.wbSunSky svg{display:block;width:100%;height:100%;overflow:visible}.wbSunPath{fill:none;stroke:var(--wb-sun-line);stroke-opacity:.4;stroke-width:28.3}.wbHorizon{stroke:var(--wb-sun-line);stroke-opacity:.3;stroke-width:1}.wbSunTime{fill:var(--wb-sun-line);font-size:13px;font-weight:600;text-anchor:middle}.wbSunTime.wbNoon{dominant-baseline:central}.wbSunTile .wbZone{display:block}.wbSunZone{position:absolute;top:0;right:0;bottom:0;left:0;color:#fff;transition:background 1s ease}.wbSunTrack{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}.wbSunBand{fill:#fff;fill-opacity:.1}.wbSunBand.wbSunDay{fill-opacity:.14}.wbSunBand.wbSunDone{fill-opacity:.85}.wbSunDot{fill:#ffd84a}.wbSunDot.wbSunNight{fill:#9aa3c7}.wbSunCount{position:absolute;top:22px;right:22px;bottom:22px;left:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-bottom:var(--ha-space-4, 16px)}.wbSunLeft{font:500 clamp(28px,calc(16cqw * var(--wb-k,1)),36px)/1.1 var(--font-tile);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.wbSunWord{font:400 13px/18px var(--font);opacity:.85}.wbSunAt{position:absolute;bottom:32px;font:500 12px/16px var(--font);opacity:.85;font-variant-numeric:tabular-nums}.wbSunRise{left:32px}.wbSunSet{right:32px}.wbMoonBox{flex:1;min-height:0;display:flex;justify-content:center}.wbMoonArt{display:block;flex:none;width:auto;height:100%;max-width:100%}.wbMoonCaption{gap:var(--ha-space-2, 8px)}.wbMoonCaption span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbMoonCaption span:last-child{flex:none}.wbMaria{fill:#7d7d78}.wbCrater{fill:#00000017}.wbRays{stroke:#fff;stroke-width:1.2;stroke-linecap:round;opacity:.16}.wbBrightSpots{fill:#fff;opacity:.25}.wbBrightCenter{fill:#f6f6f2;opacity:.75}.wbMottle{opacity:.3;mix-blend-mode:multiply}.wbGrain{opacity:.12;mix-blend-mode:multiply}.wbMoonNight{fill:#0a0a0ebf}.wbWind .wbVisual>svg{overflow:visible}.wbTick{stroke:var(--muted);stroke-width:2.5;stroke-linecap:round}.wbTick.wbMajor{stroke:var(--text);stroke-width:3}.wbLetter{fill:var(--muted);font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:central}.wbLetter.wbNorth{fill:var(--text)}.wbMarker{fill:var(--primary)}.wbDisc{fill:var(--text)}.wbSpeed{fill:var(--card);font-size:34px;font-weight:500;letter-spacing:-.5px;text-anchor:middle;dominant-baseline:central}.wbSpeedUnit{fill:var(--card);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central;opacity:.7}.wbWater{position:absolute;left:0;right:0;bottom:0;transition:height 1.2s ease}.wbWater .wbBody{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,#b2e5fc2e,#81d4fa52,#4fc3f76b 70%,#03a9f48c);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26px);mask-image:linear-gradient(180deg,transparent,#000 26px)}.wbWater .wbMist{position:absolute;left:-10%;right:-10%;bottom:calc(100% - 26px);height:60px;background:radial-gradient(ellipse at 50% 100%,#b2e5fc4d,#b2e5fc00 70%);filter:blur(8px)}.wbWater .wbHaze{position:absolute;width:80%;height:45%;border-radius:50%;background:radial-gradient(closest-side,#ffffff38,#fff0);filter:blur(10px);animation:wbDrift 16s ease-in-out infinite alternate}.wbWater .wbHaze.wbOne{left:-15%;top:8%}.wbWater .wbHaze.wbTwo{right:-20%;top:40%;animation-duration:21s;animation-direction:alternate-reverse}@keyframes wbDrift{0%{transform:translate(-12%)}to{transform:translate(18%)}}.wbWaterValue{flex:1;display:flex;align-items:flex-end}.wbSea{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;--wb-sea-inset:clamp(8.88px,calc(4.76cqw * var(--wb-k,1)),12px)}.wbSeaArt{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;image-rendering:pixelated}.wbSeaFact{position:absolute;top:clamp(7px,calc(3.97cqw * var(--wb-k,1)),10px);inset-inline:var(--wb-sea-inset);color:#26221e;font:600 clamp(9.44px,calc(5.47cqw * var(--wb-k,1)),13.78px)/1.23 var(--font-tile)}.wbSeaValue{position:absolute;bottom:var(--wb-sea-inset);inset-inline-start:var(--wb-sea-inset);color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.5)}.wbSeaValue .wbUnitV{color:inherit}.wbVu{display:block;width:100%;height:100%;min-height:0;overflow:visible}.wbVuZone{fill:none;stroke-width:12.3;stroke-linecap:butt}.wbVuTick{stroke:var(--muted);stroke-width:.95;stroke-linecap:round}.wbVuTick.wbMajor{stroke:var(--text);stroke-width:1.9}.wbVisual svg text.wbVuLabel{fill:var(--muted);font-family:"Alfarn",var(--font-tile);font-size:18.9px;font-weight:600;letter-spacing:.08em;text-anchor:middle;dominant-baseline:central}.wbVuNeedle{transform-box:view-box;transform-origin:100px 130px;transform:rotate(var(--wb-angle));animation:wbSwing 1.4s cubic-bezier(.3,1.6,.5,1);transition:transform 1s cubic-bezier(.3,1.6,.5,1)}.wbVuNeedle line{stroke:#e0574d;stroke-width:2;stroke-linecap:round}@keyframes wbSwing{0%{transform:rotate(-48deg)}}.wbVuHousing{fill:var(--tile)}.wbVuValue{fill:var(--text);font-size:30.2px;font-weight:600;text-anchor:middle;dominant-baseline:central}@media (prefers-reduced-motion:reduce){.wbWater .wbHaze,.wbVuNeedle{animation:none}}.wbTapeRow{flex:1;min-height:0;display:flex;align-items:stretch;gap:var(--ha-space-2, 8px)}.wbTapeValue{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}.wbTapeUnit{color:var(--muted);font:300 clamp(13px,7.1cqw,18px)/1.25 var(--font-tile)}.wbTape{flex:none;width:40%;height:100%}.wbTapeTick{stroke:var(--text);stroke-width:2;stroke-linecap:round}.wbTapeLabel{fill:var(--text);font-size:15px;dominant-baseline:central}.wbTapeEnd{fill:var(--muted);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}.wbTapeMarker{stroke:#e0574d;stroke-width:4;stroke-linecap:round}.wbCompare{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) calc(50% - 28px * var(--wb-k));grid-template-rows:minmax(0,1fr);gap:var(--ha-space-4, 16px);align-items:stretch}.wbCompareText{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--ha-space-1, 4px);min-width:0}.wbCompareNumber{font:500 calc(26.4cqw * var(--wb-k)) / 1 var(--font-tile);letter-spacing:-.02em;white-space:nowrap}.wbCompareWords{color:var(--muted);font:300 clamp(14px,calc(7.1cqw * var(--wb-k)),18px) / 1.25 var(--font-tile)}.wbCompareTemps{margin-top:var(--ha-space-2, 8px);font:400 clamp(12px,calc(5.6cqw * var(--wb-k)),14px) / 1.4 var(--font)}.wbTrend{position:relative;width:100%;height:100%;min-height:0}.wbTrendPlot{position:absolute;top:22px;right:0;bottom:24px;left:0}.wbTrendPlot svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}.wbTrendLine{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.8}.wbTrendDot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--text)}.wbTrendDot.wbToday{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--primary);box-shadow:0 0 0 3px var(--card)}.wbAvgValue{position:absolute;transform:translate(-50%,calc(-100% - 8px));color:var(--muted);font:400 10px/1 var(--font-tile);white-space:nowrap}.wbAvgValue.wbToday{color:var(--text);font-size:12px;font-weight:600}.wbTrendAvg{position:absolute;right:0;transform:translateY(4px);color:var(--muted);font:400 10px/1 var(--font-tile)}.wbTrendDays{position:absolute;left:0;right:0;bottom:0;height:16px}.wbAvgDay{position:absolute;bottom:0;transform:translate(-50%);color:var(--muted);font:400 11px/16px var(--font-tile)}.wbAvgDay.wbToday{color:var(--text);font-weight:600}.wbAvgLine{stroke:var(--text);stroke-width:1;stroke-dasharray:3 4;opacity:.6}.wbCard.wbHc.wbAqOpen{padding:var(--inset);min-height:243px}.wbAqTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}@container wb-card (width < 280px){.wbAqTiles{grid-template-columns:1fr}}.wbAq .wbGraph{gap:var(--ha-space-3, 12px)}.wbScale{position:relative;height:4px;border-radius:9999px}.wbScale i{position:absolute;top:50%;box-sizing:content-box;width:10px;height:10px;border-radius:50%;background-color:var(--text);border:2px solid var(--wb-scale-edge);transform:translate(-50%,-50%)}.wbZoned{gap:var(--ha-space-4, 16px)}.wbZone{position:relative;flex:none;height:198px;display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden}.wbCallouts{display:none;flex-direction:column;gap:var(--ha-space-1, 4px);margin-top:calc(var(--ha-space-2, 8px) * -1)}.wbCallout{display:flex;justify-content:space-between;gap:var(--ha-space-3, 12px);color:var(--muted);font:400 14px/20px var(--font)}.wbCallout>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbCallout>span:last-child{flex:none;color:var(--text);white-space:nowrap}.wbZone>.wbSunSky{flex:1;align-self:stretch;border-radius:0}.wbZone>.wbMoonBox{flex:none;height:150px}.wbBase .wbZone{align-items:flex-end;justify-content:flex-start}.wbZone>.wbTapeRow{align-self:stretch;height:100%}.wbItem[data-xl] .wbCallouts{display:flex}.wbUv .wbZone{display:block}.wbUvArt{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}.wbUvBig{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end}.wbUvNum{font:500 64px/.9 var(--font-tile);letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}.wbUvWord{margin-top:var(--ha-space-2, 8px);font:400 14px/20px var(--font);color:var(--muted)}.wbAqSmile .wbZone{display:block}.wbAqFill{position:absolute;top:0;right:0;bottom:0;left:0;color:#fff}.wbAqFace{position:absolute;left:12px;top:12px;width:min(140px,calc(100% - 60px));height:auto;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.wbAqFace .wbAqEyes{stroke-width:5}.wbAqBig{position:absolute;right:14px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end}.wbAqNum{font:500 56px/.9 var(--font-tile);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.wbAqUnit{margin-top:var(--ha-space-1, 4px);font:500 14px/20px var(--font)}.wbPollenAir{position:absolute;top:0;right:0;bottom:62px;left:0;overflow:hidden;pointer-events:none}.wbFloat{position:absolute;left:-12%;animation:wbFloat linear infinite}.wbBob{display:block;animation:wbBob ease-in-out infinite alternate}@keyframes wbFloat{0%{left:-12%}to{left:106%}}@keyframes wbBob{0%{transform:translateY(-6px) rotate(-14deg)}to{transform:translateY(8px) rotate(16deg)}}.wbFloat svg{display:block}.wbSeed svg{width:calc(20px * var(--s));height:calc(28px * var(--s))}.wbGrain svg{width:calc(10px * var(--s));height:calc(10px * var(--s))}.wbStem svg{width:calc(9px * var(--s));height:calc(26px * var(--s))}.wbSeed{color:var(--text);opacity:.7}.wbGrain{color:#e9c46a;opacity:.85}.wbStem{color:#a3b18a;opacity:.75}#app.light .wbGrain{color:#c99a1e}#app.light .wbStem{color:#7d8c5f}@media (prefers-reduced-motion:reduce){.wbFloat,.wbBob{animation:none}.wbFloat{left:var(--x)}}.wbPush{display:block;transition:transform .35s cubic-bezier(.2,.8,.3,1)}.wbCallout.wbAdvice>span:first-child{color:var(--text)}.wbCard.wbSquare.wbGraphCard{height:100%;min-height:0}.wbGraphCard .wbHead .wbBack{margin:calc(var(--ha-space-1, 4px) * -1) calc(var(--ha-space-2, 8px) * -1) 0 auto}.wbGraphCard .wbRangeBtn{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--ha-space-2, 8px);max-width:100%;height:32px;padding:0 var(--ha-space-2, 8px) 0 var(--ha-space-3, 12px);border:0;border-radius:12px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:600 12px/16px var(--font-tile);cursor:pointer}.wb button.wbRangeBtn{border-radius:12px!important}.wbRangeBtn>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbRangeBtn .wbIcon{flex:none;width:16px;height:16px;fill:currentColor}.wbRangeBtn[aria-expanded=true]{background:var(--bright);color:var(--on-bright)}.wbItem:has(.wbRangePick){position:relative;z-index:30}.wbRangePick{position:absolute;top:116px;left:18px;z-index:30;display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);width:248px;box-sizing:border-box;padding:var(--ha-space-3, 12px);border-radius:24px;background:var(--card);box-shadow:var(--hc-hair-all),0 18px 40px #00000059}.wbRangePick.wbPickRight{left:auto;right:18px}.wbRangePresets{display:flex;flex-direction:column;gap:2px}.wb .wbRangePreset{height:32px;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:transparent;color:var(--text);font:400 14px/20px var(--font);text-align:left;cursor:pointer}.wb .wbRangePreset:hover{background:var(--tile)}.wb .wbRangePreset[aria-pressed=true]{background:var(--bright);color:var(--on-bright);font-weight:600}.wbRangeDates{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-2, 8px);padding-top:var(--ha-space-3, 12px);box-shadow:inset 0 .4px 0 var(--line)}.wbRangeDates label{display:grid;gap:var(--ha-space-1, 4px);min-width:0;color:var(--muted);font:400 12px/16px var(--font)}.wbRangeDates input{width:100%;min-width:0;height:32px;box-sizing:border-box;padding:0 var(--ha-space-2, 8px);border:0;border-radius:12px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:400 12px/16px var(--font);color-scheme:inherit}.wb .wbRangeApply{height:32px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:999px!important;background:var(--bright);color:var(--on-bright);font:600 12px/16px var(--font-tile);cursor:pointer}.wbGraphCard .wbGraph{flex:1;height:auto;min-height:0}.wb.wbPopup{position:fixed;top:0;right:0;bottom:0;left:0;z-index:180;display:grid;place-items:center;padding:var(--ha-space-4, 16px);background:#00000073;overscroll-behavior:contain;container-type:normal}.wb.wbPopup[hidden]{display:none}.wbPopupBox{position:relative;width:520px;max-width:100%}.wbPopup .wbCard.wbSquare.wbGraphCard{height:auto;aspect-ratio:auto;box-shadow:var(--hc-hair-all)}.wbPopup .wbGraphCard .wbGraph{flex:none;height:auto}@media (max-width:620px){.wb.wbPopup{place-items:end stretch;padding:0}.wbPopupBox{width:100%}.wbPopup .wbCard.wbSquare.wbGraphCard{border-radius:28px 28px 0 0}}`, h0 = '#app .mvPv{position:relative;transform:perspective(var(--pv-persp)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:transform var(--pv-ret) var(--pv-ease)}#app .mvPv.mvMoving{transition:transform 70ms linear}#app .mvPv:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,var(--pv-shine)),transparent var(--pv-size));transition:opacity var(--pv-ret) ease}#app .mvPv.mvLit:after{opacity:1}#app .tfBar{--mv-c:var(--light-soft,var(--primary));transform-origin:center;transition:box-shadow var(--ab-out) var(--ab-ease),transform var(--ab-out) var(--ab-ease)}#app .tfBar.mvHover{box-shadow:0 0 var(--ab-blur) var(--ab-spread) color-mix(in srgb,var(--mv-c) var(--ab-str),transparent);transition-duration:var(--ab-in)}#app .tfBar.mvHold{box-shadow:0 0 var(--ab-blur2) var(--ab-spread2) color-mix(in srgb,var(--mv-c) var(--ab-str2),transparent);transform:var(--ab-grow);transition-duration:var(--ab-in)}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close])>:is(svg,ha-icon,ha-state-icon,span){transition:scale var(--ih-dur) var(--ih-ease)}@media (hover:hover){#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):hover>:is(svg,ha-icon,ha-state-icon,span){scale:var(--ih-s)}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):hover:before{opacity:1}}:where(#app button.tfIcon,#app .tfBack,#app .tfEditChip,#app .tfTrayBtn,#app [data-wb=graph-close]){position:relative}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;background:color-mix(in srgb,currentColor var(--ih-tint),transparent);opacity:0;transition:opacity var(--ih-dur) var(--ih-ease)}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):active>:is(svg,ha-icon,ha-state-icon,span){scale:var(--ih-p)}#app .mvSegInd{position:absolute;z-index:0;pointer-events:none}#app .mvSegMoving>button{position:relative;z-index:1;background-color:transparent!important;box-shadow:none!important;transition:none!important}#app .tfMoreBackdrop{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#app .toast.tfToast{min-height:58px;box-sizing:border-box;padding:var(--ha-space-2, 8px) var(--ha-space-4, 16px) var(--ha-space-2, 8px) var(--ha-space-2, 8px);gap:var(--ha-space-4, 16px);border-radius:29px;font-size:18px;line-height:1.2}#app .toast .mvTick{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--r-inner);background:var(--mv-ok);color:#fff}#app .toast .mvTick svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#app .toast .mvToastText{font-weight:600}#app .toast .toastAction{font-size:16px;margin-left:2px}#app .mvGrid{stroke:var(--divider,rgba(127,127,127,.25));stroke-width:1;vector-effect:non-scaling-stroke}#app{--ol-l:68%;--mv-ok:#4cc38a}#app.light{--ol-l:48%;--mv-ok:#1f7a4d}#app .tfAreaPanel:has(>.mvEdge){isolation:isolate;position:relative}#app .tfRoomTile.tfBoardItem:has(>.mvEdge){isolation:isolate}#app .mvEdge,#app .mvEdgeFill{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;transition:opacity var(--ol-in) ease-out}#app .mvEdgeFill{z-index:-1;background:hsl(var(--ol-h) 97% var(--ol-l));mix-blend-mode:soft-light;opacity:clamp(0,calc(var(--ol-fill) * (var(--edge-proximity,0) - var(--ol-csens)) / (100 - var(--ol-csens))),var(--ol-fill));-webkit-mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,transparent 5%,black 15%,black 85%,transparent 95%);mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,transparent 5%,black 15%,black 85%,transparent 95%)}#app .mvEdge{z-index:5}#app .mvEdge:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;box-shadow:inset 0 0 0 .8px hsl(var(--ol-h) 97% var(--ol-l));opacity:clamp(0,calc(var(--ol-border) * (var(--edge-proximity,0) - var(--ol-csens)) / (100 - var(--ol-csens))),var(--ol-border));-webkit-mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black calc(var(--ol-cone) * 1%),transparent calc((var(--ol-cone) + 15) * 1%),transparent calc((100 - var(--ol-cone) - 15) * 1%),black calc((100 - var(--ol-cone)) * 1%));mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black calc(var(--ol-cone) * 1%),transparent calc((var(--ol-cone) + 15) * 1%),transparent calc((100 - var(--ol-cone) - 15) * 1%),black calc((100 - var(--ol-cone)) * 1%))}#app .mvEdge>i{position:absolute;top:-19.2px;right:-19.2px;bottom:-19.2px;left:-19.2px;border-radius:inherit;mix-blend-mode:plus-lighter;opacity:clamp(0,calc(var(--ol-glow) * (var(--edge-proximity,0) - var(--ol-esens)) / (100 - var(--ol-esens))),var(--ol-glow));-webkit-mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%)}#app .mvEdge>i:before{content:"";position:absolute;top:19.2px;right:19.2px;bottom:19.2px;left:19.2px;border-radius:inherit;--s:var(--ol-size);box-shadow:inset 0 0 0 .8px hsl(var(--ol-h) 97% var(--ol-l) / 60%),inset 0 0 calc(2.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 40%),inset 0 0 calc(6.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 30%),inset 0 0 calc(12.8px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 20%),0 0 calc(2.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 40%),0 0 calc(6.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 30%),0 0 calc(12.8px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 20%),0 0 calc(22.4px*var(--s)) calc(1.6px*var(--s)) hsl(var(--ol-h) 97% var(--ol-l) / 10%)}#app :not(.mvLitEdge)>:is(.mvEdge,.mvEdgeFill){opacity:0;transition:opacity var(--ol-out) ease-out}@media (prefers-reduced-motion:reduce){#app .mvPv{transform:none!important}#app .mvPv:after{display:none}#app .tfBar.mvHold{transform:none}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close])>*{scale:none!important}}#app .tfBoardItem.mvDrag{scale:none}#app.tfEditing.tfBoardReady .tfBoardItem:not(.tfDragging){transition:left .42s cubic-bezier(.34,1.46,.64,1),top .42s cubic-bezier(.34,1.46,.64,1),height .42s cubic-bezier(.34,1.46,.64,1)}', u0 = `<main id="app"><div class="shell">
+const c0 = ':host{display:flex;flex-direction:column;min-height:calc(100dvh - var(--header-height,0px));position:relative;background:#050505;color-scheme:dark;--color-bg-ground:#090909;--color-bg-card:#222222;--color-bg-tile:#2b2b2b;--color-fill-bright:#f1f1f1;--color-text-primary:#d9d9d9;--color-text-muted:#969696;--color-text-on-bright:#090909;--color-line:rgba(255,255,255,.14);--color-border-focus:#03a9f4;--color-accent-primary:#03a9f4;--color-text-on-accent:#090909;--color-bg-danger:#311313;--color-bg-danger-fill:#d53d3d;--color-border-danger:#8c2e2e;--color-text-danger:#ff7777;--color-text-on-danger:#ffffff;--color-state-hover:rgba(255,255,255,.08);--color-bg-chip:#090909;--color-fill-selected:#f1f1f1;--color-text-on-selected:#090909;--color-bg-segment-selected:#2b2b2b;--wx-clear:#03a9f4;--wx-cloudy:#d8d6d6;--wx-night:#1d2b4f;--wx-cloud-bright:#f1f1f1;--color-state-pressed:rgba(255,255,255,.14);--color-state-hover-on-bright:rgba(0,0,0,.06);--color-state-pressed-on-bright:rgba(0,0,0,.12);--scrim:rgba(0,0,0,.66);--lift:rgba(0,0,0,.5)}*{box-sizing:border-box}#app{color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;transition:background .25s ease,color .25s ease;-webkit-font-smoothing:antialiased}[hidden]{display:none!important}button,input{font:inherit}#app{flex:1;display:flex;flex-direction:column;width:100%;margin:0;padding:0;background:var(--bg);text-align:left}#app{--bg:var(--color-bg-ground);--page:var(--color-bg-ground);--card:var(--color-bg-card);--card2:var(--color-bg-card);--modal:var(--color-bg-card);--timer:var(--color-bg-ground);--tile:var(--color-bg-tile);--tile-2:var(--color-bg-tile);--row:var(--color-bg-tile);--row-rest:var(--color-bg-tile);--raised:var(--color-bg-tile);--chip:var(--color-bg-tile);--segment:var(--color-bg-tile);--seg-on:var(--color-bg-segment-selected);--scroll-thumb:var(--color-bg-tile);--control:var(--color-bg-ground);--control-2:var(--color-bg-ground);--sunken:var(--color-bg-ground);--input:var(--color-bg-ground);--track:var(--color-bg-ground);--icon-bg:var(--color-bg-chip);--seg-bg:var(--color-bg-ground);--switch-off:var(--color-bg-ground);--stage:var(--color-bg-ground);--text:var(--color-text-primary);--soft:var(--color-text-primary);--muted:var(--color-text-muted);--border-hover:var(--color-text-muted);--knob-off:var(--color-text-muted);--today-ring:var(--color-text-muted);--line:var(--color-line);--lineb:var(--color-line);--field-line:var(--color-line);--divider:var(--color-line);--bright:var(--color-fill-bright);--slider-fill:var(--color-fill-bright);--segment-fill:var(--color-fill-bright);--timer-fill:var(--color-fill-bright);--on-bright:var(--color-text-on-bright);--hover:var(--color-state-hover);--wash-2:var(--color-state-hover);--danger:var(--color-text-danger);--danger-bg:var(--color-bg-danger);--danger-line:var(--color-border-danger);--danger-fill:var(--color-bg-danger-fill);--on-danger-fill:var(--color-text-on-danger);--primary:var(--color-accent-primary)}.shell{flex:1;display:flex;flex-direction:column;position:relative;width:100%;background:var(--page);border-radius:0;overflow:visible;transition:background .28s ease}#app.paused .shell{background:var(--primary)}#app.light.paused .shell{background:color-mix(in srgb,var(--primary) 55%,var(--color-bg-card))}#app.light{--color-bg-ground:#eeebe8;--color-bg-card:#fbf9f6;--color-bg-tile:#f3efea;--color-fill-bright:#26221e;--color-text-primary:#26221e;--color-text-muted:#6a625a;--color-text-on-bright:#fbf9f6;--color-text-on-accent:#26221e;--color-line:rgba(38,34,30,.12);--color-bg-danger:#f5dede;--color-border-danger:#e3a0a0;--color-text-danger:#b42a2a;--color-state-hover:rgba(38,34,30,.06);--color-state-pressed:rgba(38,34,30,.12);--color-bg-chip:#fbf9f6;--color-fill-selected:#26221e;--color-text-on-selected:#fbf9f6;--color-bg-segment-selected:#fbf9f6;--color-accent-primary:#03a9f4;--color-border-focus:#03a9f4;--scrim:rgba(38,34,30,.32);--lift:rgba(38,34,30,.16)}.view{display:none;width:100%;max-width:1184px;margin:0 auto;padding:var(--ha-space-6, 24px) var(--ha-space-6, 24px) 76.8px}.view.active{display:block;flex:1 0 auto}.card,.panel,.tile{position:relative;background:var(--card);border-radius:36px;padding:var(--ha-space-6, 24px);border-top:.32px solid var(--line);border-left:.32px solid var(--line);border-right:.32px solid var(--line);border-bottom:.16px solid var(--lineb)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--ha-space-4, 16px)}.pill,.primary,.navBtn,.tab,.back{cursor:pointer}.pill{min-height:0;padding:var(--ha-space-1, 4px) 0;border:0;border-radius:0;background:transparent;color:var(--text);text-decoration-line:underline;text-decoration-thickness:.8px;text-underline-offset:3.2px}.tab,.back{border-radius:799.2px;min-height:44px;padding:0 var(--ha-space-4, 16px);background:var(--control);border:.32px solid var(--line);color:var(--text)}.primary{border-radius:799.2px;min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;background:var(--bright);color:var(--on-bright)}.hcAreaGallery{grid-column:span 12;display:flex;gap:var(--ha-space-4, 16px);height:288px;overflow:hidden}.hcAreaPanel{position:relative;height:288px;flex:1 1 72px;min-width:70.4px;background:var(--card);border-radius:28.8px;padding:var(--ha-space-6, 24px);border-top:.32px solid var(--line);border-left:.32px solid var(--line);border-right:.32px solid var(--line);border-bottom:.16px solid var(--lineb);overflow:hidden;box-sizing:border-box;transition:flex .32s ease;cursor:pointer}.hcAreaPanel.active{flex:7 1 0;min-width:0;cursor:default}.hcAreaPanel{--edge-proximity:0;--cursor-angle:45deg;--edge-sensitivity:36;--color-sensitivity:56;--cone-spread:25;--fill-opacity:.18;--glow-color-60:hsl(199deg 97% 68% / 60%);--glow-color-40:hsl(199deg 97% 68% / 40%);--glow-color-30:hsl(199deg 97% 68% / 30%);--glow-color-20:hsl(199deg 97% 68% / 20%);--glow-color-10:hsl(199deg 97% 68% / 10%);--gradient-one:radial-gradient(at 80% 55%,#c084fc 0px,transparent 50%);--gradient-two:radial-gradient(at 69% 34%,#f472b6 0px,transparent 50%);--gradient-three:radial-gradient(at 8% 6%,#38bdf8 0px,transparent 50%);--gradient-four:radial-gradient(at 41% 38%,#c084fc 0px,transparent 50%);--gradient-five:radial-gradient(at 86% 85%,#f472b6 0px,transparent 50%);--gradient-six:radial-gradient(at 82% 18%,#38bdf8 0px,transparent 50%);--gradient-seven:radial-gradient(at 51% 4%,#f472b6 0px,transparent 50%);isolation:isolate}.hcAreaPanel:before,.hcAreaPanel:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;transition:opacity .18s ease-out}.hcAreaPanel:before{z-index:2;border:.8px solid transparent;background:linear-gradient(var(--card) 0 100%) padding-box,linear-gradient(#fff0 0,#fff0) border-box,var(--gradient-one) border-box,var(--gradient-two) border-box,var(--gradient-three) border-box,var(--gradient-four) border-box,var(--gradient-five) border-box,var(--gradient-six) border-box,var(--gradient-seven) border-box;opacity:clamp(0,calc(.72 * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity))),.72);-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%));mask-image:conic-gradient(from var(--cursor-angle) at center,black calc(var(--cone-spread) * 1%),transparent calc((var(--cone-spread) + 15) * 1%),transparent calc((100 - var(--cone-spread) - 15) * 1%),black calc((100 - var(--cone-spread)) * 1%))}.hcAreaPanel:after{z-index:1;border:.8px solid transparent;background:var(--gradient-one) padding-box,var(--gradient-two) padding-box,var(--gradient-three) padding-box,var(--gradient-four) padding-box,var(--gradient-five) padding-box,var(--gradient-six) padding-box,var(--gradient-seven) padding-box;opacity:clamp(0,calc(var(--fill-opacity) * (var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity))),.18);mix-blend-mode:soft-light;-webkit-mask-image:conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%);mask-image:conic-gradient(from var(--cursor-angle) at center,transparent 5%,black 15%,black 85%,transparent 95%)}#app.light .hcAreaPanel{--glow-color-40:hsl(199deg 97% 48% / 40%);--glow-color-30:hsl(199deg 97% 48% / 30%);--glow-color-20:hsl(199deg 97% 48% / 20%);--glow-color-10:hsl(199deg 97% 48% / 10%)}.hcAreaPanel:not(.active) .panelExpanded{opacity:0;filter:blur(8px);pointer-events:none}.hcAreaPanel:not(.active) .panelCollapsed{opacity:1;filter:blur(0)}.hcAreaPanel.active .panelExpanded{opacity:1;filter:blur(0);pointer-events:auto}.hcAreaPanel.active .panelCollapsed{opacity:0;filter:blur(6.4px);pointer-events:none}.panelExpanded{position:relative;z-index:4;width:100%;height:100%;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .22s ease,filter .22s ease}.panelCollapsed{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;display:flex;align-items:center;justify-content:center;opacity:0;filter:blur(6.4px);transition:opacity .22s ease,filter .22s ease}.hcAreaPanelTop{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-6, 24px);width:100%;min-width:0;box-sizing:border-box}@media (max-width:900px){.hcAreaGallery{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--ha-space-1, 4px)}.hcAreaPanel,.hcAreaPanel.active{height:288px;flex:0 0 min(68.8vw,544px);min-width:min(68.8vw,544px);scroll-snap-align:start}.panelCollapsed{display:none}.hcAreaPanel:not(.active) .panelExpanded{opacity:1;filter:none;pointer-events:auto}}.activityHeader{display:flex;align-items:center;gap:var(--inset);margin-bottom:var(--inset)}.icon{width:var(--glyph-size);height:var(--glyph-size);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon *{vector-effect:non-scaling-stroke}.activityRows{display:grid;gap:var(--ha-space-2, 8px)}.activityRow{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:var(--ha-space-3, 12px);background:var(--tile-2);border-radius:24px;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px)}.activityRowMeta{color:var(--soft);margin-top:var(--ha-space-1, 4px)}.toast{position:absolute;right:20.8px;top:20.8px;z-index:60;background:var(--bright);color:var(--on-bright);border-radius:799.2px;padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);opacity:0;transform:translateY(-6.4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}.toast.show{opacity:1;transform:none}.sectionLabel{margin:0 0 var(--ha-space-2, 8px) var(--ha-space-6, 24px)}.settingsHeader{display:flex;align-items:center;gap:var(--ha-space-3, 12px);margin-bottom:var(--ha-space-6, 24px)}.back{width:44px;padding:0;font-size:24px}.tabs.rubberTabs{position:relative;display:inline-flex;gap:0;padding:var(--ha-space-1, 4px);margin-bottom:var(--ha-space-4, 16px);border-radius:12.8px;background:var(--control);border:.32px solid var(--line);overflow:hidden}.rubberIndicator{position:absolute;top:3.2px;left:3.2px;height:calc(100% - 6.4px);width:0;border-radius:12.8px;background:var(--bright);transition:left .34s cubic-bezier(.2,1.35,.4,1),width .34s cubic-bezier(.2,1.35,.4,1),transform .18s ease;transform-origin:center;z-index:0}.tabs.rubberTabs .tab{position:relative;z-index:1;min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;background:transparent;color:var(--text)}.tabs.rubberTabs .tab.active{color:var(--on-bright)}.settingsPane{display:none}.settingsPane.active{display:block}.toggleList{display:grid;gap:var(--ha-space-2, 8px)}.toggleRow{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4, 16px);background:var(--raised);border-radius:22.4px;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px)}.status{color:var(--muted);margin-top:var(--ha-space-1, 4px)}.note{color:var(--muted);line-height:1.5;max-width:688px}.switch{position:relative;width:40px;height:24px;padding:0;border-radius:var(--r-inner);background:var(--line);border:.4px solid var(--line);opacity:1;flex:0 0 auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}.switch:after{content:"";position:absolute;width:20px;height:20px;top:50%;left:1.6px;border-radius:10px 4px 4px 10px;background:var(--text);transform:translateY(-50%);transition:left .18s ease,border-radius .18s ease,background .18s ease}.switch.on{background:var(--color-accent-primary);opacity:1}.switch.on:after{left:calc(100% - 21.6px);border-radius:4px 10px 10px 4px;background:#fff}.themeChoice{display:flex;gap:var(--ha-space-2, 8px);flex-wrap:wrap;align-items:center;margin:0}.themeBtn{min-height:32px;padding:0 var(--ha-space-3, 12px);border:.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}.themeBtn.active{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}.wxLayoutBtn{min-height:32px;padding:0 var(--ha-space-3, 12px);border:.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}.wxLayoutBtn[aria-pressed=true]{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}.settingsSelect{min-width:96px;min-height:32px;padding:0 var(--ha-space-6, 24px) 0 var(--ha-space-3, 12px);border-radius:var(--r-inner);border:.32px solid var(--field-line);background:var(--control-2);color:var(--text);font:inherit}.bottomNav{position:sticky;bottom:22.4px;display:flex;gap:var(--ha-space-6, 24px);z-index:100;width:max-content;margin:-65.6px 0 0 22.4px}.navBtn{width:44px;height:44px;padding:0;border-radius:16px;background:var(--control);border:.32px solid var(--line);color:var(--text)}.navBtn.active{background:var(--color-fill-selected);color:var(--color-text-on-selected)}@media (max-width:900px){.grid{grid-template-columns:1fr}}@media (max-width:620px){#app{padding:0}.shell{border-radius:0}.view{padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) 75.2px}}.card,.panel,.tile{border-radius:var(--r-card)}:host(:fullscreen){overflow:auto;width:100vw;height:100vh}#app :focus{outline:none}#app :focus-visible{outline:2.4px solid var(--primary);outline-offset:2.4px}#app .hcAreaPanel:focus-visible{outline-offset:-2.4px}@media (max-width:620px){.bottomNav{margin-left:var(--ha-space-4, 16px)}}.grid>*{min-width:0}.activityRowMeta{color:var(--text);margin-top:1.6px;font-variant-numeric:tabular-nums}:host{--primary:#03A9F4;--font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-tile:Geist,var(--font);--w-regular:400;--w-medium:500;--w-semibold:600;--w-bold:700;--w-heavy:800;--t-display:52px;--t-title:22px;--t-card-title:18px;--t-value:16px;--t-section:18px;--t-strong:14px;--t-body:12px;--t-caption:12px;--lh-display:1.05;--lh-title:1;--t-wx-temp:64px;--t-wx-range:24px;--t-tile-title:14px;--lh-tile-title:20px;--t-tile-detail:16px;--lh-tile-detail:20px;--inset:var(--ha-space-3, 12px);--r-card:36px;--r-tile:24px;--r-inner:16px;--r-fine:12px;--tile-min:56px;--chip-size:40px;--glyph-size:32px;--gutter:var(--ha-space-6, 24px);--grid-gap:var(--ha-space-4, 16px)}@media (max-width:620px){:host{--t-display:46px;--t-title:20px;--t-value:20px;--t-section:16px;--t-strong:15px;--t-body:14px;--t-caption:11px;--lh-display:.92;--lh-title:1.05}}#app{font-family:var(--font);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4}#app button,#app input,#app select,#app textarea{font-family:inherit}:where(#app) strong,:where(#app) b{font-weight:var(--w-bold)}.settingsTitle{font-size:var(--t-display);font-weight:var(--w-heavy);line-height:var(--lh-display);letter-spacing:-.055em}.activityTitle{font-size:var(--t-card-title);font-weight:var(--w-medium);font-style:italic;line-height:1.1;letter-spacing:-.02em;text-box:trim-both cap alphabetic}.activityRowMeta{font-size:var(--t-value);font-weight:var(--w-regular);line-height:1.15;letter-spacing:-.02em}.sectionLabel{font-size:var(--t-section);font-weight:var(--w-regular);line-height:1.2;letter-spacing:-.01em}.activityRowName,.timeLabel{font-family:var(--font-tile);font-size:var(--t-tile-title);font-weight:var(--w-semibold);line-height:var(--lh-tile-title);letter-spacing:0}.toggleRow strong,.primary,.tab,.themeBtn,.wxLayoutBtn,.toast{font-size:var(--t-strong);font-weight:var(--w-semibold);line-height:1.25;letter-spacing:-.01em}.status,.note,.settingsSelect,.pill{font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;letter-spacing:0}.metaTable th,#app code{font-size:var(--t-caption);font-weight:var(--w-regular);line-height:1.35;letter-spacing:0}.hcAreaGallery,.hcAreaPanel{height:340px}@media (max-width:900px){.hcAreaPanel,.hcAreaPanel.active{height:320px}}@media (max-width:900px){.hcAreaGallery{height:auto}.hcAreaPanel,.hcAreaPanel.active{height:auto;min-height:320px}}@media (max-width:620px){.view{padding-left:0;padding-right:0}.settingsHeader{margin-left:var(--ha-space-4, 16px);margin-right:var(--ha-space-4, 16px)}.tabs.rubberTabs,.sectionLabel{margin-left:var(--ha-space-4, 16px)}.grid{gap:var(--ha-space-2, 8px)}.sectionLabel{margin-bottom:var(--ha-space-2, 8px)}.hcAreaGallery{gap:var(--ha-space-2, 8px)}.hcAreaPanel,.hcAreaPanel.active{flex:0 0 100%;min-width:100%}.card,.hcAreaPanel{padding:var(--ha-space-4, 16px)}.activityRows{gap:var(--ha-space-2, 8px)}.activityRow{padding:var(--ha-space-3, 12px) var(--ha-space-3, 12px)}}.tabs.rubberTabs .tab{white-space:nowrap}@media (max-width:620px){.tabs.rubberTabs{display:flex;width:max-content;max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}.tabs.rubberTabs::-webkit-scrollbar{display:none}.tabs.rubberTabs .tab{flex:0 0 auto}}.toast{position:fixed;z-index:400;display:flex;align-items:center;gap:var(--ha-space-3, 12px)}.toast.withAction{pointer-events:auto}.toastAction{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.metaTableWrap{overflow-x:auto}.metaTable{width:100%;border-collapse:collapse}.metaTable th{text-align:left;color:var(--muted);padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-bottom:.32px solid var(--divider);text-transform:uppercase;letter-spacing:.1em}.metaTable td{padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-top:.32px solid var(--divider);vertical-align:middle;color:var(--soft)}.metaTable tbody tr:first-child td{border-top:0}.metaTable :is(th,td):first-child{padding-left:var(--ha-space-1, 4px)}.metaTable :is(th,td):last-child{padding-right:var(--ha-space-1, 4px)}.metaTable .metaSwitchCol{width:1%;white-space:nowrap;text-align:right}.metaTable .metaSwitchCol .switch{display:inline-block;vertical-align:middle}.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;display:grid;gap:var(--ha-space-4, 16px);max-height:88%;overflow-y:auto;overscroll-behavior:contain;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px) calc(var(--ha-space-6, 24px) + env(safe-area-inset-bottom,0px));border-radius:var(--r-card) var(--r-card) 0 0;background:var(--modal);box-shadow:0 -.5px 0 var(--divider),0 -18px 40px var(--lift);transform:translateY(105%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.9,.25,1.06),visibility 0s linear .42s}.sheet.open{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.9,.25,1.06)}@media (prefers-reduced-motion: reduce){.sheet{transition:none}}.card,.panel,.hcAreaPanel.active{padding:var(--inset)}.hcAreaPanel{border-radius:var(--r-tile);padding:var(--inset)}.hcAreaPanel.active,.activityRow{border-radius:var(--r-tile)}.activityRow{min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--inset);gap:var(--inset)}.activityRow{grid-template-columns:var(--chip-size) minmax(0,1fr)}.activityRows{gap:var(--ha-space-3, 12px)}.activityRowMeta{color:var(--text)}.activityRowMeta{margin-top:0}.navBtn,.back{display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);min-height:0;padding:0;border-radius:var(--r-inner)}.segBtn{min-height:40px;padding:0 var(--ha-space-6, 24px);border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}.segBtn:hover{background:var(--hover)}.tabs.rubberTabs{padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);border:0;border-radius:var(--r-inner);background:var(--seg-bg)}.rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:var(--r-fine);background:var(--seg-on)}.tabs.rubberTabs .tab{min-height:40px;padding:0 var(--ha-space-6, 24px)}.tabs.rubberTabs .tab.active{color:var(--text)}#app.light .rubberIndicator{box-shadow:0 1px 3px var(--lift)}@media (max-width:620px){:host{--gutter:0px;--grid-gap:var(--ha-space-4, 16px)}}#app{--group-bg:var(--card)}.sheet{--group-bg:var(--tile)}.view{padding-left:var(--gutter);padding-right:var(--gutter)}.grid{gap:var(--grid-gap)}#settingsView .toggleList{display:grid;gap:0;border-radius:var(--r-tile);background:var(--group-bg);overflow:hidden}#settingsView .toggleRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-4, 16px);min-height:56px;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:0;background:transparent}#settingsView .status{color:var(--muted);margin-top:0;font-variant-numeric:tabular-nums}#settingsView .card{display:grid;gap:var(--ha-space-3, 12px);padding:0;border:0;border-radius:0;background:none}#settingsView .card+.card{margin-top:var(--ha-space-8, 32px)}#settingsView .note{margin:0 var(--ha-space-1, 4px) var(--ha-space-1, 4px)}#settingsView .toggleRow>div:first-child{display:grid;gap:2px;min-width:0}@keyframes wxBreathe{50%{transform:scale(1.03)}}@keyframes wxBob{50%{transform:translateY(-1px)}}@keyframes wxDrift{0%,to{transform:translate(-1.5px)}50%{transform:translate(1.5px)}}@keyframes wxFall{0%{transform:translateY(-5px);opacity:0}18%,72%{opacity:1}to{transform:translateY(9px);opacity:0}}@keyframes wxSnow{0%{transform:translateY(-6px);opacity:0}20%,75%{opacity:1}to{transform:translate(1.5px,8px);opacity:0}}@keyframes wxTwinkle{50%{opacity:.35}}.segBtn{transition:background .15s ease,transform .18s cubic-bezier(.34,1.46,.64,1),box-shadow .15s ease,color .15s ease}.segBtn:hover{background:transparent}@media (hover:hover){.segBtn:hover{background:var(--color-state-hover)}}.tabs.rubberTabs .tab.active:hover{background:transparent}.segBtn:active{background:var(--color-state-pressed);transform:scale(.97)}.segBtn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-border-focus)}.segBtn:disabled{opacity:.4;cursor:default}', d0 = `#app{--hc-on-accent:#f4f3f3;--hc-open-edge:rgba(255,255,255,.1);--hc-hair:inset 0 0 0 .2px var(--line),inset 0 -.2px 0 var(--line);--hc-hair-all:inset 0 0 0 .4px var(--line)}#app.light{--hc-open-edge:#e3e3e3}#homeView .card{padding:var(--inset);border-radius:var(--r-card);box-shadow:var(--hc-hair)}#homeView .card:has(>.activityHeader){padding-top:var(--ha-space-4, 16px);box-shadow:var(--hc-hair-all)}#homeView .activityHeader{height:28px;padding:0 var(--ha-space-4, 16px);gap:var(--ha-space-6, 24px);margin-bottom:var(--ha-space-4, 16px)}#homeView .activityHeader .activityIcon{display:none}:is(#homeView,.tfMoreBackdrop,.tfEditTray,.tfMiniPhone) .activityTitle{font:italic 500 18px/1.1 var(--font-tile);letter-spacing:-.02em;text-box:none}#homeView .card .activityRows{gap:0}#homeView .card .jointRows{padding:0;background:transparent}#homeView .card .activityRow{min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--inset);gap:var(--ha-space-3, 12px);border-radius:var(--r-tile);grid-template-columns:var(--chip-size) minmax(0,1fr);background:transparent}#homeView .activityRowName{font:600 14px/20px var(--font-tile)}#homeView .activityRowMeta{font:400 16px/1.15 var(--font);margin:0}#homeView .card .activityRow.tap{cursor:pointer}#homeView .card .activityRow:is(.tap,:has(.tfName)){transition:background .15s ease,box-shadow .15s ease}#homeView .card .activityRow:is(.tap,:has(.tfName)):hover{background:var(--tile)}#homeView .wxWide{gap:var(--ha-space-4, 16px)}#homeView .wxCondition{display:flex;flex-direction:column;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:28px}#homeView .wxCondName{font:400 18px/1.2 var(--font)}@media (max-width:620px){#homeView .wxDeg{font-size:46px}#homeView .wxRange{font-size:20px}}.tfLabel{grid-column:1/-1}.tfCard{grid-column:span 6;align-self:start;display:flex;flex-direction:column}.tfIcon{display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);border-radius:var(--r-inner);flex:none;--mdc-icon-size:var(--glyph-size)}#app.house{--hc-icon:#3a3a3a;--hc-icon-ink:var(--text)}#app.house.light{--hc-icon:#e6e6e6;--hc-icon-ink:var(--title)}@media (max-width:620px){#app.house{--grid-gap:var(--ha-space-4, 16px)}#app.house .settingsTitle{font-size:32px}#app.house :is(.tfAreaHead,#settingsView>.settingsHeader) .back{margin-block:calc((32px * .92 - 40px) / 2)}#app.house :is(.tfAreaHead,#settingsView>.settingsHeader) .back svg{width:24px;height:24px}}@container wb-bento (width < 652px){#app.house .wbBento{gap:var(--grid-gap)}#app.house .wbItem[data-size=tile]{width:calc((100% - var(--grid-gap)) / 2)}}#app.house #homeView{overflow-anchor:none}.tfCard .activityRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfCard .activityRow{display:grid;align-items:center}.tfBack{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}.tfBack .icon{width:36px;height:36px}.tfGraph{display:block;width:100%;flex:1;min-height:80px}.tfGraph text{fill:var(--muted);font:400 11px var(--font)}.tfAction{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px);border-radius:28px;background:var(--card);box-shadow:var(--hc-hair)}.tfActionHead{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0}.tfAction>.tfActionHead{margin-bottom:auto}.tfActionHead>:is(div,.tfName){min-width:0}.tfAction .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfAction.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}.tfBar{position:relative;height:44px;border-radius:16px;background:var(--tile);overflow:hidden;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}:is(.tfBar,.tfTilt).held{outline:2px solid var(--primary);outline-offset:-2px}.tfBar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffc247,#fa0)}.tfBar .was{position:absolute;top:12px;bottom:12px;width:2px;margin-left:-1px;border-radius:1px;background:var(--text);opacity:.22}.tfBar:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.tfBlock{grid-column:span 6;align-self:start;display:grid;align-content:start;min-width:0;container-type:inline-size}.tfActions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ha-space-3, 12px)}.tfAction{grid-column:span 2}@container (max-width:289px){.tfActions{grid-template-columns:1fr}.tfAction{grid-column:auto}}.tfBar:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;box-shadow:var(--hc-hair-all);pointer-events:none}.tfAction :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.house #settingsView :is(.rubberTabs:not(.houseTabs),.settingsPane:not(#housePane)){display:none}#app.house #housePane{display:block}#housePane .houseTab{display:none}#housePane .houseTab.active{display:block}#housePane .toggleRow:has(>.switch){flex-direction:row-reverse;justify-content:flex-end}#housePane .toggleRow:has(>.switch)>div:first-child{flex:1}#housePane .toggleRow:has(>.themeChoice,>.settingsSelect){flex-direction:column;align-items:stretch;gap:var(--ha-space-3, 12px)}#housePane .toggleRow>.settingsSelect{width:100%}#housePane .themeChoice[hidden]{display:none}#housePane .houseTab>.card:has(>.tfSetGroup){gap:var(--ha-space-6, 24px)}#housePane .tfSetGroup{display:grid;gap:var(--ha-space-2, 8px)}#housePane .tfSetGroup>.sectionLabel{margin:0 var(--ha-space-4, 16px)}#housePane{container:housepane/inline-size}#housePane .tfLightCards{display:none}@container housepane (width < 720px){#housePane .houseTab .metaTableWrap{display:none}#housePane .tfLightCards{display:grid;gap:var(--ha-space-2, 8px)}}#housePane .wxLayoutBtn:disabled{opacity:.4;cursor:default}.tfTableNote{margin:0 0 var(--ha-space-3, 12px);padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:var(--r-inner);background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--text)}.tfLightTable td{white-space:nowrap}.tfLightTable td strong{font:600 14px/20px var(--font-tile)}.tfLightTable .settingsSelect{min-width:150px}.tfLightTable .settingsSelect:disabled{opacity:.4}.tfDacPad{min-width:0}.tfDacPad>dual-controller-v3{display:block}.tfBento{grid-column:1/-1;min-width:0}.tfIcon.art{background-size:cover;background-position:center}.tfBar.ct{background:linear-gradient(90deg,#ff9e45,#ffd3a3 32%,#fff7ee 55%,#d7e7ff)}.tfBar.hue{background:linear-gradient(90deg,red,#ff0 17%,#0f0 33%,#0ff,#00f 67%,#f0f 83%,red)}.tfBar b{position:absolute;top:8px;bottom:8px;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 .5px #0006,0 1px 3px #00000040}.tfAction:not(.on) .tfBar:is(.ct,.hue){opacity:.45}.tfBar:is(.pos,.vol) i{background:var(--primary)}:is(.tfStep,.tfSeg,.tfBlocks,.tfTilt,.tfChips){font-family:var(--font-tile)}.tfStep{display:flex;align-items:center;height:44px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}.tfStep button{flex:0 1 44px;min-width:32px;height:44px;min-height:0;padding:0;border:0;border-radius:16px;background:transparent;color:var(--text);cursor:pointer}.tfStep svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}.tfStep output{flex:1 0 auto;white-space:nowrap;text-align:center;font:500 20px/1.2 var(--font-tile);font-variant-numeric:tabular-nums}.tfSeg{display:flex;gap:var(--ha-space-1, 4px);height:44px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}.tfSeg button{flex:1;min-width:0;min-height:0;padding:0 var(--ha-space-2, 8px);border:0;border-radius:12px;background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfSeg button[aria-pressed=true]{background:var(--bright);color:var(--on-bright)}.tfSeg button:not([aria-pressed]){color:var(--text)}.tfSeg button:disabled{opacity:.4;cursor:default}.tfSeg svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}#housePane .themeChoice,.tfBoardMenu .tfHeightTabs,.wb .wbSegments{gap:var(--ha-space-1, 4px);padding:var(--ha-space-1, 4px);border:0;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all)}#housePane .themeChoice{display:flex;flex-wrap:nowrap;width:100%}#housePane .themeChoice>button{flex:1 1 0;overflow:hidden;text-overflow:ellipsis}:is(#housePane .themeChoice :is(.wxLayoutBtn,.themeBtn),.tfBoardMenu .tfHeightTabs button,.wb .wbSegments button){height:32px;min-width:0;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile)!important;white-space:nowrap;cursor:pointer}:is(#housePane .themeChoice :is(.wxLayoutBtn,.themeBtn),.tfBoardMenu .tfHeightTabs button,.wb .wbSegments button):hover:not(:disabled):not([aria-pressed=true]):not([aria-checked=true]):not(.active){background:transparent;color:var(--text)}:is(#housePane .themeChoice :is(.wxLayoutBtn[aria-pressed=true],.themeBtn.active),.tfBoardMenu .tfHeightTabs button[aria-checked=true],.wb .wbSegments button[aria-pressed=true]){background:var(--bright);color:var(--on-bright)}.tfChips{display:flex;flex-wrap:wrap;gap:var(--ha-space-2, 8px)}.tfChips button{height:40px;min-height:0;padding:0 var(--ha-space-4, 16px);border:0;border-radius:16px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer;box-shadow:var(--hc-hair-all)}.tfChips button[aria-pressed=true]{background:var(--bright);color:var(--on-bright)}.tfCard .tfPlug .tfIcon{border:0;padding:0;cursor:pointer}.tfCardGraph{height:120px;padding:0 var(--inset)}.tfCardGraph .tfGraph{height:100%}.tfAction.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}.tfName{flex:1;display:block;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.tfName>span{display:block}.tfTitleBtn{min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}.tfAreas{grid-column:1/-1;min-width:0}.tfBlocks{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ha-space-1, 4px);height:44px;padding:var(--ha-space-1, 4px);border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;container:blocks/inline-size}.tfBlocks>span{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:4px;transition:background .12s}.tfBlocks>span:first-child{border-radius:12px 4px 4px 12px}.tfBlocks>span:nth-child(4){border-radius:4px 12px 12px 4px}.tfBlocks:not(.fine)>span:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}.tfBlocks i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--primary)}.tfBlocks b{position:relative;color:var(--text);font:600 14px/1 var(--font-tile);transition:opacity .15s}.tfBlocks b small{font:inherit}@container blocks (width < 164px){.tfBlocks b small{display:none}}.tfBlocks b.lit{color:#fff}.tfBlocks.fine b{opacity:0}.tfTip{position:absolute;bottom:calc(100% + 8px);z-index:2;transform:translate(-50%);padding:var(--ha-space-1, 4px) var(--ha-space-2, 8px);border-radius:7px;background:var(--text);color:var(--card);font:700 12px/16px var(--font-tile);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}.tfBlocks.fine .tfTip{opacity:1}.tfTilt{position:relative;display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tfTilt i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:12px;background:var(--primary)}.tfTilt span{position:relative;padding:0 var(--ha-space-4, 16px);color:var(--text);font:600 14px/1 var(--font-tile)}.tfTilt span.lit{color:#fff}:is(.tfBlocks,.tfTilt):focus-visible{outline:2px solid var(--primary);outline-offset:2px}.tfCoverBtns svg{fill:none}.tfCoverArt{align-self:center;width:min(294px,100%,max(150px,100vh - 520px));aspect-ratio:1;border-radius:24px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.tfCoverArt.x{cursor:ew-resize}.tfCoverArt.y{cursor:ns-resize}.tfCoverArt:focus-visible{outline:none;box-shadow:0 0 0 3px var(--primary)}.tfCoverArt svg{display:block;width:100%;height:100%}.tfSide{grid-column:1/-1;align-self:start;min-width:0}.tfSideLabel{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ha-space-4, 16px);margin-right:var(--ha-space-6, 24px)}#homeView .tfSide.tfSums .card .activityRows{grid-template-columns:repeat(auto-fill,minmax(min(150px,calc(50% - 10px)),1fr))}#homeView .tfSide.tfFavs .card .activityRows{grid-template-columns:repeat(auto-fill,minmax(min(240px,calc(50% - 10px)),1fr))}#homeView .tfSum .tfIcon{background:var(--sum,var(--hc-icon));color:var(--sum-ink,var(--hc-icon-ink))}#app.house .tfSum{--sum-ink:var(--sum-d,var(--hc-icon-ink))}#app.house.light .tfSum{--sum-ink:var(--sum-l,var(--hc-icon-ink))}#app.house .tfSum[data-summary=climate]{--g0:var(--g0-d);--g1:var(--g1-d);--g2:var(--g2-d)}#app.house.light .tfSum[data-summary=climate]{--g0:var(--g0-l);--g1:var(--g1-l);--g2:var(--g2-l)}#app.house .tfSum[data-summary=climate] .tfIcon svg :is(path,circle,rect):not(mask *){fill:url(#hcClimateGrad)}.tfGradDefs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}.tfSide :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfSide .activityRow>div{min-width:0}:is(.tfCard,.tfMoreList,.tfMoreActions) .tfPlug.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}:is(.tfCard,.tfMoreList,.tfMoreActions) .tfPlug.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}.tfMoreList{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px)}.tfMoreGroupName{margin:0 0 var(--ha-space-1, 4px) var(--ha-space-3, 12px);color:var(--muted);font:500 13px/18px var(--font)}.tfMoreTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tfMoreTiles.single{grid-template-columns:1fr}.tfMoreList .activityRow{display:grid;grid-template-columns:var(--chip-size) minmax(0,1fr);align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--inset);border-radius:var(--r-tile);transition:background .15s ease}.tfMoreList .activityRow:hover{background:var(--tile)}.tfMoreList .activityRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfMoreList .tfPlug .tfIcon{border:0;padding:0;cursor:pointer}.tfMoreList .tfPick{grid-template-columns:var(--chip-size) minmax(0,1fr) auto}.tfMoreList :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfStar{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}.tfStar[aria-pressed=true]{color:#fa0}.tfStar svg{width:24px;height:24px}.tfMoreHead .activityTitle{flex:1;min-width:0}.tfMoreBackdrop{position:fixed;top:0;right:0;bottom:0;left:0;z-index:180;display:grid;place-items:center;padding:var(--ha-space-4, 16px);background:#00000073}.tfMoreBackdrop,.tfMore,.tfMoreSideInner,.tfMoreSideBody{overscroll-behavior:contain}.tfMoreBackdrop[hidden]{display:none}.tfMoreBackdrop.tfMoreUnder{z-index:179;pointer-events:none}.tfMore{flex:none;width:440px;max-width:100%;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);padding:var(--ha-space-5, 20px);border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}.tfMoreHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);min-height:36px}.tfMoreState{font:500 28px/1.15 var(--font-tile);letter-spacing:-.01em}.tfMoreSub{margin-top:var(--ha-space-1, 4px);color:var(--muted);font:500 13px/18px var(--font)}.tfMoreState.live{color:var(--primary)}.tfMoreRows{display:flex;flex-direction:column}.tfMoreRow{display:flex;justify-content:space-between;gap:var(--ha-space-4, 16px);padding:var(--ha-space-3, 12px) 0;box-shadow:inset 0 -.4px 0 var(--line);font:400 14px/20px var(--font)}.tfMoreRow span:first-child{color:var(--muted)}.tfMoreNote{color:var(--muted);font:400 12px/16px var(--font)}@media (max-width:1199px) and (min-width:901px){.tfCard{grid-column:span 6}.tfBlock{grid-column:span 12}}@media (max-width:900px){.tfCard,.tfBlock{grid-column:auto}}.tfMoreTileHead .tfName{display:grid;flex:1;min-width:0;cursor:default}.tfMoreTileHead :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfMoreTileHead .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfMoreTileHead div.tfIcon{cursor:default}.tfMoreTileHead.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}.tfMoreTileHead.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}.tfMorePages{display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:start;gap:var(--ha-space-4, 16px);flex:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .25s cubic-bezier(.2,.7,.3,1)}@media (prefers-reduced-motion:reduce){.tfMorePages{transition:none}}.tfMorePages::-webkit-scrollbar{display:none}.tfMorePage{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always}.tfMoreSpace{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:var(--ha-space-3, 12px);height:224px;padding:var(--ha-space-4, 16px);border-radius:16px;background:var(--tile);overflow:hidden}.tfMoreSpace.tfMoreFill{justify-content:center;align-items:center;height:auto;padding:0;background:none;border-radius:0}.tfMoreSpace.tfMoreFill>.tfCoverArt{width:100%;height:auto;max-width:none;align-self:center}.tfMoreSpace.tfMoreFill>.tfDacPad{width:100%;height:100%}.tfMoreBig{display:flex;align-items:baseline;min-width:0;font:500 64px/1 var(--font-tile);letter-spacing:-.03em;white-space:nowrap}.tfMoreBig.live{color:var(--primary)}.tfMoreNum{overflow:hidden;text-overflow:ellipsis}.tfMoreUnit{margin-inline-start:var(--ha-space-2, 8px);font-size:24px;letter-spacing:0}.tfMoreFacts{display:flex;flex:1;flex-direction:column;justify-content:space-evenly;min-height:0}.tfMoreFact{display:flex;justify-content:space-between;gap:var(--ha-space-4, 16px);font:400 14px/20px var(--font)}.tfMoreFact span:first-child{color:var(--muted)}.tfMoreFact span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfMoreGraph{display:flex;flex:none;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfMoreGraph .tfMoreGroupName{margin:0}.tfMoreGraph .tfGraph.tfDay{width:100%}.tfMoreDots{display:flex;flex:none;justify-content:center;gap:var(--ha-space-1, 4px);margin-top:calc(var(--ha-space-1, 4px) * -1)}.tfMoreDots button{display:grid;place-items:center;width:24px;height:24px;min-height:0;padding:0;border:0;background:none;cursor:pointer}.tfMoreDots button:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.45;transition:opacity .15s ease,background .15s ease}.tfMoreDots button[aria-selected=true]:before{background:var(--text);opacity:1}.tfMoreDots.tfMorePageIcons{gap:var(--ha-space-1, 4px);align-self:center;margin-top:0;padding:var(--ha-space-1, 4px);border-radius:20px;background:var(--tile)}.tfMoreDots.tfMorePageIcons button{width:48px;height:32px;border-radius:16px;color:var(--muted);transition:background .15s ease,color .15s ease}.tfMoreDots.tfMorePageIcons button:before{display:none}.tfMoreDots.tfMorePageIcons button svg{width:20px;height:20px;fill:currentColor}.tfMoreDots.tfMorePageIcons button[aria-selected=true]{background:var(--text);color:var(--card)}.tfMoreDots.tfMorePageIcons button:not([aria-selected=true]):hover{color:var(--text)}#homeView .grid>.tfDashTiles>.tfAction.tfHeadOnly,#homeView .grid .tfAction.tfHeadOnly{align-self:start}.tfMoreLink{margin-top:auto}.tfMoreLink svg{transform:none!important}.tfMorePage .tfMoreRows{flex:none}#app.showDensity #homeView :is(.card,.tfAction){position:relative;outline:1px dashed color-mix(in srgb,var(--primary) 70%,transparent);outline-offset:-1px}#app.showDensity #homeView :is(.card,.tfAction):after{content:attr(data-h);position:absolute;top:6px;right:12px;z-index:5;padding:2px var(--ha-space-2, 8px);border-radius:99px;background:var(--primary);color:#fff;font:600 11px/16px var(--font);pointer-events:none}.densityBadge{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;transform:translate(-50%);display:flex;align-items:center;gap:var(--ha-space-3, 12px);padding:var(--ha-space-2, 8px) var(--ha-space-4, 16px);border-radius:99px;background:var(--bright);color:var(--on-bright);font:600 13px/18px var(--font);box-shadow:0 6px 20px #00000040;pointer-events:none;white-space:nowrap}.densityBadge[hidden]{display:none}.densityBadge b{font-variant-numeric:tabular-nums}.densityBadge small{font-weight:400;opacity:.75}#homeView .card.tfCard{container-type:inline-size}#homeView .card.tfCard .activityRows{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}@container (max-width:279px){#homeView .card .activityRows{grid-template-columns:1fr}}.tfMorePair{position:relative;display:flex;align-items:stretch;max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}#app[data-more=sheet] .tfMoreBackdrop{place-items:end center;padding:0}#app[data-more=sheet] .tfMorePair{max-height:85vh;animation:tfSheetIn .28s cubic-bezier(.2,.7,.3,1)}#app[data-more=sheet] .tfMorePair.still{animation:none}#app[data-more=sheet] .tfMore{width:min(640px,100vw)}#app[data-more=sheet] :is(.tfMore,.tfMoreSideInner){border-radius:var(--r-card) var(--r-card) 0 0}@keyframes tfSheetIn{0%{transform:translateY(100%)}}.tfDetailsBtn{display:flex;flex:none;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);width:100%;height:44px;min-height:0;padding:0 var(--ha-space-3, 12px) 0 var(--ha-space-4, 16px);border:0;border-radius:16px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}.tfDetailsBtn svg{width:20px;height:20px;transition:transform .2s ease}.tfDetailsBtn[aria-expanded=true] svg{transform:rotate(180deg)}.tfMoreSide{position:absolute;top:0;bottom:0;left:100%;width:0;overflow:hidden;visibility:hidden;transition:width .28s cubic-bezier(.2,.7,.3,1),visibility 0s linear .28s}.tfMorePair.details .tfMoreSide{width:312px;visibility:visible;transition:width .28s cubic-bezier(.2,.7,.3,1)}.tfMoreSideInner{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);width:300px;height:100%;margin-left:var(--ha-space-3, 12px);padding:var(--ha-space-5, 20px);overflow:auto;border-radius:var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all)}.tfMoreSideInner .tfMoreHead{justify-content:flex-start}.tfMorePair.over .tfMoreSide{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;width:auto;transform:translate(24px);opacity:0;transition:transform .25s cubic-bezier(.2,.7,.3,1),opacity .2s ease,visibility 0s linear .25s}.tfMorePair.over.details .tfMoreSide{width:auto;transform:none;opacity:1;transition:transform .25s cubic-bezier(.2,.7,.3,1),opacity .2s ease}.tfMorePair.over .tfMoreSideInner{width:100%;margin:0}@media (max-width:620px){.tfMoreSideInner{border-radius:var(--r-card) var(--r-card) 0 0}}@media (prefers-reduced-motion:reduce){.tfMorePair,.tfMoreSide{animation:none!important;transition:none!important}}.tfAreaPanel .icon{width:22px;height:22px}#app .hcAreaPanel.tfAreaPanel{padding:0}#app .hcAreaPanel.tfAreaPanel.active{border-radius:28px}.tfAreaPanel .panelExpanded>.tfRoomTile{height:100%;box-sizing:border-box;background:none;box-shadow:none}#app.tfBoard .tfAreaPanel .tfRoomTile[data-rows="1"]{padding:var(--ha-space-2, 8px)}#app.tfBoard .tfAreas[data-rows="1"] .hcAreaPanel.tfAreaPanel.active{border-radius:24px}.tfAreaIcon{flex:none;border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);--mdc-icon-size:22px}button.tfAreaIcon{cursor:pointer}.tfAreaGlyph{display:grid;place-items:center}.tfAreaHead{grid-column:1/-1;margin-bottom:0}#app.tfAreaOpen:not(.tfWeatherOpen) #homeView .grid>.tfBento{display:none}#app.tfWeatherOpen #homeView .grid>.tfBento .wbBento{margin:0;padding:0;justify-content:flex-start}#app.tfWeatherOpen .tfBento.tfPegs .wbBento{display:grid;grid-template-columns:repeat(var(--peg-n),var(--peg-w));grid-auto-rows:var(--tile-min);grid-auto-flow:row dense;align-items:stretch;gap:var(--ha-space-4, 16px);max-width:none}#app.tfWeatherOpen .tfBento.tfPegs .wbItem{width:auto;min-height:0;align-self:stretch;display:flex;flex-direction:column}#app.tfWeatherOpen .tfBento.tfPegs .wbItem>*{flex:1;min-height:0}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size=wide]{grid-column:span 2;grid-row:span 5}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size=double]{grid-column:span 2;grid-row:span 4}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size=tile]{grid-column:span 1;grid-row:span 4}#app.tfWeatherOpen .tfBento.tfPegs .wbCard.wbSquare{aspect-ratio:auto}#app.tfWeatherOpen .tfBento.tfPegs .wbWeather .wbNow{margin-bottom:auto}#app.tfWeatherOpen .tfBento.tfPegs :is(.wbStripScroll,.wbBars .wbDayBars,.wbBars.wbTabbed .wbDayBars){min-height:0}#app.tfBoard .tfAreas[data-rows="5"] .tfACMain{position:absolute;left:10px;right:10px;bottom:170.3px;max-width:none;text-align:center}#app.tfBoard .tfAreas[data-rows="4"] .tfACMain{position:absolute;left:10px;right:10px;bottom:164.1px;max-width:none;text-align:center}.tfACollapsed{flex-direction:column;justify-content:space-between;padding:var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);container-type:inline-size}.tfACTop{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2, 8px);max-width:calc(100% - 20px)}.tfACMain{max-width:calc(100% - 20px);font:200 32px/1.2 var(--font-tile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfACName{max-width:100%;font:600 16px/17.5px var(--font);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfACTiles{display:grid;grid-template-columns:repeat(2,var(--tile-min));min-height:var(--tile-min)}.tfACTiles:has(>:nth-child(3)){margin-top:calc(var(--tile-min) * -1)}.tfACTile{display:grid;place-items:center;width:var(--tile-min);height:var(--tile-min)}.tfACTile .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfACTile .tfIcon[data-light]{background:var(--light-soft);color:var(--light-ink)}.tfACTile .tfIcon.alert{background:#e53935;color:#fff}@container (max-width:119px){.tfACTiles{grid-template-columns:var(--tile-min)}.tfACTile:nth-child(n+3){display:none}.tfACTiles:has(>:nth-child(2)){margin-top:calc(var(--tile-min) * -1)}}.tfMore.wide{width:min(1040px,100vw - 32px);padding:40px;gap:var(--ha-space-8, 32px);background:var(--bg)}#app[data-more=sheet] .tfMore.wide{width:min(1040px,100vw)}.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{gap:var(--ha-space-8, 32px);padding:40px;background:var(--bg)}#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead){margin:-20px -20px 0 0}#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead) .activityTitle{font-size:24px}@media (max-width:620px){#app :is(.tfMore.wide>.tfMoreHead,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreHead){margin:0}}@media (min-width:621px){#app:not([data-more=sheet]) .tfMoreBackdrop.wide{place-items:start center}}.tfMoreNowRow{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-4, 16px)}.tfMore.wide .tfMoreGroup{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px)}.tfMore.wide .tfMoreGroupName{margin:0;color:var(--text);font:400 18px/1.2 var(--font);letter-spacing:-.01em}.tfMoreActions{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:var(--ha-space-4, 16px)}.tfMoreActions .tfAction{grid-column:auto}.tfMoreBackdrop{grid-template-columns:minmax(0,1fr)}.tfMoreActions .tfAction{min-width:0}.tfMoreActions>.activityRow{align-self:start;display:grid;grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:start;gap:var(--ha-space-3, 12px);min-width:0;padding:var(--ha-space-4, 16px);border-radius:28px;background:var(--card);box-shadow:var(--hc-hair)}.tfMoreActions>.activityRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfMoreActions>.tfPlug .tfIcon{border:0;padding:0;cursor:pointer}.tfMoreActions>.activityRow :is(.activityRowName,.activityRowMeta){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfMoreActions>.activityRow.alert .activityRowMeta{color:var(--danger)}@media (max-width:620px){.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{width:100%;padding:var(--ha-space-5, 20px) var(--ha-space-4, 16px);gap:var(--ha-space-6, 24px)}}#app.tfDash #homeView{max-width:none;container:tfdash/inline-size}#app.tfDash #homeView .grid{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start}#app.tfDash .tfDashTitle{order:1!important;flex:0 0 100%;margin:0}#app.tfDash .tfDashBarRow{order:2!important;flex:0 0 100%;display:flex;min-width:0}#app.tfDash .tfDash-wx{order:var(--o,3)!important}#app.tfDash .tfAreas{order:var(--o,4)!important}#app.tfDash .tfDash-favs{order:var(--o,5)!important}#app.tfDash .tfDash-act{order:var(--o,6)!important}#app.tfDash .tfDash-energy{order:var(--o,7)!important}#app.tfDash .tfDash-avg{order:var(--o,8)!important}#app.tfDash :is(.tfDash-aq,.tfDash-pollen,.tfDash-radar,.tfDash-hourly,.tfDash-sun,.tfDash-moon,.tfDash-uv,.tfDash-humidity,.tfDash-pressure,.tfDash-wind,.tfDash-visibility){order:var(--o,8)!important}#app.tfDash .tfDashTiles>*{order:var(--o,9)}#app.tfDash :is(.tfDash-wx,.tfDash-favs,.tfDash-act,.tfDash-energy,.tfDash-avg){flex:1 1 460px;max-width:520px;min-width:0}@container tfdash (width < 640px){#app.tfDash :is(.tfDash-wx,.tfDash-favs,.tfDash-act,.tfDash-energy,.tfDash-avg){flex-basis:100%;max-width:none}}#app .tfNotAdded{display:none!important}#app.tfDash .tfAreas{flex:none;width:min(var(--areas-w,1131px),100%)}@media (min-width:901px){#app.tfDash .tfAreaGallery{overflow-x:auto;scrollbar-width:none}#app.tfDash .tfAreaGallery::-webkit-scrollbar{display:none}#app.tfDash .tfAreaPanel.active{flex:0 0 var(--area-open,409px)}#app.tfDash .tfAreaPanel:not(.active){flex:1 0 128px}}.tfAreaPhone{display:none}@media (max-width:620px){#app .tfAreas .tfAreaGallery{display:none}#app .tfAreas .tfAreaPhone{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px)}.tfAreaStage{position:relative;flex:none;aspect-ratio:1325/982;min-height:0;overflow:clip;touch-action:pan-y}.tfAreaStage>.tfRoomTile{height:100%;box-sizing:border-box;overflow:hidden}.tfAreaPicks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--ha-space-2, 8px);padding:0 var(--ha-space-4, 16px)}#app .tfAreaPick{width:100%;height:auto;aspect-ratio:1;border:0;padding:0;border-radius:40%;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}#app .tfAreaPick.on[data-light]{background:var(--light-soft);color:var(--light-ink)}.tfAreaStage>.tfAreaGoing{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;animation:tfAreaOut .32s cubic-bezier(.2,.7,.3,1) forwards}.tfAreaStage>.tfAreaLand{animation:tfAreaIn .32s cubic-bezier(.2,.7,.3,1) backwards}}@keyframes tfAreaOut{to{translate:calc(var(--dir,1) * (-100% - 16px)) 0}}@keyframes tfAreaIn{0%{translate:calc(var(--dir,1) * (100% + 16px)) 0}}@media (prefers-reduced-motion:reduce){.tfAreaStage>*{animation:none!important}}#app.tfDash .tfDash-bar{flex:none;max-width:100%}#app.tfDash #homeView .card.tfDash-bar{container-type:normal}#homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(var(--bar-cols,6),240px);gap:var(--ha-space-2, 8px)}#homeView .card.tfDash-bar .activityRow{min-width:0}@container tfdash (width < 640px){#app.tfDash .tfDash-bar{width:100%}#homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2, 8px)}#homeView .card.tfDash-bar .activityRow{min-width:0}#app.tfDash .tfDash-bar :is(.activityRowName,.activityRowMeta){overflow:hidden;text-overflow:ellipsis}#app.tfDash .tfDashTitle{padding:0 var(--ha-space-4, 16px);box-sizing:border-box}}#app.tfDash .tfDashCard:not(.tfDash-bar){container-type:inline-size}#homeView .card.tfDash-act .activityRows{grid-template-columns:minmax(0,1fr)}#homeView .card.tfDash-act>.activityRows{flex:none;margin-top:auto;max-height:300px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text) 25%,transparent) transparent}#homeView .card.tfDash-act>.activityRows>.activityRow{scroll-snap-align:start}#homeView .card.tfDash-energy .activityRows{grid-template-columns:repeat(2,minmax(0,1fr))}.tfDashCard :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfDashCard .activityRow>*{min-width:0}.tfDashNone{margin:0;padding:var(--inset) var(--ha-space-4, 16px);color:var(--muted)}.tfDashBento{display:flex;flex-direction:column;min-width:0}#app:not(.tfDash) .tfDashBento{display:none}.tfDashBento:not(:has(.wbItem:not([hidden]))){display:none}.tfDashBento .wb{flex:1;display:flex;flex-direction:column;min-width:0}.tfDashBento .wbBento{flex:1;max-width:none;margin:0;padding:0;display:flex;align-items:stretch}#app .tfDashBento .wbItem{width:100%;align-self:stretch;display:flex;flex-direction:column}#app.house .tfDashBento .wbItem[data-size]{width:100%}#app .tfDashBento .wbItem>.wbCard{flex:1;min-height:0}.tfDash-wx .wbCondition{display:none}#app.tfDash .tfDashTiles{display:contents}.tfDashTiles>:is(.tfAction,.tfDac){flex:none;align-self:stretch;width:calc((100% - var(--grid-gap,8px)) / 2);min-width:0;grid-column:auto}#app.tfBoard #homeView .grid{display:block;position:relative}#app.tfBoard .tfBoardItem{position:absolute;z-index:1;margin:0;max-width:none;min-height:0;box-sizing:border-box}#app.tfEditing.tfBoardReady .tfBoardItem{transition:left .25s cubic-bezier(.2,.7,.3,1),top .25s cubic-bezier(.2,.7,.3,1),height .25s cubic-bezier(.2,.7,.3,1)}#app.tfBoard .tfBoardHidden{display:none!important}#app.tfBoard .tfDashBento .wbWeather .wbNow{margin-bottom:auto}#app.tfBoard .tfDashBento .wbCard.wbSquare{aspect-ratio:auto}#app.tfBoard .tfAreas .hcAreaGallery,#app.tfBoard .tfAreas .hcAreaPanel{height:100%;min-height:0}.tfBoardCells{position:absolute;top:0;left:0;z-index:0;pointer-events:none;color:var(--text)}.tfBoardCells svg{display:block;overflow:visible}.tfBoardCells pattern circle{fill:currentColor;fill-opacity:.16}.tfBoardCells .tfGridCross{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.5;stroke-linecap:round}#app.tfEditing .tfBoardItem:not(.tfDashTitle,.tfDashBarRow,.tfDashBento){outline:1.5px solid var(--primary);outline-offset:-1.5px;border-radius:var(--r-card)}#app.tfEditing .tfBoardItem:is(.tfAction,.tfDac){border-radius:28px}#app.tfEditing .tfAreas{border-radius:24px}#app.tfEditing .tfDashBento .wbCard{outline:1.5px solid var(--primary);outline-offset:-1.5px}#app.tfEditing .tfBoardItem:not(.tfDashTitle,.tfDashBarRow){cursor:grab;overflow:visible;-webkit-user-select:none;user-select:none;touch-action:none}.tfEditChips{position:absolute;inset:-8px -8px auto -8px;z-index:5;height:40px;display:flex;justify-content:flex-end;pointer-events:none}.tfEditGrip{position:absolute;top:-10px;left:50%;display:grid;place-items:center;width:80px;height:40px;border-radius:var(--r-inner);background:var(--text);color:var(--card);transform:translate(-50%);pointer-events:auto;cursor:grab}.tfEditGrip svg{width:24px;height:24px;fill:currentColor}.tfEditChip{display:grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--text);color:var(--card);pointer-events:auto;cursor:pointer}.tfEditChip svg{width:18px;height:18px;fill:currentColor}.tfEditChip:focus-visible{outline:2px solid var(--primary);outline-offset:2px}#app.tfEditing .tfBoardItem.tfDragging{z-index:20;transition:none!important;scale:1.02;cursor:grabbing;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}.tfBoardLand{position:absolute;z-index:1;box-sizing:border-box;border:1.5px dashed var(--primary);border-radius:28px;background:color-mix(in srgb,var(--primary) 8%,transparent);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}.tfBoardMenu{position:absolute;z-index:30;display:grid;gap:2px;min-width:200px;padding:var(--ha-space-2, 8px);border-radius:var(--r-tile);background:var(--card);box-shadow:var(--hc-hair-all),0 10px 30px #00000059}.tfBoardMenu button{display:flex;align-items:center;min-height:40px;padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner);background:transparent;color:var(--text);font:500 14px/20px var(--font);text-align:start;cursor:pointer}.tfBoardMenu button:hover:not(:disabled),.tfBoardMenu button:focus-visible{background:var(--tile);outline:none}.tfBoardMenu button:disabled{opacity:.4;cursor:default}.tfHeight{display:grid;gap:var(--ha-space-2, 8px);padding:var(--ha-space-2, 8px) var(--ha-space-2, 8px) var(--ha-space-2, 8px)}.tfHeightLabel{padding:0 var(--ha-space-2, 8px);color:var(--muted);font:500 12px/16px var(--font)}.tfHeightTabs{display:grid;grid-template-columns:repeat(5,1fr)}.tfBoardMenu .tfHeightTabs button{justify-content:center}.tfBoardMenu .tfHeightTabs button:disabled{opacity:.35}.tfWidth{padding-top:0}.tfWidth .tfHeightTabs{grid-template-columns:repeat(3,auto)}.tfShow .tfHeightTabs{grid-template-columns:repeat(2,1fr)}.tfSourceList{display:grid;gap:2px}.tfBoardMenu .tfSourceList button[aria-checked=true]{background:var(--bright);color:var(--on-bright)}.tfBoardMenu .tfSourceList button[aria-checked=true]:hover{background:var(--bright)}.tfBoardMenu .tfWidth .tfHeightTabs button{white-space:nowrap}#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows{grid-auto-rows:var(--fill-row,var(--tile-min));row-gap:var(--fill-gap,0px);column-gap:var(--ha-space-2, 8px);margin-top:0}#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows>.activityRow{min-height:0;height:var(--fill-row,var(--tile-min));box-sizing:border-box}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]{padding:0;gap:0}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityHeader,#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.tfDashGraph{display:none}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows{margin:0;flex:1;grid-auto-rows:100%}#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows>.activityRow{height:100%;min-height:0;padding-block:0}#app.tfBoard .tfBoardItem.tfAction[data-rows="1"]{padding:var(--ha-space-2, 8px);border-radius:24px}.tfRoomTile{cursor:pointer}.tfRoomTile .tfRoomIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink)}.tfRoomTile button.tfRoomIcon{cursor:pointer}#app .tfRoomTile .tfIcon.tfIconOpen{border:0;padding:0;background-color:transparent!important;color:var(--hc-icon-ink);cursor:pointer}.tfRoomInline,.tfRoomSub{display:none}.tfRoomReading{display:flex;flex-direction:column;align-items:flex-start;align-self:flex-start;gap:var(--ha-space-1, 4px);min-width:0;max-width:100%;padding:0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.tfRoomBig{overflow:hidden;color:var(--text);font:300 36.8px/36.8px var(--font-tile);letter-spacing:-.74px;white-space:nowrap;text-overflow:ellipsis}#app.tfBoard .tfRoomTile[data-rows="4"] .tfRoomBig{font-size:41.6px;line-height:41.6px;letter-spacing:-1.54px}#app.tfBoard .tfRoomTile[data-rows="5"] .tfRoomBig{font-size:51.2px;line-height:51.2px;letter-spacing:-1.54px}.tfRoomTile:not([data-rows="1"]) :is(.tfRoomDevices,.tfRoomHeads){margin-top:auto}.tfRoomTile>.tfActionHead{margin-bottom:0}.tfRoomSub{overflow:hidden;color:var(--text);font:400 16px/1.15 var(--font);letter-spacing:-.02em;white-space:nowrap;text-overflow:ellipsis}.tfRoomDevices{display:flex;gap:var(--ha-space-3, 12px)}.tfRoomDevices .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfRoomDevices .tfIcon.on[data-light]{background:var(--light-soft);color:var(--light-ink)}#app.tfBoard .tfRoomTile[data-rows="1"] .tfRoomInline{display:inline}#app.tfBoard .tfRoomTile[data-rows="1"] :is(.tfRoomReading,.tfRoomDevices),#app.tfBoard .tfRoomTile[data-rows="2"] .tfRoomDevices{display:none}#app.tfBoard .tfRoomTile:is([data-rows="4"],[data-rows="5"]) .tfActionHead .activityRowMeta{display:none}#app.tfBoard .tfRoomTile:is([data-rows="4"],[data-rows="5"]) .tfRoomSub{display:block}#app.tfBoard .tfRoomTile[data-cols="1"]:is([data-rows="3"],[data-rows="4"],[data-rows="5"]) .tfRoomDevices{display:flex;flex-wrap:wrap}.tfRoomHeads{display:none;gap:0;margin:auto calc(var(--ha-space-3, 12px) * -1) calc(var(--ha-space-3, 12px) * -1)}.tfRoomDev{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0;height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);box-sizing:border-box;border-radius:var(--r-tile);cursor:pointer}.tfRoomDev:before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;transition:background .15s ease,box-shadow .15s ease}#app.tfBoard .tfRoomTile:not([data-cols="1"])[data-rows="2"]{gap:var(--ha-space-3, 12px)}@media (hover:hover){.tfRoomDev:hover:before{background:var(--tile)}}.tfRoomDevName{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.tfRoomDev .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer}.tfRoomDev .tfIcon.on[data-light]{background:var(--light-soft);color:var(--light-ink)}.tfRoomDevName{display:flex;flex-direction:column;min-width:0}.tfRoomDevName>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"]){flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}#app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"])>.tfActionHead{flex:1;margin-bottom:0}#app.tfBoard .tfRoomTile[data-rows="1"][data-xs=devices]{flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}#app.tfBoard .tfRoomTile[data-rows="1"][data-xs=devices]>.tfActionHead{flex:1 1 0;min-width:72px;margin-bottom:0}#app.tfBoard .tfRoomTile[data-rows="1"][data-xs=devices] .tfActionHead .activityRowMeta{display:none}#app.tfBoard .tfRoomTile[data-rows="1"][data-xs=devices] .tfRoomDevices{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;height:var(--chip-size);overflow:hidden;min-width:var(--chip-size)}#app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomDevices{display:none}#app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomHeads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-cols="2"]):not([data-rows="1"]) .tfRoomHeads{grid-template-columns:repeat(4,minmax(0,1fr))}#app.tfBoard .tfRoomTile[data-cols="2"][data-rows="2"] .tfRoomDev:nth-child(n+3){display:none}#app.tfBoard .tfRoomTile:not([data-cols="1"]):is([data-rows="2"],[data-cols="2"][data-rows="3"]):has(.tfRoomDevices) .tfRoomInline{display:inline}#app.tfBoard .tfRoomTile:not([data-cols="1"]):is([data-rows="2"],[data-cols="2"][data-rows="3"]):has(.tfRoomDevices) .tfRoomReading{display:none}#app.tfBoard .tfDashBento[data-rows="1"] .wbCard{padding:var(--ha-space-2, 8px);border-radius:24px}#app.tfBoard .tfDashBento[data-rows="1"] .wbVisual{display:none}#app.tfBoard .tfDash-wx[data-rows="1"] .wbNow{margin:0}#app.tfBoard .tfDash-wx[data-rows="1"] .wbWx.wbS90{width:var(--chip-size);height:var(--chip-size);border-radius:var(--r-inner)}#app.tfBoard .tfDashBento[data-rows] :is(.wb,.wbBento,.wbItem){height:100%;min-height:0}#app.tfBoard .tfDashBento[data-rows] .wbCard{height:100%;min-height:0;box-sizing:border-box;aspect-ratio:auto}#app.tfBoard .tfDash-wx[data-rows="1"] .wbTempBlock{display:flex;flex-direction:column;gap:0;min-width:0}#app.tfBoard .tfDash-wx[data-rows="1"] .wbPlace{order:-1;font:600 var(--t-tile-title)/var(--lh-tile-title) var(--font-tile);letter-spacing:0;color:var(--title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.tfBoard .tfDash-wx[data-rows="1"] :is(.wbDeg,.wbUnit){font:400 16px/1.15 var(--font);letter-spacing:-.02em}#app.tfBoard .tfDash-wx[data-rows="2"] .wbWx.wbS90{width:100px;height:100px;border-radius:31px}#app.tfBoard .tfDash-wx[data-rows="2"] .wbDeg{font-size:80px;line-height:80px}#app.tfBoard .tfDash-wx[data-rows="2"] .wbUnit{font-size:30px;line-height:38px}#app.tfBoard .tfDash-wx[data-rows="2"] .wbTempBlock{gap:0}#app.tfBoard .tfDash-wx[data-rows="2"]:not([data-narrow]) .wbWeather{flex-direction:row;align-items:center;gap:var(--ha-space-4, 16px)}#app.tfBoard .tfDash-wx[data-rows="2"]:not([data-narrow]) .wbNow{flex:none}#app.tfBoard .tfDash-wx[data-rows="2"]:not([data-narrow]) .wbNextHours{display:flex;flex:1 1 0}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbWeather{justify-content:center;padding-top:0;padding-bottom:0}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) :is(.wbNow,.wbSummary){display:none}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbColumns{display:flex;flex:none;height:185px}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbAsDay{display:none}#app.tfBoard .tfDash-wx[data-rows="3"]:not([data-narrow]) .wbAsNow{display:inline}#app.tfBoard .tfDash-wx[data-narrow] .wbCard.wbWeather{gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px)}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbWx.wbS90{width:64px;height:64px;border-radius:20px}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbDeg{font-size:46px;line-height:46px;letter-spacing:-.92px}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbUnit{font-size:20px;line-height:26px}#app.tfBoard .tfDash-wx[data-narrow]:not([data-rows="1"]) .wbTempBlock{gap:0}#app.tfBoard .tfDash-wx[data-narrow] .wbHalves{display:none}#app.tfBoard .tfDash-wx[data-narrow][data-rows="3"] .wbNextHours{display:flex;margin-top:auto}#app.tfBoard .tfDash-wx[data-narrow] .wbHour:nth-child(n+4){display:none}#app.tfBoard .tfDash-wx[data-narrow]:is([data-rows="4"],[data-rows="5"]) .wbColumns{display:flex;flex:none;height:auto;margin-top:auto}#app.tfBoard .tfDash-wx[data-narrow]:is([data-rows="4"],[data-rows="5"]) .wbColumn:nth-child(n+4){display:none}#app.tfBoard .tfDash-wx[data-narrow][data-rows="5"] .wbSummary{display:block}#app.tfBoard .tfDash-wx:not([data-narrow]):is([data-rows="4"],[data-rows="5"]) .wbHalves{display:none}#app.tfBoard .tfDash-wx:not([data-narrow]):is([data-rows="4"],[data-rows="5"]) .wbColumns{display:flex;margin-top:auto}#app.tfBoard .tfDash-wx:not([data-narrow])[data-rows="5"] .wbSummary{display:block}#app.tfBoard .tfDash-wx:is([data-rows="1"],[data-rows="2"],[data-rows="4"]) .wbSummary{display:none}#app.tfBoard .tfDash-wx:is([data-rows="1"],[data-rows="2"],[data-rows="3"]) :is(.wbColumns,.wbHalves){display:none}#app.tfBoard .tfDash-wx[data-rows="4"] .wbColumns{flex:1 1 0;height:auto;min-height:0;margin-top:0}#app.tfBoard .tfDash-wx:is([data-rows="4"],[data-narrow][data-rows="5"]) .wbColumn{justify-content:flex-start;gap:var(--ha-space-2, 8px);padding:var(--ha-space-3, 12px) 0 var(--ha-space-4, 16px)}#app.tfBoard .tfDash-wx:is([data-rows="4"],[data-narrow][data-rows="5"]) .wbColumn .wbWx{width:40px;height:40px;border-radius:16px}#app.tfBoard .tfDash-wx:is([data-rows="4"],[data-narrow][data-rows="5"]) .wbTemps{gap:var(--ha-space-1, 4px)}#app.tfBoard .tfDash-wx[data-rows="4"] .wbHalves>:nth-child(n+5){display:none}#app.tfBoard .tfDash-energy[data-rows="2"] .tfDashGraph{display:none}#app.tfBoard .tfDash-energy:is([data-rows="1"],[data-rows="2"],[data-rows="3"]) .activityRows{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#app.tfBoard .tfDash-energy[data-rows="3"] .tfDashGraph{min-height:0}#app.tfBoard .tfDashBento[data-rows="2"] .wbBaseRows{display:none}#app.tfBoard .tfDashBento[data-rows="2"] :is(.wbRadar,.wbCompareBars,.wbCompareWords,.wbCompareTemps){display:none}#app.tfBoard .tfDashBento[data-rows="3"] :is(.wbCompareWords,.wbCompareTemps){display:none}#app.tfBoard .tfAreas[data-rows="1"] .tfACTop{display:contents}#app.tfBoard .tfAreas[data-rows="1"] .tfACTiles{display:none}#app.tfBoard .tfAreas[data-rows="1"] .tfACollapsed{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:var(--ha-space-3, 12px);align-content:center;padding:0}#app.tfBoard .tfAreas[data-rows="1"] .tfACollapsed .tfAreaIcon{grid-row:span 2}#app.tfBoard .tfAreas[data-rows="1"] :is(.tfACName,.tfACMain){margin:0;font-size:14px;line-height:18px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.tfBoard .tfAreas[data-rows="2"] .tfACTiles{display:none}#app.tfBoard .tfAreas:is([data-rows="3"],[data-rows="4"]) .tfACTile:nth-child(n+3){display:none}#app.tfBoard .tfAreas:is([data-rows="3"],[data-rows="4"]) .tfACollapsed{justify-content:flex-start;gap:var(--ha-space-3, 12px)}#app.tfBoard .tfAreas:is([data-rows="3"],[data-rows="4"]) .tfACTiles{margin-top:auto}.tfEditTray{position:fixed;top:calc(var(--header-height,0px) + env(safe-area-inset-top,0px));right:0;bottom:0;z-index:160;display:flex;width:576px;max-width:calc(100vw - 56px);transform:translate(100%);transition:transform .25s cubic-bezier(.2,.7,.3,1);pointer-events:none}.tfEditTray.open{transform:none}.tfEditTray.open.tucked{transform:translate(100%)}.tfEditTray.open :is(.tfTrayInner,.tfTrayTuck){pointer-events:auto}.tfTrayTuck{position:absolute;top:20px;left:-52px;display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);min-height:0;padding:0;border:0;border-radius:var(--r-inner);background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);cursor:pointer;--mdc-icon-size:22px}.tfTrayTuck svg{width:22px;height:22px}.tfEditTray:not(.open) .tfTrayTuck{visibility:hidden}.tfTrayInner{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);overflow:auto;overscroll-behavior:contain;padding:var(--ha-space-4, 16px);border-radius:var(--r-card) 0 0 var(--r-card);background:var(--card);box-shadow:var(--hc-hair-all),0 0 40px #0000004d}.tfTrayHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px)}.tfTraySection{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfTraySection .sectionLabel{margin:0}.tfTrayNote{margin:0;color:var(--muted);font:400 14px/1.3 var(--font)}.tfTrayCards{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfTrayCard{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:0 var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-tile);background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:grab;touch-action:none}.tfTrayList{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.tfTrayFav{display:grid;grid-template-columns:22px var(--chip-size) minmax(0,1fr) 36px 36px;align-items:center;gap:var(--ha-space-2, 8px);min-height:var(--tile-min);padding:0 var(--ha-space-1, 4px) 0 var(--ha-space-2, 8px);border-radius:var(--r-tile)}.tfTrayFav.off{cursor:grab;touch-action:none}.tfTrayFav.off :is(.tfIcon,.tfTrayName){opacity:.5}.tfTrayFav.moving{background:var(--tile)}.tfTrayGrip{display:grid;place-items:center;color:var(--muted);cursor:grab;touch-action:none}.tfTrayGrip svg{width:20px;height:20px;fill:currentColor}:is(.tfTrayFav,.tfTrayPickItem) .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfTrayName{display:flex;flex-direction:column;min-width:0}.tfTrayName>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfTrayBtn{display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:12px;background:none;color:var(--text);cursor:pointer}.tfTrayBtn svg{width:20px;height:20px;fill:currentColor}.tfTrayBtn:hover{background:var(--tile)}.tfTrayAdd{align-self:flex-start}.tfTrayPick{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfTrayPick[hidden]{display:none}.tfTrayPickItem{display:grid;grid-template-columns:var(--chip-size) minmax(0,1fr);align-items:center;gap:var(--ha-space-3, 12px);width:100%;min-height:var(--tile-min);padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-tile);background:none;color:var(--text);text-align:start;cursor:pointer}.tfTrayPickItem:hover{background:var(--tile)}.tfTraySuggest{margin-top:var(--ha-space-2, 8px)}.tfMiniPhone{position:fixed;top:calc(var(--header-height,0px) + env(safe-area-inset-top,0px) + 20px);bottom:20px;left:max(16px,calc(100vw - min(608px,100vw - 56px) - 380px));z-index:160;display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);width:324px;padding:var(--ha-space-3, 12px);border-radius:44px;background:var(--card);box-shadow:var(--hc-hair-all),0 0 40px #0000004d;opacity:0;transform:translate(16px);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.7,.3,1);pointer-events:none}.tfMiniPhone.open{opacity:1;transform:none;pointer-events:auto}.tfPhoneHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-2, 8px) var(--ha-space-1, 4px) 0 var(--ha-space-3, 12px)}.tfMiniPhone>.tfTrayNote{padding:0 var(--ha-space-3, 12px) var(--ha-space-1, 4px)}.tfLinkBtn{min-height:0;padding:0;border:0;background:none;color:var(--primary);font:inherit;text-decoration:underline;cursor:pointer}.tfPhoneScreen{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:32px;background:var(--bg);box-shadow:var(--hc-hair-all);padding:var(--ha-space-4, 16px) 0 var(--ha-space-6, 24px)}.tfPhoneList{display:flex;flex-wrap:wrap;gap:var(--ha-space-3, 12px)}.tfPhoneTitle{width:100%;padding:0 var(--ha-space-3, 12px);color:var(--text);font:800 25.6px/1 var(--font);letter-spacing:-.055em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tfPhoneBlock{display:flex;align-items:flex-start;gap:var(--ha-space-3, 12px);width:100%;min-height:0;padding:var(--ha-space-3, 12px);border:0;border-radius:27px;background:var(--card);box-shadow:var(--hc-hair);color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.tfPhoneBlock.tile{width:calc((100% - 12.8px)/2);border-radius:22.4px}.tfPhoneBlock.fixed{align-items:center;color:var(--muted);cursor:default}.tfPhoneBlock.moving{box-shadow:var(--hc-hair),0 0 0 2px var(--primary);cursor:grabbing}.tfPhoneBlock:focus-visible{outline:2px solid var(--primary);outline-offset:2px}.tfPhoneBlock .tfIcon{width:32px;height:32px;border-radius:13px;background:var(--hc-icon);color:var(--hc-icon-ink);--mdc-icon-size:22px}.tfPhoneName{min-width:0;padding-top:var(--ha-space-2, 8px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tfTrayGhost{position:fixed;top:0;left:0;z-index:200;margin:0;pointer-events:none;opacity:.9;background:var(--tile);border-radius:var(--r-tile);box-shadow:0 8px 24px #00000059}.tfFavDrop{position:fixed;z-index:200;width:4px;border-radius:2px;background:var(--primary);pointer-events:none}.tfFavHides{position:absolute;top:0;right:0;bottom:0;left:0;z-index:4;pointer-events:none}.tfFavHide{position:absolute;display:grid;place-items:center;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);cursor:pointer;pointer-events:auto}.tfFavHide svg{width:18px;height:18px;fill:currentColor}.tfDash-energy .tfDashGraph{flex:1;min-height:80px;height:auto;margin:var(--inset) 0 0}.tfDash-energy.graphAbove>.activityHeader{order:-2}.tfDash-energy.graphAbove>.tfDashGraph{order:-1;margin:0 0 var(--inset)}#homeView .card.tfDash-energy .activityRow.picked{background:var(--tile);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line)}.toast.tfToast{top:auto;right:auto;max-width:calc(100vw - 32px);transform:translate(-50%,6px)}.toast.tfToast.show{transform:translate(-50%)}.tfDash-act .activityRow.alert .activityRowName{color:var(--danger)}.activityRow .tfIcon.alert{background:#e53935;color:#fff}.tfGraph.tfDay{flex:none;height:62px;min-height:0}.tfGraph.tfDay text{font-size:10px}#housePane .rubberIndicator{background:var(--bright)}#housePane .tab.active{color:var(--on-bright)}#app.house .settingsSelect{border:1px solid var(--muted)}#app.house .addInput{display:block;width:100%;height:44px;min-height:0;box-sizing:border-box;margin:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner)!important;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:400 16px/18.4px Inter,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;letter-spacing:-.32px;-webkit-appearance:none;-moz-appearance:none;appearance:none;outline:none}#app.house .addInput:hover{background:color-mix(in srgb,var(--text) 6%,var(--tile))}#app.house .addInput:focus-visible,#app.house .addInput:focus{background:var(--tile);box-shadow:inset 0 0 0 1.6px var(--primary)}#app.house .addInput::-webkit-search-decoration,#app.house .addInput::-webkit-search-cancel-button{-webkit-appearance:none;-moz-appearance:none;appearance:none}#app.house{--select-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23d9d9d9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}#app.house.light{--select-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%2326221e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}#app.house select.settingsSelect{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0 var(--ha-space-12, 48px) 0 var(--ha-space-4, 16px);background-image:var(--select-chev);background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px}#app.house .addInput::placeholder{color:var(--muted);opacity:1}#app .activityRows :focus-visible{outline-offset:-2.4px}#app.house :is(button,a,input,select,[tabindex]){scroll-margin-bottom:96px}@media (max-width:620px){#app.house :is(.activityRowName,.activityRowMeta){white-space:normal;text-overflow:clip;overflow:visible;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}}.tfTooltip{position:fixed;z-index:500;max-width:min(320px,calc(100vw - 16px));padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);border-radius:10px;background:var(--bright);color:var(--on-bright);font:500 14px/18px var(--font);overflow-wrap:break-word;box-shadow:0 4px 16px #00000040}.tfTooltip[hidden]{display:none}.tfDashGraph rect{transform-box:fill-box;transform-origin:50% 100%}#app.house:is([data-names=cut],[data-names=scroll]) :is(.activityRowName,.activityRowMeta){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}#app.house[data-names=wrap] :is(.activityRowName,.activityRowMeta){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}#app.tfBoard .tfDash-favs>.activityRows{min-height:0;overflow-y:auto;scrollbar-width:thin}#app.house :is(.tfIcon,.tfAreaIcon,.tfRoomIcon){--chip-hi:.0375;background-image:linear-gradient(180deg,#ffffff08,#fff0)!important;box-shadow:inset 0 1px rgba(255,255,255,var(--chip-hi)),inset 0 -1px color-mix(in srgb,currentColor 3%,transparent),inset 0 -3px 6px color-mix(in srgb,currentColor 3.5%,transparent)}#app.house :is(.on[data-light] .tfIcon,.tfIcon.on[data-light],.tfACTile .tfIcon[data-light],.on[data-tone=alarm] .tfIcon,.tfIcon[data-light]){--chip-hi:.1375}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-xl]{grid-row:span 5}#app.tfBoard .tfDashBento:not([data-rows="5"]) .wbItem[data-xl] .wbCallouts{display:none}#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]) .wbZone{flex:1;height:auto;background:none;box-shadow:none;padding:0;align-items:flex-start}#app.tfBoard .tfDashBento[data-rows="3"] .wbItem[data-xl] .wbCallouts{display:flex;margin-top:0}#app.tfBoard .tfDashBento[data-rows="1"] :is(.wbZone,.wbCallouts){display:none}#app .wbZoneM{display:none}:is(#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]),#app.tfWeatherOpen .tfBento.tfPhonePegs) .wbZone:has(>.wbZoneM){display:flex;align-items:flex-start;justify-content:flex-start}:is(#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]),#app.tfWeatherOpen .tfBento.tfPhonePegs) .wbZone:has(>.wbZoneM)>:not(.wbZoneM){display:none}:is(#app.tfBoard .tfDashBento:is([data-rows="2"],[data-rows="3"]),#app.tfWeatherOpen .tfBento.tfPhonePegs) .wbZoneM{display:flex}#app.tfWeatherOpen .tfBento.tfPegs .wbBento{grid-auto-flow:row}#app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-break]{grid-column-start:1}#app.house.tfWeatherOpen #homeView{max-width:none}#app.house #settingsView .toggleList{border-radius:var(--r-card);padding-block:var(--ha-space-1, 4px)}#app.house #settingsView .toggleRow{padding-left:var(--ha-space-4, 16px);padding-right:var(--ha-space-4, 16px)}#app.house #settingsView .toggleRow:not([hidden])~.toggleRow:before{left:18px}#app.house .view{margin-left:0}#app.house #settingsView .toggleList>.tfCardTitle{display:flex;align-items:center;min-height:28px;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) 2px;font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em;color:var(--text)}.tfLightView{display:flex;padding:var(--ha-space-1, 4px) 0 var(--ha-space-4, 16px)}#housePane.tfLightCardsOn .houseTab .metaTableWrap,#housePane.tfLightCardsOn .houseTab .tfTableNote{display:none}#housePane.tfLightCardsOn .tfLightCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--ha-space-2, 8px)}#housePane:not(.tfLightCardsOn) .tfLightCards{display:none}@container housepane (width < 720px){#housePane:not(.tfLightCardsOn) .houseTab .metaTableWrap{display:none}#housePane:not(.tfLightCardsOn) .tfLightCards{display:grid}}#app.house.light .tfSum{--sum-ink:var(--sum-d,var(--hc-icon-ink))}#app.house.light .tfSum[data-summary=climate]{--g0:var(--g0-d);--g1:var(--g1-d);--g2:var(--g2-d)}#app.house .tfTrayInner{gap:var(--ha-space-8, 32px)}#app.house .tfTraySection{gap:var(--ha-space-3, 12px)}#app.house{--font:Geist,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-family:var(--font)}#app.house #housePane .toggleRow>:is(.themeChoice,.settingsSelect){align-self:flex-start;width:auto;max-width:100%}#app.house #housePane .themeChoice{display:inline-flex}#app.house #housePane .themeChoice>button{flex:0 1 auto;min-width:0;padding:0 var(--ha-space-4, 16px);overflow:hidden;text-overflow:ellipsis}#app.house #housePane .toggleRow{min-width:0}#app.house #housePane .toggleRow>.settingsSelect{min-width:200px}#app.house :is(.tfBoardMenu .tfHeightTabs,.wb .wbSegments){display:inline-flex;width:auto;align-self:flex-start}#app.house :is(.tfBoardMenu .tfHeightTabs,.wb .wbSegments) button{flex:0 0 auto;padding:0 var(--ha-space-4, 16px)}@media (max-width:620px){#app.house.tfDash:not(.tfEditing):not(.tfOverview) #homeView>.grid{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:var(--grid-gap);height:auto!important}#app.house.tfDash:not(.tfEditing):not(.tfOverview) #homeView>.grid .tfBoardItem{position:relative!important;left:auto!important;top:auto!important}#app.house.tfDash:not(.tfEditing):not(.tfOverview) #homeView>.grid>.tfBoardItem:not(.tfDash-favs){height:auto!important}#app.house.tfDash:not(.tfEditing) .tfDash-wx .wbSummary{flex:none;margin-top:0;container-type:normal}#app.house.tfDash:not(.tfEditing) .tfDash-wx .wbSummaryText{position:static}}#app.house :is(#housePane .themeChoice,.wb .wbSegments,.tfBoardMenu .tfHeightTabs){height:32px;padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);box-sizing:border-box}#app.house :is(#housePane .themeChoice>button,.wb .wbSegments button,.tfBoardMenu .tfHeightTabs button){height:24px!important;padding:0 var(--ha-space-3, 12px);border-radius:12px!important;font:600 12px/16px var(--font-tile)!important}.tfPlantProblem{flex:1 1 0;min-height:184px;flex-direction:column}.tfGraph.tfPlantGraph{flex:1 1 0;width:calc(100% - 20px);height:auto;min-height:160px;margin:0 var(--ha-space-3, 12px)}.tfGraph .tfGuide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}.tfGraph .tfGuideWord{font-size:11px}#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){box-shadow:inset 0 0 0 1px var(--line)}.tfDashTitle .tfGreeting{display:block;margin-bottom:var(--ha-space-2, 8px);font:400 16px/18px var(--font-tile);letter-spacing:0;color:var(--muted)}#app.light{--title:#55504a}#app.light :is(.activityTitle,.hcCardTitle,.wbTitle,.activityRowName,.hcRowName,.wbName){color:var(--title)}#app.light .tfRoomTile .tfActionHead .activityRowName{color:var(--text)}#app.light .tfRoomBig{color:var(--title)}#app.tfOverview.tfDash #homeView .tfSum:not([data-summary=alerts]) .tfIcon{background:none}#app.tfOverview.tfDash #homeView .card.tfDash-bar{width:100%;max-width:none}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:flex;justify-content:space-between;gap:var(--ha-space-2, 8px)}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRow{flex:none}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows{display:grid;grid-template-columns:repeat(var(--bar-cols,3),minmax(0,1fr))}#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows>.activityRow{min-width:0}@media (max-width:620px){#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2, 8px)}}#app.tfOverview.tfDash #homeView .tfDash-favs{padding:var(--ha-space-3, 12px);border-radius:var(--r-card)}#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--tile-min);gap:var(--ha-space-2, 8px);max-height:100%;margin:0;overflow-y:auto;scrollbar-width:none}#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows::-webkit-scrollbar{display:none}.hcFadeList.hcMore{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{height:var(--tile-min);min-height:0;padding:var(--ha-space-2, 8px) var(--ha-space-3, 12px);box-sizing:border-box}#app.tfOverview.tfDash #homeView .tfDash-wx .wbCard.wbWeather{gap:0;padding:var(--ha-space-4, 16px)}#app.tfOverview.tfDash #homeView .tfDash-wx .wbCondition,#app.tfOverview.tfDash #homeView .tfDash-wx .wbNextHours,#app.tfOverview.tfDash #homeView .tfDash-wx .wbHalves{display:none!important}#app.tfOverview.tfDash #homeView .tfDash-wx .wbSummary{flex:none;height:auto;margin:var(--ha-space-4, 16px) 0 0;container:none}#app.tfOverview.tfDash #homeView .tfDash-wx .wbSummaryText{position:static;-webkit-line-clamp:1}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumns{display:flex!important;height:159px;margin-top:auto;border-radius:var(--r-tile)}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumn{padding:var(--ha-space-2, 8px) 0;background:none}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumn:hover{background:var(--tile)}#app.tfOverview.tfDash #homeView .tfDash-wx .wbColumn .wbWx.wbS60{width:60px;height:60px;border-radius:20px}#app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar{width:max-content;max-width:100%}#app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar .activityRows{justify-content:flex-start}#app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows{grid-template-columns:repeat(var(--bar-cols,3),auto)}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs{height:auto!important;padding:var(--ha-space-3, 12px);container-type:normal}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows{display:flex;justify-content:space-between;grid-auto-rows:auto;gap:var(--ha-space-2, 8px);max-height:none}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{flex:none;width:240px;height:var(--tile-min)}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows{display:grid;grid-template-columns:repeat(var(--bar-cols,3),minmax(0,1fr))}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows>.activityRow{width:auto;min-width:0}#app.tfOverview.hcFavStrip.hcSumsFit.tfDash #homeView .tfDash-favs{width:max-content!important;max-width:100%}#app.tfOverview.hcFavStrip.hcSumsFit.tfDash #homeView .tfDash-favs>.activityRows{justify-content:flex-start}#app.tfOverview.hcFavStrip.hcSumsFit.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows{grid-template-columns:repeat(var(--bar-cols,3),240px)}@media (max-width:620px){#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{width:auto;min-width:0}}#app.tfOverview.tfBoard #homeView .hcFloor{position:absolute;z-index:1;display:flex;align-items:center;height:24px;margin:0;box-sizing:border-box}#app.tfOverview.tfBoard #homeView .hcFloorBox{position:absolute;z-index:0;border-radius:40px;background:color-mix(in srgb,var(--text) 5%,transparent);box-sizing:border-box;pointer-events:none}#app.tfOverview #homeView .hcFloorName{margin:0;font:500 16px/24px var(--font);color:var(--title,var(--text));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app.hcHomeEditing.tfOverview #homeView .tfBoardItem.tfRoomTile{cursor:default;outline:0}#app.hcHomeEditing.tfOverview #homeView .tfBoardItem:not(.tfDashTitle,.tfDashBarRow,.tfRoomTile){cursor:grab;-webkit-user-select:none;user-select:none;touch-action:none;outline:1.5px solid var(--primary);outline-offset:-1.5px}#app.hcHomeEditing.tfBoardReady #homeView .tfBoardItem{transition:left .34s cubic-bezier(.2,1.35,.4,1),top .34s cubic-bezier(.2,1.35,.4,1)}@media (prefers-reduced-motion:reduce){#app.hcHomeEditing.tfBoardReady #homeView .tfBoardItem{transition:none}}#app.hcHomeEditing #homeView .tfBoardItem.tfDragging{z-index:20;transition:none!important;scale:1.02;cursor:grabbing;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}.tfEditTray .tfTrayInner{scrollbar-width:none}.tfEditTray .tfTrayInner::-webkit-scrollbar{display:none}.hcHeChoiceLine{flex-wrap:wrap;gap:var(--ha-space-2, 8px) var(--ha-space-3, 12px)}.hcHeChoiceLine>.hcHeChoice{margin-left:auto}.hcHeChoice.themeChoice{display:inline-flex;flex-wrap:nowrap;height:32px;padding:var(--ha-space-1, 4px);gap:var(--ha-space-1, 4px);box-sizing:border-box;border-radius:16px;background:var(--control-2,var(--hc-icon))}#app .hcHeChoice>button{height:24px!important;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:none;color:var(--text);font:600 12px/16px var(--font-tile)!important;white-space:nowrap}#app .hcHeChoice>button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all)}.hcHeBody{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px)}.hcHeBody>.tfTrayNote{margin:0 0 var(--ha-space-2, 8px)}.hcHeLabel{display:flex;align-items:center;gap:var(--ha-space-1, 4px)}.hcHeLine{display:flex;align-items:center;gap:var(--ha-space-1, 4px);min-height:44px}.hcHeLine>.activityRowName{min-width:0}.hcHeLine>.switch{margin-left:auto}.hcHeLink{display:inline;min-height:0;padding:0;border:0;background:none;font:inherit;color:var(--primary);text-decoration:underline;cursor:pointer}.hcHeList{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}.hcHeRow{display:grid;grid-template-columns:36px var(--chip-size) minmax(0,1fr) auto;align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:0 var(--ha-space-1, 4px);border-radius:var(--r-tile)}.hcHeRow .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.hcHeRow.moving{background:var(--card);box-shadow:var(--hc-hair-all)}:is(.hcHeRow,.tfTrayFav):is(.hcListDragging,.hcListLanding){position:relative;z-index:5;background:var(--card)}:is(.hcHeRow,.tfTrayFav).hcListDragging{filter:drop-shadow(0 10px 30px rgba(0,0,0,.35));cursor:grabbing}.hcHeGrip{color:var(--muted);cursor:grab;touch-action:none}.hcHeSum .tfIcon{color:var(--sum-ink,var(--hc-icon-ink))}#app .hcHeRow.hcHeSum .tfIcon{background-color:transparent}#app.house .hcHeSum{--sum-ink:var(--sum-d,var(--hc-icon-ink))}#app.house.light .hcHeSum{--sum-ink:var(--sum-l,var(--hc-icon-ink))}.hcInfoBtn{display:grid;place-items:center;flex:none;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:var(--r-fine,12px);background:none;color:var(--muted);cursor:pointer}.hcInfoBtn svg{width:18px;height:18px;fill:currentColor}.hcInfoBtn:hover,.hcInfoBtn[aria-expanded=true]{background:var(--tile);color:var(--text)}.hcInfoPop{position:fixed;z-index:320;width:280px;max-width:calc(100vw - 16px);display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);padding:var(--ha-space-4, 16px);border-radius:var(--r-inner);box-shadow:var(--hc-hair-all),0 8px 28px #0000002e}.hcInfoPop[hidden]{display:none}.hcInfoTitle{font:600 14px/20px var(--font-tile);color:var(--text)}.hcInfoText{font:400 14px/1.45 var(--font);color:var(--text)}.hcInfoText p{margin:0}.hcInfoText ul{margin:var(--ha-space-2, 8px) 0 0;padding-left:var(--ha-space-4, 16px)}.hcInfoMore{align-self:flex-start;font:600 14px/20px var(--font-tile);color:var(--primary);text-decoration:underline}#app .tfTrayAdd.hcAddBtn{display:inline-flex;align-items:center;gap:var(--ha-space-2, 8px);height:32px;min-height:0;margin:var(--ha-space-3, 12px) 0 var(--ha-space-3, 12px);padding:0 var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);border:0;border-radius:16px!important;background:#03a9f4;color:#fff;font:600 14px/20px var(--font-tile);text-decoration:none!important}#app .tfTrayAdd.hcAddBtn svg{width:18px;height:18px;flex:none;fill:currentColor}#app .tfTrayAdd.hcAddBtn:hover{background:#0398dc}#app .tfTrayAdd.hcAddBtn[aria-expanded=true]{background:#0288d1}.tfEditTray:not(.hcHomeTray) .tfTraySection:not(.hcFirst){padding-top:var(--ha-space-4, 16px);border-top:1px solid var(--line)}#app.house .tfEditTray:not(.hcHomeTray) .tfTrayInner{gap:var(--ha-space-6, 24px)}.hcHeRule{width:100%;height:0;margin:var(--ha-space-2, 8px) 0;border:0;border-top:1px solid var(--line)}.tfEditTray .hcTrayTabs{display:flex;align-self:stretch;margin:0 0 var(--ha-space-1, 4px);flex:none}.tfEditTray .hcTrayTabs .tab{flex:1 1 0;min-height:36px;padding:0 var(--ha-space-3, 12px);font:600 14px/20px var(--font-tile)}.tfEditTray .hcTrayTabs .rubberIndicator{background:var(--text)}.tfEditTray .hcTrayTabs .tab.active{color:var(--card)}.tfEditTray .tfTraySection[hidden]{display:none!important}.hcTrayList{display:grid;gap:0;padding:0}.hcTrayList .hcRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--ha-space-3, 12px);width:100%;min-height:var(--tile-min);padding:var(--ha-space-2, 8px) var(--ha-space-4, 16px);border:0;border-radius:0;background:transparent;color:var(--text);font:600 14px/20px var(--font-tile);text-align:start;cursor:pointer;box-sizing:border-box}.hcTrayList .hcRow+.hcRow{box-shadow:inset 0 1px var(--line)}.hcTrayList .hcRowText{display:grid;min-width:0}.hcTrayList .hcRowName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcTrayList .hcRowEnd{display:grid;place-items:center;width:24px;height:24px;color:var(--muted)}.hcTrayList .hcRowEnd svg{display:block;width:20px;height:20px}#app .tfEditTray :is(.hcTrayList,.hcTrayBack){display:none}@media (max-width:620px){#app .tfEditTray .hcTrayTabs{display:none}#app .tfEditTray:not(.hcTrayIn) .hcTrayList{display:grid;flex:none;padding:0}#app .tfEditTray .hcTrayList .hcConfigRow{grid-template-columns:minmax(0,1fr) auto;margin-inline:calc(var(--ha-space-3, 12px) * -1);width:calc(100% + 2 * var(--inset))}#app .tfEditTray:not(.hcTrayIn) :is(.tfTraySection,.hcHeTabBody){display:none!important}#app .tfEditTray.hcTrayIn .hcHeAreasNote{display:none}#app .tfEditTray.hcTrayIn .hcTrayBack{display:inline-flex;flex:none;width:40px;height:40px;margin-block:calc(var(--ha-space-1, 4px) * -1)}#app .tfEditTray.hcTrayIn .tfTrayHead{justify-content:flex-start;gap:var(--ha-space-3, 12px)}#app .tfEditTray.hcTrayIn .tfTrayHead>:last-child:not(.activityTitle){margin-left:auto}}.hcHeTabBody{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.hcHomeTray .hcTrayTabs{margin:0 0 var(--ha-space-2, 8px)}#homeView .grid.tfStack{grid-auto-rows:1px;row-gap:0}#homeView .grid.tfStack>*{align-self:start}.tfTrayPop{position:fixed;z-index:260;right:calc(min(608px,100vw - 56px) + 12px);width:300px;max-width:calc(100vw - 80px);display:grid;gap:2px;padding:var(--ha-space-3, 12px)!important;background:var(--card);box-shadow:var(--hc-hair-all),0 10px 30px #00000059}.tfTrayPop[hidden]{display:none}.tfTrayPopTitle{padding:var(--ha-space-1, 4px) var(--ha-space-2, 8px) var(--ha-space-2, 8px);font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em;color:var(--text)}.tfTrayPopRow{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-height:var(--tile-min);padding:0 var(--ha-space-2, 8px)}.tfTrayPopRow .tfIcon{background-color:var(--hc-icon)}.tfTrayPopName{flex:1;min-width:0;font:600 14px/20px var(--font-tile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app .tfMoreBackdrop:not(.wide) .tfMore{height:min(600px,85dvh)}#app .tfMoreBackdrop:not(.wide) .tfMorePages{flex:1 1 auto;min-height:0;height:auto!important;align-items:stretch}#app .tfMoreBackdrop:not(.wide) .tfMorePage{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#app .tfMoreBackdrop:not(.wide) .tfMorePage[aria-label=Control]>:first-child{margin-top:auto}#app .tfMoreBackdrop:not(.wide) .tfMoreSpace{flex:1 1 auto;height:auto;min-height:224px}#app .tfMoreBackdrop:not(.wide) .tfMoreSpace.tfMoreFill{min-height:0;container-type:size}#app .tfMoreBackdrop:not(.wide) .tfMoreSpace.tfMoreFill>.tfCoverArt{width:min(100%,100cqh);height:auto}.tfMorePage[aria-label=Control]>:not(.tfMoreSpace,.tfPlantProblem,.tfMoreLink)+:not(.tfMoreSpace,.tfPlantProblem,.tfMoreLink){margin-top:var(--ha-space-4, 16px)}.tfMoreSwitch{display:flex;align-items:center;justify-content:center;min-height:0;padding:0;border-radius:0;background:none}.tfMoreSwitch .tfIcon{width:min(240px,100%);height:min(240px,100%);aspect-ratio:1;min-height:0;border:0;padding:0;border-radius:40%;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer;--mdc-icon-size:204px}.tfMoreSwitch.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}.tfMoreSwitch.on[data-tone=alarm] .tfIcon{background:#e53935;color:#fff}@media (max-width:620px){#app .tfMoreBackdrop{place-items:end center;padding:0 var(--ha-space-4, 16px) max(var(--ha-space-4, 16px),env(safe-area-inset-bottom,0px))}#app .tfMoreBackdrop .tfMorePair{width:100%;max-height:85dvh}#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){width:100%;border-radius:var(--r-card);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px #00000047}#app .tfMoreBackdrop .tfMore{padding-top:var(--ha-space-3, 12px);outline:none}#app .tfMoreBackdrop .tfMore:before{content:"";display:block;position:sticky;top:10px;z-index:2;flex:none;width:36px;height:5px;margin:0 auto;border-radius:3px;background:var(--line)}#app .tfMoreBackdrop .tfMore [data-more-close]{display:none}}#app .tfMoreBackdrop:not(.wide) .tfMore{height:min(604.4px,calc(100dvh - 32px))}#app .tfMoreBackdrop:not(.wide) .tfMorePages{transition:none}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage:not([aria-label=Info]){display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);overflow:hidden}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage>.tfMoreSpace{flex:1 0 224px;min-height:224px;margin-top:0}.tfMoreCtl{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.tfMoreCtl::-webkit-scrollbar{display:none}.tfMoreCtl:empty{display:none}#app .tfMoreBackdrop:not(.wide) .tfMorePages{margin:calc(var(--ha-space-4, 16px) * -1);padding:var(--ha-space-4, 16px);gap:var(--ha-space-8, 32px);scroll-padding-inline:var(--ha-space-4, 16px)}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage:not([aria-label=Info]){overflow:visible;min-height:0}#app .tfMoreBackdrop:not(.wide) :is(.tfMorePages:not(.tfMorePop)>.tfMorePage,.tfMorePop>.tfMorePage[aria-label=Info]){margin:calc(var(--ha-space-4, 16px) * -1);padding:var(--ha-space-4, 16px)}.tfMoreCtl{margin:calc(var(--ha-space-4, 16px) * -1);padding:var(--ha-space-4, 16px)}.tfMoreSwap{display:grid}.tfMoreSwap>*{grid-area:1/1}#app .tfMoreSwap>.tfBar{transition:opacity .26s cubic-bezier(.2,0,0,1),translate .32s cubic-bezier(.34,1.2,.64,1),visibility .32s,box-shadow var(--ab-out) var(--ab-ease),transform var(--ab-out) var(--ab-ease)}.tfMorePage[data-mode=colour] .tfMoreSwap>:not(.hue){opacity:0;translate:28px 0;visibility:hidden;pointer-events:none}.tfMorePage:not([data-mode=colour]) .tfMoreSwap>.hue{opacity:0;translate:-28px 0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){#app .tfMoreSwap>.tfBar{transition:none}}#app .tfMorePages.tfMoreHold{overflow-x:hidden}#app .tfMoreBackdrop:not(.wide) .tfMorePop>.tfMorePage>.tfMoreSpace.tfLightSpace{position:relative;flex:1 0 224px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:0;background:none;overflow:visible}.tfVCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-4, 16px);width:calc((100% - 16px)*.7 + 16px);height:70%;transition:opacity .22s ease,visibility .22s}.tfVCols:has(>:only-child){width:calc((100% - 16px)*.35)}.tfVCols:has(>:only-child){grid-template-columns:minmax(0,1fr)}.tfVCol,.tfVSwap>*{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);min-height:0}.tfVSwap{display:grid;min-height:0}.tfVSwap>*{grid-area:1/1}#app .tfVBar{flex:1;height:auto;min-height:0;border-radius:24px;touch-action:none;box-shadow:var(--hc-hair-all)}#app .tfVBar.bright{background:var(--tile)}#app .tfVBar.bright i{inset:auto 0 0 0;width:auto;background:linear-gradient(180deg,#ffc247,#fa0)}.tfVBar .tfBarIcon{position:absolute;left:14px;top:14px;width:22px;height:22px;color:var(--text);pointer-events:none;--mdc-icon-size:22px}.tfVBar .tfBarIcon>*{width:22px;height:22px}#app .tfVBar.ctf{background:linear-gradient(180deg,#fa0,#ffc247 25%,#fff7ee 55%,#d7e7ff)}#app .tfVBar.huev{background:linear-gradient(180deg,red,#ff0 17%,#0f0 33%,#0ff,#00f 67%,#f0f 83%,red)}#app .tfVBar b{left:50%;right:auto;bottom:auto;width:32px;height:4px;margin:-2px 0 0 -16px;border-radius:2px}#app .tfVSwap>*{transition:opacity .18s ease,visibility .18s}.tfMorePage[data-mode=colour] .tfVSwap>.tfVWarm{opacity:0;visibility:hidden;pointer-events:none}.tfMorePage:not([data-mode=colour]) .tfVSwap>.tfVColour{opacity:0;visibility:hidden;pointer-events:none}@keyframes tfVLand{0%{opacity:0;scale:.94}55%{opacity:1;scale:1.035}to{opacity:1;scale:1}}.tfMorePage[data-mode=colour] .tfVSwap>.tfVColour,.tfMorePage:not([data-mode=colour]):not([data-mode=dac]) .tfVSwap>.tfVWarm,.tfMorePage[data-mode=dac] .tfLightPad,.tfMorePage:not([data-mode=dac]) .tfVCols{animation:tfVLand .42s cubic-bezier(.34,1.46,.64,1) backwards}.tfVSwap>.tfVColour:only-child{opacity:1!important;translate:0 0!important;visibility:visible!important;pointer-events:auto!important}.tfLightPad{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:24px;overflow:hidden;--tf-dac-pad:100cqh;--tf-dac-max:none;container-type:size;transition:opacity .22s ease,visibility .22s}.tfLightPad>.tfDacPad{width:100%;height:100%}.tfMorePage:not([data-mode=dac]) .tfLightPad,.tfMorePage[data-mode=dac] .tfVCols{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){#app .tfVSwap>*,.tfVCols,.tfLightPad{transition:none;animation:none!important}}.tfMoreFoot{display:flex;flex:none;align-items:center;justify-content:space-between;height:40px;container-type:inline-size}.tfMoreFootGap{flex:none;width:40px}.tfMoreFoot .tfMoreDots{margin:0}.tfMoreDrop{display:none;position:relative;flex:none}@container (max-width:263.98px){.tfMoreFoot .tfMorePageIcons[data-n="3"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="3"]{display:block}}@container (max-width:315.98px){.tfMoreFoot .tfMorePageIcons[data-n="4"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="4"]{display:block}}@container (max-width:367.98px){.tfMoreFoot .tfMorePageIcons[data-n="5"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="5"]{display:block}}@container (max-width:419.98px){.tfMoreFoot .tfMorePageIcons[data-n="6"]{display:none}.tfMoreFoot .tfMoreDrop[data-n="6"]{display:block}}#app .tfMoreDropBtn{display:flex;align-items:center;gap:var(--ha-space-1, 4px);height:40px;min-height:0;padding:var(--ha-space-1, 4px);border:0;border-radius:20px;background:var(--tile);color:var(--text);cursor:pointer}.tfMoreDropNow{display:grid;place-items:center;width:48px;height:32px;border-radius:16px;background:var(--text);color:var(--card)}.tfMoreDropBtn svg{width:20px;height:20px;fill:currentColor}.tfMoreDropBtn .tfMoreDropArrow{width:24px;height:24px;margin-right:var(--ha-space-1, 4px);fill:none;color:var(--muted);transition:rotate .2s ease}.tfMoreDrop.open .tfMoreDropArrow{rotate:180deg}.tfMoreDropMenu{position:absolute;z-index:5;bottom:calc(100% + var(--ha-space-2, 8px));left:50%;display:flex;flex-direction:column;gap:var(--ha-space-1, 4px);min-width:200px;padding:var(--ha-space-1, 4px);border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 24px var(--lift);translate:-50% 8px;opacity:0;visibility:hidden;transition:opacity .15s ease,translate .2s ease,visibility 0s .2s}.tfMoreDrop.open .tfMoreDropMenu{translate:-50% 0;opacity:1;visibility:visible;transition:opacity .15s ease,translate .2s ease}#app .tfMoreDropMenu button{display:flex;align-items:center;gap:var(--ha-space-3, 12px);height:44px;min-height:0;padding:0 var(--ha-space-4, 16px) 0 var(--ha-space-3, 12px);border:0;border-radius:20px;background:none;color:var(--text);font:500 14px/1.2 var(--font);text-align:left;white-space:nowrap;cursor:pointer}.tfMoreDropMenu button svg{flex:none;width:20px;height:20px;fill:currentColor;color:var(--muted)}#app .tfMoreDropMenu button:hover{background:var(--tile)}#app .tfMoreDropMenu button[aria-selected=true]{background:var(--text);color:var(--card)}.tfMoreDropMenu button[aria-selected=true] svg{color:var(--card)}@media (prefers-reduced-motion:reduce){.tfMoreDropMenu,.tfMoreDropArrow{transition:none}}#app .tfMoreInfoBtn{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:20px;background:none;color:var(--muted);cursor:pointer}.tfMoreInfoBtn svg{width:20px;height:20px;fill:currentColor}#app .tfMoreInfoBtn[aria-pressed=true]{background:var(--tile);color:var(--text)}.tfMoreCtl>*{flex:none}.tfMoreField{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}.tfMoreLabel{color:var(--muted);font:400 14px/20px var(--font)}.tfMoreRange{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2, 8px)}@media (max-width:620px){.tfMoreRange{grid-template-columns:1fr;gap:var(--ha-space-4, 16px)}}.tfPopBar{box-shadow:var(--hc-hair-all)}.tfPopBar i{overflow:visible}.tfPopBar .tfBarVal{position:absolute;right:14px;top:50%;translate:0 -50%;color:#26221e;font:600 15px/20px var(--font-tile);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}.tfPopBar .tfBarVal.mid{left:50%;right:auto;translate:-50% -50%;z-index:1}.tfPopBar .tfBarIcon{position:absolute;left:13px;top:12px;width:22px;height:22px;color:#26221e;pointer-events:none;--mdc-icon-size:22px}.tfPopBar .tfBarIcon>*{width:22px;height:22px}.tfPopBar.fan i{background:linear-gradient(90deg,#4dd4ec,#00b2d6)}.tfPopBar.valve i{background:linear-gradient(90deg,#4aa8ff,#1a7fe6)}.tfPopBar.tiltp i{background:linear-gradient(90deg,#c9a7ef,#8e5cd9)}.tfPopBar.ctf{background:linear-gradient(90deg,#d7e7ff,#fff7ee 45%,#ffc247 75%,#fa0)}.tfPopBar.hue{background:linear-gradient(90deg,red,#ff0 17%,#0f0 33%,#0ff,#00f 67%,#f0f 83%,red)}.tfMoreSwitch .tfIcon{width:min(224px,100%);height:min(224px,100%);border-radius:88px;--mdc-icon-size:192px}.tfMoreSwitch:not(.on) .tfIcon{box-shadow:var(--hc-hair-all);color:var(--text)}.tfMorePad{--tf-dac-pad:337px;--tf-dac-max:none}.tfAction.tfDac{--tf-dac-max:none}.tfMoreSpace.tfMoreArt{justify-content:center;align-items:center;padding:var(--ha-space-2, 8px);container-type:size}.tfMoreArt>.tfCoverArt{width:min(100%,100cqh);height:auto;max-width:none}#app .tfMoreCode{width:100%;height:44px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:400 16px/20px var(--font);box-sizing:border-box}#app .tfMoreCode::placeholder{color:var(--muted);opacity:1}#app .tfMoreCode:focus{outline:2px solid var(--primary);outline-offset:-1px}.tfMoreSpace.tfMoreKeypad{justify-content:flex-start;gap:var(--ha-space-2, 8px);padding:var(--ha-space-3, 12px)}.tfMoreKeypad .tfMoreCode{flex:none;background:var(--card)}.tfKeypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ha-space-2, 8px)}.tfKeypad button{height:44px;min-height:0;padding:0;border:0;border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all);font:500 18px/1 var(--font-tile);cursor:pointer}.tfKeypad button[data-key=clear]{color:var(--muted);font:400 14px/1 var(--font)}.tfKeypad svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor}.tfKeypad button:active{scale:.96}@media (max-width:620px){.tfMorePop .tfSeg:has(>:nth-child(5)){flex-wrap:wrap;height:auto}.tfMorePop .tfSeg:has(>:nth-child(5)) button{flex:0 0 auto;height:36px;padding:0 var(--ha-space-4, 16px)}}[data-icon-for]>svg.hcGlyph{display:block;flex:none;width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);overflow:visible}.tfMore,.tfMoreSideInner{--hc-pop-bg:var(--card);--hc-head-top:0px}.tfMore.wide,.tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{--hc-pop-bg:var(--bg);--hc-head-top:-20px}@media (max-width:620px){#app .tfMoreBackdrop .tfMore{--hc-head-top:19px}#app .tfMoreBackdrop .tfMore.wide{--hc-head-top:25px}#app .tfMorePair.over .tfMore.wide+.tfMoreSide .tfMoreSideInner{--hc-head-top:0px}}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead{position:sticky;top:var(--hc-head-top);z-index:1;flex:none;background:var(--hc-pop-bg)}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:before,:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:after{content:"";position:absolute;left:0;right:0;pointer-events:none}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:before{bottom:100%;height:80px;background:var(--hc-pop-bg);box-shadow:-40px 0 0 var(--hc-pop-bg),40px 0 0 var(--hc-pop-bg)}:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:after{top:100%;height:24px;background:linear-gradient(var(--hc-pop-bg),color-mix(in srgb,var(--hc-pop-bg) 0%,transparent));opacity:0}@keyframes hcHeadFade{to{opacity:1}}@supports (animation-timeline:scroll()){:is(.tfMore,.tfMoreSideInner)>.tfMoreHead:after{animation:hcHeadFade linear both;animation-timeline:scroll(nearest block);animation-range:0 24px}}@media (min-width:621px){#app .tfMoreBackdrop:not(.wide,.hcOops,.hcSearchPop) .tfMore{width:480px;height:min(660px,calc(100dvh - 32px))}}@media (max-width:620px){#app .tfMoreBackdrop:not(.wide,.hcOops,.hcSearchPop) .tfMore{height:85dvh}}#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){box-shadow:none;border:1px solid var(--line)}@media (max-width:620px){#app .tfMoreBackdrop :is(.tfMore,.tfMoreSideInner){box-shadow:0 10px 30px #00000047}}#app .tfMoreSpace.tfPhys{position:relative;padding:0;display:block;background:none;border-radius:0;--face:var(--card);--shade:var(--muted);--phys-accent:#d0ff00}#app.light .tfMoreSpace.tfPhys{--phys-accent:var(--text)}.tfPhys .iso{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;color:var(--text);touch-action:none;outline:none;-webkit-user-select:none;user-select:none}.tfPhys .iso:focus-visible{box-shadow:inset 0 0 0 2px var(--text);border-radius:16px}.tfPhys .iso .face{fill:var(--face);stroke:var(--face);stroke-width:.9;stroke-linejoin:round}.tfPhys .iso .edge,.tfPhys .iso .accent{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.tfPhys .iso .accent{stroke:var(--phys-accent);stroke-width:1.6}.tfPhys .iso .mark{stroke-width:1.6}.tfPhys .iso .pointer{stroke-width:2}.tfPhys .iso .hatch{stroke:var(--shade);stroke-width:.8}.tfPhys .iso .level,.tfPhys .iso .dotfill{fill:currentColor;stroke:currentColor;stroke-width:1}.tfPhys .iso .st{fill:currentColor;font-family:inherit;font-weight:500}.tfPhys .iso .st.sel{font-weight:600;fill:var(--phys-accent)}.tfPhys .iso [data-part]{cursor:pointer}.tfPhys .iso .deco{pointer-events:none}#app .tfMorePage[data-mode^=phys]>.tfMoreSpace:not(.tfPhys),#app .tfMorePage>.tfMoreSpace.tfPhys{display:none!important}#app .tfMorePage[data-mode=phys]>.tfMoreSpace.tfPhys[data-pv=phys],#app .tfMorePage[data-mode=physon]>.tfMoreSpace.tfPhys[data-pv=physon]{display:block!important}#app .tfPhysPreview{position:fixed;left:50%;bottom:96px;z-index:30;width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:var(--ha-space-3, 12px);border-radius:var(--r-card);background:var(--card);border:.4px solid var(--line);box-shadow:0 18px 48px #00000059;transform:translate(-50%,16px);opacity:0;transition:opacity .2s ease,transform .26s cubic-bezier(.34,1.3,.64,1)}#app .tfPhysPreview.in{opacity:1;transform:translate(-50%)}#app .tfPhysPreview[hidden]{display:none}.tfPhysPreviewHead{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);padding:var(--ha-space-1, 4px) var(--ha-space-1, 4px) var(--ha-space-3, 12px) var(--ha-space-4, 16px)}.tfPhysPreviewRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ha-space-3, 12px);transition:opacity .2s ease,filter .2s ease}.tfPhysPreviewCell{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);min-width:0}.tfPhysPreviewCell>span{font-size:12px;line-height:16px;color:var(--muted);text-align:center}#app .tfPhysPreview .tfMoreSpace.tfPhys{flex:none;height:auto;min-height:0;aspect-ratio:1/1;width:100%;border-radius:16px}.tfPhysPreviewNote{display:none;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px) var(--ha-space-1, 4px);font-size:13px;line-height:18px;color:var(--muted)}#app .tfPhysPreview.off .tfPhysPreviewRow{opacity:.3;filter:grayscale(1);pointer-events:none}#app .tfPhysPreview.off .tfPhysPreviewNote{display:block}@media (prefers-reduced-motion:reduce){#app .tfPhysPreview{transition:none}}#app .tfPhysPreview.placed{bottom:auto;transform:translateY(16px)}#app .tfPhysPreview.placed.in{transform:none}#app .tfPhysPreview.dragging{transition:none;box-shadow:0 24px 60px #00000073}.tfPhysPreviewHead{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.tfPhysPreview.dragging .tfPhysPreviewHead{cursor:grabbing}.tfPhysPreviewHead .activityTitle{flex:1}.tfPhysGrip{width:10px;height:16px;flex:none;margin-left:calc(var(--ha-space-1, 4px) * -1);background:radial-gradient(circle,var(--muted) 1.3px,transparent 1.6px) 0 0/5px 5.33px}.tfPhysGrid{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--ha-space-1, 4px)}.tfPhysGrid.two{grid-template-rows:1fr}.tfPhysCell{position:relative;min-width:0;min-height:0}.tfPhysCell.bright{grid-row:1/-1}.tfPhys .iso .tint{stroke-width:2.4}.tfPhys .iso .swatch{stroke:currentColor;stroke-width:1}.tfPhysLightDial{position:absolute;top:0;right:0;bottom:0;left:0}.tfPhysLightDial>.tfPhysCell.dial{position:absolute;top:0;right:0;bottom:0;left:0}.tfPhysLightDial>.tfPhysCell.mini{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:1/1;min-width:84px}.tfPhys .iso .dim{opacity:.38}#app.tfOverview .tfDashTitle .hcTitleLine{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ha-space-4, 16px)}#app.tfOverview .tfDashTitle .hcHomeClock{margin-inline-end:var(--sums-end,0px);font:300 20px/1.2 var(--font-tile);letter-spacing:0;white-space:pre;font-variant-numeric:tabular-nums;color:var(--text)}#app.tfOverview .tfDashTitle .hcHomeWx{position:absolute;right:var(--sums-end,0px);bottom:var(--wx-above,40px);display:flex;align-items:center;gap:var(--ha-space-3, 12px);font:300 20px/24px var(--font-tile);letter-spacing:0;color:var(--text);white-space:nowrap}#app.tfOverview .tfDashTitle .hcHomeWxIcon{flex:none;display:block;width:40px;height:40px;border:0;padding:0;border-radius:12px;background:none;cursor:pointer}#app.tfOverview .tfDashTitle .hcHomeWxIcon .wbWx{width:40px;height:40px;border-radius:12px}#app.tfOverview .tfDashTitle .hcHomeWxIcon:focus-visible{outline:2px solid var(--primary);outline-offset:2px}#app.tfOverview .tfDashTitle .hcHomeWxTemp{font-variant-numeric:tabular-nums}@media (max-width:620px){#app .tfDashTitle :is(.hcHomeWx,.hcHomeClock){display:none!important}}.hcBang{display:inline-block;width:auto;height:.8em;fill:currentColor;vertical-align:baseline}.hcSecBack{position:fixed;top:0;right:0;bottom:0;left:0;z-index:300;display:grid;place-items:center;padding:var(--ha-space-4, 16px);background:#00000073}.hcSecDialog{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);background:var(--card);color:var(--text);box-shadow:0 20px 60px #0000004d;overflow:hidden}.hcLeCancel{min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:999px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}#app .hcSecDialog.hcSecConfirm{width:min(360px,100%);height:auto;gap:var(--ha-space-4, 16px);padding:var(--ha-space-4, 16px);border-radius:28px}#app .hcSecConfirm .hcSecConfirmBody{display:grid;gap:var(--ha-space-2, 8px);padding:0}#app .hcSecConfirm .hcSecConfirmBody .activityTitle{font:500 18px/1.2 var(--font-tile);font-style:normal;letter-spacing:-.01em;text-box:none}#app .hcSecConfirm .hcSecConfirmBody p{margin:0;color:var(--muted);font:400 14px/20px var(--font)}#app .hcSecConfirm .hcLeFoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-3, 12px);padding:0}#app .hcSecConfirm .hcLeFoot>button{width:100%;min-width:0;min-height:44px;border-radius:16px!important}#app .hcSecHold{position:relative;overflow:hidden;min-width:150px;min-height:44px;padding:0 var(--ha-space-4, 16px);border:0;background:color-mix(in srgb,#d32f2f 16%,var(--card));color:#b71c1c;font:600 14px/20px var(--font-tile);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}.hcSecHoldFill{position:absolute;inset:0 auto 0 0;width:0;background:#d32f2f;pointer-events:none}.hcSecHoldLabel{position:relative;z-index:1}.hcSecHold.holding .hcSecHoldLabel{color:#fff}.tfFxSpace{display:grid;gap:var(--ha-space-4, 16px);padding:2px 0 var(--ha-space-2, 8px)}.tfFxGroup .tfMoreGroupName{margin:0 0 var(--ha-space-2, 8px) 2px}.tfFxGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--ha-space-3, 12px)}.tfFx{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-2, 8px);aspect-ratio:1;min-width:0;min-height:0;padding:var(--ha-space-3, 12px);border:0;border-radius:var(--r-inner);background:var(--tile);color:var(--text);text-align:left;cursor:pointer;transition:background .15s ease,color .15s ease,transform .18s cubic-bezier(.34,1.46,.64,1)}.tfFx:active{transform:scale(.96)}.tfFx:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--color-border-focus,var(--primary))}.tfFx .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}.tfFxName{display:-webkit-box;width:100%;overflow:hidden;font:600 13px/17px var(--font-tile);-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.tfFx[aria-pressed=true]{background:var(--text);color:var(--card)}@media (prefers-reduced-motion:reduce){.tfFx{transition:none}.tfFx:active{transform:none}}.tfMoreDots.tfMorePageIcons{position:relative}.tfMorePageIcons>.rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:16px;background:var(--text);box-shadow:none}.tfMoreDots.tfMorePageIcons button{position:relative;z-index:1}.tfMoreDots.tfMorePageIcons button[aria-selected=true]{background:transparent}#app .tfVBar.tfWheel{background-repeat:repeat-y;background-size:100% 400%;background-position:0 calc((var(--f,0) * 2 - .5) / 3 * 100%)}#app .tfVBar.tfWheel.huev{background-repeat:repeat-y;background-size:100% 200%;background-position:0 calc((var(--f,0) * 2 - .5) * 100%)}#app .tfVBar.tfWheel:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.16) 14%,rgba(0,0,0,.05) 30%,transparent 40% 60%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.16) 86%,rgba(0,0,0,.34)),linear-gradient(90deg,rgba(0,0,0,.06),transparent 18% 82%,rgba(0,0,0,.06))}#app .tfVBar.tfWheel b{z-index:1;top:50%;bottom:auto;left:6px;right:6px;width:auto;height:52px;margin:-26px 0 0;border-radius:18px;background:var(--pick,#fff);border:3px solid #fff;box-shadow:0 0 0 .5px #0000002e,0 4px 14px #00000038;transition:background .08s linear}#app .tfVBar.tfWheel:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;border-radius:inherit;pointer-events:none;--groove:repeating-linear-gradient(180deg,transparent 0 38%,rgba(0,0,0,.2) 38% 54%,rgba(255,255,255,.45) 54% 68%,transparent 68% 100%);background:var(--groove),var(--groove);background-repeat:repeat-y;background-size:8px calc(100% / 24);background-position:left 4px top calc(var(--f,0) * -4800% / 23),right 4px top calc(var(--f,0) * -4800% / 23)}#app .tfVBar.tfWheel.held{cursor:grabbing}#app .tfVBar.tfWheelOff{filter:saturate(.25);opacity:.55}#app .tfVBar.tfWheelOff b{opacity:.6}.tfVBar .tfVWas{position:absolute;left:12px;right:12px;height:3px;margin-bottom:-1.5px;border-radius:2px;background:var(--text);opacity:.28;pointer-events:none}.tfMoreFoot>.tfMoreFootSwitch{flex:none}`, p0 = `.wb{container:wb-bento/inline-size;display:block;color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}.wbBento{box-sizing:content-box;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:var(--ha-space-4, 16px);max-width:1056px;margin:0 auto;padding:var(--ha-space-3, 12px)}.wbItem{container:wb-card/inline-size;min-width:0}.wbItem[hidden]{display:none!important}.wbItem[data-size=wide]{width:520px;align-self:stretch;display:flex;flex-direction:column}.wbItem[data-size=wide]>*{flex:1}.wbItem[data-size=wide]>.wbWeather{flex:none}.wbItem[data-size=tile]{width:252px}.wbItem[data-size=double]{width:520px}@container wb-bento (width < 652px){.wbBento{gap:var(--ha-space-3, 12px);padding:var(--ha-space-3, 12px)}.wbItem:is([data-size=wide],[data-size=double]){width:100%}.wbItem[data-size=tile]{width:calc(50% - 5px)}}.wbCard{position:relative;display:block;box-sizing:border-box;border:0;border-radius:var(--r-card);background:var(--card);color:var(--text);font-family:var(--font);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line);transition:all .3s ease-out}.wbCard.wbHc{display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px) var(--inset) var(--inset);box-shadow:var(--hc-hair-all)}.wbHeader{display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-3, 12px);min-height:28px;padding:0 var(--ha-space-4, 16px)}.wbTitle{margin:0;font:500 18px/1.2 var(--font-tile);letter-spacing:-.18px;color:var(--text);white-space:nowrap}.wbIcon{display:block;flex:none;width:var(--wb-icon,24px);height:var(--wb-icon,24px);fill:currentColor;pointer-events:none}.wbTile{display:flex;align-items:center;gap:var(--ha-space-3, 12px);min-width:0;min-height:var(--tile-min);box-sizing:border-box;padding:var(--inset);border:0;border-radius:var(--r-tile);background:transparent;color:inherit;font:inherit;text-align:start}.wb button.wbTile{border-radius:var(--r-tile)!important;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease}.wb button.wbTile:hover{background:var(--tile);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line)}.wb button.wbTile:focus-visible{outline:2px solid var(--primary)!important;outline-offset:2px!important}.wbChip{flex:none;display:grid;place-items:center;width:var(--chip-size);height:var(--chip-size);border-radius:var(--r-inner);background:var(--primary);color:var(--hc-on-accent);--wb-icon:24px}.wbChip.wbPlain{background:var(--icon-bg);color:var(--text)}.wbText{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;align-self:stretch;overflow:hidden;white-space:nowrap}.wbName{font:600 14px/20px var(--font-tile);overflow:hidden;text-overflow:ellipsis}.wbSub{font:400 16px/1.15 var(--font);letter-spacing:-.32px;overflow:hidden;text-overflow:ellipsis}.wbCard.wbSquare{display:flex;flex-direction:column;gap:var(--ha-space-4, 16px);aspect-ratio:1;--wb-k:1;box-sizing:border-box;padding:var(--ha-space-4, 16px);border-radius:28px;overflow:hidden}.wbHead{display:flex;align-items:flex-start;gap:var(--ha-space-3, 12px);min-width:0}.wbSquare .wbChip{width:40px;height:40px;border-radius:16px}.wbSquare .wbName{font-size:14px;line-height:1.4}.wbSquare .wbSub{font-size:16px}.wbVisual{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--ha-space-3, 12px)}.wbCard.wbSquare.wbDouble{aspect-ratio:520/252;--wb-k:.4846;border-radius:var(--r-card)}.wbVisual>svg{display:block;width:100%;height:100%;min-height:0}.wbVisual svg text{font-family:var(--font-tile)}.wbValue{display:flex;align-items:flex-start;gap:2px;white-space:nowrap}.wbValue .wbNum{font:500 clamp(30px,calc(17.5cqw * var(--wb-k,1)),44px)/1 var(--font-tile);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.wbValue .wbUnitV{font:300 clamp(13px,calc(7.1cqw * var(--wb-k,1)),18px)/1.25 var(--font-tile);color:var(--muted)}.wbScaleNote{display:flex;justify-content:space-between;color:var(--muted);font:400 clamp(10px,calc(4.4cqw * var(--wb-k,1)),12px)/1.3 var(--font)}.wbCard.wbSquare.wbHasBackdrop{position:relative;isolation:isolate}.wbBackdrop{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}.wbBackdrop~*{position:relative;z-index:1}.wbGraph{position:relative;display:flex;flex-direction:column;justify-content:center;height:120px;box-sizing:border-box;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:10px 10px 18px 18px;background:var(--tile);overflow:hidden;--wb-scale-edge:var(--tile)}.wbChart{display:block;width:100%;height:100%;overflow:visible}.wbChart .wbLine{fill:none;stroke:var(--primary);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.wbChart .wbArea{fill:var(--primary);fill-opacity:.14}.wbChart .mvGrid{stroke:var(--divider,rgba(127,127,127,.25));stroke-width:1;vector-effect:non-scaling-stroke}.wbChart .wbBar{fill:var(--muted);opacity:.45}.wbChart .wbBar.wbNowBar{fill:var(--primary);opacity:1}.wbChart .wbGuide{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}.wbChart text{fill:var(--muted);font:400 11px var(--font)}.wbGraphNote{display:flex;justify-content:space-between;gap:var(--ha-space-2, 8px);color:var(--muted);font:400 12px/1.4 var(--font)}.wbDayChart{flex:1;min-height:0;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:24px minmax(0,1fr) 22px;grid-template-areas:". sun" "y plot" ". x";column-gap:var(--ha-space-2, 8px);color:var(--muted);font:400 11px/14px var(--font);font-variant-numeric:tabular-nums}.wbDcSun,.wbDcX,.wbDcY,.wbDcPlot{position:relative;min-width:0}.wbDcSun{grid-area:sun}.wbDcY{grid-area:y}.wbDcPlot{grid-area:plot}.wbDcX{grid-area:x}.wbDcSunMark,.wbDcX span{position:absolute;bottom:0;transform:translate(-50%);white-space:nowrap}.wbDcSunMark{display:flex;align-items:center;gap:2px;bottom:4px;--wb-icon:14px}.wbDcSunMark .wbIcon{fill:#fea916}.wbDcX span{top:4px;bottom:auto}.wbDcY span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}.wbDcPlot svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}.wbDcNight{fill:var(--page);opacity:.6}.wbDcGrid{stroke:var(--line);stroke-width:1}.wbDcSunLine{stroke:#fea916;stroke-width:1;stroke-dasharray:2 4;opacity:.7}.wbDcNow{stroke:var(--text);stroke-width:1;opacity:.4}.wbDcLine,.wbDcPast{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.wbDcPast{stroke:var(--muted);stroke-width:2}.wbDcArea{fill:var(--primary);opacity:.14}.wbDcBar{position:absolute;bottom:0;min-height:3px;border-radius:4px 4px 1px 1px;background:var(--primary)}.wbDcDot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 2px var(--card)}.wbDcPeak{position:absolute;transform:translate(-50%,calc(-100% - 6px));color:var(--text);font-weight:500;white-space:nowrap}.wbDcNote{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:0 var(--ha-space-2, 8px);text-align:center;color:var(--muted);font:400 13px/1.4 var(--font)}.wbOpen{flex:1;display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--inset);border-radius:28px;background:var(--tile);box-shadow:inset 0 0 0 .4px var(--hc-open-edge)}.wbOpenHead{display:flex;align-items:center;gap:var(--ha-space-3, 12px)}.wbBack{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer;--wb-icon:24px}.wb button.wbBack{border-radius:var(--r-fine)!important}.wbBack:hover{background:var(--hover)}.wbOpen .wbGraph{flex:1;height:auto;min-height:152.2px;background:var(--card);--wb-scale-edge:var(--tile)}.wbSegments{display:inline-flex;gap:0;padding:var(--ha-space-1, 4px);border-radius:var(--r-inner);background:var(--page)}.wbSegments button{padding:var(--ha-space-1, 4px) var(--ha-space-3, 12px);border:0;border-radius:var(--r-fine);background:transparent;color:var(--muted);font:600 14px/20px var(--font-tile);cursor:pointer}.wb .wbSegments button{border-radius:var(--r-fine)!important;font-family:var(--font-tile)!important}.wbSegments button[aria-pressed=true]{background:var(--tile);color:var(--text)}.wbWx{position:relative;display:block;flex:none;width:40px;height:40px;border-radius:var(--r-inner);background:var(--icon-bg);overflow:hidden}.wbWx>svg,.wbWx>canvas{display:block;width:100%;height:100%}.wbWx>canvas{image-rendering:pixelated}.wbWx.wbS60{width:60px;height:60px;border-radius:20px}.wbWx.wbS90{width:88px;height:88px;border-radius:28px}.wb[data-style=smooth] :is(.wbWx,.wbSky):after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.3 0 0 0 -.15 1.3 0 0 0 -.15 1.3 0 0 0 -.15 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px 140px;mix-blend-mode:overlay;opacity:.3}.wbBaseRows{display:flex;flex-direction:column;gap:var(--ha-space-1, 4px);width:100%}.wbBaseRow{display:flex;justify-content:space-between;gap:var(--ha-space-3, 12px);color:var(--muted);font:400 14px/20px var(--font)}.wbBaseRow>span:last-child{color:var(--text);white-space:nowrap}.wbBaseRow>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbRadar{position:relative;flex:1;align-self:stretch;min-height:80px;border-radius:var(--r-inner);overflow:hidden;background-color:var(--tile);background-image:linear-gradient(color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px);background-size:24px 24px;background-position:center}.wbRadarRing{position:absolute;left:50%;top:50%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 20%,transparent)}.wbRadarRing:after{content:"";position:absolute;top:25%;right:25%;bottom:25%;left:25%;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 14%,transparent)}.wbRadarHome{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px var(--tile)}.wbRadarMap,.wbRadarCam{background-image:none}.wbRadarLayer{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}.wbRadarLayer img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.wbRadarLayer[hidden]{display:none}.wbRadarRain{opacity:.85}.wbRadarMap .wbRadarHome{z-index:2}.wbRadarTime,.wbRadarCredit{position:absolute;z-index:2;white-space:nowrap}.wbRadarTime{left:8px;bottom:6px;padding:1px var(--ha-space-2, 8px);border-radius:8px;background:color-mix(in srgb,var(--tile) 78%,transparent);color:var(--text);font:600 11px/16px var(--font-tile)}.wbRadarTime:empty{display:none}.wbRadarCredit{right:6px;top:4px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;color:var(--muted);font:400 9px/12px var(--font)}.wbRadarNote{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:grid;place-items:center;padding:0 var(--ha-space-3, 12px);text-align:center;color:var(--muted);font:400 13px/1.4 var(--font)}.wbRadarCam img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}.wbWx.wbLineIcon{display:grid;place-items:center;background:var(--tile);color:var(--text)}.wbWx.wbLineIcon>svg{width:64%;height:64%}.wbWx.wbClear,.wbWx.wbPartly{background:var(--wx-clear)}.wbWx.wbCloudy{background:var(--wx-cloudy)}.wbWx.wbRain,.wbWx.wbSnow{background:#969696}.wbWx.wbNight{background:var(--wx-night)}.wbWx .wbBright{fill:var(--wx-cloud-bright)}.wbWx .wbCloudLight{fill:var(--wx-cloudy)}.wbWx .wbAccent{fill:var(--primary)}.wbWx :is(.wbSunDisc,.wbMoonPath,.wbBright,.wbCloudLight,.wbDrop,.wbFlake,.wbTwinkle){transform-box:fill-box;transform-origin:center}.wbMotion .wbWx .wbSunDisc{animation:wxBreathe 3.6s ease-in-out infinite}.wbMotion .wbWx .wbMoonPath{animation:wxBob 5.2s ease-in-out infinite}.wbMotion .wbWx :is(.wbBright,.wbCloudLight){animation:wxDrift 6.4s ease-in-out infinite}.wbMotion .wbWx .wbDrop{animation:wxFall .95s linear infinite}.wbMotion .wbWx .wbFlake{animation:wxSnow 3.2s linear infinite}.wbMotion .wbWx .wbTwinkle{animation:wxTwinkle 2.4s ease-in-out infinite}.wbCard.wbWeather{position:relative;display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);padding:var(--ha-space-4, 16px)}.wbClosed{display:contents}.wbWeather.wbIsOpen .wbClosed{visibility:hidden}.wbWeather .wbOpen{position:absolute;top:10px;right:10px;bottom:10px;left:10px;min-height:0}.wbWeather .wbOpen .wbGraph{min-height:0;padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-3, 12px) var(--ha-space-3, 12px)}.wbDayTabs{display:flex}.wbNow{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ha-space-4, 16px)}.wbCurrent{display:flex;align-items:flex-start;gap:var(--ha-space-4, 16px);min-width:0}.wb button.wbOpenPage{padding:0;border:0;border-radius:var(--r-tile)!important;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.wb button.wbOpenPage:focus-visible{outline:2px solid var(--primary)!important;outline-offset:4px!important}.wbTempBlock{display:flex;flex-direction:column;gap:var(--ha-space-1, 4px);min-width:0}.wbTemp{display:flex;align-items:flex-start;gap:2px;white-space:nowrap}.wbDeg{font:500 64px/1 var(--font-tile);letter-spacing:-1.28px}.wbUnit,.wbRange{font:300 24px/1.25 var(--font-tile);white-space:nowrap}.wbPlace{color:var(--muted);font:600 14px/20px var(--font-tile);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wbCondition{flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:var(--ha-space-3, 12px) var(--ha-space-4, 16px);border-radius:var(--r-tile);background:var(--tile)}.wbCondName{font:400 18px/1.2 var(--font);letter-spacing:-.18px;white-space:nowrap}.wbColumns{display:flex;height:185px;border-radius:28px;overflow:hidden}.wbColumn{flex:1 0 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:var(--ha-space-4, 16px) 0;border:0;border-radius:var(--r-tile);background:var(--tile);color:var(--text);font:inherit;cursor:pointer}.wb button.wbColumn{border-radius:var(--r-tile)!important}.wbColumn:hover{background:var(--hover);box-shadow:inset 0 0 0 .4px var(--line)}.wb button.wbColumn:focus-visible{outline:2px solid var(--primary)!important;outline-offset:-2px!important}.wbDay{font:400 14px/1.4 var(--font);white-space:nowrap}.wbTemps{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2, 8px)}.wbHi{font:400 18px/20px var(--font-tile)}.wbLo{color:var(--muted);font:400 18px/1.2 var(--font);letter-spacing:-.18px}.wbAsNow{display:none}.wbHalves{display:none;grid-template-columns:repeat(2,minmax(0,1fr))}.wbNextHours{display:none;justify-content:space-between;align-items:center;gap:var(--ha-space-2, 8px);min-width:0}.wbHour{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2, 8px);min-width:0}.wbHourTime{color:var(--muted);font:400 14px/20px var(--font);white-space:nowrap}.wbHourTemp{font:400 18px/20px var(--font-tile);white-space:nowrap}.wbHour .wbWx.wbS40{width:40px;height:40px;border-radius:16px}.wbSummary{position:relative;flex:1 1 0;min-height:0;margin-top:calc(var(--ha-space-3, 12px) * -1);container:wbsum/size}.wbSummaryText{position:absolute;top:12px;left:0;right:0;margin:0;color:var(--text);font:400 16px/22px var(--font);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}@container wbsum (height < 56px){.wbSummaryText{-webkit-line-clamp:1}}@container wbsum (height < 34px){.wbSummaryText{display:none}}@container wb-card (width < 480px){.wbColumn .wbWx.wbS60{width:48px;height:48px;border-radius:16px}}@container wb-card (width < 400px){.wbCard.wbWeather{gap:var(--ha-space-4, 16px);padding:var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-3, 12px)}.wbWeather .wbWx.wbS90{width:60px;height:60px;border-radius:20px}.wbDeg{font-size:46px;letter-spacing:-.92px}.wbRange{font-size:20px}.wbCondition{align-self:flex-start;gap:0;border-radius:28px}.wbColumn .wbWx.wbS60{width:40px;height:40px;border-radius:14px}.wbWeather .wbDcX .wbMinor{display:none}}@container wb-card (width < 280px){.wbHalves{grid-template-columns:1fr}}.wbCard.wbHourly{flex:1}.wbTabs{padding:0 var(--ha-space-4, 16px)}.wbStripScroll{flex:1;min-height:160px;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-radius:var(--r-tile);-webkit-user-select:none;user-select:none}.wbStripScroll::-webkit-scrollbar{display:none}.wbStripScroll.wbDragging{cursor:grabbing}.wbStrip{flex:none;display:flex;flex-direction:column;gap:var(--ha-space-2, 8px);min-width:100%;box-sizing:border-box;padding:0 var(--ha-space-3, 12px)}.wbRow{position:relative;flex:none}.wbTimes{height:20px}.wbValues{height:44px}.wbMark{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform:translate(-50%);white-space:nowrap}.wbMark.wbFirst{align-items:flex-start;transform:none}.wbTimes .wbMark{font:400 14px/20px var(--font);font-variant-numeric:tabular-nums}.wbTimes .wbMark.wbFirst{font:600 14px/20px var(--font-tile)}.wbSky{position:relative;flex:1;min-height:72px;border-radius:var(--r-inner);overflow:hidden}.wbStripScroll.wbPaged{container-type:inline-size;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.wbStripScroll.wbPaged.wbHeld{scroll-snap-type:none}.wbPaged .wbStrip{position:relative;min-width:0;padding:0}.wbSnap{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}.wbMark.wbLast{align-items:flex-end;transform:translate(-100%)}.wbPaged .wbTimes .wbMark.wbFirst{font:400 14px/20px var(--font)}.wbPaged .wbTimes .wbMark.wbNowMark{font:600 14px/20px var(--font-tile)}.wbSky .wbPast{position:absolute;top:0;bottom:0;left:0;background:var(--card);opacity:.45;pointer-events:none}.wbSky .wbNowLine{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--text);opacity:.55;pointer-events:none}.wbSky.wbLineSky{background:var(--tile);color:var(--text)}.wbLineArt{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}.wbLineArt .wbLineArc{fill:none;stroke:var(--text);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.7}.wbLineArt .wbLineHorizon{stroke:var(--text);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.35}.wbLineArt .wbLineNight{fill:var(--text);opacity:.07}.wbLineArt .wbLineEdge{stroke:var(--text);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.3}.wbLineTime{position:absolute;top:calc(80% + 4px);transform:translate(-50%);color:var(--muted);font:400 11px/14px var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}.wbLineNow{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:var(--tile);pointer-events:none}.wbLineNow>svg,.wbLineGlyph>svg{display:block;width:100%;height:100%}.wbLineGlyph{position:absolute;top:calc(50% - 14px);width:28px;height:28px;transform:translate(-50%);pointer-events:none}.wbLineGlyph.wbFirst{transform:none}.wbLineGlyph.wbLast{transform:translate(-100%)}.wbSky .wbMidnight{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--text);opacity:.5;pointer-events:none}.wbDays{position:absolute;top:36px;left:0;z-index:1;display:flex;pointer-events:none}.wbDaySpan{flex:none;min-width:0}.wbDayName{position:sticky;left:8px;margin-left:var(--ha-space-2, 8px);height:26px;min-height:0;padding:0 var(--ha-space-3, 12px);border:0;background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--text);font:600 13px/26px var(--font-tile);white-space:nowrap;cursor:pointer;pointer-events:auto}.wb .wbDayName{border-radius:13px!important;font-family:var(--font-tile)!important}.wbViews button{padding:2px var(--ha-space-3, 12px);font-size:13px}.wbBars .wbDayBars{flex:1 1 0;min-height:160px;display:flex;flex-direction:column;padding:0 var(--ha-space-4, 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.wbBars.wbTabbed .wbDayBars{min-height:206px}.wbDayBar{flex:1 0 auto;display:grid;grid-template-columns:minmax(56px,auto) 40px 36px minmax(0,1fr) 36px;align-items:center;column-gap:var(--ha-space-3, 12px);min-height:48px;box-shadow:inset 0 -.4px 0 var(--line)}.wbDayBar:last-child{box-shadow:none}.wbRangeDay{color:var(--text);font:600 14px/20px var(--font-tile);white-space:nowrap}.wbRangeLo{color:var(--muted);text-align:right;font:400 16px/20px var(--font);font-variant-numeric:tabular-nums}.wbRangeHi{color:var(--text);text-align:right;font:400 16px/20px var(--font-tile);font-variant-numeric:tabular-nums}.wbRangeTrack{position:relative;height:6px;border-radius:3px;background:var(--tile)}.wbRangeFill{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:3px}.wbRangeNow{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--card)}.wbSkyArt{position:absolute;top:0;height:100%}.wbSkyArt>canvas{display:block;width:100%;height:100%}.wbSkyArt>canvas.wbPixels{image-rendering:pixelated}.wbPrimaryV{font:400 18px/20px var(--font-tile);font-variant-numeric:tabular-nums}.wbSecondary{min-height:20px;color:var(--muted);font:400 15px/20px var(--font)}@container wb-card (width < 480px){.wbHourly :is(.wbHeader,.wbTabs){padding:0 var(--ha-space-2, 8px)}.wbBars .wbDayBars{padding:0 var(--ha-space-2, 8px);min-height:380px}.wbBars.wbTabbed .wbDayBars{min-height:426px}.wbDayBar{column-gap:var(--ha-space-2, 8px)}.wbStripScroll{min-height:380px}}.wbSunSky{flex:1;min-height:0;display:flex;border-radius:16px;overflow:hidden;transition:background 1s ease}.wbSunSky svg{display:block;width:100%;height:100%;overflow:visible}.wbSunPath{fill:none;stroke:var(--wb-sun-line);stroke-opacity:.4;stroke-width:28.3}.wbHorizon{stroke:var(--wb-sun-line);stroke-opacity:.3;stroke-width:1}.wbSunTime{fill:var(--wb-sun-line);font-size:13px;font-weight:600;text-anchor:middle}.wbSunTime.wbNoon{dominant-baseline:central}.wbSunTile .wbZone{display:block}.wbSunZone{position:absolute;top:0;right:0;bottom:0;left:0;color:#fff;transition:background 1s ease}.wbSunTrack{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}.wbSunBand{fill:#fff;fill-opacity:.1}.wbSunBand.wbSunDay{fill-opacity:.14}.wbSunBand.wbSunDone{fill-opacity:.85}.wbSunDot{fill:#ffd84a}.wbSunDot.wbSunNight{fill:#9aa3c7}.wbSunCount{position:absolute;top:22px;right:22px;bottom:22px;left:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-bottom:var(--ha-space-4, 16px)}.wbSunLeft{font:500 clamp(28px,calc(16cqw * var(--wb-k,1)),36px)/1.1 var(--font-tile);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.wbSunWord{font:400 13px/18px var(--font);opacity:.85}.wbSunAt{position:absolute;bottom:32px;font:500 12px/16px var(--font);opacity:.85;font-variant-numeric:tabular-nums}.wbSunRise{left:32px}.wbSunSet{right:32px}.wbMoonBox{flex:1;min-height:0;display:flex;justify-content:center}.wbMoonArt{display:block;flex:none;width:auto;height:100%;max-width:100%}.wbMoonCaption{gap:var(--ha-space-2, 8px)}.wbMoonCaption span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbMoonCaption span:last-child{flex:none}.wbMaria{fill:#7d7d78}.wbCrater{fill:#00000017}.wbRays{stroke:#fff;stroke-width:1.2;stroke-linecap:round;opacity:.16}.wbBrightSpots{fill:#fff;opacity:.25}.wbBrightCenter{fill:#f6f6f2;opacity:.75}.wbMottle{opacity:.3;mix-blend-mode:multiply}.wbGrain{opacity:.12;mix-blend-mode:multiply}.wbMoonNight{fill:#0a0a0ebf}.wbWind .wbVisual>svg{overflow:visible}.wbTick{stroke:var(--muted);stroke-width:2.5;stroke-linecap:round}.wbTick.wbMajor{stroke:var(--text);stroke-width:3}.wbLetter{fill:var(--muted);font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:central}.wbLetter.wbNorth{fill:var(--text)}.wbMarker{fill:var(--primary)}.wbDisc{fill:var(--text)}.wbSpeed{fill:var(--card);font-size:34px;font-weight:500;letter-spacing:-.5px;text-anchor:middle;dominant-baseline:central}.wbSpeedUnit{fill:var(--card);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central;opacity:.7}.wbWater{position:absolute;left:0;right:0;bottom:0;transition:height 1.2s ease}.wbWater .wbBody{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,#b2e5fc2e,#81d4fa52,#4fc3f76b 70%,#03a9f48c);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26px);mask-image:linear-gradient(180deg,transparent,#000 26px)}.wbWater .wbMist{position:absolute;left:-10%;right:-10%;bottom:calc(100% - 26px);height:60px;background:radial-gradient(ellipse at 50% 100%,#b2e5fc4d,#b2e5fc00 70%);filter:blur(8px)}.wbWater .wbHaze{position:absolute;width:80%;height:45%;border-radius:50%;background:radial-gradient(closest-side,#ffffff38,#fff0);filter:blur(10px);animation:wbDrift 16s ease-in-out infinite alternate}.wbWater .wbHaze.wbOne{left:-15%;top:8%}.wbWater .wbHaze.wbTwo{right:-20%;top:40%;animation-duration:21s;animation-direction:alternate-reverse}@keyframes wbDrift{0%{transform:translate(-12%)}to{transform:translate(18%)}}.wbWaterValue{flex:1;display:flex;align-items:flex-end}.wbSea{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;--wb-sea-inset:clamp(8.88px,calc(4.76cqw * var(--wb-k,1)),12px)}.wbSeaArt{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%;image-rendering:pixelated}.wbSeaFact{position:absolute;top:clamp(7px,calc(3.97cqw * var(--wb-k,1)),10px);inset-inline:var(--wb-sea-inset);color:#26221e;font:600 clamp(9.44px,calc(5.47cqw * var(--wb-k,1)),13.78px)/1.23 var(--font-tile)}.wbSeaValue{position:absolute;bottom:var(--wb-sea-inset);inset-inline-start:var(--wb-sea-inset);color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.5)}.wbSeaValue .wbUnitV{color:inherit}.wbVu{display:block;width:100%;height:100%;min-height:0;overflow:visible}.wbVuZone{fill:none;stroke-width:12.3;stroke-linecap:butt}.wbVuTick{stroke:var(--muted);stroke-width:.95;stroke-linecap:round}.wbVuTick.wbMajor{stroke:var(--text);stroke-width:1.9}.wbVisual svg text.wbVuLabel{fill:var(--muted);font-family:"Alfarn",var(--font-tile);font-size:18.9px;font-weight:600;letter-spacing:.08em;text-anchor:middle;dominant-baseline:central}.wbVuNeedle{transform-box:view-box;transform-origin:100px 130px;transform:rotate(var(--wb-angle));animation:wbSwing 1.4s cubic-bezier(.3,1.6,.5,1);transition:transform 1s cubic-bezier(.3,1.6,.5,1)}.wbVuNeedle line{stroke:#e0574d;stroke-width:2;stroke-linecap:round}@keyframes wbSwing{0%{transform:rotate(-48deg)}}.wbVuHousing{fill:var(--tile)}.wbVuValue{fill:var(--text);font-size:30.2px;font-weight:600;text-anchor:middle;dominant-baseline:central}@media (prefers-reduced-motion:reduce){.wbWater .wbHaze,.wbVuNeedle{animation:none}}.wbTapeRow{flex:1;min-height:0;display:flex;align-items:stretch;gap:var(--ha-space-2, 8px)}.wbTapeValue{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}.wbTapeUnit{color:var(--muted);font:300 clamp(13px,7.1cqw,18px)/1.25 var(--font-tile)}.wbTape{flex:none;width:40%;height:100%}.wbTapeTick{stroke:var(--text);stroke-width:2;stroke-linecap:round}.wbTapeLabel{fill:var(--text);font-size:15px;dominant-baseline:central}.wbTapeEnd{fill:var(--muted);font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}.wbTapeMarker{stroke:#e0574d;stroke-width:4;stroke-linecap:round}.wbCompare{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) calc(50% - 28px * var(--wb-k));grid-template-rows:minmax(0,1fr);gap:var(--ha-space-4, 16px);align-items:stretch}.wbCompareText{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--ha-space-1, 4px);min-width:0}.wbCompareNumber{font:500 calc(26.4cqw * var(--wb-k)) / 1 var(--font-tile);letter-spacing:-.02em;white-space:nowrap}.wbCompareWords{color:var(--muted);font:300 clamp(14px,calc(7.1cqw * var(--wb-k)),18px) / 1.25 var(--font-tile)}.wbCompareTemps{margin-top:var(--ha-space-2, 8px);font:400 clamp(12px,calc(5.6cqw * var(--wb-k)),14px) / 1.4 var(--font)}.wbTrend{position:relative;width:100%;height:100%;min-height:0}.wbTrendPlot{position:absolute;top:22px;right:0;bottom:24px;left:0}.wbTrendPlot svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}.wbTrendLine{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.8}.wbTrendDot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--text)}.wbTrendDot.wbToday{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--primary);box-shadow:0 0 0 3px var(--card)}.wbAvgValue{position:absolute;transform:translate(-50%,calc(-100% - 8px));color:var(--muted);font:400 10px/1 var(--font-tile);white-space:nowrap}.wbAvgValue.wbToday{color:var(--text);font-size:12px;font-weight:600}.wbTrendAvg{position:absolute;right:0;transform:translateY(4px);color:var(--muted);font:400 10px/1 var(--font-tile)}.wbTrendDays{position:absolute;left:0;right:0;bottom:0;height:16px}.wbAvgDay{position:absolute;bottom:0;transform:translate(-50%);color:var(--muted);font:400 11px/16px var(--font-tile)}.wbAvgDay.wbToday{color:var(--text);font-weight:600}.wbAvgLine{stroke:var(--text);stroke-width:1;stroke-dasharray:3 4;opacity:.6}.wbCard.wbHc.wbAqOpen{padding:var(--inset);min-height:243px}.wbAqTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}@container wb-card (width < 280px){.wbAqTiles{grid-template-columns:1fr}}.wbAq .wbGraph{gap:var(--ha-space-3, 12px)}.wbScale{position:relative;height:4px;border-radius:9999px}.wbScale i{position:absolute;top:50%;box-sizing:content-box;width:10px;height:10px;border-radius:50%;background-color:var(--text);border:2px solid var(--wb-scale-edge);transform:translate(-50%,-50%)}.wbZoned{gap:var(--ha-space-4, 16px)}.wbZone{position:relative;flex:none;height:198px;display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden}.wbCallouts{display:none;flex-direction:column;gap:var(--ha-space-1, 4px);margin-top:calc(var(--ha-space-2, 8px) * -1)}.wbCallout{display:flex;justify-content:space-between;gap:var(--ha-space-3, 12px);color:var(--muted);font:400 14px/20px var(--font)}.wbCallout>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbCallout>span:last-child{flex:none;color:var(--text);white-space:nowrap}.wbZone>.wbSunSky{flex:1;align-self:stretch;border-radius:0}.wbZone>.wbMoonBox{flex:none;height:150px}.wbBase .wbZone{align-items:flex-end;justify-content:flex-start}.wbZone>.wbTapeRow{align-self:stretch;height:100%}.wbItem[data-xl] .wbCallouts{display:flex}.wbUv .wbZone{display:block}.wbUvArt{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}.wbUvBig{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end}.wbUvNum{font:500 64px/.9 var(--font-tile);letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}.wbUvWord{margin-top:var(--ha-space-2, 8px);font:400 14px/20px var(--font);color:var(--muted)}.wbAqSmile .wbZone{display:block}.wbAqFill{position:absolute;top:0;right:0;bottom:0;left:0;color:#fff}.wbAqFace{position:absolute;left:12px;top:12px;width:min(140px,calc(100% - 60px));height:auto;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.wbAqFace .wbAqEyes{stroke-width:5}.wbAqBig{position:absolute;right:14px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end}.wbAqNum{font:500 56px/.9 var(--font-tile);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.wbAqUnit{margin-top:var(--ha-space-1, 4px);font:500 14px/20px var(--font)}.wbPollenAir{position:absolute;top:0;right:0;bottom:62px;left:0;overflow:hidden;pointer-events:none}.wbFloat{position:absolute;left:-12%;animation:wbFloat linear infinite}.wbBob{display:block;animation:wbBob ease-in-out infinite alternate}@keyframes wbFloat{0%{left:-12%}to{left:106%}}@keyframes wbBob{0%{transform:translateY(-6px) rotate(-14deg)}to{transform:translateY(8px) rotate(16deg)}}.wbFloat svg{display:block}.wbSeed svg{width:calc(20px * var(--s));height:calc(28px * var(--s))}.wbGrain svg{width:calc(10px * var(--s));height:calc(10px * var(--s))}.wbStem svg{width:calc(9px * var(--s));height:calc(26px * var(--s))}.wbSeed{color:var(--text);opacity:.7}.wbGrain{color:#e9c46a;opacity:.85}.wbStem{color:#a3b18a;opacity:.75}#app.light .wbGrain{color:#c99a1e}#app.light .wbStem{color:#7d8c5f}@media (prefers-reduced-motion:reduce){.wbFloat,.wbBob{animation:none}.wbFloat{left:var(--x)}}.wbPush{display:block;transition:transform .35s cubic-bezier(.2,.8,.3,1)}.wbCallout.wbAdvice>span:first-child{color:var(--text)}.wbCard.wbSquare.wbGraphCard{height:100%;min-height:0}.wbGraphCard .wbHead .wbBack{margin:calc(var(--ha-space-1, 4px) * -1) calc(var(--ha-space-2, 8px) * -1) 0 auto}.wbGraphCard .wbRangeBtn{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--ha-space-2, 8px);max-width:100%;height:32px;padding:0 var(--ha-space-2, 8px) 0 var(--ha-space-3, 12px);border:0;border-radius:12px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:600 12px/16px var(--font-tile);cursor:pointer}.wb button.wbRangeBtn{border-radius:12px!important}.wbRangeBtn>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbRangeBtn .wbIcon{flex:none;width:16px;height:16px;fill:currentColor}.wbRangeBtn[aria-expanded=true]{background:var(--bright);color:var(--on-bright)}.wbItem:has(.wbRangePick){position:relative;z-index:30}.wbRangePick{position:absolute;top:116px;left:18px;z-index:30;display:flex;flex-direction:column;gap:var(--ha-space-3, 12px);width:248px;box-sizing:border-box;padding:var(--ha-space-3, 12px);border-radius:24px;background:var(--card);box-shadow:var(--hc-hair-all),0 18px 40px #00000059}.wbRangePick.wbPickRight{left:auto;right:18px}.wbRangePresets{display:flex;flex-direction:column;gap:2px}.wb .wbRangePreset{height:32px;padding:0 var(--ha-space-3, 12px);border:0;border-radius:12px!important;background:transparent;color:var(--text);font:400 14px/20px var(--font);text-align:left;cursor:pointer}.wb .wbRangePreset:hover{background:var(--tile)}.wb .wbRangePreset[aria-pressed=true]{background:var(--bright);color:var(--on-bright);font-weight:600}.wbRangeDates{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-2, 8px);padding-top:var(--ha-space-3, 12px);box-shadow:inset 0 .4px 0 var(--line)}.wbRangeDates label{display:grid;gap:var(--ha-space-1, 4px);min-width:0;color:var(--muted);font:400 12px/16px var(--font)}.wbRangeDates input{width:100%;min-width:0;height:32px;box-sizing:border-box;padding:0 var(--ha-space-2, 8px);border:0;border-radius:12px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:400 12px/16px var(--font);color-scheme:inherit}.wb .wbRangeApply{height:32px;padding:0 var(--ha-space-4, 16px);border:0;border-radius:999px!important;background:var(--bright);color:var(--on-bright);font:600 12px/16px var(--font-tile);cursor:pointer}.wbGraphCard .wbGraph{flex:1;height:auto;min-height:0}.wb.wbPopup{position:fixed;top:0;right:0;bottom:0;left:0;z-index:180;display:grid;place-items:center;padding:var(--ha-space-4, 16px);background:#00000073;overscroll-behavior:contain;container-type:normal}.wb.wbPopup[hidden]{display:none}.wbPopupBox{position:relative;width:520px;max-width:100%}.wbPopup .wbCard.wbSquare.wbGraphCard{height:auto;aspect-ratio:auto;box-shadow:var(--hc-hair-all)}.wbPopup .wbGraphCard .wbGraph{flex:none;height:auto}@media (max-width:620px){.wb.wbPopup{place-items:end stretch;padding:0}.wbPopupBox{width:100%}.wbPopup .wbCard.wbSquare.wbGraphCard{border-radius:28px 28px 0 0}}`, h0 = '#app .mvPv{position:relative;transform:perspective(var(--pv-persp)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:transform var(--pv-ret) var(--pv-ease)}#app .mvPv.mvMoving{transition:transform 70ms linear}#app .mvPv:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,var(--pv-shine)),transparent var(--pv-size));transition:opacity var(--pv-ret) ease}#app .mvPv.mvLit:after{opacity:1}#app .tfBar{--mv-c:var(--light-soft,var(--primary));transform-origin:center;transition:box-shadow var(--ab-out) var(--ab-ease),transform var(--ab-out) var(--ab-ease)}#app .tfBar.mvHover{box-shadow:0 0 var(--ab-blur) var(--ab-spread) color-mix(in srgb,var(--mv-c) var(--ab-str),transparent);transition-duration:var(--ab-in)}#app .tfBar.mvHold{box-shadow:0 0 var(--ab-blur2) var(--ab-spread2) color-mix(in srgb,var(--mv-c) var(--ab-str2),transparent);transform:var(--ab-grow);transition-duration:var(--ab-in)}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close])>:is(svg,ha-icon,ha-state-icon,span){transition:scale var(--ih-dur) var(--ih-ease)}@media (hover:hover){#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):hover>:is(svg,ha-icon,ha-state-icon,span){scale:var(--ih-s)}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):hover:before{opacity:1}}:where(#app button.tfIcon,#app .tfBack,#app .tfEditChip,#app .tfTrayBtn,#app [data-wb=graph-close]){position:relative}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;background:color-mix(in srgb,currentColor var(--ih-tint),transparent);opacity:0;transition:opacity var(--ih-dur) var(--ih-ease)}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close]):active>:is(svg,ha-icon,ha-state-icon,span){scale:var(--ih-p)}#app .mvSegInd{position:absolute;z-index:0;pointer-events:none}#app .mvSegMoving>button{position:relative;z-index:1;background-color:transparent!important;box-shadow:none!important;transition:none!important}#app .tfMoreBackdrop{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#app .toast.tfToast{min-height:58px;box-sizing:border-box;padding:var(--ha-space-2, 8px) var(--ha-space-4, 16px) var(--ha-space-2, 8px) var(--ha-space-2, 8px);gap:var(--ha-space-4, 16px);border-radius:29px;font-size:18px;line-height:1.2}#app .toast .mvTick{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--r-inner);background:var(--mv-ok);color:#fff}#app .toast .mvTick svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#app .toast .mvToastText{font-weight:600}#app .toast .toastAction{font-size:16px;margin-left:2px}#app .mvGrid{stroke:var(--divider,rgba(127,127,127,.25));stroke-width:1;vector-effect:non-scaling-stroke}#app{--ol-l:68%;--mv-ok:#4cc38a}#app.light{--ol-l:48%;--mv-ok:#1f7a4d}#app .tfAreaPanel:has(>.mvEdge){isolation:isolate;position:relative}#app .tfRoomTile.tfBoardItem:has(>.mvEdge){isolation:isolate}#app .mvEdge,#app .mvEdgeFill{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;transition:opacity var(--ol-in) ease-out}#app .mvEdgeFill{z-index:-1;background:hsl(var(--ol-h) 97% var(--ol-l));mix-blend-mode:soft-light;opacity:clamp(0,calc(var(--ol-fill) * (var(--edge-proximity,0) - var(--ol-csens)) / (100 - var(--ol-csens))),var(--ol-fill));-webkit-mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,transparent 5%,black 15%,black 85%,transparent 95%);mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,transparent 5%,black 15%,black 85%,transparent 95%)}#app .mvEdge{z-index:5}#app .mvEdge:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;box-shadow:inset 0 0 0 .8px hsl(var(--ol-h) 97% var(--ol-l));opacity:clamp(0,calc(var(--ol-border) * (var(--edge-proximity,0) - var(--ol-csens)) / (100 - var(--ol-csens))),var(--ol-border));-webkit-mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black calc(var(--ol-cone) * 1%),transparent calc((var(--ol-cone) + 15) * 1%),transparent calc((100 - var(--ol-cone) - 15) * 1%),black calc((100 - var(--ol-cone)) * 1%));mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black calc(var(--ol-cone) * 1%),transparent calc((var(--ol-cone) + 15) * 1%),transparent calc((100 - var(--ol-cone) - 15) * 1%),black calc((100 - var(--ol-cone)) * 1%))}#app .mvEdge>i{position:absolute;top:-19.2px;right:-19.2px;bottom:-19.2px;left:-19.2px;border-radius:inherit;mix-blend-mode:plus-lighter;opacity:clamp(0,calc(var(--ol-glow) * (var(--edge-proximity,0) - var(--ol-esens)) / (100 - var(--ol-esens))),var(--ol-glow));-webkit-mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%);mask-image:conic-gradient(from var(--cursor-angle,45deg) at center,black 2.5%,transparent 10%,transparent 90%,black 97.5%)}#app .mvEdge>i:before{content:"";position:absolute;top:19.2px;right:19.2px;bottom:19.2px;left:19.2px;border-radius:inherit;--s:var(--ol-size);box-shadow:inset 0 0 0 .8px hsl(var(--ol-h) 97% var(--ol-l) / 60%),inset 0 0 calc(2.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 40%),inset 0 0 calc(6.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 30%),inset 0 0 calc(12.8px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 20%),0 0 calc(2.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 40%),0 0 calc(6.4px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 30%),0 0 calc(12.8px*var(--s)) 0 hsl(var(--ol-h) 97% var(--ol-l) / 20%),0 0 calc(22.4px*var(--s)) calc(1.6px*var(--s)) hsl(var(--ol-h) 97% var(--ol-l) / 10%)}#app :not(.mvLitEdge)>:is(.mvEdge,.mvEdgeFill){opacity:0;transition:opacity var(--ol-out) ease-out}@media (prefers-reduced-motion:reduce){#app .mvPv{transform:none!important}#app .mvPv:after{display:none}#app .tfBar.mvHold{transform:none}#app :is(button.tfIcon,.tfBack,.tfEditChip,.tfTrayBtn,[data-wb=graph-close])>*{scale:none!important}}#app .tfBoardItem.mvDrag{scale:none}#app.tfEditing.tfBoardReady .tfBoardItem:not(.tfDragging){transition:left .42s cubic-bezier(.34,1.46,.64,1),top .42s cubic-bezier(.34,1.46,.64,1),height .42s cubic-bezier(.34,1.46,.64,1)}', u0 = `<main id="app"><div class="shell">
 <div class="toast" id="toast" aria-live="polite"></div>
 
 <!-- HOME: the house page, drawn by test-focus.js into the grid -->
@@ -95,7 +95,7 @@ const b0 = /* @__PURE__ */ new Set(["roaming", "test_area"]), v0 = {
   bedroom: { cover: ["Roller blind", "shade", 0], humidifier: !0, temperature: 18.9, humidity: 38, window: "Bedroom window", fan: ["Ceiling fan", 60] },
   office: { cover: ["Blinds", "blind", 60, 45], vacuum: !0, temperature: 21.8, humidity: 41, plant: ["Pothos", 47, 2600, 21.6, 640] },
   bathroom: { temperature: 22.4, humidity: 62, fan: ["Extractor fan"], waterHeater: !0, valvePos: ["Water valve", null] }
-}, dn = { moisture: [40, 70], light: [1500, 6e4], temperature: [10, 32], fertility: [350, 2e3] }, Pe = "made_up_", mo = (r) => {
+}, dn = { moisture: [40, 70], light: [1500, 6e4], temperature: [10, 32], fertility: [350, 2e3] }, Pe = "made_up_", go = (r) => {
   var n;
   return (n = String(r).split(".")[1]) == null ? void 0 : n.startsWith(Pe);
 }, nn = (r) => r.toLowerCase().replace(/[^a-z0-9]+/g, "_");
@@ -118,18 +118,18 @@ function jp(r = /* @__PURE__ */ new Date()) {
   return n;
 }
 function y0({ onChange: r }) {
-  const n = {}, i = {}, l = (z, H, et, rt) => {
-    n[z] = { entity_id: z, state: et, attributes: rt, last_changed: new Date(Date.now() - 18e6).toISOString() }, i[z] = H;
-  }, u = (z, H, et) => {
-    const rt = n[z], ut = H ?? rt.state;
+  const n = {}, i = {}, l = (z, R, et, rt) => {
+    n[z] = { entity_id: z, state: et, attributes: rt, last_changed: new Date(Date.now() - 18e6).toISOString() }, i[z] = R;
+  }, u = (z, R, et) => {
+    const rt = n[z], ut = R ?? rt.state;
     n[z] = { ...rt, state: ut, attributes: { ...rt.attributes, ...et }, last_changed: ut === rt.state ? rt.last_changed : (/* @__PURE__ */ new Date()).toISOString() };
-  }, b = (z, H, et, rt) => l("binary_sensor." + Pe + (z ? z + "_" : "") + nn(H), z, rt ? "on" : "off", { friendly_name: H, device_class: et });
-  Object.entries(v0).forEach(([z, H]) => {
-    if (H.temperature != null && l("sensor." + Pe + z + "_temperature", z, String(H.temperature), { friendly_name: "Temperature", device_class: "temperature", state_class: "measurement", unit_of_measurement: "°C" }), H.humidity != null && l("sensor." + Pe + z + "_humidity", z, String(H.humidity), { friendly_name: "Humidity", device_class: "humidity", state_class: "measurement", unit_of_measurement: "%" }), H.vacuum && l("vacuum." + Pe + "robot", z, "docked", { friendly_name: "Robot vacuum", battery_level: 100, fan_speed: "standard", rooms: [] }), H.climate && l("climate." + Pe + z, z, "heat", {
+  }, b = (z, R, et, rt) => l("binary_sensor." + Pe + (z ? z + "_" : "") + nn(R), z, rt ? "on" : "off", { friendly_name: R, device_class: et });
+  Object.entries(v0).forEach(([z, R]) => {
+    if (R.temperature != null && l("sensor." + Pe + z + "_temperature", z, String(R.temperature), { friendly_name: "Temperature", device_class: "temperature", state_class: "measurement", unit_of_measurement: "°C" }), R.humidity != null && l("sensor." + Pe + z + "_humidity", z, String(R.humidity), { friendly_name: "Humidity", device_class: "humidity", state_class: "measurement", unit_of_measurement: "%" }), R.vacuum && l("vacuum." + Pe + "robot", z, "docked", { friendly_name: "Robot vacuum", battery_level: 100, fan_speed: "standard", rooms: [] }), R.climate && l("climate." + Pe + z, z, "heat", {
       friendly_name: "Thermostat",
       hvac_modes: ["off", "heat", "cool", "auto"],
       hvac_action: "heating",
-      current_temperature: H.temperature,
+      current_temperature: R.temperature,
       temperature: 21,
       min_temp: 7,
       max_temp: 30,
@@ -142,26 +142,26 @@ function y0({ onChange: r }) {
       swing_modes: ["off", "on"],
       preset_mode: "home",
       preset_modes: ["home", "away", "eco", "boost"],
-      current_humidity: H.humidity,
+      current_humidity: R.humidity,
       humidity: 45,
       min_humidity: 30,
       max_humidity: 70
-    }), H.fan) {
-      const [et, rt] = H.fan;
+    }), R.fan) {
+      const [et, rt] = R.fan;
       l("fan." + Pe + z + "_" + nn(et), z, "on", rt != null ? { friendly_name: et, percentage: rt, percentage_step: 10, oscillating: !0, direction: "forward", supported_features: 55 } : { friendly_name: et, supported_features: 48 });
     }
-    if (H.waterHeater && l("water_heater." + Pe + z, z, "eco", { friendly_name: "Water heater", current_temperature: 55, temperature: 60, min_temp: 40, max_temp: 75, target_temp_step: 1, operation_mode: "eco", operation_list: ["off", "eco", "electric", "gas"], away_mode: "off" }), H.valvePos) {
-      const [et, rt] = H.valvePos;
+    if (R.waterHeater && l("water_heater." + Pe + z, z, "eco", { friendly_name: "Water heater", current_temperature: 55, temperature: 60, min_temp: 40, max_temp: 75, target_temp_step: 1, operation_mode: "eco", operation_list: ["off", "eco", "electric", "gas"], away_mode: "off" }), R.valvePos) {
+      const [et, rt] = R.valvePos;
       l("valve." + Pe + z + "_" + nn(et), z, rt == null || rt ? "open" : "closed", { friendly_name: et, device_class: "water", supported_features: 3 | (rt == null ? 0 : 12), ...rt == null ? {} : { current_position: rt } });
     }
-    if (H.garage && l("cover." + Pe + z + "_" + nn(H.garage), z, "closed", { friendly_name: H.garage, device_class: "garage", supported_features: 3 }), H.cover) {
-      const [et, rt, ut, tt] = H.cover;
+    if (R.garage && l("cover." + Pe + z + "_" + nn(R.garage), z, "closed", { friendly_name: R.garage, device_class: "garage", supported_features: 3 }), R.cover) {
+      const [et, rt, ut, tt] = R.cover;
       l("cover." + Pe + z + "_" + nn(et), z, ut ? "open" : "closed", { friendly_name: et, device_class: rt, current_position: ut, ...tt != null ? { current_tilt_position: tt } : {} });
     }
-    if (H.humidifier && l("humidifier." + Pe + z, z, "on", { friendly_name: "Humidifier", device_class: "humidifier", humidity: 45, current_humidity: H.humidity, action: "humidifying", mode: "normal", available_modes: ["normal", "eco", "sleep", "boost"], min_humidity: 30, max_humidity: 70 }), H.solar && (l("sensor." + Pe + z + "_solar_power", z, "0", { friendly_name: "Solar now", device_class: "power", state_class: "measurement", unit_of_measurement: "kW" }), l("sensor." + Pe + z + "_solar_today", z, "0", { friendly_name: "Solar today", device_class: "energy", state_class: "total_increasing", unit_of_measurement: "kWh" })), H.valve && l("valve." + Pe + z + "_" + nn(H.valve), z, "closed", { friendly_name: H.valve, device_class: "water" }), H.door && b(z, H.door, "door", H.doorOpen), H.window && b(z, H.window, "window", !1), H.motion && b(z, H.motion, "motion", !1), H.plant) {
-      const [et, rt, ut, tt, V] = H.plant, G = Pe + nn(et), nt = (Lt, dt, U, Ft, K) => l("sensor." + G + "_" + Lt, z, String(U), { friendly_name: dt, device_class: K, state_class: "measurement", unit_of_measurement: Ft, plant_low: U < dn[Lt][0], plant_high: U > dn[Lt][1], icon: { moisture: "mdi:water", light: "mdi:white-balance-sunny", temperature: "mdi:thermometer", fertility: "mdi:emoticon-poop" }[Lt] });
+    if (R.humidifier && l("humidifier." + Pe + z, z, "on", { friendly_name: "Humidifier", device_class: "humidifier", humidity: 45, current_humidity: R.humidity, action: "humidifying", mode: "normal", available_modes: ["normal", "eco", "sleep", "boost"], min_humidity: 30, max_humidity: 70 }), R.solar && (l("sensor." + Pe + z + "_solar_power", z, "0", { friendly_name: "Solar now", device_class: "power", state_class: "measurement", unit_of_measurement: "kW" }), l("sensor." + Pe + z + "_solar_today", z, "0", { friendly_name: "Solar today", device_class: "energy", state_class: "total_increasing", unit_of_measurement: "kWh" })), R.valve && l("valve." + Pe + z + "_" + nn(R.valve), z, "closed", { friendly_name: R.valve, device_class: "water" }), R.door && b(z, R.door, "door", R.doorOpen), R.window && b(z, R.window, "window", !1), R.motion && b(z, R.motion, "motion", !1), R.plant) {
+      const [et, rt, ut, tt, V] = R.plant, G = Pe + nn(et), nt = (Dt, dt, U, Ft, K) => l("sensor." + G + "_" + Dt, z, String(U), { friendly_name: dt, device_class: K, state_class: "measurement", unit_of_measurement: Ft, plant_low: U < dn[Dt][0], plant_high: U > dn[Dt][1], icon: { moisture: "mdi:water", light: "mdi:white-balance-sunny", temperature: "mdi:thermometer", fertility: "mdi:emoticon-poop" }[Dt] });
       nt("moisture", "Moisture", rt, "%", "moisture"), nt("light", "Light", ut, "lx", "illuminance"), nt("temperature", "Temperature", tt, "°C", "temperature"), nt("fertility", "Fertility", V, "µS/cm", "conductivity");
-      const mt = Object.entries({ moisture: rt, light: ut, temperature: tt, fertility: V }).filter(([Lt, dt]) => dt < dn[Lt][0] || dt > dn[Lt][1]).map(([Lt, dt]) => Lt + (dt < dn[Lt][0] ? " low" : " high"));
+      const mt = Object.entries({ moisture: rt, light: ut, temperature: tt, fertility: V }).filter(([Dt, dt]) => dt < dn[Dt][0] || dt > dn[Dt][1]).map(([Dt, dt]) => Dt + (dt < dn[Dt][0] ? " low" : " high"));
       l("plant." + G, z, mt.length ? "problem" : "ok", { friendly_name: et, moisture: rt, brightness: ut, temperature: tt, conductivity: V, problem: mt.join(", ") || "none" });
     }
   }), l("alarm_control_panel." + Pe + "house", null, "disarmed", { friendly_name: "Alarm", supported_features: 39, code_format: "number", code_arm_required: !1, changed_by: "Matt" }), b(null, "Front door", "door", !1), b(null, "Smoke alarm", "smoke", !1), l("sensor." + Pe + "doorbell", null, "", { friendly_name: "Doorbell", device_class: "timestamp", rang: Date.now() - 47 * 60 * 1e3 });
@@ -169,15 +169,15 @@ function y0({ onChange: r }) {
   let T = null;
   function E() {
     const z = /* @__PURE__ */ new Date();
-    Object.keys(n).forEach((H) => {
-      H.endsWith("_solar_power") && (n[H] = { ...n[H], state: Jc(z).toFixed(2) }), H.endsWith("_solar_today") && (n[H] = { ...n[H], state: w0(z).toFixed(1) });
+    Object.keys(n).forEach((R) => {
+      R.endsWith("_solar_power") && (n[R] = { ...n[R], state: Jc(z).toFixed(2) }), R.endsWith("_solar_today") && (n[R] = { ...n[R], state: w0(z).toFixed(1) });
     });
   }
   E();
   let S = 0;
   function D() {
     let z = !1;
-    const H = ++S % 10 === 0, et = (tt, V, G) => {
+    const R = ++S % 10 === 0, et = (tt, V, G) => {
       u(tt, V, G), z = !0;
     };
     Object.entries(m).forEach(([tt, V]) => {
@@ -187,53 +187,53 @@ function y0({ onChange: r }) {
       const G = n[tt].attributes.current_tilt_position, nt = G < V ? Math.min(V, G + 25) : Math.max(V, G - 25);
       nt === V && delete w[tt], et(tt, null, { current_tilt_position: nt });
     }), Object.keys(n).filter((tt) => tt.startsWith("climate.")).forEach((tt) => {
-      const V = n[tt], G = V.attributes, nt = G.current_temperature, mt = (V.state === "heat" || V.state === "auto") && nt < G.temperature - 0.05, Lt = (V.state === "cool" || V.state === "auto") && nt > G.temperature + 0.05, dt = V.state === "off" ? "off" : mt ? "heating" : Lt ? "cooling" : "idle", U = H ? Math.round((nt + (mt ? 0.1 : Lt ? -0.1 : 0)) * 10) / 10 : nt;
+      const V = n[tt], G = V.attributes, nt = G.current_temperature, mt = (V.state === "heat" || V.state === "auto") && nt < G.temperature - 0.05, Dt = (V.state === "cool" || V.state === "auto") && nt > G.temperature + 0.05, dt = V.state === "off" ? "off" : mt ? "heating" : Dt ? "cooling" : "idle", U = R ? Math.round((nt + (mt ? 0.1 : Dt ? -0.1 : 0)) * 10) / 10 : nt;
       (U !== nt || dt !== G.hvac_action) && et(tt, null, { current_temperature: U, hvac_action: dt });
     }), Object.keys(n).filter((tt) => tt.startsWith("humidifier.")).forEach((tt) => {
-      const V = n[tt], G = V.attributes, nt = G.current_humidity, mt = V.state === "on" && nt < G.humidity, Lt = mt && H ? nt + 1 : nt, dt = V.state !== "on" ? "off" : mt ? "humidifying" : "idle";
-      if (Lt !== nt || dt !== G.action) {
-        et(tt, null, { current_humidity: Lt, action: dt });
+      const V = n[tt], G = V.attributes, nt = G.current_humidity, mt = V.state === "on" && nt < G.humidity, Dt = mt && R ? nt + 1 : nt, dt = V.state !== "on" ? "off" : mt ? "humidifying" : "idle";
+      if (Dt !== nt || dt !== G.action) {
+        et(tt, null, { current_humidity: Dt, action: dt });
         const U = "sensor." + Pe + i[tt] + "_humidity";
-        n[U] && et(U, String(Lt));
+        n[U] && et(U, String(Dt));
       }
     });
     const rt = n["vacuum." + Pe + "robot"], ut = rt.attributes;
-    rt.state === "cleaning" && H && et(rt.entity_id, null, { battery_level: Math.max(5, ut.battery_level - 1) }), rt.state === "returning" && et(rt.entity_id, "docked", {}), rt.state === "docked" && ut.battery_level < 100 && et(rt.entity_id, null, { battery_level: Math.min(100, ut.battery_level + 2) }), T && Date.now() - T.at > 5e3 && (et("alarm_control_panel." + Pe + "house", "armed_" + T.mode, {}), T = null), z && r();
+    rt.state === "cleaning" && R && et(rt.entity_id, null, { battery_level: Math.max(5, ut.battery_level - 1) }), rt.state === "returning" && et(rt.entity_id, "docked", {}), rt.state === "docked" && ut.battery_level < 100 && et(rt.entity_id, null, { battery_level: Math.min(100, ut.battery_level + 2) }), T && Date.now() - T.at > 5e3 && (et("alarm_control_panel." + Pe + "house", "armed_" + T.mode, {}), T = null), z && r();
   }
   const N = setInterval(D, 1e3), M = setInterval(() => {
     E(), r();
   }, 60 * 1e3);
-  function Y(z, H, et) {
+  function Y(z, R, et) {
     const rt = et == null ? void 0 : et.entity_id;
     if (!n[rt]) return !1;
     const ut = n[rt], tt = ut.attributes, V = (G, nt) => u(rt, G, nt);
-    if (z === "climate" && (H === "set_temperature" && et.temperature != null && V(null, { temperature: Math.max(tt.min_temp, Math.min(tt.max_temp, et.temperature)) }), H === "set_hvac_mode" && V(et.hvac_mode, et.hvac_mode === "off" ? { hvac_action: "off" } : {}), H === "toggle" && V(ut.state === "off" ? "heat" : "off", ut.state === "off" ? {} : { hvac_action: "off" }), H === "set_temperature" && et.target_temp_low != null && V(null, { target_temp_low: et.target_temp_low, target_temp_high: et.target_temp_high }), H === "set_fan_mode" && V(null, { fan_mode: et.fan_mode }), H === "set_swing_mode" && V(null, { swing_mode: et.swing_mode }), H === "set_preset_mode" && V(null, { preset_mode: et.preset_mode }), H === "set_humidity" && V(null, { humidity: Math.max(tt.min_humidity, Math.min(tt.max_humidity, et.humidity)) })), z === "fan" && (H === "set_percentage" && V(et.percentage > 0 ? "on" : "off", { percentage: et.percentage }), H === "oscillate" && V(null, { oscillating: et.oscillating }), H === "set_direction" && V(null, { direction: et.direction }), (H === "turn_on" || H === "turn_off" || H === "toggle") && V(H === "turn_on" || H === "toggle" && ut.state !== "on" ? "on" : "off")), z === "water_heater" && (H === "set_temperature" && V(null, { temperature: Math.max(tt.min_temp, Math.min(tt.max_temp, et.temperature)) }), H === "set_operation_mode" && V(et.operation_mode, { operation_mode: et.operation_mode }), H === "set_away_mode" && V(null, { away_mode: et.away_mode ? "on" : "off" }), H === "turn_on" || H === "turn_off" || H === "toggle")) {
-      const G = H === "turn_on" || H === "toggle" && ut.state === "off";
+    if (z === "climate" && (R === "set_temperature" && et.temperature != null && V(null, { temperature: Math.max(tt.min_temp, Math.min(tt.max_temp, et.temperature)) }), R === "set_hvac_mode" && V(et.hvac_mode, et.hvac_mode === "off" ? { hvac_action: "off" } : {}), R === "toggle" && V(ut.state === "off" ? "heat" : "off", ut.state === "off" ? {} : { hvac_action: "off" }), R === "set_temperature" && et.target_temp_low != null && V(null, { target_temp_low: et.target_temp_low, target_temp_high: et.target_temp_high }), R === "set_fan_mode" && V(null, { fan_mode: et.fan_mode }), R === "set_swing_mode" && V(null, { swing_mode: et.swing_mode }), R === "set_preset_mode" && V(null, { preset_mode: et.preset_mode }), R === "set_humidity" && V(null, { humidity: Math.max(tt.min_humidity, Math.min(tt.max_humidity, et.humidity)) })), z === "fan" && (R === "set_percentage" && V(et.percentage > 0 ? "on" : "off", { percentage: et.percentage }), R === "oscillate" && V(null, { oscillating: et.oscillating }), R === "set_direction" && V(null, { direction: et.direction }), (R === "turn_on" || R === "turn_off" || R === "toggle") && V(R === "turn_on" || R === "toggle" && ut.state !== "on" ? "on" : "off")), z === "water_heater" && (R === "set_temperature" && V(null, { temperature: Math.max(tt.min_temp, Math.min(tt.max_temp, et.temperature)) }), R === "set_operation_mode" && V(et.operation_mode, { operation_mode: et.operation_mode }), R === "set_away_mode" && V(null, { away_mode: et.away_mode ? "on" : "off" }), R === "turn_on" || R === "turn_off" || R === "toggle")) {
+      const G = R === "turn_on" || R === "toggle" && ut.state === "off";
       V(G ? "eco" : "off", { operation_mode: G ? "eco" : "off" });
     }
     if (z === "cover") {
-      const G = H === "open_cover" ? 100 : H === "close_cover" ? 0 : H === "set_cover_position" ? et.position : H === "toggle" ? tt.current_position > 0 ? 0 : 100 : null;
-      H === "stop_cover" && (delete m[rt], delete w[rt], V(tt.current_position === 0 ? "closed" : "open")), G != null && tt.current_position == null ? V(G > 0 ? "open" : "closed") : G != null && G !== tt.current_position && (m[rt] = G, V(G > tt.current_position ? "opening" : "closing"));
-      const nt = H === "open_cover_tilt" ? 100 : H === "close_cover_tilt" ? 0 : H === "set_cover_tilt_position" ? et.tilt_position : null;
-      H === "stop_cover_tilt" && delete w[rt], nt != null && tt.current_tilt_position != null && nt !== tt.current_tilt_position && (w[rt] = nt);
+      const G = R === "open_cover" ? 100 : R === "close_cover" ? 0 : R === "set_cover_position" ? et.position : R === "toggle" ? tt.current_position > 0 ? 0 : 100 : null;
+      R === "stop_cover" && (delete m[rt], delete w[rt], V(tt.current_position === 0 ? "closed" : "open")), G != null && tt.current_position == null ? V(G > 0 ? "open" : "closed") : G != null && G !== tt.current_position && (m[rt] = G, V(G > tt.current_position ? "opening" : "closing"));
+      const nt = R === "open_cover_tilt" ? 100 : R === "close_cover_tilt" ? 0 : R === "set_cover_tilt_position" ? et.tilt_position : null;
+      R === "stop_cover_tilt" && delete w[rt], nt != null && tt.current_tilt_position != null && nt !== tt.current_tilt_position && (w[rt] = nt);
     }
-    if (z === "humidifier" && (H === "set_humidity" && V(null, { humidity: Math.max(tt.min_humidity, Math.min(tt.max_humidity, et.humidity)) }), H === "set_mode" && V(null, { mode: et.mode }), H === "turn_on" || H === "turn_off" || H === "toggle")) {
-      const G = H === "turn_on" || H === "toggle" && ut.state !== "on";
+    if (z === "humidifier" && (R === "set_humidity" && V(null, { humidity: Math.max(tt.min_humidity, Math.min(tt.max_humidity, et.humidity)) }), R === "set_mode" && V(null, { mode: et.mode }), R === "turn_on" || R === "turn_off" || R === "toggle")) {
+      const G = R === "turn_on" || R === "toggle" && ut.state !== "on";
       V(G ? "on" : "off", { action: G ? "idle" : "off" });
     }
-    if (z === "vacuum" && (H === "start" && V("cleaning", { rooms: et.rooms || tt.rooms }), H === "pause" && V("paused"), H === "return_to_base" && V("returning", { rooms: [] }), H === "locate" && V(null, { located: Date.now() }), H === "set_rooms" && V(null, { rooms: et.rooms })), z === "valve") {
-      const G = H === "open_valve" || H === "toggle" && ut.state !== "open";
-      ["open_valve", "close_valve", "toggle"].includes(H) && V(G ? "open" : "closed", tt.current_position != null ? { current_position: G ? 100 : 0 } : {}), H === "set_valve_position" && V(et.position > 0 ? "open" : "closed", { current_position: et.position });
+    if (z === "vacuum" && (R === "start" && V("cleaning", { rooms: et.rooms || tt.rooms }), R === "pause" && V("paused"), R === "return_to_base" && V("returning", { rooms: [] }), R === "locate" && V(null, { located: Date.now() }), R === "set_rooms" && V(null, { rooms: et.rooms })), z === "valve") {
+      const G = R === "open_valve" || R === "toggle" && ut.state !== "open";
+      ["open_valve", "close_valve", "toggle"].includes(R) && V(G ? "open" : "closed", tt.current_position != null ? { current_position: G ? 100 : 0 } : {}), R === "set_valve_position" && V(et.position > 0 ? "open" : "closed", { current_position: et.position });
     }
     if (z === "alarm_control_panel") {
-      H === "alarm_disarm" && (T = null, V("disarmed", { changed_by: "Matt" }));
-      const G = { alarm_arm_home: "home", alarm_arm_away: "away", alarm_arm_night: "night", alarm_arm_vacation: "vacation" }[H];
+      R === "alarm_disarm" && (T = null, V("disarmed", { changed_by: "Matt" }));
+      const G = { alarm_arm_home: "home", alarm_arm_away: "away", alarm_arm_night: "night", alarm_arm_vacation: "vacation" }[R];
       G && (T = { mode: G, at: Date.now() }, V("arming", { changed_by: "Matt" }));
     }
     return r(), !0;
   }
-  function X(z, { madeUp: H = !0 } = {}) {
-    const et = H ? n : {}, rt = (z == null ? void 0 : z.states) || {}, ut = (z == null ? void 0 : z.entities) || {}, tt = (z == null ? void 0 : z.devices) || {}, V = (st) => {
+  function X(z, { madeUp: R = !0 } = {}) {
+    const et = R ? n : {}, rt = (z == null ? void 0 : z.states) || {}, ut = (z == null ? void 0 : z.entities) || {}, tt = (z == null ? void 0 : z.devices) || {}, V = (st) => {
       var yt;
       const pt = ut[st];
       return pt && (pt.area_id || pt.device_id && ((yt = tt[pt.device_id]) == null ? void 0 : yt.area_id)) || null;
@@ -251,18 +251,18 @@ function y0({ onChange: r }) {
       const pt = V(st), yt = ut[st];
       pt && st.startsWith("sensor.") && rt[st].state === "unavailable" && ((Mt = rt[st].attributes) == null ? void 0 : Mt.device_class) === "temperature" && !(yt != null && yt.hidden) && !(yt != null && yt.entity_category) && (mt[pt] || (mt[pt] = [])).push(st);
     });
-    const Lt = { ...rt, ...et }, dt = (st) => {
+    const Dt = { ...rt, ...et }, dt = (st) => {
       var pt, yt;
-      return (yt = (pt = Lt[st]) == null ? void 0 : pt.attributes) == null ? void 0 : yt.device_class;
+      return (yt = (pt = Dt[st]) == null ? void 0 : pt.attributes) == null ? void 0 : yt.device_class;
     }, U = ["door", "window", "garage_door", "opening", "motion", "occupancy", "smoke", "gas"], Ft = Object.keys(rt).filter((st) => st.startsWith("vacuum.") && G(st)), K = Object.values((z == null ? void 0 : z.areas) || {}).filter((st) => !b0.has(st.area_id)).map((st) => {
-      const pt = st.area_id, yt = nt[pt] || [], Mt = (Wt) => yt.filter((ye) => ye.startsWith(Wt + ".")), Yt = (Wt) => Mt("sensor").filter((ye) => dt(ye) === Wt), Jt = (Wt) => Object.keys(et).filter((ye) => i[ye] === pt && Wt(ye)), Me = (Wt, ye) => Wt.length ? Wt : Jt(ye), ht = Yt("temperature").length ? Yt("temperature") : (mt[pt] || []).length ? mt[pt] : Jt((Wt) => Wt.endsWith(pt + "_temperature")), Dr = Me(Yt("humidity"), (Wt) => Wt.endsWith(pt + "_humidity")), Er = Yt("power").filter((Wt) => /^(W|kW)$/.test(Lt[Wt].attributes.unit_of_measurement || "")), Ia = Mt("binary_sensor").filter((Wt) => dt(Wt) === "moisture"), pa = Me(Mt("plant"), (Wt) => Wt.startsWith("plant.")).map((Wt) => ({ id: Wt, readings: Jt((ye) => ye.startsWith("sensor." + Wt.split(".")[1] + "_")) })), Fa = [...Mt("binary_sensor").filter((Wt) => U.includes(dt(Wt))), ...Jt((Wt) => Wt.startsWith("binary_sensor."))];
+      const pt = st.area_id, yt = nt[pt] || [], Mt = (Wt) => yt.filter((ye) => ye.startsWith(Wt + ".")), Yt = (Wt) => Mt("sensor").filter((ye) => dt(ye) === Wt), Jt = (Wt) => Object.keys(et).filter((ye) => i[ye] === pt && Wt(ye)), Me = (Wt, ye) => Wt.length ? Wt : Jt(ye), ht = Yt("temperature").length ? Yt("temperature") : (mt[pt] || []).length ? mt[pt] : Jt((Wt) => Wt.endsWith(pt + "_temperature")), Dr = Me(Yt("humidity"), (Wt) => Wt.endsWith(pt + "_humidity")), Er = Yt("power").filter((Wt) => /^(W|kW)$/.test(Dt[Wt].attributes.unit_of_measurement || "")), Ia = Mt("binary_sensor").filter((Wt) => dt(Wt) === "moisture"), pa = Me(Mt("plant"), (Wt) => Wt.startsWith("plant.")).map((Wt) => ({ id: Wt, readings: Jt((ye) => ye.startsWith("sensor." + Wt.split(".")[1] + "_")) })), Fa = [...Mt("binary_sensor").filter((Wt) => U.includes(dt(Wt))), ...Jt((Wt) => Wt.startsWith("binary_sensor."))];
       return {
         id: pt,
         name: st.name,
         icon: st.icon,
         floor: st.floor_id || null,
         readings: [...ht.slice(0, 1), ...Dr.slice(0, 1), ...Ia],
-        power: Er.length ? Er.reduce((Wt, ye) => Wt + Number(Lt[ye].state) * (Lt[ye].attributes.unit_of_measurement === "kW" ? 1e3 : 1), 0) : null,
+        power: Er.length ? Er.reduce((Wt, ye) => Wt + Number(Dt[ye].state) * (Dt[ye].attributes.unit_of_measurement === "kW" ? 1e3 : 1), 0) : null,
         plugs: Mt("switch"),
         lights: Mt("light"),
         actions: [
@@ -284,12 +284,12 @@ function y0({ onChange: r }) {
         openings: Fa,
         alerts: [...Ia, ...Fa].filter((Wt) => {
           var ye;
-          return ((ye = Lt[Wt]) == null ? void 0 : ye.state) === "on";
+          return ((ye = Dt[Wt]) == null ? void 0 : ye.state) === "on";
         })
       };
-    }).filter((st) => st.readings.length || st.plugs.length || st.actions.length || st.solar.length || st.plants.length), it = Object.keys(rt).find((st) => /^sensor\..*(p1_meter_power|grid_power)$/.test(st) && rt[st].state !== "unavailable") || null, ct = (st) => Object.keys(rt).filter((pt) => pt.startsWith(st + ".") && G(pt)), vt = ct("alarm_control_panel"), O = Ft.length ? Ft : H ? ["vacuum." + Pe + "robot"] : [];
+    }).filter((st) => st.readings.length || st.plugs.length || st.actions.length || st.solar.length || st.plants.length), it = Object.keys(rt).find((st) => /^sensor\..*(p1_meter_power|grid_power)$/.test(st) && rt[st].state !== "unavailable") || null, ct = (st) => Object.keys(rt).filter((pt) => pt.startsWith(st + ".") && G(pt)), vt = ct("alarm_control_panel"), O = Ft.length ? Ft : R ? ["vacuum." + Pe + "robot"] : [];
     return {
-      states: Lt,
+      states: Dt,
       rooms: K,
       grid: it,
       // any device's room, hidden ones too (Maintenance's batteries are mostly diagnostic)
@@ -297,9 +297,9 @@ function y0({ onChange: r }) {
       vacuums: O,
       homeVacuums: O.filter((st) => !K.some((pt) => pt.actions.includes(st))),
       security: {
-        alarms: vt.length ? vt : H ? ["alarm_control_panel." + Pe + "house"] : [],
+        alarms: vt.length ? vt : R ? ["alarm_control_panel." + Pe + "house"] : [],
         locks: ct("lock"),
-        openings: [...Object.keys(et).filter((st) => st.startsWith("binary_sensor.")), ...H ? ["sensor." + Pe + "doorbell"] : []]
+        openings: [...Object.keys(et).filter((st) => st.startsWith("binary_sensor.")), ...R ? ["sensor." + Pe + "doorbell"] : []]
       }
     };
   }
@@ -480,7 +480,7 @@ function _0(r, n = 24, i = `hc${++S0}`) {
   const l = r.c ? `<defs><mask id="${i}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${r.c.replace(/currentColor/g, "#fff")}</g></mask></defs>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${n}" height="${n}" aria-hidden="true">${l}<g fill="currentColor"${r.c ? ` mask="url(#${i})"` : ""}>${r.s}</g>${r.t ? `<g fill="currentColor">${r.t}</g>` : ""}</svg>`;
 }
-const ao = {
+const oo = {
   skyClearDay: "#03a9f4",
   skyClearNight: "#1d2b4f",
   skyCloudyDay: "#d8d6d6",
@@ -503,7 +503,7 @@ const ao = {
 }, Bi = (r) => r < 0 ? 0 : r > 1 ? 1 : r, zc = (r) => {
   const n = String(r || "#000000").trim().replace("#", ""), i = n.length === 3 ? n.split("").map((l) => l + l).join("") : n;
   return [0, 2, 4].map((l) => parseInt(i.slice(l, l + 2), 16) || 0);
-}, C0 = (r) => "#" + r.map((n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, "0")).join(""), $p = {}, to = (r, n, i) => {
+}, C0 = (r) => "#" + r.map((n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, "0")).join(""), $p = {}, eo = (r, n, i) => {
   const l = r + n + i;
   return $p[l] || ($p[l] = C0(zc(r).map((u, b) => u + (zc(n)[b] - u) * i)));
 }, Up = {}, bc = (r) => Up[r] || (Up[r] = zc(r));
@@ -513,11 +513,11 @@ function ru(r, n) {
 }
 function A0(r) {
   const n = { clear: [r.skyClearDay, r.skyClearNight], cloudy: [r.skyCloudyDay, r.skyCloudyNight], rain: [r.skyRainDay, r.skyRainNight], snow: [r.skySnowDay, r.skySnowNight], fog: [r.skyFogDay, r.skyFogNight] };
-  return n.partly = [to(n.clear[0], n.cloudy[0], 0.12), to(n.clear[1], n.cloudy[1], 0.12)], n.storm = [to(n.rain[0], "#000000", 0.22), to(n.rain[1], "#000000", 0.22)], n;
+  return n.partly = [eo(n.clear[0], n.cloudy[0], 0.12), eo(n.clear[1], n.cloudy[1], 0.12)], n.storm = [eo(n.rain[0], "#000000", 0.22), eo(n.rain[1], "#000000", 0.22)], n;
 }
 const Gc = [[61, 29, 4.4], [73, 16, 2.9], [79, 57, 3.3], [21, 77, 2.5], [13, 20, 2.3]], $c = [[29.35, 60.65], [43.04, 60.65], [56.74, 60.65]], Uc = [[30, 64], [44, 61], [58, 64], [37, 74], [51, 74]];
-function L0(r, n = ao) {
-  const i = { ...ao, ...n }, l = A0(i), u = String(r).split("/"), b = l[u[0]] ? u[0] : "clear", m = u[1] === "night", w = l[b][m ? 1 : 0], T = {
+function L0(r, n = oo) {
+  const i = { ...oo, ...n }, l = A0(i), u = String(r).split("/"), b = l[u[0]] ? u[0] : "clear", m = u[1] === "night", w = l[b][m ? 1 : 0], T = {
     night: m,
     clearness: b === "clear" ? 1 : b === "partly" ? 0.7 : 0.25,
     sky: w,
@@ -606,27 +606,27 @@ const T0 = [
   }
   return l;
 };
-function R0(r, { size: n = 90, px: i = 2, oneBit: l = !1, colors: u = ao, ink: b = "#26221e", paper: m = "#fbf9f6", clock: w = 0, idle: T = !1 } = {}) {
-  const E = { ...ao, ...u }, S = Math.sin, D = Math.PI * 2, N = Math.max(6, Math.round(n / i)), M = N / 90, Y = T ? Math.floor(w / 100) * 100 : 0, X = T ? S(D * Y / 3600) : 0, z = T ? 1.8 * S(D * Y / 6400) : 0, H = T ? 0.9 * S(D * Y / 4100) : 0, et = T ? 0.8 * S(D * Y / 5200) : 0, rt = Y / 3400 % 1, ut = T && r.bolt.o > 0.5 && (rt < 0.04 || rt > 0.08 && rt < 0.11), tt = new Array(N * N), V = new Uint8Array(N * N), G = (K, it, ct, vt, O) => {
+function R0(r, { size: n = 90, px: i = 2, oneBit: l = !1, colors: u = oo, ink: b = "#26221e", paper: m = "#fbf9f6", clock: w = 0, idle: T = !1 } = {}) {
+  const E = { ...oo, ...u }, S = Math.sin, D = Math.PI * 2, N = Math.max(6, Math.round(n / i)), M = N / 90, Y = T ? Math.floor(w / 100) * 100 : 0, X = T ? S(D * Y / 3600) : 0, z = T ? 1.8 * S(D * Y / 6400) : 0, R = T ? 0.9 * S(D * Y / 4100) : 0, et = T ? 0.8 * S(D * Y / 5200) : 0, rt = Y / 3400 % 1, ut = T && r.bolt.o > 0.5 && (rt < 0.04 || rt > 0.08 && rt < 0.11), tt = new Array(N * N), V = new Uint8Array(N * N), G = (K, it, ct, vt, O) => {
     ct == null || K < 0 || it < 0 || K >= N || it >= N || (vt >= 1 || vt > cn(K + 5, it + 3)) && (tt[it * N + K] = ct, V[it * N + K] = O);
   }, nt = (K, it, ct, vt) => {
     for (let O = Math.max(0, Math.floor(it - ct) - 1); O <= Math.min(N - 1, it + ct + 1); O++) for (let st = Math.max(0, Math.floor(K - ct) - 1); st <= Math.min(N - 1, K + ct + 1); st++) vt(st, O, st + 0.5 - K, O + 0.5 - it);
-  }, mt = r.skyStops || [r.sky], Lt = r.skyT || 0;
+  }, mt = r.skyStops || [r.sky], Dt = r.skyT || 0;
   for (let K = 0; K < N; K++) {
     const it = r.night ? Bi(1 - (K + 0.5) / (N * 0.7)) * 0.85 : Bi(((K + 0.5) / N - 0.35) / 0.65) * 0.85;
     for (let ct = 0; ct < N; ct++) {
       let vt = mt[0];
       if (mt.length > 1) {
-        const O = Lt * (mt.length - 1), st = Math.min(mt.length - 2, Math.floor(O));
+        const O = Dt * (mt.length - 1), st = Math.min(mt.length - 2, Math.floor(O));
         vt = O - st > cn(ct, K) ? mt[st + 1] : mt[st];
       }
-      it > cn(ct + 2, K + 5) && (vt = r.night ? to(vt, "#000000", 0.28) : to(vt, "#ffffff", 0.2)), tt[K * N + ct] = ut ? to(vt, "#ffffff", 0.25) : vt;
+      it > cn(ct + 2, K + 5) && (vt = r.night ? eo(vt, "#000000", 0.28) : eo(vt, "#ffffff", 0.2)), tt[K * N + ct] = ut ? eo(vt, "#ffffff", 0.25) : vt;
     }
   }
   if (r.sun.o > 0.01) {
     const K = r.sun.x * M, it = r.sun.y * M, ct = Math.max(1, r.sun.r * M);
     if (T) {
-      const vt = ct * (1.45 + 0.06 * X), O = to(E.sun, "#ffffff", 0.55);
+      const vt = ct * (1.45 + 0.06 * X), O = eo(E.sun, "#ffffff", 0.55);
       if (nt(K, it, vt, (st, pt, yt, Mt) => {
         const Yt = Math.sqrt(yt * yt + Mt * Mt);
         Yt > ct && Yt < vt && G(st, pt, O, 0.26 * (1 - (Yt - ct) / (vt - ct)) * r.sun.o, D0);
@@ -649,11 +649,11 @@ function R0(r, { size: n = 90, px: i = 2, oneBit: l = !1, colors: u = ao, ink: b
     const pt = Math.round(K[2] * M * (st === 4 ? 0.3 : st < 2 ? 1 : 0.6));
     G(vt, O, E.star, ct, Yn);
     for (let yt = 1; yt <= pt; yt++) {
-      const Mt = yt === pt && pt > 1 ? to(E.star, r.sky, 0.5) : E.star;
+      const Mt = yt === pt && pt > 1 ? eo(E.star, r.sky, 0.5) : E.star;
       G(vt - yt, O, Mt, ct, Yn), G(vt + yt, O, Mt, ct, Yn), G(vt, O - yt, Mt, ct, Yn), G(vt, O + yt, Mt, ct, Yn);
     }
   }), r.moon.o > 0.01) {
-    const K = Math.max(1.5, r.moon.d * M * 0.37), it = r.moon.x * M, ct = r.moon.y * M + (T && et > 0.4 ? -1 : 0), vt = it + 0.547 * K, O = ct - 0.503 * K, st = 0.82 * K, pt = to(E.moon, "#ffffff", 0.6);
+    const K = Math.max(1.5, r.moon.d * M * 0.37), it = r.moon.x * M, ct = r.moon.y * M + (T && et > 0.4 ? -1 : 0), vt = it + 0.547 * K, O = ct - 0.503 * K, st = 0.82 * K, pt = eo(E.moon, "#ffffff", 0.6);
     nt(it, ct, K, (yt, Mt, Yt, Jt) => {
       if (Yt * Yt + Jt * Jt > K * K) return;
       const Me = yt + 0.5 - vt, ht = Mt + 0.5 - O;
@@ -699,7 +699,7 @@ function R0(r, { size: n = 90, px: i = 2, oneBit: l = !1, colors: u = ao, ink: b
       }));
     }
   if (r.cloud.o > 0.01) {
-    const K = Math.max(3, r.cloud.w * M), it = K * 0.6665, ct = (r.cloud.x + z) * M - K / 2, vt = (r.cloud.y + H) * M - it / 2, O = to(E.cloudDay, E.cloudNight, Math.round(r.cloud.f * 4) / 4), st = to(O, "#000000", 0.16);
+    const K = Math.max(3, r.cloud.w * M), it = K * 0.6665, ct = (r.cloud.x + z) * M - K / 2, vt = (r.cloud.y + R) * M - it / 2, O = eo(E.cloudDay, E.cloudNight, Math.round(r.cloud.f * 4) / 4), st = eo(O, "#000000", 0.16);
     for (let pt = Math.max(0, Math.floor(vt) - 1); pt <= Math.min(N - 1, vt + it + 1); pt++) for (let yt = Math.max(0, Math.floor(ct) - 1); yt <= Math.min(N - 1, ct + K + 1); yt++) {
       const Mt = (yt + 0.5 - ct) / K, Yt = (pt + 0.5 - vt) / K;
       Yp(Mt, Yt) && G(yt, pt, !Yp(Mt, Yt + 1 / K) || Bi((Yt - 0.42) / 0.25) * 0.8 > cn(yt, pt) ? st : O, r.cloud.o, su);
@@ -724,13 +724,13 @@ function H0(r, n, i, l, { oneBit: u, ink: b, paper: m, snowInk: w }) {
 const ir = (r) => r < 0 ? 0 : r > 1 ? 1 : r, Yc = (r) => {
   const n = String(r || "#000000").trim().replace("#", ""), i = n.length === 3 ? n.split("").map((l) => l + l).join("") : n;
   return [0, 2, 4].map((l) => parseInt(i.slice(l, l + 2), 16) || 0);
-}, O0 = (r) => "#" + r.map((n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, "0")).join(""), Zp = {}, eo = (r, n, i) => {
+}, O0 = (r) => "#" + r.map((n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, "0")).join(""), Zp = {}, ao = (r, n, i) => {
   const l = r + n + i;
   return Zp[l] || (Zp[l] = O0(Yc(r).map((u, b) => u + (Yc(n)[b] - u) * i)));
 }, Kp = {}, Vs = (r) => Kp[r] || (Kp[r] = Yc(r));
 function N0(r) {
   const n = { clear: [r.skyClearDay, r.skyClearNight], cloudy: [r.skyCloudyDay, r.skyCloudyNight], rain: [r.skyRainDay, r.skyRainNight], snow: [r.skySnowDay, r.skySnowNight], fog: [r.skyFogDay, r.skyFogNight] };
-  return n.partly = [eo(n.clear[0], n.cloudy[0], 0.12), eo(n.clear[1], n.cloudy[1], 0.12)], n.storm = [eo(n.rain[0], "#000000", 0.22), eo(n.rain[1], "#000000", 0.22)], n;
+  return n.partly = [ao(n.clear[0], n.cloudy[0], 0.12), ao(n.clear[1], n.cloudy[1], 0.12)], n.storm = [ao(n.rain[0], "#000000", 0.22), ao(n.rain[1], "#000000", 0.22)], n;
 }
 const I0 = [
   0,
@@ -825,51 +825,51 @@ const W0 = { clear: 0, partly: 0.35, cloudy: 0.85, fog: 0.9, rain: 1, storm: 1, 
   return n = n + Math.imul(n ^ n >>> 7, 61 | n) ^ n, ((n ^ n >>> 14) >>> 0) / 4294967296;
 }, j0 = "M41.0875 21.224C40.4398 17.9648 38.6815 15.0313 36.1125 12.9237C33.5435 10.816 30.3229 9.66488 27 9.66651C21.4608 9.66651 16.65 12.8098 14.2542 17.3907C11.4355 17.6995 8.83007 19.0382 6.93769 21.1499C5.0453 23.2616 3.99919 25.9976 4 28.8332C4 31.8832 5.2116 34.8082 7.36827 36.9649C9.52494 39.1216 12.45 40.3332 15.5 40.3332H40.4167C41.6752 40.3332 42.9213 40.0853 44.084 39.6037C45.2468 39.1221 46.3032 38.4162 47.1931 37.5263C48.083 36.6364 48.7889 35.5799 49.2705 34.4172C49.7521 33.2545 50 32.0083 50 30.7498C50 25.6898 46.0708 21.5882 41.0875 21.224Z", z0 = "M21.0459 6.11182C19.2847 8.44583 18.2402 11.3513 18.2402 14.5005C18.2405 22.199 24.4811 28.4398 32.1797 28.4399C34.9446 28.4399 37.5211 27.634 39.6885 26.2456C38.1734 34.0818 31.2788 40.0005 23 40.0005C13.6113 40.0005 6.00026 32.3891 6 23.0005C6 14.2725 12.5775 7.08102 21.0459 6.11182Z", G0 = "M0 -1L0.2687 -0.2687L1 0L0.2687 0.2687L0 1L-0.2687 0.2687L-1 0L-0.2687 -0.2687Z", $0 = "M7 0L0 13L5 13L2 24L11 9L6 9L9 0Z", U0 = [[7, 0], [0, 13], [5, 13], [2, 24], [11, 9], [6, 9], [9, 0]], Y0 = [".##", "##.", ".#.", "#.."];
 function mu(r, { width: n, height: i, colors: l, wave: u = 0.38, soft: b = 6, glow: m = 0.6, columns: w = 6 }) {
-  const T = { ...ao, dawn: "#e5a77e", ...l }, E = N0(T), S = n, D = i, N = S / w, M = N / 2, Y = Math.PI * 2, X = r.length ? r : [{ cond: "cloudy", night: !1 }], z = [...Array(w * 2)].map((ut, tt) => {
+  const T = { ...oo, dawn: "#e5a77e", ...l }, E = N0(T), S = n, D = i, N = S / w, M = N / 2, Y = Math.PI * 2, X = r.length ? r : [{ cond: "cloudy", night: !1 }], z = [...Array(w * 2)].map((ut, tt) => {
     const V = X[Math.min(tt, X.length - 1)], G = V0(V.cond), nt = tt % 2 === 1;
     return { cond: V.cond, k: G, night: nt, sky: E[G][nt ? 1 : 0], cover: W0[G] };
-  }), H = (ut) => D * (0.5 - u * Math.cos(Y * (ut / N - 0.25)));
-  return { C: T, S: z, W: S, H: D, cw: N, sw: M, TAU: Y, yb: H, side: (ut, tt, V) => {
-    const G = (ut ? H(tt) - V : V - H(tt)) / Math.max(3, b * 1.4) + 0.5;
+  }), R = (ut) => D * (0.5 - u * Math.cos(Y * (ut / N - 0.25)));
+  return { C: T, S: z, W: S, H: D, cw: N, sw: M, TAU: Y, yb: R, side: (ut, tt, V) => {
+    const G = (ut ? R(tt) - V : V - R(tt)) / Math.max(3, b * 1.4) + 0.5;
     return G <= 0 ? 0 : G >= 1 ? 1 : G;
   }, glowAt: (ut) => {
-    const tt = ((ut / N - 0.25) % 1 + 1) % 1, V = Math.max(0, Math.min(w - 1, Math.round(ut / N - 0.25))), G = Math.max(0, Math.min(w - 1, Math.round(ut / N - 0.75))), nt = 1 - (z[2 * V].cover + z[2 * G + 1].cover) / 2, mt = Math.sin(Math.PI * Math.min(1, Math.max(0, H(ut) / D)));
+    const tt = ((ut / N - 0.25) % 1 + 1) % 1, V = Math.max(0, Math.min(w - 1, Math.round(ut / N - 0.25))), G = Math.max(0, Math.min(w - 1, Math.round(ut / N - 0.75))), nt = 1 - (z[2 * V].cover + z[2 * G + 1].cover) / 2, mt = Math.sin(Math.PI * Math.min(1, Math.max(0, R(ut) / D)));
     return { c: tt < 0.5 ? T.dusk : T.dawn, a: m * (0.2 + 0.8 * nt) * mt * mt };
   }, soft: b, tw: N * 0.3, sy: D / 90 };
 }
 function gu(r, { clock: n = 0, ambient: i = !1, seed: l = 1 }) {
   const { S: u, sw: b, side: m, C: w, TAU: T, sy: E, H: S } = r, D = n, N = { stars: [], suns: [], moons: [], clouds: [], drops: [], flakes: [], fogs: [], bolts: [] };
   u.forEach((X, z) => {
-    const H = vc(l * 977 + z * 131 + 7), et = (z + 0.5) * b, rt = X.night ? { clear: 9, partly: 5, cloudy: 2, fog: 0, rain: 0, storm: 0, snow: 1 }[X.k] : 0;
+    const R = vc(l * 977 + z * 131 + 7), et = (z + 0.5) * b, rt = X.night ? { clear: 9, partly: 5, cloudy: 2, fog: 0, rain: 0, storm: 0, snow: 1 }[X.k] : 0;
     for (let ut = 0; ut < rt; ut++) {
-      const tt = et + (H() - 0.5) * b * 1.6, V = (6 + H() * 76) * E, G = H() < 0.35, nt = 1.8 + H() * 1.6, mt = m(!0, tt, V) * (G ? 0.95 : 0.7) * (i ? 0.6 + 0.4 * Math.sin(T * D / 2600 + ut * 1.7 + z) : 1);
+      const tt = et + (R() - 0.5) * b * 1.6, V = (6 + R() * 76) * E, G = R() < 0.35, nt = 1.8 + R() * 1.6, mt = m(!0, tt, V) * (G ? 0.95 : 0.7) * (i ? 0.6 + 0.4 * Math.sin(T * D / 2600 + ut * 1.7 + z) : 1);
       mt >= 0.03 && N.stars.push({ x: tt, y: V, big: G, size: nt, o: mt });
     }
     if (!X.night && (X.k === "clear" || X.k === "partly")) {
-      const ut = et + (H() - 0.5) * b * 0.3, tt = Math.min(15, b * 0.29);
+      const ut = et + (R() - 0.5) * b * 0.3, tt = Math.min(15, b * 0.29);
       N.suns.push({ x: ut, y: 32 * E, rad: tt, halo: tt * 2.8 * (i ? 1 + 0.07 * Math.sin(T * D / 3600 + z) : 1) });
     }
     if (X.night && (X.k === "clear" || X.k === "partly")) {
-      const ut = Math.min(0.78, b * 0.55 / 34), tt = et - 23 * ut + (H() - 0.5) * b * 0.2;
+      const ut = Math.min(0.78, b * 0.55 / 34), tt = et - 23 * ut + (R() - 0.5) * b * 0.2;
       N.moons.push({ x: tt + 23 * ut, y: (4 + (i ? 0.8 * Math.sin(T * D / 5200 + z) : 0)) * E + 23 * ut, d: 46 * ut });
     }
   });
   const M = Math.max(56, Math.min(100, S * 0.45)), Y = Math.max(1, b / (M * 2.4));
   return u.forEach((X, z) => {
-    const H = { clear: 0, partly: 1, cloudy: 3, fog: 0, rain: 3, storm: 3, snow: 2 }[X.k];
-    if (!H) return;
-    const et = X.k === "partly" ? 1 : Math.round(H * Y), rt = vc(l * 577 + z * 71 + 3), ut = (z + 0.5) * b, tt = X.k === "rain" || X.k === "storm" || X.night ? w.cloudNight : w.cloudDay, V = X.night ? 0.82 : X.k === "storm" ? 0.75 : 1;
+    const R = { clear: 0, partly: 1, cloudy: 3, fog: 0, rain: 3, storm: 3, snow: 2 }[X.k];
+    if (!R) return;
+    const et = X.k === "partly" ? 1 : Math.round(R * Y), rt = vc(l * 577 + z * 71 + 3), ut = (z + 0.5) * b, tt = X.k === "rain" || X.k === "storm" || X.night ? w.cloudNight : w.cloudDay, V = X.night ? 0.82 : X.k === "storm" ? 0.75 : 1;
     for (let G = 0; G < et; G++) {
-      const nt = M / 46 * (X.k === "partly" ? 1 : 0.8 + rt() * 0.4), mt = ut + (X.k === "partly" ? b * 0.12 : ((G + 0.5) / et - 0.5) * b * 0.95 + (rt() - 0.5) * b * 0.5 / et), Lt = (X.k === "partly" ? 40 : 6 + rt() * 26) * E, dt = i ? 2.5 * Math.sin(T * D / 9e3 + z * 1.3 + G * 2.1) : 0, U = i ? 0.9 * Math.sin(T * D / 6100 + z + G) : 0;
-      N.clouds.push({ x: mt - 23 * nt + dt, y: Lt - 15.33 * nt + U, w: 46 * nt, h: 30.66 * nt, fill: tt, o: V * (et > 1 && G === 0 ? 0.85 : 1) });
+      const nt = M / 46 * (X.k === "partly" ? 1 : 0.8 + rt() * 0.4), mt = ut + (X.k === "partly" ? b * 0.12 : ((G + 0.5) / et - 0.5) * b * 0.95 + (rt() - 0.5) * b * 0.5 / et), Dt = (X.k === "partly" ? 40 : 6 + rt() * 26) * E, dt = i ? 2.5 * Math.sin(T * D / 9e3 + z * 1.3 + G * 2.1) : 0, U = i ? 0.9 * Math.sin(T * D / 6100 + z + G) : 0;
+      N.clouds.push({ x: mt - 23 * nt + dt, y: Dt - 15.33 * nt + U, w: 46 * nt, h: 30.66 * nt, fill: tt, o: V * (et > 1 && G === 0 ? 0.85 : 1) });
     }
   }), u.forEach((X, z) => {
-    const H = vc(l * 313 + z * 29 + 11), et = (z + 0.5) * b, rt = X.cond === "pouring" ? 16 : X.cond === "rainy" || X.cond === "hail" ? 9 : X.cond === "lightning-rainy" ? 12 : X.cond === "snowy-rainy" ? 5 : 0;
+    const R = vc(l * 313 + z * 29 + 11), et = (z + 0.5) * b, rt = X.cond === "pouring" ? 16 : X.cond === "rainy" || X.cond === "hail" ? 9 : X.cond === "lightning-rainy" ? 12 : X.cond === "snowy-rainy" ? 5 : 0;
     for (let tt = 0; tt < rt; tt++) {
-      let V = et + (H() - 0.5) * b * 1.05, G = 44 + H() * 36, nt = 1;
+      let V = et + (R() - 0.5) * b * 1.05, G = 44 + R() * 36, nt = 1;
       if (i) {
-        const Lt = ((G - 44 + D * 0.04) % 36 + 36) % 36;
-        V -= 0.21 * (Lt - (G - 44)), G = 44 + Lt, nt = Math.min(1, Lt / 6, (36 - Lt) / 6);
+        const Dt = ((G - 44 + D * 0.04) % 36 + 36) % 36;
+        V -= 0.21 * (Dt - (G - 44)), G = 44 + Dt, nt = Math.min(1, Dt / 6, (36 - Dt) / 6);
       }
       G *= E;
       const mt = m(X.night, V, G) * nt;
@@ -877,10 +877,10 @@ function gu(r, { clock: n = 0, ambient: i = !1, seed: l = 1 }) {
     }
     const ut = X.cond === "snowy" ? 11 : X.cond === "snowy-rainy" ? 6 : 0;
     for (let tt = 0; tt < ut; tt++) {
-      let V = et + (H() - 0.5) * b * 1.05, G = 40 + H() * 44, nt = 1;
+      let V = et + (R() - 0.5) * b * 1.05, G = 40 + R() * 44, nt = 1;
       if (i) {
-        const Lt = ((G - 40 + D * 9e-3) % 44 + 44) % 44;
-        G = 40 + Lt, V += 1.6 * Math.sin(T * D / 2800 + tt * 1.9 + z), nt = Math.min(1, Lt / 6, (44 - Lt) / 6);
+        const Dt = ((G - 40 + D * 9e-3) % 44 + 44) % 44;
+        G = 40 + Dt, V += 1.6 * Math.sin(T * D / 2800 + tt * 1.9 + z), nt = Math.min(1, Dt / 6, (44 - Dt) / 6);
       }
       G *= E;
       const mt = m(X.night, V, G) * nt;
@@ -892,13 +892,13 @@ function gu(r, { clock: n = 0, ambient: i = !1, seed: l = 1 }) {
     }
     if (X.k === "storm") {
       const tt = (D / 3400 + z * 0.37) % 1;
-      N.bolts.push({ x: et + (H() - 0.5) * b * 0.3 - 5, y: 36 * E, o: i && !(tt < 0.05 || tt > 0.09 && tt < 0.12) ? 0.8 : 1 });
+      N.bolts.push({ x: et + (R() - 0.5) * b * 0.3 - 5, y: 36 * E, o: i && !(tt < 0.05 || tt > 0.09 && tt < 0.12) ? 0.8 : 1 });
     }
   }), N;
 }
 function Z0(r, n, i, l, u, b, m, w) {
-  const { S: T, C: E, cw: S, yb: D, glowAt: N, soft: M, tw: Y, sy: X } = r, z = new Array(i * l), H = new Uint8Array(i * l), et = new Uint8Array(i * l), rt = (K, it, ct, vt, O) => {
-    ct == null || K < 0 || it < 0 || K >= i || it >= l || (vt >= 1 || vt > rr(K + 5, it + 3)) && (z[it * i + K] = ct, H[it * i + K] = O);
+  const { S: T, C: E, cw: S, yb: D, glowAt: N, soft: M, tw: Y, sy: X } = r, z = new Array(i * l), R = new Uint8Array(i * l), et = new Uint8Array(i * l), rt = (K, it, ct, vt, O) => {
+    ct == null || K < 0 || it < 0 || K >= i || it >= l || (vt >= 1 || vt > rr(K + 5, it + 3)) && (z[it * i + K] = ct, R[it * i + K] = O);
   }, ut = (K, it, ct, vt) => {
     for (let O = Math.max(0, Math.floor(it - ct) - 1); O <= Math.min(l - 1, it + ct + 1); O++) for (let st = Math.max(0, Math.floor(K - ct) - 1); st <= Math.min(i - 1, K + ct + 1); st++) vt(st, O, st + 0.5 - K, O + 0.5 - it);
   }, tt = (K, it, ct) => {
@@ -915,14 +915,14 @@ function Z0(r, n, i, l, u, b, m, w) {
     for (let pt = 0; pt < l; pt++) {
       const yt = rr(K, pt), Mt = pt + 0.5 - ct, Yt = (nt > 0.01 ? ir(0.5 + Mt / nt) : Mt > 0 ? 1 : 0) > yt;
       let Jt = Yt ? vt[2] > yt ? vt[1] : vt[0] : O[2] > yt ? O[1] : O[0];
-      (Yt ? ir(((pt + 0.5) / l - 0.45) / 0.55) * 0.7 : ir(1 - (pt + 0.5) / (l * 0.55)) * 0.7) > rr(K + 2, pt + 5) && (Jt = Yt ? eo(Jt, "#ffffff", 0.18) : eo(Jt, "#000000", 0.25)), Yt && Mt >= 0 && Mt < mt && st.a * 1.3 * (1 - Mt / mt) > rr(K + 6, pt + 1) && (Jt = st.c), z[pt * i + K] = Jt, et[pt * i + K] = Yt ? 0 : 1;
+      (Yt ? ir(((pt + 0.5) / l - 0.45) / 0.55) * 0.7 : ir(1 - (pt + 0.5) / (l * 0.55)) * 0.7) > rr(K + 2, pt + 5) && (Jt = Yt ? ao(Jt, "#ffffff", 0.18) : ao(Jt, "#000000", 0.25)), Yt && Mt >= 0 && Mt < mt && st.a * 1.3 * (1 - Mt / mt) > rr(K + 6, pt + 1) && (Jt = st.c), z[pt * i + K] = Jt, et[pt * i + K] = Yt ? 0 : 1;
     }
   }
-  const Lt = eo(E.sun, "#ffffff", 0.55), dt = eo(E.moon, "#ffffff", 0.6);
+  const Dt = ao(E.sun, "#ffffff", 0.55), dt = ao(E.moon, "#ffffff", 0.6);
   n.stars.forEach((K) => {
     const it = Math.floor(K.x / u), ct = Math.floor(K.y / b);
     if (it < 0 || ct < 0 || it >= i || ct >= l || !et[ct * i + it] || K.o < 0.15) return;
-    const vt = K.o > 0.45 ? E.star : eo(E.star, z[ct * i + it], 0.5), O = K.big && K.o > 0.6 ? Math.floor(K.size / u) : 0;
+    const vt = K.o > 0.45 ? E.star : ao(E.star, z[ct * i + it], 0.5), O = K.big && K.o > 0.6 ? Math.floor(K.size / u) : 0;
     rt(it, ct, vt, 1, Zc);
     for (let st = 1; st <= O; st++) [[it - st, ct], [it + st, ct], [it, ct - st], [it, ct + st]].forEach((pt) => {
       pt[0] >= 0 && pt[1] >= 0 && pt[0] < i && pt[1] < l && et[pt[1] * i + pt[0]] && rt(pt[0], pt[1], vt, 1, Zc);
@@ -931,7 +931,7 @@ function Z0(r, n, i, l, u, b, m, w) {
     const it = Math.max(1.5, K.rad / u), ct = K.x / u, vt = K.y / b, O = K.halo / u * 0.85;
     if (ut(ct, vt, O, (st, pt, yt, Mt) => {
       const Yt = Math.sqrt(yt * yt + Mt * Mt);
-      Yt > it && Yt < O && !et[pt * i + st] && rt(st, pt, Lt, 0.3 * (1 - (Yt - it) / (O - it)), 0);
+      Yt > it && Yt < O && !et[pt * i + st] && rt(st, pt, Dt, 0.3 * (1 - (Yt - it) / (O - it)), 0);
     }), w) {
       const st = Math.floor(m / 500) % 2, pt = Math.max(1, it * 0.3);
       for (let yt = 0; yt < 8; yt++) if (yt % 2 === st) for (let Mt = it + 1.2; Mt < it + 1.2 + pt; Mt += 0.7) rt(Math.floor(ct + Math.cos(yt * Math.PI / 4) * Mt), Math.floor(vt + Math.sin(yt * Math.PI / 4) * Mt), E.sun, 1, fu);
@@ -947,7 +947,7 @@ function Z0(r, n, i, l, u, b, m, w) {
       Me * Me + ht * ht > pt * pt && rt(yt, Mt, ir((Jt + it) / (2 * it) * 1.1 - 0.1) > rr(yt, Mt) ? E.moon : dt, 1, pu);
     });
   }), n.clouds.forEach((K) => {
-    const it = Math.max(3, K.w / u), ct = it * 0.6665, vt = K.x / u, O = K.y / b, st = eo(K.fill, "#000000", 0.16);
+    const it = Math.max(3, K.w / u), ct = it * 0.6665, vt = K.x / u, O = K.y / b, st = ao(K.fill, "#000000", 0.16);
     for (let pt = Math.max(0, Math.floor(O) - 1); pt <= Math.min(l - 1, O + ct + 1); pt++) for (let yt = Math.max(0, Math.floor(vt) - 1); yt <= Math.min(i - 1, vt + it + 1); yt++) {
       const Mt = (yt + 0.5 - vt) / it, Yt = (pt + 0.5 - O) / it;
       Xp(Mt, Yt) && rt(yt, pt, !Xp(Mt, Yt + 1 / it) || ir((Yt - 0.42) / 0.25) * 0.8 > rr(yt, pt) ? st : K.fill, K.o, hu);
@@ -980,7 +980,7 @@ function Z0(r, n, i, l, u, b, m, w) {
         st === "#" && rt(it + pt, ct + O, E.sun, 1, Us);
       }));
     }
-  }), { col: z, ids: H };
+  }), { col: z, ids: R };
 }
 function K0(r, n) {
   const i = n.px, l = Math.max(6, Math.round(n.width / i)), u = Math.max(6, Math.round(n.height / i)), b = n.width / l, m = n.height / u, w = n.ambient ? Math.floor((n.clock || 0) / 100) * 100 : 0, T = (M) => {
@@ -992,8 +992,8 @@ function K0(r, n) {
     const M = n.prev ? T(n.prev) : null, Y = S * (l + 12);
     D = new Array(l * u), N = new Uint8Array(l * u);
     for (let X = 0; X < l * u; X++) {
-      const z = X % l, H = X / l | 0;
-      (n.reduce ? S : ir((Y - z) / 12)) > rr(z, H) ? (D[X] = E.col[X], N[X] = E.ids[X]) : M ? (D[X] = M.col[X], N[X] = M.ids[X]) : (D[X] = null, N[X] = 255);
+      const z = X % l, R = X / l | 0;
+      (n.reduce ? S : ir((Y - z) / 12)) > rr(z, R) ? (D[X] = E.col[X], N[X] = E.ids[X]) : M ? (D[X] = M.col[X], N[X] = M.ids[X]) : (D[X] = null, N[X] = 255);
     }
   }
   return q0(D, N, l, u, { oneBit: n.oneBit, ink: n.ink || "#26221e", paper: n.paper || "#fbf9f6", snowInk: !1 });
@@ -1032,14 +1032,14 @@ function J0(r, n, i) {
       vt > 0 && vt < 1 && K.addColorStop(vt, U[it]), O > 0 && O < 1 && K.addColorStop(O, U[it + 1]);
     }
     return K.addColorStop(1, U[U.length - 1]), K;
-  }, H = Math.max(24, Math.ceil(l / 4)), et = (U, Ft) => {
+  }, R = Math.max(24, Math.ceil(l / 4)), et = (U, Ft) => {
     r.beginPath();
-    for (let K = 0; K <= H; K++) {
-      const it = l * K / H, ct = U == null ? 0 : T(it) + U;
+    for (let K = 0; K <= R; K++) {
+      const it = l * K / R, ct = U == null ? 0 : T(it) + U;
       K ? r.lineTo(it, ct) : r.moveTo(it, ct);
     }
-    for (let K = H; K >= 0; K--) {
-      const it = l * K / H;
+    for (let K = R; K >= 0; K--) {
+      const it = l * K / R;
       r.lineTo(it, T(it) + Ft);
     }
     r.closePath(), r.fill();
@@ -1063,14 +1063,14 @@ function J0(r, n, i) {
   r.fillStyle = m.star, i.stars.forEach((U) => {
     r.globalAlpha = U.o, U.big ? (r.save(), r.translate(U.x, U.y), r.scale(U.size, U.size), r.fill(V), r.restore()) : (r.beginPath(), r.arc(U.x, U.y, 0.8, 0, Math.PI * 2), r.fill());
   }), r.globalAlpha = 1;
-  const Lt = eo(m.sun, "#ffffff", 0.55);
+  const Dt = ao(m.sun, "#ffffff", 0.55);
   i.suns.forEach((U) => {
     const Ft = r.createRadialGradient(U.x, U.y, 0, U.x, U.y, U.halo);
-    Ft.addColorStop(0, X(Lt, 0.42)), Ft.addColorStop(0.7, X(Lt, 0)), r.fillStyle = Ft, r.beginPath(), r.arc(U.x, U.y, U.halo, 0, Math.PI * 2), r.fill();
+    Ft.addColorStop(0, X(Dt, 0.42)), Ft.addColorStop(0.7, X(Dt, 0)), r.fillStyle = Ft, r.beginPath(), r.arc(U.x, U.y, U.halo, 0, Math.PI * 2), r.fill();
     const K = r.createLinearGradient(0, U.y - U.rad, 0, U.y + U.rad);
     K.addColorStop(0.6, m.sun), K.addColorStop(1, m.sunEdge), r.fillStyle = K, Y(!0), r.beginPath(), r.arc(U.x, U.y, U.rad, 0, Math.PI * 2), r.fill(), Y(!1);
   });
-  const dt = eo(m.moon, "#ffffff", 0.6);
+  const dt = ao(m.moon, "#ffffff", 0.6);
   i.moons.forEach((U) => {
     r.save(), r.translate(U.x - U.d / 2, U.y - U.d / 2), r.scale(U.d / 46, U.d / 46);
     const Ft = r.createLinearGradient(0, 6, 0, 40);
@@ -1093,13 +1093,13 @@ const Q0 = (r) => r === "sunny" ? "clear" : r === "clear-night" ? "night" : r ==
   l: ["M41.1747 11.959C37.7298 16.5251 35.6875 22.2086 35.6874 28.3691C35.6874 43.4321 47.8979 55.6435 62.9608 55.6436C68.3701 55.6436 73.411 54.0676 77.6512 51.3516C74.6865 66.6826 61.197 78.2607 44.9999 78.2607C26.6305 78.2607 11.7391 63.3694 11.7391 45C11.7392 27.9244 24.6071 13.8562 41.1747 11.959Z", 11.96, 78.26],
   sp: ["M16.6201 5.0791C15.3771 6.72655 14.6397 8.7772 14.6396 11C14.6396 16.4345 19.046 20.8398 24.4805 20.8398C26.4326 20.8398 28.2502 20.2686 29.7803 19.2881C28.7119 24.821 23.8449 29 18 29C11.3726 29 6 23.6274 6 17C6 10.8393 10.6426 5.76349 16.6201 5.0791Z", 5.08, 29],
   lp: ["M32.5175 9.93848C30.0859 13.1616 28.6435 17.1729 28.6434 21.5215C28.6434 32.1541 37.2628 40.7733 47.8954 40.7734C51.7136 40.7734 55.2724 39.6622 58.2655 37.7451C56.1724 48.5666 46.6506 56.7391 35.2177 56.7393C22.251 56.7393 11.7391 46.2274 11.7391 33.2607C11.7393 21.2073 20.8226 11.2776 32.5175 9.93848Z", 9.94, 56.74]
-}, wc = (r, n) => '<path class="' + n + '" d="' + r + '"/>', t1 = (r, n) => ' style="animation-delay:-' + Math.round(r * 137 % n) + 'ms"', Ja = (r, n, i, l) => {
+}, wc = (r, n) => '<path class="' + n + '" d="' + r + '"/>', t1 = (r, n) => ' style="animation-delay:-' + Math.round(r * 137 % n) + 'ms"', Qa = (r, n, i, l) => {
   const u = i * 0.2687;
   return '<path class="wbTwinkle" fill="#fff"' + (l < 1 ? ' opacity="' + l + '"' : "") + t1(r, 2400) + ' d="M' + r + " " + (n - i) + "L" + (r + u) + " " + (n - u) + "L" + (r + i) + " " + n + "L" + (r + u) + " " + (n + u) + "L" + r + " " + (n + i) + "L" + (r - u) + " " + (n + u) + "L" + (r - i) + " " + n + "L" + (r - u) + " " + (n - u) + 'Z"/>';
 }, Jp = ([r, n, i], l) => '<path class="wbMoonPath" d="' + r + '" fill="url(#' + l + ')"/><defs><linearGradient id="' + l + '" x1="0" y1="' + n + '" x2="0" y2="' + i + '" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF4C7"/><stop offset="1" stop-color="#F2C95E"/></linearGradient></defs>', e1 = (r, n) => n ? '<circle class="wbSunDisc" cx="45" cy="45" r="33.26" fill="url(#' + r + ')"/><defs><linearGradient id="' + r + '" x1="12" y1="8.5" x2="67" y2="73.5" gradientUnits="userSpaceOnUse"><stop offset=".653" stop-color="#FFE100"/><stop offset="1" stop-color="#F2C159"/></linearGradient></defs>' : '<circle class="wbSunDisc" cx="23" cy="23" r="17" fill="url(#' + r + ')"/><defs><linearGradient id="' + r + '" x1="23" y1="6" x2="23" y2="40" gradientUnits="userSpaceOnUse"><stop offset=".606" stop-color="#FFE100"/><stop offset="1" stop-color="#FFAA00"/></linearGradient></defs>', a1 = (r) => (r ? ["29.35", "43.04", "56.74"].map((n, i) => '<g class="wbDrop" style="animation-delay:-' + i * 317 + 'ms"><rect class="wbAccent" x="' + n + '" y="60.65" width="5.87" height="15.65" rx="2.93" transform="rotate(12 ' + n + ' 60.65)"/></g>') : [19, 26, 33].map((n, i) => '<g class="wbDrop" style="animation-delay:-' + i * 317 + 'ms"><rect class="wbAccent" width="3.03" height="9.41" rx="1.51" transform="matrix(0.9698 0.244 -0.1768 0.9843 ' + n + ' 38)"/></g>')).join(""), o1 = (r) => (r ? [[33.67, 67.67], [47.67, 64.67], [61.67, 67.67], [40.67, 77.67], [54.67, 77.67]] : [[21.2, 42.2], [29.2, 40.2], [37.2, 42.2], [25.2, 48.2], [33.2, 48.2]]).map(([n, i], l) => '<circle class="wbFlake" style="animation-delay:-' + l * 640 + 'ms" cx="' + n + '" cy="' + i + '" r="' + (r ? 3.67 : 2.2) + '" fill="#fff"/>').join("");
 function r1(r, n, i, l) {
   const u = (b) => '<g filter="url(#' + l + '-sh)">' + b + "</g>";
-  return r === "clear" ? n ? u(Jp(i ? Ts.l : Ts.s, l)) + (i ? Ja(70, 20, 5.83, 1) + Ja(78.33, 41.67, 3.75, 0.8) + Ja(60, 71.67, 3.33, 0.6) : Ja(42, 12, 3.5, 1) + Ja(47, 25, 2.25, 0.8) + Ja(36, 43, 2, 0.6)) : u(e1(l, i)) : r === "partly" ? u(n ? Jp(i ? Ts.lp : Ts.sp, l) : i ? '<circle class="wbSunDisc" cx="35.22" cy="33.26" r="23.48" fill="#FFE100"/>' : '<circle class="wbSunDisc" cx="18" cy="17" r="12" fill="#FFE100"/>') + u(wc(i ? zn.lp : zn.sp, n ? "wbCloudLight" : "wbBright")) + (n ? i ? Ja(73.33, 16.67, 4.17, 0.9) : Ja(44, 10, 2.5, 0.9) : "") : r === "cloudy" ? u(wc(i ? zn.lc : zn.s, n ? "wbCloudLight" : "wbBright")) + (n ? i ? Ja(15, 15, 3.75, 0.8) + Ja(76.67, 13.33, 2.92, 0.6) : Ja(9, 9, 2.25, 0.8) + Ja(46, 8, 1.75, 0.6) : "") : u(wc(i ? zn.lr : zn.s, "wbCloudLight")) + (r === "rain" ? a1(i) : o1(i));
+  return r === "clear" ? n ? u(Jp(i ? Ts.l : Ts.s, l)) + (i ? Qa(70, 20, 5.83, 1) + Qa(78.33, 41.67, 3.75, 0.8) + Qa(60, 71.67, 3.33, 0.6) : Qa(42, 12, 3.5, 1) + Qa(47, 25, 2.25, 0.8) + Qa(36, 43, 2, 0.6)) : u(e1(l, i)) : r === "partly" ? u(n ? Jp(i ? Ts.lp : Ts.sp, l) : i ? '<circle class="wbSunDisc" cx="35.22" cy="33.26" r="23.48" fill="#FFE100"/>' : '<circle class="wbSunDisc" cx="18" cy="17" r="12" fill="#FFE100"/>') + u(wc(i ? zn.lp : zn.sp, n ? "wbCloudLight" : "wbBright")) + (n ? i ? Qa(73.33, 16.67, 4.17, 0.9) : Qa(44, 10, 2.5, 0.9) : "") : r === "cloudy" ? u(wc(i ? zn.lc : zn.s, n ? "wbCloudLight" : "wbBright")) + (n ? i ? Qa(15, 15, 3.75, 0.8) + Qa(76.67, 13.33, 2.92, 0.6) : Qa(9, 9, 2.25, 0.8) + Qa(46, 8, 1.75, 0.6) : "") : u(wc(i ? zn.lr : zn.s, "wbCloudLight")) + (r === "rain" ? a1(i) : o1(i));
 }
 const n1 = (r, n) => '<defs><filter id="' + r + '-sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="' + (n ? 1.6 : 1) + '" stdDeviation="' + (n ? 1.8 : 1.1) + '" flood-color="#1c1208" flood-opacity=".22"/></filter></defs>';
 function bu(r, n, i, l) {
@@ -1174,10 +1174,10 @@ const i1 = [
   29,
   53,
   21
-], Ds = (r, n) => (i1[n % 8 * 8 + r % 8] + 0.5) / 64, vo = (r) => [parseInt(r.slice(1, 3), 16), parseInt(r.slice(3, 5), 16), parseInt(r.slice(5, 7), 16)], ca = (r, n, i) => [Math.round(r[0] + (n[0] - r[0]) * i), Math.round(r[1] + (n[1] - r[1]) * i), Math.round(r[2] + (n[2] - r[2]) * i)], Pi = (r) => r < 0 ? 0 : r > 1 ? 1 : r, Qp = (r, n) => {
+], Ds = (r, n) => (i1[n % 8 * 8 + r % 8] + 0.5) / 64, wo = (r) => [parseInt(r.slice(1, 3), 16), parseInt(r.slice(3, 5), 16), parseInt(r.slice(5, 7), 16)], ca = (r, n, i) => [Math.round(r[0] + (n[0] - r[0]) * i), Math.round(r[1] + (n[1] - r[1]) * i), Math.round(r[2] + (n[2] - r[2]) * i)], Pi = (r) => r < 0 ? 0 : r > 1 ? 1 : r, Qp = (r, n) => {
   let i = r * 374761393 + n * 668265263 ^ 1540483477;
   return i = Math.imul(i ^ i >>> 13, 1274126177), ((i ^ i >>> 16) >>> 0) / 4294967296;
-}, pn = [255, 255, 255], ga = vo("#26221e"), th = vo("#0288d1"), s1 = vo("#01579b"), yc = vo(ao.cloudDay), xc = vo(ao.cloudNight), Es = vo(ao.dusk), kc = vo(ao.sunEdge), l1 = vo(ao.sun), c1 = 10, eh = 0.3, sr = 56, vu = 21;
+}, pn = [255, 255, 255], ga = wo("#26221e"), th = wo("#0288d1"), s1 = wo("#01579b"), yc = wo(oo.cloudDay), xc = wo(oo.cloudNight), Es = wo(oo.dusk), kc = wo(oo.sunEdge), l1 = wo(oo.sun), c1 = 10, eh = 0.3, sr = 56, vu = 21;
 function d1(r) {
   const n = Array.from({ length: vu }, () => new Array(sr).fill(void 0)), i = (m, w, T) => {
     n[w][m] = T;
@@ -1186,7 +1186,7 @@ function d1(r) {
     const w = m < 2 ? sr - 2 : sr - 1;
     for (let T = 6 - m; T <= w; T++) i(T, m, m < 2 ? l : m === 6 ? u : ga);
   }
-  const b = [Es, kc, xc, vo(ao.skyRainDay), ca(Es, ga, 0.2), ca(r, ga, 0.35)];
+  const b = [Es, kc, xc, wo(oo.skyRainDay), ca(Es, ga, 0.2), ca(r, ga, 0.35)];
   [2, 3, 2, 3, 3].forEach((m, w) => {
     const T = 9 + w * 6;
     for (let E = 0; E < m; E++) {
@@ -1207,9 +1207,9 @@ function d1(r) {
   return i(44, 20, l1), n;
 }
 function p1(r, n, i, l) {
-  const u = Math.max(1, Math.round(r)), b = Math.max(1, Math.round(n)), m = new Uint8ClampedArray(u * b * 4), w = vo(l.skyClearDay), T = vo(l.skyFogDay), E = d1(w), S = Math.round(b * 0.55), D = Pi(1 - Math.log(i / eh) / Math.log(c1 / eh)), N = ca(w, T, D), M = (H) => Pi((H - 0.1) / 0.9), Y = Pi((1 - Math.exp(-2 / i) - 0.2) / 0.8), X = Math.round(u / 2 - sr / 2), z = S + 3;
-  for (let H = 0; H < b; H++) {
-    const et = z - 1 - H, rt = H - z;
+  const u = Math.max(1, Math.round(r)), b = Math.max(1, Math.round(n)), m = new Uint8ClampedArray(u * b * 4), w = wo(l.skyClearDay), T = wo(l.skyFogDay), E = d1(w), S = Math.round(b * 0.55), D = Pi(1 - Math.log(i / eh) / Math.log(c1 / eh)), N = ca(w, T, D), M = (R) => Pi((R - 0.1) / 0.9), Y = Pi((1 - Math.exp(-2 / i) - 0.2) / 0.8), X = Math.round(u / 2 - sr / 2), z = S + 3;
+  for (let R = 0; R < b; R++) {
+    const et = z - 1 - R, rt = R - z;
     for (let ut = 0; ut < u; ut++) {
       const tt = ut - X;
       let V, G;
@@ -1218,17 +1218,17 @@ function p1(r, n, i, l) {
         V = nt, G = Y;
       else if (et >= 0 && et <= 1 && tt >= 4 - et && tt <= 5 - et)
         V = ca(pn, th, 0.15), G = Y;
-      else if (H < S) {
-        const dt = Pi(((H + 0.5) / S - 0.15) / 0.85) * 3, U = Math.min(3, Math.floor(dt + Ds(ut + 2, H + 5)));
+      else if (R < S) {
+        const dt = Pi(((R + 0.5) / S - 0.15) / 0.85) * 3, U = Math.min(3, Math.floor(dt + Ds(ut + 2, R + 5)));
         V = ca(N, pn, U * 0.1), G = D * 0.95;
       } else {
-        const dt = (H - S + 0.5) / (b - S), U = Math.min(1.5, 6e-3 / (dt * dt)), Ft = Pi(dt * 1.4) * 3, K = Math.min(3, Math.floor(Ft + Ds(ut + 1, H + 6)));
+        const dt = (R - S + 0.5) / (b - S), U = Math.min(1.5, 6e-3 / (dt * dt)), Ft = Pi(dt * 1.4) * 3, K = Math.min(3, Math.floor(Ft + Ds(ut + 1, R + 6)));
         V = ca(th, s1, K / 3);
         const it = 1 + Math.round(dt * 7), ct = Math.floor(ut / (it * 3)), vt = 0.06 + 0.16 * dt, O = ut % (it * 3) < it;
-        O && Qp(ct, H) < vt ? V = ca(V, pn, 0.18 + 0.1 * (1 - dt)) : O && dt > 0.5 && Qp(ct, H - 1) < vt && (V = ca(V, ga, 0.12)), G = M(1 - Math.exp(-U / i)), rt === 0 && tt >= 3 && tt <= 8 ? (V = ca(V, pn, tt < 6 ? 0.8 : 0.45), G = Y) : rt >= 0 && rt <= 2 && tt >= sr && tt < sr + 40 ? ((1 - (tt - sr) / 40) * (rt === 1 ? 0.9 : 0.5) > Ds(ut, H + 3) && (V = ca(V, pn, 0.5)), G = Y) : rt === 0 && tt >= 6 && tt < sr && (V = ca(V, ga, tt % 2 === 0 ? 0.35 : 0.2), G = Y);
+        O && Qp(ct, R) < vt ? V = ca(V, pn, 0.18 + 0.1 * (1 - dt)) : O && dt > 0.5 && Qp(ct, R - 1) < vt && (V = ca(V, ga, 0.12)), G = M(1 - Math.exp(-U / i)), rt === 0 && tt >= 3 && tt <= 8 ? (V = ca(V, pn, tt < 6 ? 0.8 : 0.45), G = Y) : rt >= 0 && rt <= 2 && tt >= sr && tt < sr + 40 ? ((1 - (tt - sr) / 40) * (rt === 1 ? 0.9 : 0.5) > Ds(ut, R + 3) && (V = ca(V, pn, 0.5)), G = Y) : rt === 0 && tt >= 6 && tt < sr && (V = ca(V, ga, tt % 2 === 0 ? 0.35 : 0.2), G = Y);
       }
-      const mt = G > Ds(ut, H) ? T : V, Lt = (H * u + ut) * 4;
-      m[Lt] = mt[0], m[Lt + 1] = mt[1], m[Lt + 2] = mt[2], m[Lt + 3] = 255;
+      const mt = G > Ds(ut, R) ? T : V, Dt = (R * u + ut) * 4;
+      m[Dt] = mt[0], m[Dt + 1] = mt[1], m[Dt + 2] = mt[2], m[Dt + 3] = 255;
     }
   }
   return { data: m, w: u, h: b };
@@ -1346,8 +1346,8 @@ function y1(r, n) {
     S.classList.remove("mvMoving", "mvLit"), S.style.setProperty("--rx", "0deg"), S.style.setProperty("--ry", "0deg"), S.style.setProperty("--sc", 1), S._down = !1;
   };
   r.addEventListener("pointermove", (S) => {
-    var H, et;
-    const D = S.pointerType === "touch" || Ge() ? null : (et = (H = S.target).closest) == null ? void 0 : et.call(H, Mc);
+    var R, et;
+    const D = S.pointerType === "touch" || Ge() ? null : (et = (R = S.target).closest) == null ? void 0 : et.call(R, Mc);
     if (i && i !== D && l(i), i = D, !D || D.disabled) return;
     const N = Fe.pivot, M = D.getBoundingClientRect(), Y = (S.clientX - M.left) / M.width, X = (S.clientY - M.top) / M.height, z = 1;
     D.classList.add("mvPv", "mvMoving", "mvLit"), D.style.setProperty("--pv-persp", N.persp / js(Math.max(D.offsetWidth, D.offsetHeight)) + "px"), D.style.setProperty("--ry", (z * (Y - 0.5) * 2 * N.tilt * js(D.offsetWidth)).toFixed(3) + "deg"), D.style.setProperty("--rx", (z * -(X - 0.5) * 2 * N.tilt * js(D.offsetHeight)).toFixed(3) + "deg"), D.style.setProperty("--mx", (Y * 100).toFixed(1) + "%"), D.style.setProperty("--my", (X * 100).toFixed(1) + "%"), D._down || D.style.setProperty("--sc", Sc(D, N.lift));
@@ -1399,8 +1399,8 @@ function y1(r, n) {
   let m = null;
   const w = (S, D, N) => {
     S.querySelector(":scope>.mvEdge") || S.insertAdjacentHTML("afterbegin", '<span class="mvEdgeFill" aria-hidden="true"></span><span class="mvEdge" aria-hidden="true"><i></i></span>');
-    const M = S.getBoundingClientRect(), Y = M.width / 2, X = M.height / 2, z = D.clientX - M.left - Y, H = D.clientY - M.top - X, et = z ? Y / Math.abs(z) : 1 / 0, rt = H ? X / Math.abs(H) : 1 / 0, ut = Math.min(Math.max(1 / Math.min(et, rt), 0), 1);
-    let tt = Math.atan2(H, z) * 180 / Math.PI + 90;
+    const M = S.getBoundingClientRect(), Y = M.width / 2, X = M.height / 2, z = D.clientX - M.left - Y, R = D.clientY - M.top - X, et = z ? Y / Math.abs(z) : 1 / 0, rt = R ? X / Math.abs(R) : 1 / 0, ut = Math.min(Math.max(1 / Math.min(et, rt), 0), 1);
+    let tt = Math.atan2(R, z) * 180 / Math.PI + 90;
     tt < 0 && (tt += 360);
     const V = N ? 100 : ut * 100;
     S.style.setProperty("--edge-proximity", V.toFixed(3)), S.style.setProperty("--cursor-angle", tt.toFixed(3) + "deg"), S.classList.toggle("mvLitEdge", N || V >= Fe.outline.lightAt);
@@ -1494,21 +1494,21 @@ function k1(r) {
     if (!m || Ge() || b.disabled) return;
     const w = i(m);
     if (!w || w === b) return;
-    const T = l(m, w), E = m.getBoundingClientRect(), S = w.getBoundingClientRect(), D = getComputedStyle(w).borderRadius, N = m.getRootNode(), M = wu(m), Y = (ut = M.dataset) == null ? void 0 : ut.k, X = yu(m, M), z = performance.now(), H = () => {
+    const T = l(m, w), E = m.getBoundingClientRect(), S = w.getBoundingClientRect(), D = getComputedStyle(w).borderRadius, N = m.getRootNode(), M = wu(m), Y = (ut = M.dataset) == null ? void 0 : ut.k, X = yu(m, M), z = performance.now(), R = () => {
       var U, Ft, K;
       const tt = Y && !M.isConnected ? (U = N.querySelector) == null ? void 0 : U.call(N, '[data-k="' + CSS.escape(Y) + '"]') : M, V = tt && xu(tt, X), G = (Ft = V == null ? void 0 : V.matches) != null && Ft.call(V, n) ? i(V) : null;
       if (!G || l(V, G) === T) {
-        performance.now() - z < 700 && requestAnimationFrame(H);
+        performance.now() - z < 700 && requestAnimationFrame(R);
         return;
       }
-      const nt = V.getBoundingClientRect(), mt = G.getBoundingClientRect(), Lt = getComputedStyle(G);
+      const nt = V.getBoundingClientRect(), mt = G.getBoundingClientRect(), Dt = getComputedStyle(G);
       (K = V.querySelector(":scope>.mvSegInd")) == null || K.remove();
       const dt = document.createElement("span");
-      dt.className = "mvSegInd", dt.style.cssText = "top:" + (mt.top - nt.top - V.clientTop) + "px;height:" + mt.height + "px;border-radius:" + D + ";background:" + Lt.backgroundColor + ";box-shadow:" + Lt.boxShadow, getComputedStyle(V).position === "static" && (V.style.position = "relative"), V.prepend(dt), V.classList.add("mvSegMoving"), Ii(dt, S.left - E.left - V.clientLeft, S.width, mt.left - nt.left - V.clientLeft, mt.width), clearTimeout(V._seg), V._seg = setTimeout(() => {
+      dt.className = "mvSegInd", dt.style.cssText = "top:" + (mt.top - nt.top - V.clientTop) + "px;height:" + mt.height + "px;border-radius:" + D + ";background:" + Dt.backgroundColor + ";box-shadow:" + Dt.boxShadow, getComputedStyle(V).position === "static" && (V.style.position = "relative"), V.prepend(dt), V.classList.add("mvSegMoving"), Ii(dt, S.left - E.left - V.clientLeft, S.width, mt.left - nt.left - V.clientLeft, mt.width), clearTimeout(V._seg), V._seg = setTimeout(() => {
         dt.remove(), V.classList.remove("mvSegMoving");
       }, Fe.tabs.dur + 20);
     };
-    requestAnimationFrame(H);
+    requestAnimationFrame(R);
   }, !0);
 }
 const _u = (r) => getComputedStyle(r).placeItems.startsWith("end");
@@ -1554,7 +1554,7 @@ function oh(r) {
   const n = Fe.expand;
   [...r.children].slice(1).forEach((i, l) => i.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: n.delay + l * n.stagger, easing: "cubic-bezier(.2,0,0,1)", fill: "backwards" }));
 }
-const Ze = 6e4, le = 36e5, La = 864e5, Fi = 1440, A1 = 6, L1 = 10 * Ze, rh = 3, T1 = 3, Bs = { day: [6, 22], waking: [7, 23], all: [0, 24] }, D1 = [[-5, [91, 141, 239]], [5, [79, 195, 230]], [12, [95, 211, 160]], [18, [255, 211, 77]], [24, [255, 159, 67]], [30, [255, 91, 79]]], E1 = "M6.5 18.5h11a4 4 0 0 0 .4-7.98 5.5 5.5 0 0 0-10.6-1.1A4.5 4.5 0 0 0 6.5 18.5Z", nh = (r, n, i, l) => '<circle cx="' + r + '" cy="' + n + '" r="' + i + '"/><path d="' + [0, 45, 90, 135, 180, 225, 270, 315].map((u) => {
+const Ze = 6e4, ce = 36e5, La = 864e5, Fi = 1440, A1 = 6, L1 = 10 * Ze, rh = 3, T1 = 3, Bs = { day: [6, 22], waking: [7, 23], all: [0, 24] }, D1 = [[-5, [91, 141, 239]], [5, [79, 195, 230]], [12, [95, 211, 160]], [18, [255, 211, 77]], [24, [255, 159, 67]], [30, [255, 91, 79]]], E1 = "M6.5 18.5h11a4 4 0 0 0 .4-7.98 5.5 5.5 0 0 0-10.6-1.1A4.5 4.5 0 0 0 6.5 18.5Z", nh = (r, n, i, l) => '<circle cx="' + r + '" cy="' + n + '" r="' + i + '"/><path d="' + [0, 45, 90, 135, 180, 225, 270, 315].map((u) => {
   const b = Math.cos(u * Math.PI / 180), m = Math.sin(u * Math.PI / 180), w = i + 2, T = i + 2 + l;
   return "M" + (r + b * w).toFixed(2) + " " + (n + m * w).toFixed(2) + "L" + (r + b * T).toFixed(2) + " " + (n + m * T).toFixed(2);
 }).join("") + '"/>', tr = (r) => '<path d="' + E1 + '"' + (r ? ' transform="' + r + '"' : "") + "/>", er = (r) => '<path d="' + r + '"/>', ih = '<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10Z"/>';
@@ -1592,7 +1592,7 @@ function B1(r, n) {
       return '<circle cx="12" cy="12" r="8"/>' + er("M12 8v5M12 16h.01");
   }
 }
-const Ac = (r, n) => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + B1(r, n) + "</svg>", P1 = /* @__PURE__ */ new Set(["rainy", "pouring", "lightning", "lightning-rainy", "hail", "snowy", "snowy-rainy"]), R1 = 30 * Ze, H1 = 7, O1 = 3, sh = 1, N1 = Ze, I1 = 15 * Ze, F1 = 5, ce = {
+const Ac = (r, n) => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + B1(r, n) + "</svg>", P1 = /* @__PURE__ */ new Set(["rainy", "pouring", "lightning", "lightning-rainy", "hail", "snowy", "snowy-rainy"]), R1 = 30 * Ze, H1 = 7, O1 = 3, sh = 1, N1 = Ze, I1 = 15 * Ze, F1 = 5, de = {
   back: "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",
   close: "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z",
   calendar: "M9,10H7V12H9V10M13,10H11V12H13V10M17,10H15V12H17V10M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M19,19H5V8H19V19Z",
@@ -1704,7 +1704,7 @@ const z1 = {
   sunny: "Sunny",
   windy: "Windy",
   "windy-variant": "Windy, cloudy"
-}, G1 = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw"], $1 = Object.keys(kt.phases), U1 = { low: "var(--success-color, #43a047)", moderate: "var(--warning-color, #ffa600)", high: "var(--orange-color, #ff9800)", very_high: "var(--error-color, #db4437)", extreme: "var(--purple-color, #926bc7)" }, dh = { good: "var(--success-color, #43a047)", fair: "var(--lime-color, #cddc39)", moderate: "var(--warning-color, #ffa600)", poor: "var(--orange-color, #ff9800)", very_poor: "var(--error-color, #db4437)", extremely_poor: "var(--purple-color, #926bc7)" }, Au = [["good", 15], ["fair", 25], ["moderate", 37.5], ["poor", 50], ["very_poor", 75], ["extremely_poor", 1 / 0]], Rs = 100, ph = "µg/m³", Y1 = "weather_alerts.air_quality_pollen", Ys = ["aqi", "pm25", "pm10", "nitrogen_dioxide", "ozone"], Z1 = { "m/s": 1, "km/h": 1 / 3.6, mph: 0.44704, kn: 0.514444, "ft/s": 0.3048 }, K1 = [0.5, 1.6, 3.4, 5.5, 8, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7], X1 = { hPa: 1, mbar: 1, kPa: 10, inHg: 33.8639, mmHg: 1.33322 }, J1 = { daily: 1, hourly: 2 }, At = (r) => String(r ?? "").replace(/[&<>"']/g, (n) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[n]), sa = (r, n) => r.replace(/\{(\w+)\}/g, (i, l) => n[l] ?? ""), nr = (r) => '<svg class="wbIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + r + '"/></svg>', hh = /* @__PURE__ */ new Map();
+}, G1 = ["n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw"], $1 = Object.keys(kt.phases), U1 = { low: "var(--success-color, #43a047)", moderate: "var(--warning-color, #ffa600)", high: "var(--orange-color, #ff9800)", very_high: "var(--error-color, #db4437)", extreme: "var(--purple-color, #926bc7)" }, dh = { good: "var(--success-color, #43a047)", fair: "var(--lime-color, #cddc39)", moderate: "var(--warning-color, #ffa600)", poor: "var(--orange-color, #ff9800)", very_poor: "var(--error-color, #db4437)", extremely_poor: "var(--purple-color, #926bc7)" }, Au = [["good", 15], ["fair", 25], ["moderate", 37.5], ["poor", 50], ["very_poor", 75], ["extremely_poor", 1 / 0]], Rs = 100, ph = "µg/m³", Y1 = "weather_alerts.air_quality_pollen", Ys = ["aqi", "pm25", "pm10", "nitrogen_dioxide", "ozone"], Z1 = { "m/s": 1, "km/h": 1 / 3.6, mph: 0.44704, kn: 0.514444, "ft/s": 0.3048 }, K1 = [0.5, 1.6, 3.4, 5.5, 8, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7], X1 = { hPa: 1, mbar: 1, kPa: 10, inHg: 33.8639, mmHg: 1.33322 }, J1 = { daily: 1, hourly: 2 }, Lt = (r) => String(r ?? "").replace(/[&<>"']/g, (n) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[n]), sa = (r, n) => r.replace(/\{(\w+)\}/g, (i, l) => n[l] ?? ""), nr = (r) => '<svg class="wbIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + r + '"/></svg>', hh = /* @__PURE__ */ new Map();
 function Lu(r) {
   let n = hh.get(r);
   if (n === void 0) {
@@ -1973,19 +1973,19 @@ const xg = (r, n, i) => {
 }, kg = (r, n, i, l) => {
   const u = i * Math.abs(1 - 2 * l), b = l < 0.5 ? 0 : 1;
   return "M " + r + " " + (n - i) + " A " + i + " " + i + " 0 0 0 " + r + " " + (n + i) + " A " + u + " " + i + " 0 0 " + b + " " + r + " " + (n - i) + " Z";
-}, ma = ({ icon: r, name: n, sub: i, visual: l, double: u, backdrop: b, cls: m, zone: w, callouts: T }) => '<div class="wbCard wbSquare' + (u ? " wbDouble" : "") + (b ? " wbHasBackdrop" : "") + (w != null ? " wbZoned" : "") + (m ? " " + m : "") + '">' + (b ? '<div class="wbBackdrop" aria-hidden="true">' + b + "</div>" : "") + '<div class="wbHead"><div class="wbChip wbPlain">' + Lu(r) + '</div><div class="wbText"><span class="wbName">' + At(n) + "</span>" + (i ? '<span class="wbSub">' + At(i) + "</span>" : "") + "</div></div>" + (w != null ? '<div class="wbZone">' + w + "</div>" + (T != null && T.length ? '<div class="wbCallouts">' + T.slice(0, 3).map((E) => Array.isArray(E) ? '<span class="wbCallout"><span>' + At(E[0]) + "</span><span>" + At(E[1]) + "</span></span>" : '<span class="wbCallout wbAdvice"><span>' + At(E) + "</span></span>").join("") + "</div>" : "") : '<div class="wbVisual">' + l + "</div>") + "</div>", Os = (r) => '<div class="wbZoneM">' + r + "</div>", Qa = (r, n) => '<div class="wbValue"><span class="wbNum">' + At(r) + "</span>" + (n ? '<span class="wbUnitV">' + At(n) + "</span>" : "") + "</div>";
+}, ma = ({ icon: r, name: n, sub: i, visual: l, double: u, backdrop: b, cls: m, zone: w, callouts: T }) => '<div class="wbCard wbSquare' + (u ? " wbDouble" : "") + (b ? " wbHasBackdrop" : "") + (w != null ? " wbZoned" : "") + (m ? " " + m : "") + '">' + (b ? '<div class="wbBackdrop" aria-hidden="true">' + b + "</div>" : "") + '<div class="wbHead"><div class="wbChip wbPlain">' + Lu(r) + '</div><div class="wbText"><span class="wbName">' + Lt(n) + "</span>" + (i ? '<span class="wbSub">' + Lt(i) + "</span>" : "") + "</div></div>" + (w != null ? '<div class="wbZone">' + w + "</div>" + (T != null && T.length ? '<div class="wbCallouts">' + T.slice(0, 3).map((E) => Array.isArray(E) ? '<span class="wbCallout"><span>' + Lt(E[0]) + "</span><span>" + Lt(E[1]) + "</span></span>" : '<span class="wbCallout wbAdvice"><span>' + Lt(E) + "</span></span>").join("") + "</div>" : "") : '<div class="wbVisual">' + l + "</div>") + "</div>", Os = (r) => '<div class="wbZoneM">' + r + "</div>", to = (r, n) => '<div class="wbValue"><span class="wbNum">' + Lt(r) + "</span>" + (n ? '<span class="wbUnitV">' + Lt(n) + "</span>" : "") + "</div>";
 function Mg(r) {
   const n = r.max - r.min || 1, i = (w) => 100 - (Math.min(r.max, Math.max(r.min, w)) - r.min) / n * 100, l = (w) => w / Fi * 100 + "%", u = (w) => w.map((T) => T.t + "," + i(T.v)).join(" "), b = r.kind === "line" ? r.points : [];
-  let m = '<div class="wbDayChart"><div class="wbDcSun">' + r.sun.map((w) => '<span class="wbDcSunMark" style="left:' + l(w.t) + '">' + nr(w.rise ? ce.sunsetUp : ce.sunsetDown) + At(w.label) + "</span>").join("") + "</div>";
-  return m += '<div class="wbDcY">' + r.ticks.map((w) => '<span style="top:' + i(w) + '%">' + At(r.format(w)) + "</span>").join("") + "</div>", m += '<div class="wbDcPlot"><svg viewBox="0 0 ' + Fi + ' 100" preserveAspectRatio="none">' + r.night.map(([w, T]) => '<rect class="wbDcNight" x="' + w + '" y="0" width="' + (T - w) + '" height="100"></rect>').join("") + r.ticks.map((w) => '<line class="wbDcGrid" x1="0" x2="' + Fi + '" y1="' + i(w) + '" y2="' + i(w) + '" vector-effect="non-scaling-stroke"></line>').join("") + r.sun.map((w) => '<line class="wbDcSunLine" x1="' + w.t + '" x2="' + w.t + '" y1="0" y2="100" vector-effect="non-scaling-stroke"></line>').join("") + (r.past && r.past.length > 1 ? '<polyline class="wbDcPast" points="' + u(r.past) + '" vector-effect="non-scaling-stroke"></polyline>' : "") + (b.length > 1 ? '<polygon class="wbDcArea" points="' + b[0].t + ",100 " + u(b) + " " + b[b.length - 1].t + ',100"></polygon><polyline class="wbDcLine" points="' + u(b) + '" vector-effect="non-scaling-stroke"></polyline>' : "") + (r.now ? '<line class="wbDcNow" x1="' + r.now.t + '" x2="' + r.now.t + '" y1="0" y2="100" vector-effect="non-scaling-stroke"></line>' : "") + "</svg>" + (r.kind === "bars" ? r.points.filter((w) => w.v > 0).map((w) => '<i class="wbDcBar" style="left:' + l(w.t + 12) + ";width:" + l(36) + ";height:" + (100 - i(w.v)) + '%"></i>').join("") : "") + (r.now && r.kind === "line" ? '<i class="wbDcDot" style="left:' + l(r.now.t) + ";top:" + i(r.now.v) + '%"></i>' : "") + (r.peak ? '<span class="wbDcPeak" style="left:' + l(r.peak.t) + ";top:" + i(r.peak.v) + '%">' + At(r.peak.label) + "</span>" : "") + (r.note ? '<span class="wbDcNote">' + At(r.note) + "</span>" : "") + "</div>", m += '<div class="wbDcX">' + r.hours.map((w) => '<span class="' + (w.minor ? "wbMinor" : "") + '" style="left:' + l(w.t) + '">' + At(w.label) + "</span>").join("") + "</div></div>", m;
+  let m = '<div class="wbDayChart"><div class="wbDcSun">' + r.sun.map((w) => '<span class="wbDcSunMark" style="left:' + l(w.t) + '">' + nr(w.rise ? de.sunsetUp : de.sunsetDown) + Lt(w.label) + "</span>").join("") + "</div>";
+  return m += '<div class="wbDcY">' + r.ticks.map((w) => '<span style="top:' + i(w) + '%">' + Lt(r.format(w)) + "</span>").join("") + "</div>", m += '<div class="wbDcPlot"><svg viewBox="0 0 ' + Fi + ' 100" preserveAspectRatio="none">' + r.night.map(([w, T]) => '<rect class="wbDcNight" x="' + w + '" y="0" width="' + (T - w) + '" height="100"></rect>').join("") + r.ticks.map((w) => '<line class="wbDcGrid" x1="0" x2="' + Fi + '" y1="' + i(w) + '" y2="' + i(w) + '" vector-effect="non-scaling-stroke"></line>').join("") + r.sun.map((w) => '<line class="wbDcSunLine" x1="' + w.t + '" x2="' + w.t + '" y1="0" y2="100" vector-effect="non-scaling-stroke"></line>').join("") + (r.past && r.past.length > 1 ? '<polyline class="wbDcPast" points="' + u(r.past) + '" vector-effect="non-scaling-stroke"></polyline>' : "") + (b.length > 1 ? '<polygon class="wbDcArea" points="' + b[0].t + ",100 " + u(b) + " " + b[b.length - 1].t + ',100"></polygon><polyline class="wbDcLine" points="' + u(b) + '" vector-effect="non-scaling-stroke"></polyline>' : "") + (r.now ? '<line class="wbDcNow" x1="' + r.now.t + '" x2="' + r.now.t + '" y1="0" y2="100" vector-effect="non-scaling-stroke"></line>' : "") + "</svg>" + (r.kind === "bars" ? r.points.filter((w) => w.v > 0).map((w) => '<i class="wbDcBar" style="left:' + l(w.t + 12) + ";width:" + l(36) + ";height:" + (100 - i(w.v)) + '%"></i>').join("") : "") + (r.now && r.kind === "line" ? '<i class="wbDcDot" style="left:' + l(r.now.t) + ";top:" + i(r.now.v) + '%"></i>' : "") + (r.peak ? '<span class="wbDcPeak" style="left:' + l(r.peak.t) + ";top:" + i(r.peak.v) + '%">' + Lt(r.peak.label) + "</span>" : "") + (r.note ? '<span class="wbDcNote">' + Lt(r.note) + "</span>" : "") + "</div>", m += '<div class="wbDcX">' + r.hours.map((w) => '<span class="' + (w.minor ? "wbMinor" : "") + '" style="left:' + l(w.t) + '">' + Lt(w.label) + "</span>").join("") + "</div></div>", m;
 }
 function kh(r, n, i = 120, l = 300) {
-  const m = r.map((H) => H.value), w = Math.min(...m), T = Math.max(...m), E = T - w || 1, S = (H) => H / (r.length - 1) * l, D = (H) => 18 + (1 - (H - w) / E) * (i - 18 - 18), N = r.map((H, et) => [S(et), D(H.value)]), M = N.length > 2 ? ku(N) : "M" + N.map((H) => H[0].toFixed(1) + " " + H[1].toFixed(1)).join("L"), Y = m.indexOf(T), X = m.indexOf(w), z = (H) => H === 0 ? "start" : H === r.length - 1 ? "end" : "middle";
-  return '<svg class="wbChart" viewBox="0 0 ' + l + " " + i + '" aria-hidden="true">' + Mu(l, 18, i - 18) + ('<path class="wbArea" d="' + M + "L" + l + " " + (i - 18) + "L0 " + (i - 18) + 'Z"></path>') + '<path class="wbLine" d="' + M + '" vector-effect="non-scaling-stroke"></path><text x="' + S(Y) + '" y="' + (D(T) - 6) + '" text-anchor="' + z(Y) + '">' + At(n(T)) + '</text><text x="' + S(X) + '" y="' + (D(w) + 14) + '" text-anchor="' + z(X) + '">' + At(n(w)) + '</text><text x="0" y="' + i + '" text-anchor="start">' + At(r[0].label) + '</text><text x="' + l + '" y="' + i + '" text-anchor="end">' + At(r[r.length - 1].label) + "</text></svg>";
+  const m = r.map((R) => R.value), w = Math.min(...m), T = Math.max(...m), E = T - w || 1, S = (R) => R / (r.length - 1) * l, D = (R) => 18 + (1 - (R - w) / E) * (i - 18 - 18), N = r.map((R, et) => [S(et), D(R.value)]), M = N.length > 2 ? ku(N) : "M" + N.map((R) => R[0].toFixed(1) + " " + R[1].toFixed(1)).join("L"), Y = m.indexOf(T), X = m.indexOf(w), z = (R) => R === 0 ? "start" : R === r.length - 1 ? "end" : "middle";
+  return '<svg class="wbChart" viewBox="0 0 ' + l + " " + i + '" aria-hidden="true">' + Mu(l, 18, i - 18) + ('<path class="wbArea" d="' + M + "L" + l + " " + (i - 18) + "L0 " + (i - 18) + 'Z"></path>') + '<path class="wbLine" d="' + M + '" vector-effect="non-scaling-stroke"></path><text x="' + S(Y) + '" y="' + (D(T) - 6) + '" text-anchor="' + z(Y) + '">' + Lt(n(T)) + '</text><text x="' + S(X) + '" y="' + (D(w) + 14) + '" text-anchor="' + z(X) + '">' + Lt(n(w)) + '</text><text x="0" y="' + i + '" text-anchor="start">' + Lt(r[0].label) + '</text><text x="' + l + '" y="' + i + '" text-anchor="end">' + Lt(r[r.length - 1].label) + "</text></svg>";
 }
 function Sg(r, n) {
   const b = r.map((D) => D.value).concat([]), m = Math.min(...b) - 2, w = Math.max(...b) + 1, T = w - m || 1, E = 300 / r.length, S = (D) => (1 - (D - m) / T) * 104;
-  return '<svg class="wbChart" viewBox="0 0 300 120" aria-hidden="true">' + r.map((D, N) => '<rect class="wbBar' + (D.now ? " wbNowBar" : "") + '" x="' + (N * E + E * 0.2) + '" y="' + S(D.value) + '" width="' + E * 0.6 + '" height="' + (104 - S(D.value)) + '" rx="6"></rect><text x="' + (N * E + E / 2) + '" y="120" text-anchor="middle">' + At(D.label) + "</text>").join("") + "</svg>";
+  return '<svg class="wbChart" viewBox="0 0 300 120" aria-hidden="true">' + r.map((D, N) => '<rect class="wbBar' + (D.now ? " wbNowBar" : "") + '" x="' + (N * E + E * 0.2) + '" y="' + S(D.value) + '" width="' + E * 0.6 + '" height="' + (104 - S(D.value)) + '" rx="6"></rect><text x="' + (N * E + E / 2) + '" y="120" text-anchor="middle">' + Lt(D.label) + "</text>").join("") + "</svg>";
 }
 const _g = [
   [44.5, 40.1, 16.5, 13.2, -15, 0.7],
@@ -2010,19 +2010,19 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   D.className = "wbBento", S.appendChild(D), r.replaceChildren(S);
   const N = document.createElement("div");
   N.className = "wb wbPopup", N.dataset.style = l, N.hidden = !0;
-  const M = ["aq_tile", "pollen_tile", "radar_tile"], Y = ["current", "hourly", "sun", "pollen_tile", "moon", "uv_index", "aq_tile", "humidity", "pressure", "wind", "visibility", "radar_tile", "compared_to_average", "precipitation", "air_quality"].filter((p) => !b || b.includes(p)), X = { current: "wide", hourly: "wide", compared_to_average: "double" }, z = ["sun", "moon", "uv_index", "aq_tile", "pollen_tile", "humidity", "pressure", "wind"], H = {};
+  const M = ["aq_tile", "pollen_tile", "radar_tile"], Y = ["current", "hourly", "sun", "pollen_tile", "moon", "uv_index", "aq_tile", "humidity", "pressure", "wind", "visibility", "radar_tile", "compared_to_average", "precipitation", "air_quality"].filter((p) => !b || b.includes(p)), X = { current: "wide", hourly: "wide", compared_to_average: "double" }, z = ["sun", "moon", "uv_index", "aq_tile", "pollen_tile", "humidity", "pressure", "wind"], R = {};
   Y.forEach((p) => {
     const g = document.createElement("div");
-    g.className = "wbItem", g.dataset.card = p, g.dataset.size = X[p] || "tile", g.hidden = !0, z.includes(p) && (g.dataset.xl = ""), D.appendChild(g), H[p] = { el: g, html: null };
+    g.className = "wbItem", g.dataset.card = p, g.dataset.size = X[p] || "tile", g.hidden = !0, z.includes(p) && (g.dataset.xl = ""), D.appendChild(g), R[p] = { el: g, html: null };
   });
   let et = !1, rt = null, ut = 0, tt = -1, V = !1, G = null, nt = "";
-  const mt = "homecore-next-view", Lt = (() => {
+  const mt = "homecore-next-view", Dt = (() => {
     try {
       return localStorage.getItem(mt);
     } catch {
       return null;
     }
-  })(), dt = { graph: void 0, range: { preset: "day" }, picking: !1, openDay: void 0, opener: void 0, dayMode: "temperature", hourlyMode: "temperature", hourlyView: Lt === "bars" ? "bars" : "strip", aq: void 0 }, U = { todayHistory: void 0, rain: void 0, temperatureHistory: void 0, pressureHistory: void 0, aqHistory: void 0, categories: void 0, lastFetch: 0 };
+  })(), dt = { graph: void 0, range: { preset: "day" }, picking: !1, openDay: void 0, opener: void 0, dayMode: "temperature", hourlyMode: "temperature", hourlyView: Dt === "bars" ? "bars" : "strip", aq: void 0 }, U = { todayHistory: void 0, rain: void 0, temperatureHistory: void 0, pressureHistory: void 0, aqHistory: void 0, categories: void 0, lastFetch: 0 };
   let Ft = /* @__PURE__ */ new Date(), K = /* @__PURE__ */ new Date();
   const it = {}, ct = {}, vt = {}, O = (p) => {
     var g;
@@ -2041,56 +2041,56 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   function yt(p, g, v) {
     var B;
     if (typeof ((B = p.connection) == null ? void 0 : B.subscribeMessage) != "function") return;
-    const x = { entityId: v };
+    const k = { entityId: v };
     try {
-      x.unsub = Promise.resolve(p.connection.subscribeMessage((j) => {
-        et || ct[g] !== x || (j != null && j.forecast ? vt[g] = { entityId: v, forecast: j.forecast } : delete vt[g], Wr());
+      k.unsub = Promise.resolve(p.connection.subscribeMessage((j) => {
+        et || ct[g] !== k || (j != null && j.forecast ? vt[g] = { entityId: v, forecast: j.forecast } : delete vt[g], Wr());
       }, { type: "weather/subscribe_forecast", forecast_type: g, entity_id: v }));
     } catch (j) {
-      x.unsub = Promise.reject(j);
+      k.unsub = Promise.reject(j);
     }
-    x.unsub.catch(() => {
-      ct[g] === x && delete ct[g];
-    }), ct[g] = x;
+    k.unsub.catch(() => {
+      ct[g] === k && delete ct[g];
+    }), ct[g] = k;
   }
   function Mt(p, g) {
     var v;
-    for (const x of ["daily", "hourly"]) {
-      const B = gg(p, g, x);
-      ((v = ct[x]) == null ? void 0 : v.entityId) !== (B == null ? void 0 : B.entity_id) && (pt(x), B && yt(p, x, B.entity_id));
+    for (const k of ["daily", "hourly"]) {
+      const B = gg(p, g, k);
+      ((v = ct[k]) == null ? void 0 : v.entityId) !== (B == null ? void 0 : B.entity_id) && (pt(k), B && yt(p, k, B.entity_id));
     }
   }
-  const Yt = (p, g, v, x = !1) => p.callWS({
+  const Yt = (p, g, v, k = !1) => p.callWS({
     type: "history/history_during_period",
     start_time: v.toISOString(),
     end_time: (/* @__PURE__ */ new Date()).toISOString(),
     entity_ids: [g],
-    minimal_response: x,
-    no_attributes: x,
+    minimal_response: k,
+    no_attributes: k,
     significant_changes_only: !1
   });
   async function Jt(p, g) {
     var Z, J, $;
     const v = Ve(p, g, "pressure");
     if (!v) return;
-    const x = v.stateObj.entity_id, B = await Yt(p, x, new Date(Date.now() - 3 * le)), j = ($ = (J = (Z = B == null ? void 0 : B[x]) == null ? void 0 : Z.find((at) => {
+    const k = v.stateObj.entity_id, B = await Yt(p, k, new Date(Date.now() - 3 * ce)), j = ($ = (J = (Z = B == null ? void 0 : B[k]) == null ? void 0 : Z.find((ot) => {
       var lt;
-      return typeof ((lt = at.a) == null ? void 0 : lt.pressure) == "number";
+      return typeof ((lt = ot.a) == null ? void 0 : lt.pressure) == "number";
     })) == null ? void 0 : J.a) == null ? void 0 : $.pressure;
-    U.pressureHistory = typeof j == "number" ? { entityId: x, value: j } : void 0;
+    U.pressureHistory = typeof j == "number" ? { entityId: k, value: j } : void 0;
   }
   async function Me(p, g) {
     var J;
     const v = Ve(p, g, "temperature");
     if (!v) return;
-    const x = v.stateObj.entity_id, B = Cr(/* @__PURE__ */ new Date()), j = await Yt(p, x, new Date(B.getTime() - H1 * La)), Z = /* @__PURE__ */ new Map();
-    for (const $ of (j == null ? void 0 : j[x]) ?? []) {
-      const at = (J = $.a) == null ? void 0 : J.temperature, lt = new Date(($.lc ?? $.lu) * 1e3);
-      if (typeof at != "number" || lt >= B) continue;
+    const k = v.stateObj.entity_id, B = Cr(/* @__PURE__ */ new Date()), j = await Yt(p, k, new Date(B.getTime() - H1 * La)), Z = /* @__PURE__ */ new Map();
+    for (const $ of (j == null ? void 0 : j[k]) ?? []) {
+      const ot = (J = $.a) == null ? void 0 : J.temperature, lt = new Date(($.lc ?? $.lu) * 1e3);
+      if (typeof ot != "number" || lt >= B) continue;
       const xt = lt.toDateString();
-      Z.set(xt, Math.max(Z.get(xt) ?? -1 / 0, at));
+      Z.set(xt, Math.max(Z.get(xt) ?? -1 / 0, ot));
     }
-    U.temperatureHistory = { entityId: x, dailyHighs: [...Z.values()], days: [...Z.entries()].map(([$, at]) => ({ date: new Date($), high: at })) };
+    U.temperatureHistory = { entityId: k, dailyHighs: [...Z.values()], days: [...Z.entries()].map(([$, ot]) => ({ date: new Date($), high: ot })) };
   }
   async function ht(p) {
     const g = Dc(p);
@@ -2110,13 +2110,13 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     if (!p) return;
     const g = Ve(p, Fa(p), "temperature");
     if (!g) return;
-    const v = g.stateObj.entity_id, x = Cr(/* @__PURE__ */ new Date());
+    const v = g.stateObj.entity_id, k = Cr(/* @__PURE__ */ new Date());
     try {
-      const B = await Yt(p, v, x), j = (Z) => ((B == null ? void 0 : B[v]) ?? []).map((J) => {
+      const B = await Yt(p, v, k), j = (Z) => ((B == null ? void 0 : B[v]) ?? []).map((J) => {
         var $;
         return { time: J.lu * 1e3, value: ($ = J.a) == null ? void 0 : $[Z] };
       }).filter((J) => typeof J.value == "number");
-      U.todayHistory = { day: x.toDateString(), fetched: Date.now(), temperature: j("temperature"), humidity: j("humidity") }, Wr();
+      U.todayHistory = { day: k.toDateString(), fetched: Date.now(), temperature: j("temperature"), humidity: j("humidity") }, Wr();
     } catch {
     }
   }
@@ -2124,8 +2124,8 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     const g = n == null ? void 0 : n();
     if (g)
       try {
-        const v = await Yt(g, p, new Date(Date.now() - 24 * le), !0), x = ((v == null ? void 0 : v[p]) ?? []).filter((j) => ve(j.s)), B = Math.max(1, Math.ceil(x.length / 48));
-        U.aqHistory = { entityId: p, points: x.filter((j, Z) => Z % B === 0).map((j) => ({ label: ra(new Date(j.lu * 1e3), g), value: Number(j.s) })) }, Wr();
+        const v = await Yt(g, p, new Date(Date.now() - 24 * ce), !0), k = ((v == null ? void 0 : v[p]) ?? []).filter((j) => ve(j.s)), B = Math.max(1, Math.ceil(k.length / 48));
+        U.aqHistory = { entityId: p, points: k.filter((j, Z) => Z % B === 0).map((j) => ({ label: ra(new Date(j.lu * 1e3), g), value: Number(j.s) })) }, Wr();
       } catch {
       }
   }
@@ -2138,35 +2138,35 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   }
   function Fa(p) {
     var v;
-    const g = Object.keys(p.states || {}).filter((x) => x.startsWith("weather.") && Xn(p, x)).sort();
-    return i && ((v = p.states) != null && v[i]) ? [i, ...g.filter((x) => x !== i)] : g;
+    const g = Object.keys(p.states || {}).filter((k) => k.startsWith("weather.") && Xn(p, k)).sort();
+    return i && ((v = p.states) != null && v[i]) ? [i, ...g.filter((k) => k !== i)] : g;
   }
   const Wt = (p) => U.categories ? { air: wg(p, U.categories), pollen: yg(p, U.categories) } : { air: [], pollen: [] };
-  function ye(p, g, v, x) {
+  function ye(p, g, v, k) {
     if (l === "line") return '<span class="wbWx wbS' + g + ' wbLineIcon" aria-hidden="true">' + Ac(p, v || p === "clear-night") + "</span>";
     if (l === "smooth") {
-      const B = bu(p, g === 90, v, E + "g-" + x);
+      const B = bu(p, g === 90, v, E + "g-" + k);
       return '<span class="wbWx wbS' + g + " wb" + B.k[0].toUpperCase() + B.k.slice(1) + (B.night ? " wbNight" : "") + '" aria-hidden="true">' + B.svg + "</span>";
     }
-    return '<span class="wbWx wbS' + g + '" aria-hidden="true"><canvas data-wb-wx="' + At(ru(p, v)) + '" data-size="' + g + '"></canvas></span>';
+    return '<span class="wbWx wbS' + g + '" aria-hidden="true"><canvas data-wb-wx="' + Lt(ru(p, v)) + '" data-size="' + g + '"></canvas></span>';
   }
-  const wo = () => O("daily").filter((p) => p.templow != null).slice(0, A1);
-  function oo(p, g) {
-    const v = new Date(g.datetime), x = /* @__PURE__ */ new Date();
-    return Gn(v, x) ? kt.today : Gn(v, new Date(x.getTime() + La)) ? kt.tomorrow : mh(v, p);
+  const yo = () => O("daily").filter((p) => p.templow != null).slice(0, A1);
+  function ro(p, g) {
+    const v = new Date(g.datetime), k = /* @__PURE__ */ new Date();
+    return Gn(v, k) ? kt.today : Gn(v, new Date(k.getTime() + La)) ? kt.tomorrow : mh(v, p);
   }
-  const ji = (p, g, v) => v === 0 ? oo(p, g) : mh(new Date(g.datetime), p);
+  const ji = (p, g, v) => v === 0 ? ro(p, g) : mh(new Date(g.datetime), p);
   function fn(p, g) {
     var lt, xt, Ot, Ht;
     const v = mg(p, g);
     if (!v) return "";
-    const x = wo(), B = dt.openDay !== void 0 ? x[dt.openDay] : void 0, j = Ve(p, g, "temperature"), Z = x[0], J = Z && Gn(new Date(Z.datetime), /* @__PURE__ */ new Date()), $ = ((xt = (lt = p.config) == null ? void 0 : lt.unit_system) == null ? void 0 : xt.temperature) || ((Ot = v.attributes) == null ? void 0 : Ot.temperature_unit) || "";
-    let at = '<div class="wbCard wbWeather' + (B ? " wbIsOpen" : "") + '"><div class="wbClosed"' + (B ? " inert" : "") + '><div class="wbNow">' + (m ? '<button class="wbCurrent wbOpenPage" data-wb="open-page" data-wb-focus="open-page" aria-label="' + At(kt.openPage) + '">' : '<div class="wbCurrent">') + ye(v.state, 90, fg(p), "now") + '<div class="wbTempBlock">' + (j && ve(j.value) ? '<div class="wbTemp"><span class="wbDeg">' + At(oe(Math.round(Number(j.value)), p.locale)) + '</span><span class="wbUnit">' + At($) + "</span></div>" : "") + '<div class="wbPlace">' + At(((Ht = p.config) == null ? void 0 : Ht.location_name) ?? "") + "</div></div>" + (m ? "</button>" : "</div>") + '<div class="wbCondition"><div class="wbCondName">' + At(ar(p, v)) + "</div>" + (J && Z.templow != null ? '<div class="wbRange">' + At(sa(kt.range, { high: Ae(p, Z.temperature), low: Ae(p, Z.templow) })) + "</div>" : "") + "</div></div>";
-    if (at += St(p) + Br(p), x.length) {
-      const Tt = J && j && ve(j.value) ? Ae(p, j.value) : "", Ut = (Et, ft, Nt) => Et === 0 && Tt ? '<span class="wbAsDay">' + At(ft) + '</span><span class="wbAsNow">' + At(Nt) + "</span>" : At(ft);
-      at += '<div class="wbColumns" role="list">' + x.map((Et, ft) => '<button class="wbColumn" role="listitem" data-wb="day" data-index="' + ft + '" data-wb-focus="col-' + ft + '"><span class="wbDay">' + Ut(ft, ji(p, Et, ft), kt.now) + "</span>" + ye(Et.condition ?? "cloudy", 60, !1, "col" + ft) + '<span class="wbTemps"><span class="wbHi">' + Ut(ft, Ae(p, Et.temperature), Tt) + '</span><span class="wbLo">' + At(Ae(p, Et.templow)) + "</span></span></button>").join("") + "</div>", at += '<div class="wbHalves" role="list">' + x.map((Et, ft) => '<button class="wbTile" role="listitem" data-wb="day" data-index="' + ft + '" data-wb-focus="half-' + ft + '">' + ye(Et.condition ?? "cloudy", 40, !1, "half" + ft) + '<span class="wbText"><span class="wbName">' + At(oo(p, Et)) + '</span><span class="wbSub">' + At(sa(kt.highLow, { high: Ae(p, Et.temperature), low: Ae(p, Et.templow) })) + "</span></span></button>").join("") + "</div>";
+    const k = yo(), B = dt.openDay !== void 0 ? k[dt.openDay] : void 0, j = Ve(p, g, "temperature"), Z = k[0], J = Z && Gn(new Date(Z.datetime), /* @__PURE__ */ new Date()), $ = ((xt = (lt = p.config) == null ? void 0 : lt.unit_system) == null ? void 0 : xt.temperature) || ((Ot = v.attributes) == null ? void 0 : Ot.temperature_unit) || "";
+    let ot = '<div class="wbCard wbWeather' + (B ? " wbIsOpen" : "") + '"><div class="wbClosed"' + (B ? " inert" : "") + '><div class="wbNow">' + (m ? '<button class="wbCurrent wbOpenPage" data-wb="open-page" data-wb-focus="open-page" aria-label="' + Lt(kt.openPage) + '">' : '<div class="wbCurrent">') + ye(v.state, 90, fg(p), "now") + '<div class="wbTempBlock">' + (j && ve(j.value) ? '<div class="wbTemp"><span class="wbDeg">' + Lt(oe(Math.round(Number(j.value)), p.locale)) + '</span><span class="wbUnit">' + Lt($) + "</span></div>" : "") + '<div class="wbPlace">' + Lt(((Ht = p.config) == null ? void 0 : Ht.location_name) ?? "") + "</div></div>" + (m ? "</button>" : "</div>") + '<div class="wbCondition"><div class="wbCondName">' + Lt(ar(p, v)) + "</div>" + (J && Z.templow != null ? '<div class="wbRange">' + Lt(sa(kt.range, { high: Ae(p, Z.temperature), low: Ae(p, Z.templow) })) + "</div>" : "") + "</div></div>";
+    if (ot += St(p) + Br(p), k.length) {
+      const Et = J && j && ve(j.value) ? Ae(p, j.value) : "", Ut = (Bt, ft, Nt) => Bt === 0 && Et ? '<span class="wbAsDay">' + Lt(ft) + '</span><span class="wbAsNow">' + Lt(Nt) + "</span>" : Lt(ft);
+      ot += '<div class="wbColumns" role="list">' + k.map((Bt, ft) => '<button class="wbColumn" role="listitem" data-wb="day" data-index="' + ft + '" data-wb-focus="col-' + ft + '"><span class="wbDay">' + Ut(ft, ji(p, Bt, ft), kt.now) + "</span>" + ye(Bt.condition ?? "cloudy", 60, !1, "col" + ft) + '<span class="wbTemps"><span class="wbHi">' + Ut(ft, Ae(p, Bt.temperature), Et) + '</span><span class="wbLo">' + Lt(Ae(p, Bt.templow)) + "</span></span></button>").join("") + "</div>", ot += '<div class="wbHalves" role="list">' + k.map((Bt, ft) => '<button class="wbTile" role="listitem" data-wb="day" data-index="' + ft + '" data-wb-focus="half-' + ft + '">' + ye(Bt.condition ?? "cloudy", 40, !1, "half" + ft) + '<span class="wbText"><span class="wbName">' + Lt(ro(p, Bt)) + '</span><span class="wbSub">' + Lt(sa(kt.highLow, { high: Ae(p, Bt.temperature), low: Ae(p, Bt.templow) })) + "</span></span></button>").join("") + "</div>";
     }
-    return at + "</div>" + (B ? mn(p, g, B) : "") + "</div>";
+    return ot + "</div>" + (B ? mn(p, g, B) : "") + "</div>";
   }
   const No = {
     sunny: "sunny",
@@ -2201,36 +2201,36 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     "lightning-rainy": "storm"
   };
   function zi(p) {
-    const g = Date.now(), v = O("hourly").filter((xt) => new Date(xt.datetime).getTime() > g - le).slice(0, 13);
+    const g = Date.now(), v = O("hourly").filter((xt) => new Date(xt.datetime).getTime() > g - ce).slice(0, 13);
     if (v.length < 2) return "";
-    const x = (xt) => ra(new Date(xt.datetime), p), B = (xt) => No[xt.condition] || "", j = (xt) => qa[xt.condition] || xt.condition;
+    const k = (xt) => ra(new Date(xt.datetime), p), B = (xt) => No[xt.condition] || "", j = (xt) => qa[xt.condition] || xt.condition;
     let Z = B(v[0]);
     if (!Z) return "";
     let J = v[0], $ = 0;
     for (const xt of v.slice(1))
-      $ === 2 || j(xt) === j(J) || !B(xt) || (Z += ($ ? " and " : ", ") + B(xt) + " from " + x(xt), J = xt, $++);
-    const at = Number(v[0].temperature), lt = v.filter((xt) => ve(xt.temperature));
-    if (ve(at) && lt.length) {
-      const xt = lt.reduce((Ht, Tt) => Number(Tt.temperature) < Number(Ht.temperature) ? Tt : Ht), Ot = lt.reduce((Ht, Tt) => Number(Tt.temperature) > Number(Ht.temperature) ? Tt : Ht);
-      at - Number(xt.temperature) >= 3 ? Z += ", down to " + Ae(p, xt.temperature) + " by " + x(xt) : Number(Ot.temperature) - at >= 3 && (Z += ", up to " + Ae(p, Ot.temperature) + " by " + x(Ot));
+      $ === 2 || j(xt) === j(J) || !B(xt) || (Z += ($ ? " and " : ", ") + B(xt) + " from " + k(xt), J = xt, $++);
+    const ot = Number(v[0].temperature), lt = v.filter((xt) => ve(xt.temperature));
+    if (ve(ot) && lt.length) {
+      const xt = lt.reduce((Ht, Et) => Number(Et.temperature) < Number(Ht.temperature) ? Et : Ht), Ot = lt.reduce((Ht, Et) => Number(Et.temperature) > Number(Ht.temperature) ? Et : Ht);
+      ot - Number(xt.temperature) >= 3 ? Z += ", down to " + Ae(p, xt.temperature) + " by " + k(xt) : Number(Ot.temperature) - ot >= 3 && (Z += ", up to " + Ae(p, Ot.temperature) + " by " + k(Ot));
     }
     return Z[0].toUpperCase() + Z.slice(1) + ".";
   }
   const St = (p) => {
     const g = zi(p);
-    return g ? '<div class="wbSummary"><p class="wbSummaryText">' + At(g) + "</p></div>" : "";
+    return g ? '<div class="wbSummary"><p class="wbSummaryText">' + Lt(g) + "</p></div>" : "";
   };
   function Br(p) {
-    const [g, v] = Bs[w == null ? void 0 : w()] || Bs.day, x = Date.now(), B = O("hourly").filter((j) => {
+    const [g, v] = Bs[w == null ? void 0 : w()] || Bs.day, k = Date.now(), B = O("hourly").filter((j) => {
       const Z = new Date(j.datetime), J = Z.getHours();
-      return Z.getTime() > x - le / 2 && J >= g && J < v && ve(j.temperature);
+      return Z.getTime() > k - ce / 2 && J >= g && J < v && ve(j.temperature);
     }).slice(0, 4);
-    return B.length ? '<div class="wbNextHours" role="list">' + B.map((j, Z) => '<div class="wbHour" role="listitem"><span class="wbHourTime">' + At(ra(new Date(j.datetime), p)) + "</span>" + ye(j.condition ?? "cloudy", 40, j.is_daytime === !1, "hr" + Z) + '<span class="wbHourTemp">' + At(Ae(p, j.temperature)) + "</span></div>").join("") + "</div>" : "";
+    return B.length ? '<div class="wbNextHours" role="list">' + B.map((j, Z) => '<div class="wbHour" role="listitem"><span class="wbHourTime">' + Lt(ra(new Date(j.datetime), p)) + "</span>" + ye(j.condition ?? "cloudy", 40, j.is_daytime === !1, "hr" + Z) + '<span class="wbHourTemp">' + Lt(Ae(p, j.temperature)) + "</span></div>").join("") + "</div>" : "";
   }
   function Jn(p) {
-    const g = p.getTime(), v = Date.now() - le;
-    return O("hourly").filter((x) => {
-      const B = new Date(x.datetime).getTime();
+    const g = p.getTime(), v = Date.now() - ce;
+    return O("hourly").filter((k) => {
+      const B = new Date(k.datetime).getTime();
       return B >= g && B < g + La && B > v;
     });
   }
@@ -2240,19 +2240,19 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     return p.some((v) => v.precipitation != null || v.precipitation_probability != null) && g.push("precipitation"), p.some((v) => v.humidity != null) && g.push("humidity"), g;
   }
   function mn(p, g, v) {
-    const x = Cr(new Date(v.datetime)), B = Jn(x), j = Gi(B), Z = j.includes(dt.dayMode) ? dt.dayMode : "temperature", J = ($) => $ === "humidity" ? kt.humidity : kt.modes[$];
-    return '<div class="wbOpen" data-wb-open="day"><div class="wbOpenHead">' + ye(v.condition ?? "cloudy", 40, !1, "open") + '<div class="wbText"><span class="wbName">' + At(oo(p, v)) + '</span><span class="wbSub">' + At(sa(kt.highLow, { high: Ae(p, v.temperature), low: Ae(p, v.templow) })) + '</span></div><button class="wbBack" title="' + At(kt.back) + '" data-wb="close-day" data-wb-focus="back-day">' + nr(ce.back) + "</button></div>" + (j.length > 1 ? '<div class="wbDayTabs"><div class="wbSegments" role="group">' + j.map(($) => '<button aria-pressed="' + ($ === Z) + '" data-wb="day-mode" data-mode="' + $ + '" data-wb-focus="day-mode-' + $ + '">' + At(J($)) + "</button>").join("") + "</div></div>" : "") + '<div class="wbGraph">' + Mg(Pr(p, g, x, B, Z)) + "</div></div>";
+    const k = Cr(new Date(v.datetime)), B = Jn(k), j = Gi(B), Z = j.includes(dt.dayMode) ? dt.dayMode : "temperature", J = ($) => $ === "humidity" ? kt.humidity : kt.modes[$];
+    return '<div class="wbOpen" data-wb-open="day"><div class="wbOpenHead">' + ye(v.condition ?? "cloudy", 40, !1, "open") + '<div class="wbText"><span class="wbName">' + Lt(ro(p, v)) + '</span><span class="wbSub">' + Lt(sa(kt.highLow, { high: Ae(p, v.temperature), low: Ae(p, v.templow) })) + '</span></div><button class="wbBack" title="' + Lt(kt.back) + '" data-wb="close-day" data-wb-focus="back-day">' + nr(de.back) + "</button></div>" + (j.length > 1 ? '<div class="wbDayTabs"><div class="wbSegments" role="group">' + j.map(($) => '<button aria-pressed="' + ($ === Z) + '" data-wb="day-mode" data-mode="' + $ + '" data-wb-focus="day-mode-' + $ + '">' + Lt(J($)) + "</button>").join("") + "</div></div>" : "") + '<div class="wbGraph">' + Mg(Pr(p, g, k, B, Z)) + "</div></div>";
   }
-  function Pr(p, g, v, x, B) {
+  function Pr(p, g, v, k, B) {
     var ls;
-    const j = v.getTime(), Z = Date.now(), J = Gn(v, /* @__PURE__ */ new Date()), $ = (jt) => (jt - j) / Ze, at = (jt) => ra(new Date(jt), p), lt = (jt) => new Date(jt.datetime).getTime(), xt = [0, 3, 6, 9, 12, 15, 18, 21].map((jt) => ({ t: jt * 60, label: at(j + jt * le), minor: jt % 6 !== 0 })), { rise: Ot, set: Ht } = $n(p, v), Tt = [], Ut = [];
-    Ot && (Tt.push({ t: $(Ot.getTime()), label: at(Ot.getTime()), rise: !0 }), Ut.push([0, $(Ot.getTime())])), Ht && (Tt.push({ t: $(Ht.getTime()), label: at(Ht.getTime()), rise: !1 }), Ut.push([$(Ht.getTime()), Fi]));
-    const Et = Kn(p);
-    !Ot && !Ht && Et && Ks(new Date(j + La / 2), Et.lat, Et.lon) < 0 && Ut.push([0, Fi]);
-    const ft = J ? $(Z) : void 0, Nt = { hours: xt, sun: Tt, night: Ut };
-    if (!x.length && !J) return { ...Nt, kind: "line", points: [], min: 0, max: 1, ticks: [], format: String, note: kt.noHourly };
+    const j = v.getTime(), Z = Date.now(), J = Gn(v, /* @__PURE__ */ new Date()), $ = (jt) => (jt - j) / Ze, ot = (jt) => ra(new Date(jt), p), lt = (jt) => new Date(jt.datetime).getTime(), xt = [0, 3, 6, 9, 12, 15, 18, 21].map((jt) => ({ t: jt * 60, label: ot(j + jt * ce), minor: jt % 6 !== 0 })), { rise: Ot, set: Ht } = $n(p, v), Et = [], Ut = [];
+    Ot && (Et.push({ t: $(Ot.getTime()), label: ot(Ot.getTime()), rise: !0 }), Ut.push([0, $(Ot.getTime())])), Ht && (Et.push({ t: $(Ht.getTime()), label: ot(Ht.getTime()), rise: !1 }), Ut.push([$(Ht.getTime()), Fi]));
+    const Bt = Kn(p);
+    !Ot && !Ht && Bt && Ks(new Date(j + La / 2), Bt.lat, Bt.lon) < 0 && Ut.push([0, Fi]);
+    const ft = J ? $(Z) : void 0, Nt = { hours: xt, sun: Et, night: Ut };
+    if (!k.length && !J) return { ...Nt, kind: "line", points: [], min: 0, max: 1, ticks: [], format: String, note: kt.noHourly };
     if (B === "precipitation") {
-      const jt = x.some((na) => na.precipitation_probability != null), Ba = x.map((na) => ({ t: $(lt(na)), v: Number((jt ? na.precipitation_probability : na.precipitation) ?? 0) })), Pa = _r(p, st(p, "hourly"), "precipitation"), Ln = Math.max(0, ...Ba.map((na) => na.v)), fi = jt ? 100 : xh(0, Math.max(Ln, 1), [0.5, 1, 2, 5, 10]).max, Tn = (na) => jt ? oe(na, p.locale) + "%" : oe(na, p.locale, { maximumFractionDigits: 1 }) + " " + Pa, _o = Ba.find((na) => na.v === Ln);
+      const jt = k.some((na) => na.precipitation_probability != null), Ba = k.map((na) => ({ t: $(lt(na)), v: Number((jt ? na.precipitation_probability : na.precipitation) ?? 0) })), Pa = _r(p, st(p, "hourly"), "precipitation"), Ln = Math.max(0, ...Ba.map((na) => na.v)), fi = jt ? 100 : xh(0, Math.max(Ln, 1), [0.5, 1, 2, 5, 10]).max, Tn = (na) => jt ? oe(na, p.locale) + "%" : oe(na, p.locale, { maximumFractionDigits: 1 }) + " " + Pa, Ua = Ba.find((na) => na.v === Ln);
       return {
         ...Nt,
         kind: "bars",
@@ -2262,22 +2262,22 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         ticks: [0, fi / 2, fi],
         format: Tn,
         now: ft !== void 0 ? { t: ft, v: 0 } : void 0,
-        peak: _o && Ln > 0 ? { t: _o.t + 30, v: _o.v, label: Tn(_o.v) } : void 0,
+        peak: Ua && Ln > 0 ? { t: Ua.t + 30, v: Ua.v, label: Tn(Ua.v) } : void 0,
         note: Ln > 0 ? void 0 : kt.noRain
       };
     }
-    const qt = B === "humidity" ? "humidity" : "temperature", Le = x.filter((jt) => jt[qt] != null && (!J || lt(jt) >= Z)).map((jt) => ({ t: $(lt(jt)), v: Number(jt[qt]) }));
-    let Bt, fe = [];
+    const qt = B === "humidity" ? "humidity" : "temperature", Le = k.filter((jt) => jt[qt] != null && (!J || lt(jt) >= Z)).map((jt) => ({ t: $(lt(jt)), v: Number(jt[qt]) }));
+    let Pt, fe = [];
     if (ft !== void 0) {
       const jt = Ve(p, g, qt);
-      jt && ve(jt.value) && (Bt = { t: ft, v: Number(jt.value) }, Le.unshift(Bt)), fe = (((ls = U.todayHistory) == null ? void 0 : ls.day) === v.toDateString() ? U.todayHistory[qt] : []).filter((Pa) => Pa.time <= Z).map((Pa) => ({ t: Math.max(0, $(Pa.time)), v: Pa.value })), Bt && fe.length && fe.push(Bt);
+      jt && ve(jt.value) && (Pt = { t: ft, v: Number(jt.value) }, Le.unshift(Pt)), fe = (((ls = U.todayHistory) == null ? void 0 : ls.day) === v.toDateString() ? U.todayHistory[qt] : []).filter((Pa) => Pa.time <= Z).map((Pa) => ({ t: Math.max(0, $(Pa.time)), v: Pa.value })), Pt && fe.length && fe.push(Pt);
     }
     const ge = [...fe, ...Le];
     if (!ge.length) return { ...Nt, kind: "line", points: [], min: 0, max: 1, ticks: [], format: String, note: kt.noHourly };
-    const ka = ge.map((jt) => jt.v), So = xh(Math.min(...ka), Math.max(...ka), qt === "humidity" ? [5, 10, 20, 25] : [1, 2, 5, 10]);
-    qt === "humidity" && (So.min = Math.max(0, So.min), So.max = Math.min(100, So.max), So.ticks = So.ticks.filter((jt) => jt >= 0 && jt <= 100));
+    const ka = ge.map((jt) => jt.v), _o = xh(Math.min(...ka), Math.max(...ka), qt === "humidity" ? [5, 10, 20, 25] : [1, 2, 5, 10]);
+    qt === "humidity" && (_o.min = Math.max(0, _o.min), _o.max = Math.min(100, _o.max), _o.ticks = _o.ticks.filter((jt) => jt >= 0 && jt <= 100));
     const hi = qt === "humidity" ? (jt) => oe(jt, p.locale) + "%" : (jt) => Ae(p, jt), ui = qt === "temperature" ? ge.reduce((jt, Ba) => Ba.v > jt.v ? Ba : jt) : void 0;
-    return { ...Nt, kind: "line", points: Le, past: fe, ...So, format: hi, now: Bt, peak: ui ? { ...ui, label: hi(ui.v) } : void 0 };
+    return { ...Nt, kind: "line", points: Le, past: fe, ..._o, format: hi, now: Pt, peak: ui ? { ...ui, label: hi(ui.v) } : void 0 };
   }
   function Se(p) {
     const g = ["temperature"];
@@ -2285,157 +2285,157 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   }
   function gn(p, g, v = rh) {
     var j, Z;
-    const x = O("daily"), B = [];
+    const k = O("daily"), B = [];
     for (let J = 0; J < v; J++) for (const $ of [!1, !0]) {
-      const at = p.getTime() + (J * 24 + ($ ? 12 : 0)) * le, lt = at + 12 * le, xt = {};
+      const ot = p.getTime() + (J * 24 + ($ ? 12 : 0)) * ce, lt = ot + 12 * ce, xt = {};
       g.forEach((Ht) => {
-        const Tt = new Date(Ht.datetime).getTime();
-        Ht.condition && Tt >= at && Tt < lt && (xt[Ht.condition] = (xt[Ht.condition] ?? 0) + (P1.has(Ht.condition) ? 2 : 1));
+        const Et = new Date(Ht.datetime).getTime();
+        Ht.condition && Et >= ot && Et < lt && (xt[Ht.condition] = (xt[Ht.condition] ?? 0) + (P1.has(Ht.condition) ? 2 : 1));
       });
-      let Ot = (j = Object.entries(xt).sort((Ht, Tt) => Tt[1] - Ht[1])[0]) == null ? void 0 : j[0];
+      let Ot = (j = Object.entries(xt).sort((Ht, Et) => Et[1] - Ht[1])[0]) == null ? void 0 : j[0];
       if (!Ot) {
-        const Ht = new Date(at).toDateString();
-        Ot = ((Z = x.find((Tt) => new Date(Tt.datetime).toDateString() === Ht)) == null ? void 0 : Z.condition) ?? "cloudy";
+        const Ht = new Date(ot).toDateString();
+        Ot = ((Z = k.find((Et) => new Date(Et.datetime).toDateString() === Ht)) == null ? void 0 : Z.condition) ?? "cloudy";
       }
       B.push({ cond: $ && Ot === "sunny" ? "clear-night" : Ot, night: $ });
     }
     return B;
   }
   function Wa(p, g, v) {
-    const x = st(p, "hourly"), B = g.precipitation_probability != null ? oe(g.precipitation_probability, p.locale) + "%" : "", j = g.precipitation ? oe(g.precipitation, p.locale) + " " + _r(p, x, "precipitation") : "";
+    const k = st(p, "hourly"), B = g.precipitation_probability != null ? oe(g.precipitation_probability, p.locale) + "%" : "", j = g.precipitation ? oe(g.precipitation, p.locale) + " " + _r(p, k, "precipitation") : "";
     switch (v) {
       case "precipitation":
         return B ? [B, j] : [j || "–", ""];
       case "wind":
-        return g.wind_speed != null ? [oe(Math.round(g.wind_speed), p.locale), _r(p, x, "wind_speed")] : ["–", ""];
+        return g.wind_speed != null ? [oe(Math.round(g.wind_speed), p.locale), _r(p, k, "wind_speed")] : ["–", ""];
       default:
         return [Ae(p, g.temperature), (g.precipitation_probability ?? 0) >= 20 ? B : ""];
     }
   }
   function Qt(p, g, v) {
-    const [x, B] = Bs[w == null ? void 0 : w()] || Bs.day, j = [];
+    const [k, B] = Bs[w == null ? void 0 : w()] || Bs.day, j = [];
     for (let Z = 0; Z < 4 && j.length < 3; Z++) {
       const J = /* @__PURE__ */ new Date();
       J.setHours(0, 0, 0, 0), J.setDate(J.getDate() + Z);
       const $ = new Date(J);
-      $.setHours(B, 0, 0, 0), J.setHours(x, 0, 0, 0), !($.getTime() <= v || !g.some((at) => {
-        const lt = new Date(at.datetime).getTime();
+      $.setHours(B, 0, 0, 0), J.setHours(k, 0, 0, 0), !($.getTime() <= v || !g.some((ot) => {
+        const lt = new Date(ot.datetime).getTime();
         return lt >= J.getTime() && lt <= $.getTime();
-      })) && j.push({ a: J.getTime(), b: $.getTime(), label: oo(p, { datetime: J.toISOString() }) });
+      })) && j.push({ a: J.getTime(), b: $.getTime(), label: ro(p, { datetime: J.toISOString() }) });
     }
     return j;
   }
-  function Io(p, g, v, x, B, j) {
-    const Z = (v.b - g.a) / le, J = (ft) => ((ft - g.a) / le).toFixed(3), $ = 80, at = 32, lt = [];
+  function Io(p, g, v, k, B, j) {
+    const Z = (v.b - g.a) / ce, J = (ft) => ((ft - g.a) / ce).toFixed(3), $ = 80, ot = 32, lt = [];
     for (const ft = new Date(g.a - La); ft.getTime() < v.b + La; ft.setDate(ft.getDate() + 1)) {
       const { rise: Nt, set: qt } = $n(p, new Date(ft));
       Nt && qt && lt.push({ rise: Nt.getTime(), set: qt.getTime() });
     }
-    const xt = (ft, Nt) => $ - ($ - at) * Math.sin(Math.PI * (Nt - ft.rise) / (ft.set - ft.rise)), Ot = (ft) => !lt.some((Nt) => ft >= Nt.rise && ft <= Nt.set);
-    let Ht = "", Tt = "", Ut = "";
+    const xt = (ft, Nt) => $ - ($ - ot) * Math.sin(Math.PI * (Nt - ft.rise) / (ft.set - ft.rise)), Ot = (ft) => !lt.some((Nt) => ft >= Nt.rise && ft <= Nt.set);
+    let Ht = "", Et = "", Ut = "";
     lt.forEach((ft, Nt) => {
       const qt = [];
-      for (let Bt = ft.rise; Bt <= ft.set; Bt += 15 * Ze) qt.push(J(Bt) + "," + xt(ft, Bt).toFixed(2));
+      for (let Pt = ft.rise; Pt <= ft.set; Pt += 15 * Ze) qt.push(J(Pt) + "," + xt(ft, Pt).toFixed(2));
       qt.push(J(ft.set) + "," + $), Ht += '<polyline class="wbLineArc" points="' + qt.join(" ") + '"/>';
       const Le = lt[Nt + 1];
-      Le && (Ht += '<rect class="wbLineNight" x="' + J(ft.set) + '" y="0" width="' + ((Le.rise - ft.set) / le).toFixed(3) + '" height="100"/>'), [[ft.rise, "↑"], [ft.set, "↓"]].forEach(([Bt, fe]) => {
-        Bt < g.a || Bt > v.b || (Tt += '<line class="wbLineEdge" x1="' + J(Bt) + '" x2="' + J(Bt) + '" y1="0" y2="100"/>', Ut += '<span class="wbLineTime" style="left:' + j(Bt) + '">' + fe + " " + At(ra(new Date(Bt), p)) + "</span>");
+      Le && (Ht += '<rect class="wbLineNight" x="' + J(ft.set) + '" y="0" width="' + ((Le.rise - ft.set) / ce).toFixed(3) + '" height="100"/>'), [[ft.rise, "↑"], [ft.set, "↓"]].forEach(([Pt, fe]) => {
+        Pt < g.a || Pt > v.b || (Et += '<line class="wbLineEdge" x1="' + J(Pt) + '" x2="' + J(Pt) + '" y1="0" y2="100"/>', Ut += '<span class="wbLineTime" style="left:' + j(Pt) + '">' + fe + " " + Lt(ra(new Date(Pt), p)) + "</span>");
       });
     });
-    const Et = lt.find((ft) => B >= ft.rise && B <= ft.set);
-    return '<svg class="wbLineArt" viewBox="0 0 ' + Z + ' 100" preserveAspectRatio="none" aria-hidden="true">' + Ht + Tt + '<line class="wbLineHorizon" x1="0" x2="' + Z + '" y1="' + $ + '" y2="' + $ + '"/></svg>' + Ut + (Et ? '<span class="wbLineNow" style="left:' + j(B) + ";top:" + xt(Et, B) + '%">' + Ac("sunny", !1) + "</span>" : "") + x.filter((ft) => ft.entry && !ft.now).map((ft) => '<span class="wbLineGlyph' + ft.edge + '" style="left:' + j(ft.t) + '">' + Ac(ft.entry.condition ?? "cloudy", Ot(ft.t)) + "</span>").join("");
+    const Bt = lt.find((ft) => B >= ft.rise && B <= ft.set);
+    return '<svg class="wbLineArt" viewBox="0 0 ' + Z + ' 100" preserveAspectRatio="none" aria-hidden="true">' + Ht + Et + '<line class="wbLineHorizon" x1="0" x2="' + Z + '" y1="' + $ + '" y2="' + $ + '"/></svg>' + Ut + (Bt ? '<span class="wbLineNow" style="left:' + j(B) + ";top:" + xt(Bt, B) + '%">' + Ac("sunny", !1) + "</span>" : "") + k.filter((ft) => ft.entry && !ft.now).map((ft) => '<span class="wbLineGlyph' + ft.edge + '" style="left:' + j(ft.t) + '">' + Ac(ft.entry.condition ?? "cloudy", Ot(ft.t)) + "</span>").join("");
   }
   function Qn(p, g) {
     delete it.hourly;
-    const v = dt.hourlyView === "bars" ? "bars" : "strip", x = '<div class="wbHeader"><h2 class="wbTitle">' + At(v === "bars" ? kt.nextDays : kt.nextHours) + '</h2><div class="wbSegments wbViews" role="group" aria-label="' + At(kt.showAs) + '">' + ["strip", "bars"].map((Bt) => '<button aria-pressed="' + (Bt === v) + '" data-wb="hourly-view" data-view="' + Bt + '" data-wb-focus="hourly-view-' + Bt + '">' + At(kt.views[Bt]) + "</button>").join("") + "</div></div>";
-    if (v === "bars") return Ta(p, g, x);
-    const B = O("hourly"), j = Math.floor(Date.now() / Ze) * Ze, Z = B.filter((Bt) => new Date(Bt.datetime).getTime() > j - le);
+    const v = dt.hourlyView === "bars" ? "bars" : "strip", k = '<div class="wbHeader"><h2 class="wbTitle">' + Lt(v === "bars" ? kt.nextDays : kt.nextHours) + '</h2><div class="wbSegments wbViews" role="group" aria-label="' + Lt(kt.showAs) + '">' + ["strip", "bars"].map((Pt) => '<button aria-pressed="' + (Pt === v) + '" data-wb="hourly-view" data-view="' + Pt + '" data-wb-focus="hourly-view-' + Pt + '">' + Lt(kt.views[Pt]) + "</button>").join("") + "</div></div>";
+    if (v === "bars") return Ta(p, g, k);
+    const B = O("hourly"), j = Math.floor(Date.now() / Ze) * Ze, Z = B.filter((Pt) => new Date(Pt.datetime).getTime() > j - ce);
     if (!Z.length) return "";
-    const J = Se(Z), $ = J.includes(dt.hourlyMode) ? dt.hourlyMode : "temperature", at = Qt(p, B, j);
-    if (!at.length) return "";
-    const lt = at[0], xt = at[at.length - 1], Ot = (lt.b - lt.a) / le, Ht = (Bt) => "calc(var(--wb-u) * " + ((Bt - lt.a) / le).toFixed(3) + ")", Tt = new Date(lt.a);
-    Tt.setHours(6, 0, 0, 0), Tt.getTime() > lt.a && Tt.setDate(Tt.getDate() - 1);
-    const Ut = Math.ceil((xt.b - Tt.getTime()) / La);
-    l !== "line" && (it.hourly = { segs: gn(Tt, B, Ut), seed: Tt.getDate(), columns: Ut });
-    const Et = (Bt) => Bt === lt.a ? " wbFirst" : Bt === xt.b ? " wbLast" : "", ft = [];
-    for (let Bt = lt.a; Bt < xt.b; ) {
-      const fe = new Date(Bt);
+    const J = Se(Z), $ = J.includes(dt.hourlyMode) ? dt.hourlyMode : "temperature", ot = Qt(p, B, j);
+    if (!ot.length) return "";
+    const lt = ot[0], xt = ot[ot.length - 1], Ot = (lt.b - lt.a) / ce, Ht = (Pt) => "calc(var(--wb-u) * " + ((Pt - lt.a) / ce).toFixed(3) + ")", Et = new Date(lt.a);
+    Et.setHours(6, 0, 0, 0), Et.getTime() > lt.a && Et.setDate(Et.getDate() - 1);
+    const Ut = Math.ceil((xt.b - Et.getTime()) / La);
+    l !== "line" && (it.hourly = { segs: gn(Et, B, Ut), seed: Et.getDate(), columns: Ut });
+    const Bt = (Pt) => Pt === lt.a ? " wbFirst" : Pt === xt.b ? " wbLast" : "", ft = [];
+    for (let Pt = lt.a; Pt < xt.b; ) {
+      const fe = new Date(Pt);
       fe.setHours(24, 0, 0, 0);
       const ge = Math.min(fe.getTime(), xt.b);
-      ft.push({ a: Bt, b: ge, label: oo(p, { datetime: new Date(Bt).toISOString() }), page: at.find((ka) => ka.a >= Bt && ka.a < ge) || at.find((ka) => ka.a < ge && ka.b > Bt) }), Bt = ge;
+      ft.push({ a: Pt, b: ge, label: ro(p, { datetime: new Date(Pt).toISOString() }), page: ot.find((ka) => ka.a >= Pt && ka.a < ge) || ot.find((ka) => ka.a < ge && ka.b > Pt) }), Pt = ge;
     }
-    const Nt = j > lt.a && j < xt.b ? Math.floor((j - lt.a) / (2 * le)) * 2 : 0, qt = [];
-    for (let Bt = lt.a; Bt <= xt.b; Bt += le) {
-      const fe = new Date(Bt), ge = Et(Bt);
-      !ge && fe.getHours() % T1 || !ge && (Math.abs(lt.a - Bt) < 2 * le || Math.abs(xt.b - Bt) < 2 * le) || j >= lt.a && Math.abs(Bt - j) < 1.5 * le && !ge || qt.push({ t: Bt, edge: ge, label: ra(fe, p), entry: Bt >= j - le ? B.find((ka) => new Date(ka.datetime).getTime() === Bt) : void 0 });
+    const Nt = j > lt.a && j < xt.b ? Math.floor((j - lt.a) / (2 * ce)) * 2 : 0, qt = [];
+    for (let Pt = lt.a; Pt <= xt.b; Pt += ce) {
+      const fe = new Date(Pt), ge = Bt(Pt);
+      !ge && fe.getHours() % T1 || !ge && (Math.abs(lt.a - Pt) < 2 * ce || Math.abs(xt.b - Pt) < 2 * ce) || j >= lt.a && Math.abs(Pt - j) < 1.5 * ce && !ge || qt.push({ t: Pt, edge: ge, label: ra(fe, p), entry: Pt >= j - ce ? B.find((ka) => new Date(ka.datetime).getTime() === Pt) : void 0 });
     }
-    j > lt.a && j < lt.b && qt.push({ t: j, edge: j - lt.a < le ? " wbFirst" : lt.b - j < le ? " wbLast" : "", label: kt.now, entry: Z[0], now: !0 });
-    const Le = (Bt, fe) => '<span class="wbMark' + Bt.edge + (Bt.now ? " wbNowMark" : "") + '" style="left:' + Ht(Bt.t) + '">' + fe + "</span>";
-    return '<div class="wbCard wbHc wbHourly">' + x + (J.length > 1 ? '<div class="wbTabs"><div class="wbSegments" role="group">' + J.map((Bt) => '<button aria-pressed="' + (Bt === $) + '" data-wb="hourly-mode" data-mode="' + Bt + '" data-wb-focus="hourly-mode-' + Bt + '">' + At(kt.modes[Bt]) + "</button>").join("") + "</div></div>" : "") + '<div class="wbStripScroll wbPaged" tabindex="0" aria-label="' + At(kt.nextHours) + '" data-span="' + Ot + '" data-start="' + Nt + '"><div class="wbStrip" style="--wb-u:calc(100cqw / ' + Ot + ");width:calc(var(--wb-u) * " + (xt.b - lt.a) / le + ')">' + // a stop every two hours (Matt, 1 Nov): a swipe settles on one, a flick runs on past several
-    [...Array(Math.floor((xt.b - lt.a) / (2 * le)) + 1)].map((Bt, fe) => '<i class="wbSnap" style="left:' + Ht(lt.a + fe * 2 * le) + '"></i>').join("") + '<div class="wbDays">' + ft.map((Bt, fe) => {
+    j > lt.a && j < lt.b && qt.push({ t: j, edge: j - lt.a < ce ? " wbFirst" : lt.b - j < ce ? " wbLast" : "", label: kt.now, entry: Z[0], now: !0 });
+    const Le = (Pt, fe) => '<span class="wbMark' + Pt.edge + (Pt.now ? " wbNowMark" : "") + '" style="left:' + Ht(Pt.t) + '">' + fe + "</span>";
+    return '<div class="wbCard wbHc wbHourly">' + k + (J.length > 1 ? '<div class="wbTabs"><div class="wbSegments" role="group">' + J.map((Pt) => '<button aria-pressed="' + (Pt === $) + '" data-wb="hourly-mode" data-mode="' + Pt + '" data-wb-focus="hourly-mode-' + Pt + '">' + Lt(kt.modes[Pt]) + "</button>").join("") + "</div></div>" : "") + '<div class="wbStripScroll wbPaged" tabindex="0" aria-label="' + Lt(kt.nextHours) + '" data-span="' + Ot + '" data-start="' + Nt + '"><div class="wbStrip" style="--wb-u:calc(100cqw / ' + Ot + ");width:calc(var(--wb-u) * " + (xt.b - lt.a) / ce + ')">' + // a stop every two hours (Matt, 1 Nov): a swipe settles on one, a flick runs on past several
+    [...Array(Math.floor((xt.b - lt.a) / (2 * ce)) + 1)].map((Pt, fe) => '<i class="wbSnap" style="left:' + Ht(lt.a + fe * 2 * ce) + '"></i>').join("") + '<div class="wbDays">' + ft.map((Pt, fe) => {
       var ge;
-      return '<span class="wbDaySpan" style="width:calc(var(--wb-u) * ' + ((Bt.b - Bt.a) / le).toFixed(3) + ')"><button class="wbDayName" data-wb="hours-day" data-hours="' + (fe === 0 ? Nt : ((((ge = Bt.page) == null ? void 0 : ge.a) ?? Bt.a) - lt.a) / le) + '" data-wb-focus="hours-day-' + fe + '">' + At(Bt.label) + "</button></span>";
-    }).join("") + '</div><div class="wbRow wbTimes">' + qt.map((Bt) => Le(Bt, At(Bt.label))).join("") + "</div>" + (l === "line" ? '<div class="wbSky wbLineSky">' + Io(p, lt, xt, qt, j, Ht) : '<div class="wbSky"><div class="wbSkyArt" style="left:' + Ht(Tt.getTime()) + ";width:calc(var(--wb-u) * " + Ut * 24 + ')"><canvas data-wb-strip="hourly"' + (l === "smooth" ? "" : ' class="wbPixels"') + "></canvas></div>") + (j > lt.a ? '<i class="wbPast" style="width:' + Ht(Math.min(j, xt.b)) + '"></i><i class="wbNowLine" style="left:' + Ht(j) + '"></i>' : "") + ft.slice(1).map((Bt) => '<i class="wbMidnight" style="left:' + Ht(Bt.a) + '"></i>').join("") + '</div><div class="wbRow wbValues">' + qt.map((Bt) => {
-      if (!Bt.entry) return "";
-      const [fe, ge] = Wa(p, Bt.entry, $);
-      return Le(Bt, '<span class="wbPrimaryV">' + At(fe) + '</span><span class="wbSecondary">' + At(ge) + "</span>");
+      return '<span class="wbDaySpan" style="width:calc(var(--wb-u) * ' + ((Pt.b - Pt.a) / ce).toFixed(3) + ')"><button class="wbDayName" data-wb="hours-day" data-hours="' + (fe === 0 ? Nt : ((((ge = Pt.page) == null ? void 0 : ge.a) ?? Pt.a) - lt.a) / ce) + '" data-wb-focus="hours-day-' + fe + '">' + Lt(Pt.label) + "</button></span>";
+    }).join("") + '</div><div class="wbRow wbTimes">' + qt.map((Pt) => Le(Pt, Lt(Pt.label))).join("") + "</div>" + (l === "line" ? '<div class="wbSky wbLineSky">' + Io(p, lt, xt, qt, j, Ht) : '<div class="wbSky"><div class="wbSkyArt" style="left:' + Ht(Et.getTime()) + ";width:calc(var(--wb-u) * " + Ut * 24 + ')"><canvas data-wb-strip="hourly"' + (l === "smooth" ? "" : ' class="wbPixels"') + "></canvas></div>") + (j > lt.a ? '<i class="wbPast" style="width:' + Ht(Math.min(j, xt.b)) + '"></i><i class="wbNowLine" style="left:' + Ht(j) + '"></i>' : "") + ft.slice(1).map((Pt) => '<i class="wbMidnight" style="left:' + Ht(Pt.a) + '"></i>').join("") + '</div><div class="wbRow wbValues">' + qt.map((Pt) => {
+      if (!Pt.entry) return "";
+      const [fe, ge] = Wa(p, Pt.entry, $);
+      return Le(Pt, '<span class="wbPrimaryV">' + Lt(fe) + '</span><span class="wbSecondary">' + Lt(ge) + "</span>");
     }).join("") + "</div></div></div></div>";
   }
   function Gt(p) {
     const g = D1, v = g.findIndex(([$]) => $ >= p);
     if (v <= 0) return "rgb(" + g[v < 0 ? g.length - 1 : 0][1].join(",") + ")";
-    const [x, B] = g[v - 1], [j, Z] = g[v], J = (p - x) / (j - x);
-    return "rgb(" + B.map(($, at) => Math.round($ + (Z[at] - $) * J)).join(",") + ")";
+    const [k, B] = g[v - 1], [j, Z] = g[v], J = (p - k) / (j - k);
+    return "rgb(" + B.map(($, ot) => Math.round($ + (Z[ot] - $) * J)).join(",") + ")";
   }
   function Ta(p, g, v) {
     var Ht;
-    const x = O("daily").filter((Tt) => ve(Tt.templow) && ve(Tt.temperature)).slice(0, 7);
-    if (!x.length) return "";
-    const B = Math.min(...x.map((Tt) => Number(Tt.templow))), j = Math.max(...x.map((Tt) => Number(Tt.temperature))), Z = Math.max(1, j - B), J = (Tt) => Math.max(0, Math.min(100, (Tt - B) / Z * 100)).toFixed(2), $ = /F/.test(_r(p, st(p, "daily"), "temperature")), at = (Tt) => $ ? (Tt - 32) / 1.8 : Tt, lt = "linear-gradient(90deg," + [0, 0.25, 0.5, 0.75, 1].map((Tt) => Gt(at(B + Tt * Z)) + " " + Tt * 100 + "%").join(",") + ")", xt = (Ht = Ve(p, g, "temperature")) == null ? void 0 : Ht.value;
-    return '<div class="wbCard wbHc wbHourly wbBars' + (Se(O("hourly").filter((Tt) => new Date(Tt.datetime).getTime() > Date.now() - le)).length > 1 ? " wbTabbed" : "") + '">' + v + '<div class="wbDayBars" role="list">' + x.map((Tt, Ut) => {
-      const Et = oo(p, Tt), ft = Gn(new Date(Tt.datetime), /* @__PURE__ */ new Date()), Nt = Number(Tt.templow), qt = Number(Tt.temperature);
-      return '<div class="wbDayBar" role="listitem" aria-label="' + At(sa(kt.rangeRow, { day: Et, low: Ae(p, Nt), high: Ae(p, qt) })) + '"><span class="wbRangeDay">' + At(Et) + "</span>" + ye(Tt.condition, 40, !1, "r" + Ut) + '<span class="wbRangeLo">' + At(Ae(p, Nt)) + '</span><span class="wbRangeTrack"><i class="wbRangeFill" style="background:' + lt + ";clip-path:inset(0 " + (100 - J(qt)) + "% 0 " + J(Nt) + '% round 4px)"></i>' + (ft && ve(xt) ? '<i class="wbRangeNow" style="left:' + J(Number(xt)) + '%"></i>' : "") + '</span><span class="wbRangeHi">' + At(Ae(p, qt)) + "</span></div>";
+    const k = O("daily").filter((Et) => ve(Et.templow) && ve(Et.temperature)).slice(0, 7);
+    if (!k.length) return "";
+    const B = Math.min(...k.map((Et) => Number(Et.templow))), j = Math.max(...k.map((Et) => Number(Et.temperature))), Z = Math.max(1, j - B), J = (Et) => Math.max(0, Math.min(100, (Et - B) / Z * 100)).toFixed(2), $ = /F/.test(_r(p, st(p, "daily"), "temperature")), ot = (Et) => $ ? (Et - 32) / 1.8 : Et, lt = "linear-gradient(90deg," + [0, 0.25, 0.5, 0.75, 1].map((Et) => Gt(ot(B + Et * Z)) + " " + Et * 100 + "%").join(",") + ")", xt = (Ht = Ve(p, g, "temperature")) == null ? void 0 : Ht.value;
+    return '<div class="wbCard wbHc wbHourly wbBars' + (Se(O("hourly").filter((Et) => new Date(Et.datetime).getTime() > Date.now() - ce)).length > 1 ? " wbTabbed" : "") + '">' + v + '<div class="wbDayBars" role="list">' + k.map((Et, Ut) => {
+      const Bt = ro(p, Et), ft = Gn(new Date(Et.datetime), /* @__PURE__ */ new Date()), Nt = Number(Et.templow), qt = Number(Et.temperature);
+      return '<div class="wbDayBar" role="listitem" aria-label="' + Lt(sa(kt.rangeRow, { day: Bt, low: Ae(p, Nt), high: Ae(p, qt) })) + '"><span class="wbRangeDay">' + Lt(Bt) + "</span>" + ye(Et.condition, 40, !1, "r" + Ut) + '<span class="wbRangeLo">' + Lt(Ae(p, Nt)) + '</span><span class="wbRangeTrack"><i class="wbRangeFill" style="background:' + lt + ";clip-path:inset(0 " + (100 - J(qt)) + "% 0 " + J(Nt) + '% round 4px)"></i>' + (ft && ve(xt) ? '<i class="wbRangeNow" style="left:' + J(Number(xt)) + '%"></i>' : "") + '</span><span class="wbRangeHi">' + Lt(Ae(p, qt)) + "</span></div>";
     }).join("") + "</div></div>";
   }
   const ti = [[-120, "#0d1530"], [-60, "#1c2550"], [-15, "#c9707a"], [30, "#f2a46a"], [60, "#b49bc8"], [90, "#5aa5e6"]], $i = [[-90, "#5aa5e6"], [-60, "#a99bd0"], [-30, "#f0a54a"], [15, "#c45a5a"], [60, "#3a2a5c"], [120, "#0d1530"]], Da = (p, g) => {
     if (g <= p[0][0]) return p[0][1];
     for (let v = 1; v < p.length; v++) if (g <= p[v][0]) {
-      const [x, B] = p[v - 1], [j, Z] = p[v];
-      return xg(B, Z, (g - x) / (j - x));
+      const [k, B] = p[v - 1], [j, Z] = p[v];
+      return xg(B, Z, (g - k) / (j - k));
     }
     return p[p.length - 1][1];
   }, Re = (p, g, v) => {
     if (!g || !v) return ti[5][1];
-    const x = (p.getTime() - v.getTime()) / Ze;
-    return x >= -90 ? Da($i, x) : Da(ti, (p.getTime() - g.getTime()) / Ze);
+    const k = (p.getTime() - v.getTime()) / Ze;
+    return k >= -90 ? Da($i, k) : Da(ti, (p.getTime() - g.getTime()) / Ze);
   }, Ui = (p) => (p >= 60 ? Math.floor(p / 60) + "h " : "") + p % 60 + "m";
   function Rr(p) {
-    const g = Ft, { rise: v, set: x } = $n(p, g), B = v && x ? Math.round((x.getTime() - v.getTime()) / Ze) : 0, j = Math.floor(B / 60), Z = B % 60, J = (Le) => Le ? ra(Le, p) : "–", $ = new Date(g);
+    const g = Ft, { rise: v, set: k } = $n(p, g), B = v && k ? Math.round((k.getTime() - v.getTime()) / Ze) : 0, j = Math.floor(B / 60), Z = B % 60, J = (Le) => Le ? ra(Le, p) : "–", $ = new Date(g);
     $.setDate($.getDate() + 1);
-    const at = $n(p, $), lt = at.rise && at.set ? Math.round((at.set.getTime() - at.rise.getTime()) / Ze) : 0, xt = new Date(g);
+    const ot = $n(p, $), lt = ot.rise && ot.set ? Math.round((ot.set.getTime() - ot.rise.getTime()) / Ze) : 0, xt = new Date(g);
     xt.setDate(xt.getDate() - 1);
-    const Ot = !!(v && x && g >= v && g <= x), Ht = !!(v && g < v), Tt = Ot ? v : Ht ? $n(p, xt).set : x, Ut = Ot ? x : Ht ? v : at.rise, Et = Tt && Ut ? Math.min(1, Math.max(0, (g.getTime() - Tt.getTime()) / (Ut.getTime() - Tt.getTime()))) : 0, ft = Ut ? Math.max(0, Math.round((Ut.getTime() - g.getTime()) / Ze)) : 0, Nt = Ut ? Ui(ft) : "–", qt = Ot ? kt.untilSunset : kt.untilSunrise;
+    const Ot = !!(v && k && g >= v && g <= k), Ht = !!(v && g < v), Et = Ot ? v : Ht ? $n(p, xt).set : k, Ut = Ot ? k : Ht ? v : ot.rise, Bt = Et && Ut ? Math.min(1, Math.max(0, (g.getTime() - Et.getTime()) / (Ut.getTime() - Et.getTime()))) : 0, ft = Ut ? Math.max(0, Math.round((Ut.getTime() - g.getTime()) / Ze)) : 0, Nt = Ut ? Ui(ft) : "–", qt = Ot ? kt.untilSunset : kt.untilSunrise;
     return ma({
-      icon: ce.sunny,
+      icon: de.sunny,
       name: kt.sun,
       sub: B ? sa(kt.daylightShort, { hours: j, minutes: Z }) : void 0,
       cls: "wbSunTile",
-      callouts: [[kt.callout.riseTomorrow, J(at.rise)], [kt.callout.setTomorrow, J(at.set)], ...lt ? [[kt.callout.dayTomorrow, Math.floor(lt / 60) + "h " + lt % 60 + "m"]] : []],
-      zone: '<div class="wbSunZone" style="background:' + Re(g, v, x) + '"><svg class="wbSunTrack" data-up="' + (Ot ? 1 : 0) + '" data-f="' + Et.toFixed(4) + '" aria-hidden="true"></svg><div class="wbSunCount"><span class="wbSunLeft">' + At(Nt) + '</span><span class="wbSunWord">' + At(qt) + '</span></div><span class="wbSunAt wbSunRise">' + At(J(v)) + '</span><span class="wbSunAt wbSunSet">' + At(J(x)) + "</span></div>" + // at M, the countdown alone (Matt, 10 Nov): M's zone has room for one line
-      Os(Qa(Nt, ""))
+      callouts: [[kt.callout.riseTomorrow, J(ot.rise)], [kt.callout.setTomorrow, J(ot.set)], ...lt ? [[kt.callout.dayTomorrow, Math.floor(lt / 60) + "h " + lt % 60 + "m"]] : []],
+      zone: '<div class="wbSunZone" style="background:' + Re(g, v, k) + '"><svg class="wbSunTrack" data-up="' + (Ot ? 1 : 0) + '" data-f="' + Bt.toFixed(4) + '" aria-hidden="true"></svg><div class="wbSunCount"><span class="wbSunLeft">' + Lt(Nt) + '</span><span class="wbSunWord">' + Lt(qt) + '</span></div><span class="wbSunAt wbSunRise">' + Lt(J(v)) + '</span><span class="wbSunAt wbSunSet">' + Lt(J(k)) + "</span></div>" + // at M, the countdown alone (Matt, 10 Nov): M's zone has room for one line
+      Os(to(Nt, ""))
     });
   }
   const Yi = 22;
   function bn(p) {
-    const g = Math.round(p.clientWidth), v = Math.round(p.clientHeight), x = Yi, B = x / 2, j = g + "x" + v + ":" + p.dataset.f + ":" + p.dataset.up;
-    if (g < x * 3 || v < x * 3 || p.dataset.drawn === j) return;
+    const g = Math.round(p.clientWidth), v = Math.round(p.clientHeight), k = Yi, B = k / 2, j = g + "x" + v + ":" + p.dataset.f + ":" + p.dataset.up;
+    if (g < k * 3 || v < k * 3 || p.dataset.drawn === j) return;
     p.dataset.drawn = j;
-    const Z = "M" + B + " " + (v - x) + "V" + x + "A" + B + " " + B + " 0 0 1 " + x + " " + B + "H" + (g - x) + "A" + B + " " + B + " 0 0 1 " + (g - B) + " " + x + "V" + (v - x), J = "M" + (g - B) + " " + (v - x) + "A" + B + " " + B + " 0 0 1 " + (g - x) + " " + (v - B) + "H" + x + "A" + B + " " + B + " 0 0 1 " + B + " " + (v - x), $ = 16, at = 6, lt = "M" + $ + " 0H" + (g - $) + "A" + $ + " " + $ + " 0 0 1 " + g + " " + $ + "V" + (v - $) + "A" + $ + " " + $ + " 0 0 1 " + (g - $) + " " + v + "H" + $ + "A" + $ + " " + $ + " 0 0 1 0 " + (v - $) + "V" + $ + "A" + $ + " " + $ + " 0 0 1 " + $ + " 0ZM" + (x + at) + " " + x + "A" + at + " " + at + " 0 0 0 " + x + " " + (x + at) + "V" + (v - x - at) + "A" + at + " " + at + " 0 0 0 " + (x + at) + " " + (v - x) + "H" + (g - x - at) + "A" + at + " " + at + " 0 0 0 " + (g - x) + " " + (v - x - at) + "V" + (x + at) + "A" + at + " " + at + " 0 0 0 " + (g - x - at) + " " + x + "Z", xt = p.dataset.up === "1", Ot = Number(p.dataset.f) || 0, Ht = "http://www.w3.org/2000/svg";
+    const Z = "M" + B + " " + (v - k) + "V" + k + "A" + B + " " + B + " 0 0 1 " + k + " " + B + "H" + (g - k) + "A" + B + " " + B + " 0 0 1 " + (g - B) + " " + k + "V" + (v - k), J = "M" + (g - B) + " " + (v - k) + "A" + B + " " + B + " 0 0 1 " + (g - k) + " " + (v - B) + "H" + k + "A" + B + " " + B + " 0 0 1 " + B + " " + (v - k), $ = 16, ot = 6, lt = "M" + $ + " 0H" + (g - $) + "A" + $ + " " + $ + " 0 0 1 " + g + " " + $ + "V" + (v - $) + "A" + $ + " " + $ + " 0 0 1 " + (g - $) + " " + v + "H" + $ + "A" + $ + " " + $ + " 0 0 1 0 " + (v - $) + "V" + $ + "A" + $ + " " + $ + " 0 0 1 " + $ + " 0ZM" + (k + ot) + " " + k + "A" + ot + " " + ot + " 0 0 0 " + k + " " + (k + ot) + "V" + (v - k - ot) + "A" + ot + " " + ot + " 0 0 0 " + (k + ot) + " " + (v - k) + "H" + (g - k - ot) + "A" + ot + " " + ot + " 0 0 0 " + (g - k) + " " + (v - k - ot) + "V" + (k + ot) + "A" + ot + " " + ot + " 0 0 0 " + (g - k - ot) + " " + k + "Z", xt = p.dataset.up === "1", Ot = Number(p.dataset.f) || 0, Ht = "http://www.w3.org/2000/svg";
     p.setAttribute("viewBox", "0 0 " + g + " " + v);
-    const Tt = document.createElementNS(Ht, "path");
-    Tt.setAttribute("d", xt ? Z : J), p.replaceChildren(Tt);
-    const Ut = Tt.getTotalLength(), Et = Tt.getPointAtLength(Ut * Ot), ft = xt ? Ut : 0;
-    p.innerHTML = '<defs><mask id="' + E + 'sun-day"><path d="' + Z + '" fill="none" stroke="#fff" stroke-width="' + x * 2 + '"></path></mask><mask id="' + E + 'sun-done"><path d="' + Z + '" fill="none" stroke="#fff" stroke-width="' + x * 2 + '" stroke-dasharray="' + (xt ? (ft * Ot).toFixed(1) + " " + (ft + 1).toFixed(1) : "0 99999") + '"></path></mask></defs><path class="wbSunBand" fill-rule="evenodd" d="' + lt + '"></path><path class="wbSunBand wbSunDay" fill-rule="evenodd" d="' + lt + '" mask="url(#' + E + 'sun-day)"></path><path class="wbSunBand wbSunDone" fill-rule="evenodd" d="' + lt + '" mask="url(#' + E + 'sun-done)"></path><circle class="wbSunDot' + (xt ? "" : " wbSunNight") + '" cx="' + Et.x.toFixed(1) + '" cy="' + Et.y.toFixed(1) + '" r="' + B + '"></circle>';
+    const Et = document.createElementNS(Ht, "path");
+    Et.setAttribute("d", xt ? Z : J), p.replaceChildren(Et);
+    const Ut = Et.getTotalLength(), Bt = Et.getPointAtLength(Ut * Ot), ft = xt ? Ut : 0;
+    p.innerHTML = '<defs><mask id="' + E + 'sun-day"><path d="' + Z + '" fill="none" stroke="#fff" stroke-width="' + k * 2 + '"></path></mask><mask id="' + E + 'sun-done"><path d="' + Z + '" fill="none" stroke="#fff" stroke-width="' + k * 2 + '" stroke-dasharray="' + (xt ? (ft * Ot).toFixed(1) + " " + (ft + 1).toFixed(1) : "0 99999") + '"></path></mask></defs><path class="wbSunBand" fill-rule="evenodd" d="' + lt + '"></path><path class="wbSunBand wbSunDay" fill-rule="evenodd" d="' + lt + '" mask="url(#' + E + 'sun-day)"></path><path class="wbSunBand wbSunDone" fill-rule="evenodd" d="' + lt + '" mask="url(#' + E + 'sun-done)"></path><circle class="wbSunDot' + (xt ? "" : " wbSunNight") + '" cx="' + Bt.x.toFixed(1) + '" cy="' + Bt.y.toFixed(1) + '" r="' + B + '"></circle>';
   }
   const Fo = typeof ResizeObserver == "function" ? new ResizeObserver((p) => p.forEach((g) => bn(g.target))) : null;
   function dr() {
@@ -2444,106 +2444,106 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     });
   }
   function Xs(p, g, v) {
-    const x = (Z) => E + "moon-" + Z, B = p > 0.995 ? "" : '<path class="wbMoonNight" filter="url(#' + x("terminator") + ')" d="' + kg(61, 61, 57.9, p) + '"' + (g ? ' transform="translate(122 0) scale(-1 1)"' : "") + "></path>", j = (Z, J, $, at, lt, xt) => '<filter id="' + x(Z) + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="' + J + '" numOctaves="' + $ + '" seed="' + at + '"></feTurbulence><feColorMatrix values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1"></feColorMatrix><feComponentTransfer>' + ["R", "G", "B"].map((Ot) => "<feFunc" + Ot + ' type="linear" slope="' + lt + '" intercept="' + xt + '"></feFunc' + Ot + ">").join("") + "</feComponentTransfer></filter>";
-    return '<svg class="wbMoonArt" width="122" height="122" viewBox="0 0 122 122" aria-hidden="true"><defs><radialGradient id="' + x("fill") + '" cx="0.42" cy="0.38" r="0.68"><stop offset="0" stop-color="#ECECE8"></stop><stop offset="0.7" stop-color="#D2D2CD"></stop><stop offset="1" stop-color="#ACACA7"></stop></radialGradient><clipPath id="' + x("clip") + '"><circle cx="61" cy="61" r="54.9"></circle></clipPath><filter id="' + x("soften") + '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"></feGaussianBlur></filter><filter id="' + x("glow") + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter><filter id="' + x("terminator") + '" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1"></feGaussianBlur></filter>' + j("mottle", "0.045", 4, 3, 1.8, -0.4) + j("grain", "1.2", 2, 7, 2, -0.5) + '</defs><g clip-path="url(#' + x("clip") + ')"><circle cx="61" cy="61" r="54.9" fill="url(#' + x("fill") + ')"></circle><g' + (v ? ' transform="rotate(180 61 61)"' : "") + '><g class="wbMaria" filter="url(#' + x("soften") + ')">' + _g.map(([Z, J, $, at, lt, xt]) => '<ellipse cx="' + Z + '" cy="' + J + '" rx="' + $ + '" ry="' + at + '" fill-opacity="' + xt + '" transform="rotate(' + lt + " " + Z + " " + J + ')"></ellipse>').join("") + "</g>" + Cg.map(([Z, J, $]) => '<circle class="wbCrater" cx="' + Z + '" cy="' + J + '" r="' + $ + '"></circle>').join("") + '<g class="wbRays" filter="url(#' + x("glow") + ')">' + Ag.map(([Z, J]) => '<line x1="54.4" y1="95" x2="' + Z + '" y2="' + J + '"></line>').join("") + '</g><g class="wbBrightSpots" filter="url(#' + x("glow") + ')">' + Mh.map(([Z, J, $]) => '<circle cx="' + Z + '" cy="' + J + '" r="' + $ * 2 + '"></circle>').join("") + "</g>" + Mh.map(([Z, J, $]) => '<circle class="wbBrightCenter" cx="' + Z + '" cy="' + J + '" r="' + $ + '"></circle>').join("") + '</g><rect class="wbMottle" width="122" height="122" filter="url(#' + x("mottle") + ')"></rect><rect class="wbGrain" width="122" height="122" filter="url(#' + x("grain") + ')"></rect>' + B + '</g><circle cx="61" cy="61" r="54.9" fill="none" stroke="#B4B4B4" stroke-width="0.2"></circle></svg>';
+    const k = (Z) => E + "moon-" + Z, B = p > 0.995 ? "" : '<path class="wbMoonNight" filter="url(#' + k("terminator") + ')" d="' + kg(61, 61, 57.9, p) + '"' + (g ? ' transform="translate(122 0) scale(-1 1)"' : "") + "></path>", j = (Z, J, $, ot, lt, xt) => '<filter id="' + k(Z) + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="' + J + '" numOctaves="' + $ + '" seed="' + ot + '"></feTurbulence><feColorMatrix values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1"></feColorMatrix><feComponentTransfer>' + ["R", "G", "B"].map((Ot) => "<feFunc" + Ot + ' type="linear" slope="' + lt + '" intercept="' + xt + '"></feFunc' + Ot + ">").join("") + "</feComponentTransfer></filter>";
+    return '<svg class="wbMoonArt" width="122" height="122" viewBox="0 0 122 122" aria-hidden="true"><defs><radialGradient id="' + k("fill") + '" cx="0.42" cy="0.38" r="0.68"><stop offset="0" stop-color="#ECECE8"></stop><stop offset="0.7" stop-color="#D2D2CD"></stop><stop offset="1" stop-color="#ACACA7"></stop></radialGradient><clipPath id="' + k("clip") + '"><circle cx="61" cy="61" r="54.9"></circle></clipPath><filter id="' + k("soften") + '" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"></feGaussianBlur></filter><filter id="' + k("glow") + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter><filter id="' + k("terminator") + '" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1"></feGaussianBlur></filter>' + j("mottle", "0.045", 4, 3, 1.8, -0.4) + j("grain", "1.2", 2, 7, 2, -0.5) + '</defs><g clip-path="url(#' + k("clip") + ')"><circle cx="61" cy="61" r="54.9" fill="url(#' + k("fill") + ')"></circle><g' + (v ? ' transform="rotate(180 61 61)"' : "") + '><g class="wbMaria" filter="url(#' + k("soften") + ')">' + _g.map(([Z, J, $, ot, lt, xt]) => '<ellipse cx="' + Z + '" cy="' + J + '" rx="' + $ + '" ry="' + ot + '" fill-opacity="' + xt + '" transform="rotate(' + lt + " " + Z + " " + J + ')"></ellipse>').join("") + "</g>" + Cg.map(([Z, J, $]) => '<circle class="wbCrater" cx="' + Z + '" cy="' + J + '" r="' + $ + '"></circle>').join("") + '<g class="wbRays" filter="url(#' + k("glow") + ')">' + Ag.map(([Z, J]) => '<line x1="54.4" y1="95" x2="' + Z + '" y2="' + J + '"></line>').join("") + '</g><g class="wbBrightSpots" filter="url(#' + k("glow") + ')">' + Mh.map(([Z, J, $]) => '<circle cx="' + Z + '" cy="' + J + '" r="' + $ * 2 + '"></circle>').join("") + "</g>" + Mh.map(([Z, J, $]) => '<circle class="wbBrightCenter" cx="' + Z + '" cy="' + J + '" r="' + $ + '"></circle>').join("") + '</g><rect class="wbMottle" width="122" height="122" filter="url(#' + k("mottle") + ')"></rect><rect class="wbGrain" width="122" height="122" filter="url(#' + k("grain") + ')"></rect>' + B + '</g><circle cx="61" cy="61" r="54.9" fill="none" stroke="#B4B4B4" stroke-width="0.2"></circle></svg>';
   }
-  function yo(p) {
-    const g = K, v = Kn(p), x = (v == null ? void 0 : v.lat) ?? 0, B = Tc(g), j = yh(p), Z = j ? p.states[j] : void 0, J = hn(Z) && $1.includes(Z.state) ? Z.state : ug(B.phase), { rise: $, set: at } = v ? hg(g, v.lat, v.lon) : {}, lt = B.phase > 0.5 != x < 0, xt = oe(Math.round(B.fraction * 100), p.locale) + "%", Ot = $ ?? at;
+  function xo(p) {
+    const g = K, v = Kn(p), k = (v == null ? void 0 : v.lat) ?? 0, B = Tc(g), j = yh(p), Z = j ? p.states[j] : void 0, J = hn(Z) && $1.includes(Z.state) ? Z.state : ug(B.phase), { rise: $, set: ot } = v ? hg(g, v.lat, v.lon) : {}, lt = B.phase > 0.5 != k < 0, xt = oe(Math.round(B.fraction * 100), p.locale) + "%", Ot = $ ?? ot;
     return Ot && ra(Ot, p), ma({
-      icon: ce.night,
+      icon: de.night,
       name: kt.moon,
       sub: kt.phases[J],
-      callouts: [...$ ? [[kt.callout.moonrise, ra($, p)]] : [], ...at ? [[kt.callout.moonset, ra(at, p)]] : [], [kt.callout.lit, xt]],
+      callouts: [...$ ? [[kt.callout.moonrise, ra($, p)]] : [], ...ot ? [[kt.callout.moonset, ra(ot, p)]] : [], [kt.callout.lit, xt]],
       // at M, how much of it is lit (Matt, 10 Nov)
-      zone: '<div class="wbMoonBox">' + Xs(B.fraction, lt, x < 0) + "</div>" + Os(Qa(oe(Math.round(B.fraction * 100), p.locale), "%"))
+      zone: '<div class="wbMoonBox">' + Xs(B.fraction, lt, k < 0) + "</div>" + Os(to(oe(Math.round(B.fraction * 100), p.locale), "%"))
     });
   }
   function He(p, g) {
-    var Tt;
+    var Et;
     const v = Ve(p, g, "wind_speed");
     if (!v || !ve(v.value)) return "";
-    const x = Ve(p, g, "wind_gust_speed"), B = Ve(p, g, "wind_bearing"), j = B && ve(B.value) ? Number(B.value) : void 0, Z = bg(Number(v.value), (Tt = v.stateObj.attributes) == null ? void 0 : Tt.wind_speed_unit), J = zs(p, v.stateObj, "wind_speed", v.value), $ = j !== void 0 ? kt.cardinal[G1[((j + 11.25) / 22.5 | 0) % 16]] : void 0, at = x ? bh(p, x.stateObj, "wind_gust_speed", x.value) : void 0, lt = [$ ? sa(kt.windFrom, { direction: $ }) : void 0, Z !== void 0 ? Z + " " + kt.beaufort : void 0].filter(Boolean).join(" · ") || at, xt = (Ut, Et) => {
+    const k = Ve(p, g, "wind_gust_speed"), B = Ve(p, g, "wind_bearing"), j = B && ve(B.value) ? Number(B.value) : void 0, Z = bg(Number(v.value), (Et = v.stateObj.attributes) == null ? void 0 : Et.wind_speed_unit), J = zs(p, v.stateObj, "wind_speed", v.value), $ = j !== void 0 ? kt.cardinal[G1[((j + 11.25) / 22.5 | 0) % 16]] : void 0, ot = k ? bh(p, k.stateObj, "wind_gust_speed", k.value) : void 0, lt = [$ ? sa(kt.windFrom, { direction: $ }) : void 0, Z !== void 0 ? Z + " " + kt.beaufort : void 0].filter(Boolean).join(" · ") || ot, xt = (Ut, Bt) => {
       const ft = (Ut - 90) * Math.PI / 180;
-      return [100 + Et * Math.cos(ft), 100 + Et * Math.sin(ft)];
-    }, Ot = Array.from({ length: 36 }, (Ut, Et) => Et * 10).map((Ut) => {
-      const Et = Ut % 90 === 0, [ft, Nt] = xt(Ut, 97), [qt, Le] = xt(Ut, Et ? 83 : 89);
-      return '<line class="wbTick' + (Et ? " wbMajor" : "") + '" x1="' + ft + '" y1="' + Nt + '" x2="' + qt + '" y2="' + Le + '"></line>';
-    }).join(""), Ht = [["n", 0], ["e", 90], ["s", 180], ["w", 270]].map(([Ut, Et]) => {
-      const [ft, Nt] = xt(Et, 64);
-      return '<text class="wbLetter' + (Ut === "n" ? " wbNorth" : "") + '" x="' + ft + '" y="' + Nt + '">' + At(kt.cardinal[Ut]) + "</text>";
+      return [100 + Bt * Math.cos(ft), 100 + Bt * Math.sin(ft)];
+    }, Ot = Array.from({ length: 36 }, (Ut, Bt) => Bt * 10).map((Ut) => {
+      const Bt = Ut % 90 === 0, [ft, Nt] = xt(Ut, 97), [qt, Le] = xt(Ut, Bt ? 83 : 89);
+      return '<line class="wbTick' + (Bt ? " wbMajor" : "") + '" x1="' + ft + '" y1="' + Nt + '" x2="' + qt + '" y2="' + Le + '"></line>';
+    }).join(""), Ht = [["n", 0], ["e", 90], ["s", 180], ["w", 270]].map(([Ut, Bt]) => {
+      const [ft, Nt] = xt(Bt, 64);
+      return '<text class="wbLetter' + (Ut === "n" ? " wbNorth" : "") + '" x="' + ft + '" y="' + Nt + '">' + Lt(kt.cardinal[Ut]) + "</text>";
     }).join("");
-    return ma({ icon: ce.windy, name: kt.wind, sub: lt, cls: "wbWind", visual: '<svg viewBox="0 0 200 200" aria-hidden="true">' + Ot + Ht + (j !== void 0 ? '<path class="wbMarker" transform="rotate(' + j + ' 100 100)" d="M 100 24 L 91 5 L 109 5 Z"></path>' : "") + '<circle class="wbDisc" cx="100" cy="100" r="46"></circle><text class="wbSpeed" x="100" y="102">' + At(J.number) + '</text><text class="wbSpeedUnit" x="100" y="124">' + At(J.unit) + "</text></svg>" });
+    return ma({ icon: de.windy, name: kt.wind, sub: lt, cls: "wbWind", visual: '<svg viewBox="0 0 200 200" aria-hidden="true">' + Ot + Ht + (j !== void 0 ? '<path class="wbMarker" transform="rotate(' + j + ' 100 100)" d="M 100 24 L 91 5 L 109 5 Z"></path>' : "") + '<circle class="wbDisc" cx="100" cy="100" r="46"></circle><text class="wbSpeed" x="100" y="102">' + Lt(J.number) + '</text><text class="wbSpeedUnit" x="100" y="124">' + Lt(J.unit) + "</text></svg>" });
   }
   const ei = (p, g) => {
     if (p < 3) return kt.advice.fine;
     if (p < 8) return kt.advice.sunblock;
-    const v = Date.now(), x = O("hourly").find((B) => B.uv_index != null && new Date(B.datetime).getTime() > v && B.uv_index < 6);
-    return x && new Date(x.datetime).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? sa(kt.advice.avoidUntil, { time: ra(new Date(x.datetime), g) }) : kt.advice.avoidToday;
+    const v = Date.now(), k = O("hourly").find((B) => B.uv_index != null && new Date(B.datetime).getTime() > v && B.uv_index < 6);
+    return k && new Date(k.datetime).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? sa(kt.advice.avoidUntil, { time: ra(new Date(k.datetime), g) }) : kt.advice.avoidToday;
   };
   function Zi(p, g) {
     const v = Ve(p, g, "uv_index");
     if (!v || !ve(v.value)) return "";
-    const x = Number(v.value), B = kt.uvLevel[vh(x)], j = /* @__PURE__ */ new Date();
+    const k = Number(v.value), B = kt.uvLevel[vh(k)], j = /* @__PURE__ */ new Date();
     j.setHours(23, 59, 59, 999);
-    const Z = O("hourly").filter((lt) => lt.uv_index != null && new Date(lt.datetime) > /* @__PURE__ */ new Date() && new Date(lt.datetime) <= j).reduce((lt, xt) => !lt || xt.uv_index > lt.uv ? { uv: xt.uv_index, time: new Date(xt.datetime) } : lt, void 0), J = U1[vh(x)], $ = 216 * Math.min(1, Math.max(0.08, 0.4 + (x - 4.5) * (0.5 / 5.5))), at = '<svg class="wbUvArt" viewBox="0 0 216 198" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><defs><radialGradient id="' + E + 'uv-sun" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + $.toFixed(1) + '"><stop offset="0" style="stop-color:color-mix(in srgb, ' + J + ' 28%, #fff6dd)"></stop><stop offset=".62" style="stop-color:color-mix(in srgb, ' + J + ' 62%, #fff6dd)"></stop><stop offset="1" style="stop-color:' + J + '"></stop></radialGradient></defs><circle class="wbUvSun" cx="0" cy="0" r="' + $.toFixed(1) + '" fill="url(#' + E + 'uv-sun)"></circle></svg><div class="wbUvBig"><span class="wbUvNum">' + At(oe(Math.round(x), p.locale)) + '</span><span class="wbUvWord">' + At(B) + "</span></div>" + Os(Qa(oe(Math.round(x), p.locale), ""));
+    const Z = O("hourly").filter((lt) => lt.uv_index != null && new Date(lt.datetime) > /* @__PURE__ */ new Date() && new Date(lt.datetime) <= j).reduce((lt, xt) => !lt || xt.uv_index > lt.uv ? { uv: xt.uv_index, time: new Date(xt.datetime) } : lt, void 0), J = U1[vh(k)], $ = 216 * Math.min(1, Math.max(0.08, 0.4 + (k - 4.5) * (0.5 / 5.5))), ot = '<svg class="wbUvArt" viewBox="0 0 216 198" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><defs><radialGradient id="' + E + 'uv-sun" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="' + $.toFixed(1) + '"><stop offset="0" style="stop-color:color-mix(in srgb, ' + J + ' 28%, #fff6dd)"></stop><stop offset=".62" style="stop-color:color-mix(in srgb, ' + J + ' 62%, #fff6dd)"></stop><stop offset="1" style="stop-color:' + J + '"></stop></radialGradient></defs><circle class="wbUvSun" cx="0" cy="0" r="' + $.toFixed(1) + '" fill="url(#' + E + 'uv-sun)"></circle></svg><div class="wbUvBig"><span class="wbUvNum">' + Lt(oe(Math.round(k), p.locale)) + '</span><span class="wbUvWord">' + Lt(B) + "</span></div>" + Os(to(oe(Math.round(k), p.locale), ""));
     return ma({
-      icon: ce.sunnyAlert,
+      icon: de.sunnyAlert,
       name: kt.metrics.uv_index,
-      sub: Z && Z.uv > x ? sa(kt.uvPeak, { level: B, uv_index: oe(Math.round(Z.uv), p.locale), time: ra(Z.time, p) }) : B,
-      zone: at,
+      sub: Z && Z.uv > k ? sa(kt.uvPeak, { level: B, uv_index: oe(Math.round(Z.uv), p.locale), time: ra(Z.time, p) }) : B,
+      zone: ot,
       cls: "wbUv",
-      callouts: [ei(x, p), [kt.callout.now, oe(Math.round(x), p.locale) + " · " + B], [kt.callout.peak, Z && Z.uv > x ? oe(Math.round(Z.uv), p.locale) + " at " + ra(Z.time, p) : kt.callout.now]]
+      callouts: [ei(k, p), [kt.callout.now, oe(Math.round(k), p.locale) + " · " + B], [kt.callout.peak, Z && Z.uv > k ? oe(Math.round(Z.uv), p.locale) + " at " + ra(Z.time, p) : kt.callout.now]]
     });
   }
   function ai(p) {
     const g = O("daily")[0], v = U.temperatureHistory;
     if (!g || new Date(g.datetime).toDateString() !== (/* @__PURE__ */ new Date()).toDateString() || !ve(g.temperature) || !v || v.dailyHighs.length < O1) return "";
-    const x = Number(g.temperature), B = v.dailyHighs.reduce((Et, ft) => Et + ft, 0) / v.dailyHighs.length, j = Math.round(x - B) || 0, Z = j > 0 ? "above" : j < 0 ? "below" : "same", J = [...v.days, { date: /* @__PURE__ */ new Date(), high: x, today: !0 }], $ = J.map((Et) => Et.high).concat(B), at = Math.min(...$) - 1, lt = Math.max(...$) + 1, xt = (Et) => (1 - (Et - at) / (lt - at)) * 100, Ot = (Et) => (Et + 0.5) / J.length * 100, Ht = J.map((Et, ft) => [Ot(ft), xt(Et.high)]), Tt = Ht.map(([Et, ft], Nt) => (Nt ? "L" : "M") + Et.toFixed(2) + " " + ft.toFixed(2)).join(""), Ut = '<div class="wbCompareBars wbTrend" aria-hidden="true"><div class="wbTrendPlot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="' + E + 'trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--primary)" stop-opacity=".28"></stop><stop offset="1" style="stop-color:var(--primary)" stop-opacity="0"></stop></linearGradient></defs><path class="wbTrendArea" d="' + Tt + "L" + Ht[Ht.length - 1][0].toFixed(2) + " 100L" + Ht[0][0].toFixed(2) + ' 100Z" fill="url(#' + E + 'trend)"></path><line class="wbAvgLine" x1="0" x2="100" y1="' + xt(B).toFixed(2) + '" y2="' + xt(B).toFixed(2) + '" vector-effect="non-scaling-stroke"></line><path class="wbTrendLine" d="' + Tt + '" vector-effect="non-scaling-stroke"></path></svg><span class="wbTrendAvg" style="top:' + xt(B).toFixed(2) + '%">' + At(Ae(p, B)) + "</span>" + J.map((Et, ft) => {
-      const Nt = Et.today ? " wbToday" : "", qt = "left:" + Ot(ft).toFixed(2) + "%;top:" + xt(Et.high).toFixed(2) + "%";
-      return '<i class="wbTrendDot' + Nt + '" style="' + qt + '"></i><span class="wbAvgValue' + Nt + '" style="' + qt + '">' + At(Ae(p, Et.high)) + "</span>";
-    }).join("") + '</div><div class="wbTrendDays">' + J.map((Et, ft) => '<span class="wbAvgDay' + (Et.today ? " wbToday" : "") + '" style="left:' + Ot(ft).toFixed(2) + '%">' + At(ag(Et.date, p)) + "</span>").join("") + "</div></div>";
+    const k = Number(g.temperature), B = v.dailyHighs.reduce((Bt, ft) => Bt + ft, 0) / v.dailyHighs.length, j = Math.round(k - B) || 0, Z = j > 0 ? "above" : j < 0 ? "below" : "same", J = [...v.days, { date: /* @__PURE__ */ new Date(), high: k, today: !0 }], $ = J.map((Bt) => Bt.high).concat(B), ot = Math.min(...$) - 1, lt = Math.max(...$) + 1, xt = (Bt) => (1 - (Bt - ot) / (lt - ot)) * 100, Ot = (Bt) => (Bt + 0.5) / J.length * 100, Ht = J.map((Bt, ft) => [Ot(ft), xt(Bt.high)]), Et = Ht.map(([Bt, ft], Nt) => (Nt ? "L" : "M") + Bt.toFixed(2) + " " + ft.toFixed(2)).join(""), Ut = '<div class="wbCompareBars wbTrend" aria-hidden="true"><div class="wbTrendPlot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="' + E + 'trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--primary)" stop-opacity=".28"></stop><stop offset="1" style="stop-color:var(--primary)" stop-opacity="0"></stop></linearGradient></defs><path class="wbTrendArea" d="' + Et + "L" + Ht[Ht.length - 1][0].toFixed(2) + " 100L" + Ht[0][0].toFixed(2) + ' 100Z" fill="url(#' + E + 'trend)"></path><line class="wbAvgLine" x1="0" x2="100" y1="' + xt(B).toFixed(2) + '" y2="' + xt(B).toFixed(2) + '" vector-effect="non-scaling-stroke"></line><path class="wbTrendLine" d="' + Et + '" vector-effect="non-scaling-stroke"></path></svg><span class="wbTrendAvg" style="top:' + xt(B).toFixed(2) + '%">' + Lt(Ae(p, B)) + "</span>" + J.map((Bt, ft) => {
+      const Nt = Bt.today ? " wbToday" : "", qt = "left:" + Ot(ft).toFixed(2) + "%;top:" + xt(Bt.high).toFixed(2) + "%";
+      return '<i class="wbTrendDot' + Nt + '" style="' + qt + '"></i><span class="wbAvgValue' + Nt + '" style="' + qt + '">' + Lt(Ae(p, Bt.high)) + "</span>";
+    }).join("") + '</div><div class="wbTrendDays">' + J.map((Bt, ft) => '<span class="wbAvgDay' + (Bt.today ? " wbToday" : "") + '" style="left:' + Ot(ft).toFixed(2) + '%">' + Lt(ag(Bt.date, p)) + "</span>").join("") + "</div></div>";
     return ma({
-      icon: ce.chartLine,
+      icon: de.chartLine,
       name: kt.metrics.compared_to_average,
       double: !0,
       sub: sa(kt.highsLastDays, { days: v.days.length }),
-      visual: '<div class="wbCompare"><div class="wbCompareText"><div class="wbCompareNumber">' + (j > 0 ? "+" : "") + At(Ae(p, j)) + '</div><div class="wbCompareWords">' + At(kt.average[Z]) + '</div><div class="wbCompareTemps">' + At(sa(kt.todayVsAverage, { today: Ae(p, x), average: Ae(p, B) })) + "</div></div>" + Ut + "</div>"
+      visual: '<div class="wbCompare"><div class="wbCompareText"><div class="wbCompareNumber">' + (j > 0 ? "+" : "") + Lt(Ae(p, j)) + '</div><div class="wbCompareWords">' + Lt(kt.average[Z]) + '</div><div class="wbCompareTemps">' + Lt(sa(kt.todayVsAverage, { today: Ae(p, k), average: Ae(p, B) })) + "</div></div>" + Ut + "</div>"
     });
   }
   function Js(p, g) {
     const v = Ve(p, g, "humidity");
     if (!v || !ve(v.value)) return "";
-    const x = Ve(p, g, "dew_point"), B = Math.max(0, Math.min(100, Number(v.value)));
+    const k = Ve(p, g, "dew_point"), B = Math.max(0, Math.min(100, Number(v.value)));
     return ma({
-      icon: ce.waterPercent,
+      icon: de.waterPercent,
       name: kt.metrics.humidity,
-      sub: x && ve(x.value) ? sa(kt.dewPoint, { dew_point: Ae(p, x.value) }) : void 0,
+      sub: k && ve(k.value) ? sa(kt.dewPoint, { dew_point: Ae(p, k.value) }) : void 0,
       backdrop: '<div class="wbWater" style="height:' + B + '%"><div class="wbMist"></div><div class="wbBody"></div><div class="wbHaze wbOne"></div><div class="wbHaze wbTwo"></div></div>',
-      visual: '<div class="wbWaterValue">' + Qa(oe(Math.round(Number(v.value)), p.locale), "%") + "</div>"
+      visual: '<div class="wbWaterValue">' + to(oe(Math.round(Number(v.value)), p.locale), "%") + "</div>"
     });
   }
   function Ki(p, g) {
-    var Et, ft, Nt;
+    var Bt, ft, Nt;
     const v = Ve(p, g, "pressure");
     if (!v || !ve(v.value)) return "";
-    const x = Number(v.value), B = (Et = v.stateObj.attributes) == null ? void 0 : Et.pressure_unit, j = wh(x, B), Z = ((ft = U.pressureHistory) == null ? void 0 : ft.entityId) === v.stateObj.entity_id ? wh(U.pressureHistory.value, B) : void 0;
+    const k = Number(v.value), B = (Bt = v.stateObj.attributes) == null ? void 0 : Bt.pressure_unit, j = wh(k, B), Z = ((ft = U.pressureHistory) == null ? void 0 : ft.entityId) === v.stateObj.entity_id ? wh(U.pressureHistory.value, B) : void 0;
     let J;
     if (j !== void 0 && Z !== void 0) {
       const qt = j - Z;
       J = qt >= sh ? "rising" : qt <= -sh ? "falling" : "steady";
     }
-    const $ = zs(p, v.stateObj, "pressure", Math.round(x)), at = v.stateObj, lt = (qt) => B === "inHg" ? Math.round(qt * 100) / 100 : Math.round(qt), xt = (qt) => bh(p, at, "pressure", lt(qt)), Ot = Z !== void 0 ? U.pressureHistory.value : void 0, Ht = Ot !== void 0 ? lt(x - Ot) : void 0, Tt = (Nt = at.entity_id) != null && Nt.startsWith("weather.") ? O("hourly").find((qt) => ve(qt.pressure) && new Date(qt.datetime).getTime() >= Date.now() + 3 * le - 30 * Ze) : void 0, Ut = [
+    const $ = zs(p, v.stateObj, "pressure", Math.round(k)), ot = v.stateObj, lt = (qt) => B === "inHg" ? Math.round(qt * 100) / 100 : Math.round(qt), xt = (qt) => bh(p, ot, "pressure", lt(qt)), Ot = Z !== void 0 ? U.pressureHistory.value : void 0, Ht = Ot !== void 0 ? lt(k - Ot) : void 0, Et = (Nt = ot.entity_id) != null && Nt.startsWith("weather.") ? O("hourly").find((qt) => ve(qt.pressure) && new Date(qt.datetime).getTime() >= Date.now() + 3 * ce - 30 * Ze) : void 0, Ut = [
       ...J ? [kt.advice[J]] : [],
       ...Ot !== void 0 ? [[kt.callout.hoursAgo, xt(Ot)], [kt.callout.change, (Ht > 0 ? "+" : Ht < 0 ? "−" : "") + xt(Math.abs(Ht))]] : [],
-      ...Tt ? [[kt.callout.inHours, xt(Number(Tt.pressure))]] : []
+      ...Et ? [[kt.callout.inHours, xt(Number(Et.pressure))]] : []
     ];
     return ma({
-      icon: ce.gauge,
+      icon: de.gauge,
       name: kt.metrics.pressure,
       sub: J ? kt.pressure[J] : void 0,
       cls: "wbPressure",
       callouts: Ut,
-      zone: '<div class="wbTapeRow"><div class="wbTapeValue">' + Qa($.number) + '<span class="wbTapeUnit">' + At($.unit) + "</span></div>" + (j !== void 0 ? $t(p, j) : "") + "</div>"
+      zone: '<div class="wbTapeRow"><div class="wbTapeValue">' + to($.number) + '<span class="wbTapeUnit">' + Lt($.unit) + "</span></div>" + (j !== void 0 ? $t(p, j) : "") + "</div>"
     });
   }
   function $t(p, g) {
@@ -2552,85 +2552,85 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
       const Z = 100 - (j - g) * 9;
       if (Z < 22 || Z > 178) return "";
       const J = j % 5 === 0;
-      return '<g opacity="' + Math.max(0.15, 1 - Math.abs(Z - 100) / 100) + '"><line class="wbTapeTick" x1="' + (J ? 2 : 8) + '" x2="26" y1="' + Z + '" y2="' + Z + '"></line>' + (J ? '<text class="wbTapeLabel" x="33" y="' + Z + '">' + At(oe(j, p.locale, { useGrouping: !1 })) + "</text>" : "") + "</g>";
-    }).join("") + '<text class="wbTapeEnd" x="14" y="8">' + At(kt.high) + '</text><text class="wbTapeEnd" x="14" y="192">' + At(kt.low) + '</text><line class="wbTapeMarker" x1="0" x2="30" y1="100" y2="100"></line></svg>';
+      return '<g opacity="' + Math.max(0.15, 1 - Math.abs(Z - 100) / 100) + '"><line class="wbTapeTick" x1="' + (J ? 2 : 8) + '" x2="26" y1="' + Z + '" y2="' + Z + '"></line>' + (J ? '<text class="wbTapeLabel" x="33" y="' + Z + '">' + Lt(oe(j, p.locale, { useGrouping: !1 })) + "</text>" : "") + "</g>";
+    }).join("") + '<text class="wbTapeEnd" x="14" y="8">' + Lt(kt.high) + '</text><text class="wbTapeEnd" x="14" y="192">' + Lt(kt.low) + '</text><line class="wbTapeMarker" x1="0" x2="30" y1="100" y2="100"></line></svg>';
   }
   function wt(p) {
-    var $, at;
+    var $, ot;
     const g = Dc(p), v = g ? p.states[g] : void 0;
     if (!v || (($ = U.rain) == null ? void 0 : $.entityId) !== g || !ve(U.rain.change)) return "";
-    const x = ((at = v.attributes) == null ? void 0 : at.unit_of_measurement) ?? "", B = st(p, "hourly"), j = Date.now() + La, Z = O("hourly").filter((lt) => lt.precipitation != null && new Date(lt.datetime).getTime() <= j), J = Z.reduce((lt, xt) => lt + Number(xt.precipitation), 0);
+    const k = ((ot = v.attributes) == null ? void 0 : ot.unit_of_measurement) ?? "", B = st(p, "hourly"), j = Date.now() + La, Z = O("hourly").filter((lt) => lt.precipitation != null && new Date(lt.datetime).getTime() <= j), J = Z.reduce((lt, xt) => lt + Number(xt.precipitation), 0);
     return ma({
-      icon: ce.rainy,
+      icon: de.rainy,
       name: kt.metrics.precipitation,
       sub: B && Z.length ? sa(kt.rainExpected, { amount: oe(J, p.locale, { maximumFractionDigits: 1 }) + " " + _r(p, B, "precipitation") }) : kt.rainLast24h,
-      visual: Qa(oe(U.rain.change, p.locale, { maximumFractionDigits: 1 }), x) + (Z.length > 1 ? Sg(Z.map((lt) => ({ label: "", value: Number(lt.precipitation) }))) : "")
+      visual: to(oe(U.rain.change, p.locale, { maximumFractionDigits: 1 }), k) + (Z.length > 1 ? Sg(Z.map((lt) => ({ label: "", value: Number(lt.precipitation) }))) : "")
     });
   }
   function xe(p, g) {
     const v = Ve(p, g, "visibility");
     if (!v || !ve(v.value)) return "";
-    const x = zs(p, v.stateObj, "visibility", v.value), B = m1(Number(v.value), _r(p, v.stateObj, "visibility"));
+    const k = zs(p, v.stateObj, "visibility", v.value), B = m1(Number(v.value), _r(p, v.stateObj, "visibility"));
     return ma({
-      icon: ce.eyeOutline,
+      icon: de.eyeOutline,
       name: kt.metrics.visibility,
       sub: kt.visibilityLevel[g1(B)],
-      visual: '<div class="wbSea"><canvas class="wbSeaArt" data-wb-sea="' + B + '" aria-hidden="true"></canvas><div class="wbSeaFact">' + At(zt(p, B)) + '</div><div class="wbSeaValue">' + Qa(x.number, x.unit) + "</div></div>"
+      visual: '<div class="wbSea"><canvas class="wbSeaArt" data-wb-sea="' + B + '" aria-hidden="true"></canvas><div class="wbSeaFact">' + Lt(zt(p, B)) + '</div><div class="wbSeaValue">' + to(k.number, k.unit) + "</div></div>"
     });
   }
   function zt(p, g) {
     var j;
     const v = f1((j = p.config) == null ? void 0 : j.country, g);
     if (v) return sa(kt.visibilityLandmarks, { from: v.from, to: v.to });
-    const x = g / F1 * 60;
-    if (x < 60) {
-      const Z = x < 5 ? Math.max(1, Math.round(x)) : 5 * Math.round(x / 5);
+    const k = g / F1 * 60;
+    if (k < 60) {
+      const Z = k < 5 ? Math.max(1, Math.round(k)) : 5 * Math.round(k / 5);
       if (Z < 60) return sa(kt.walkMinutes, { minutes: oe(Z, p.locale) });
     }
-    const B = Math.max(1, Math.round(x / 30) / 2);
+    const B = Math.max(1, Math.round(k / 30) / 2);
     return B < 8 ? sa(kt.walkHours, { hours: oe(B, p.locale) }) : kt.walkDay;
   }
   function ze(p) {
     U.categories === void 0 && pa(p);
-    const g = Wt(p), v = ($) => $.map((at) => p.states[at]).filter(hn), x = v(g.air), B = v(g.pollen);
-    if (!x.length && !B.length) return "";
-    const j = [...x, ...B], Z = ($) => B.includes($) ? ce.flower : ce.airFilter, J = j.find(($) => $.entity_id === dt.aq);
-    return J ? ro(p, J, Z(J)) : '<div class="wbCard wbHc wbAq"><div class="wbHeader"><h2 class="wbTitle">' + At(kt.airQuality) + '</h2></div><div class="wbAqTiles">' + j.map(($) => '<button class="wbTile" data-wb="aq-open" data-entity="' + At($.entity_id) + '"><span class="wbChip">' + nr(Z($)) + '</span><span class="wbText"><span class="wbName">' + At(Mr(p, $)) + '</span><span class="wbSub">' + At(ar(p, $)) + "</span></span></button>").join("") + "</div></div>";
+    const g = Wt(p), v = ($) => $.map((ot) => p.states[ot]).filter(hn), k = v(g.air), B = v(g.pollen);
+    if (!k.length && !B.length) return "";
+    const j = [...k, ...B], Z = ($) => B.includes($) ? de.flower : de.airFilter, J = j.find(($) => $.entity_id === dt.aq);
+    return J ? no(p, J, Z(J)) : '<div class="wbCard wbHc wbAq"><div class="wbHeader"><h2 class="wbTitle">' + Lt(kt.airQuality) + '</h2></div><div class="wbAqTiles">' + j.map(($) => '<button class="wbTile" data-wb="aq-open" data-entity="' + Lt($.entity_id) + '"><span class="wbChip">' + nr(Z($)) + '</span><span class="wbText"><span class="wbName">' + Lt(Mr(p, $)) + '</span><span class="wbSub">' + Lt(ar(p, $)) + "</span></span></button>").join("") + "</div></div>";
   }
-  function ro(p, g, v) {
+  function no(p, g, v) {
     var lt, xt, Ot;
-    const x = ((lt = g.attributes) == null ? void 0 : lt.unit_of_measurement) ?? "", B = ((xt = g.attributes) == null ? void 0 : xt.device_class) === "pm25" && x === ph && ve(g.state), j = Number(g.state), Z = B ? Hs(j) : void 0, J = ((Ot = U.aqHistory) == null ? void 0 : Ot.entityId) === g.entity_id ? U.aqHistory.points : void 0, $ = (Ht) => Math.min(100, Math.max(0, Ht / Rs * 100));
-    let at;
-    if (J && J.length > 1) at = kh(J, (Ht) => (oe(Ht, p.locale, { maximumFractionDigits: 1 }) + " " + x).trim());
+    const k = ((lt = g.attributes) == null ? void 0 : lt.unit_of_measurement) ?? "", B = ((xt = g.attributes) == null ? void 0 : xt.device_class) === "pm25" && k === ph && ve(g.state), j = Number(g.state), Z = B ? Hs(j) : void 0, J = ((Ot = U.aqHistory) == null ? void 0 : Ot.entityId) === g.entity_id ? U.aqHistory.points : void 0, $ = (Ht) => Math.min(100, Math.max(0, Ht / Rs * 100));
+    let ot;
+    if (J && J.length > 1) ot = kh(J, (Ht) => (oe(Ht, p.locale, { maximumFractionDigits: 1 }) + " " + k).trim());
     else if (Z) {
       let Ht = 0;
-      const Tt = Au.map(([Ut, Et]) => {
-        const ft = $(Math.min(Et, Rs)), Nt = dh[Ut] + " " + Ht + "% " + ft + "%";
+      const Et = Au.map(([Ut, Bt]) => {
+        const ft = $(Math.min(Bt, Rs)), Nt = dh[Ut] + " " + Ht + "% " + ft + "%";
         return Ht = ft, Nt;
       });
-      at = '<div class="wbScale" role="meter" aria-label="' + At(kt.fineParticles) + '" aria-valuemin="0" aria-valuemax="' + Rs + '" aria-valuenow="' + j + '" style="background:linear-gradient(to right, ' + Tt.join(", ") + ')"><i style="left:' + $(j) + '%"></i></div><div class="wbGraphNote"><span>0</span><span>' + Rs + " " + ph + "</span></div>";
-    } else at = '<span class="wbGraphNote"><span>' + At(ar(p, g)) + "</span></span>";
-    return '<div class="wbCard wbHc wbAq wbAqOpen"><div class="wbOpen"><div class="wbOpenHead"><span class="wbChip">' + nr(v) + '</span><span class="wbText"><span class="wbName">' + At(Mr(p, g)) + '</span><span class="wbSub">' + At(ar(p, g)) + (Z ? " · " + At(kt.aqLevel[Z]) : "") + '</span></span><button class="wbBack" title="' + At(kt.back) + '" data-wb="aq-close">' + nr(ce.back) + '</button></div><div class="wbGraph">' + at + "</div></div></div>";
+      ot = '<div class="wbScale" role="meter" aria-label="' + Lt(kt.fineParticles) + '" aria-valuemin="0" aria-valuemax="' + Rs + '" aria-valuenow="' + j + '" style="background:linear-gradient(to right, ' + Et.join(", ") + ')"><i style="left:' + $(j) + '%"></i></div><div class="wbGraphNote"><span>0</span><span>' + Rs + " " + ph + "</span></div>";
+    } else ot = '<span class="wbGraphNote"><span>' + Lt(ar(p, g)) + "</span></span>";
+    return '<div class="wbCard wbHc wbAq wbAqOpen"><div class="wbOpen"><div class="wbOpenHead"><span class="wbChip">' + nr(v) + '</span><span class="wbText"><span class="wbName">' + Lt(Mr(p, g)) + '</span><span class="wbSub">' + Lt(ar(p, g)) + (Z ? " · " + Lt(kt.aqLevel[Z]) : "") + '</span></span><button class="wbBack" title="' + Lt(kt.back) + '" data-wb="aq-close">' + nr(de.back) + '</button></div><div class="wbGraph">' + ot + "</div></div></div>";
   }
   const Hr = { good: "Good", fair: "Fair", moderate: "Moderate", poor: "Poor", very_poor: "Very poor", extremely_poor: "Extremely poor" }, Qs = (p) => p <= 50 ? "Good" : p <= 100 ? "Moderate" : p <= 150 ? "Unhealthy for some" : p <= 200 ? "Unhealthy" : p <= 300 ? "Very unhealthy" : "Hazardous";
-  function no(p) {
+  function io(p) {
     const g = /* @__PURE__ */ new Map();
     return Object.values(p.states || {}).filter((v) => {
-      var x;
-      return v.entity_id.startsWith("sensor.") && Ys.includes(((x = v.attributes) == null ? void 0 : x.device_class) ?? "") && hn(v) && Xn(p, v.entity_id);
-    }).sort((v, x) => v.entity_id.localeCompare(x.entity_id)).forEach((v) => {
+      var k;
+      return v.entity_id.startsWith("sensor.") && Ys.includes(((k = v.attributes) == null ? void 0 : k.device_class) ?? "") && hn(v) && Xn(p, v.entity_id);
+    }).sort((v, k) => v.entity_id.localeCompare(k.entity_id)).forEach((v) => {
       g.has(v.attributes.device_class) || g.set(v.attributes.device_class, v);
     }), Ys.map((v) => g.get(v)).filter(Boolean);
   }
   const vn = (p) => Object.values(p.states || {}).filter((g) => {
-    var v, x;
-    return g.entity_id.startsWith("sensor.") && hn(g) && Xn(p, g.entity_id) && (((x = (v = p.entities) == null ? void 0 : v[g.entity_id]) == null ? void 0 : x.translation_key) ?? g.entity_id).toLowerCase().includes("pollen");
+    var v, k;
+    return g.entity_id.startsWith("sensor.") && hn(g) && Xn(p, g.entity_id) && (((k = (v = p.entities) == null ? void 0 : v[g.entity_id]) == null ? void 0 : k.translation_key) ?? g.entity_id).toLowerCase().includes("pollen");
   }), Xi = ["none", "very_low", "low", "moderate", "high", "very_high"], pr = (p) => ve(p.state) ? Number(p.state) : Xi.indexOf(String(p.state).toLowerCase().replace(/ /g, "_")), Va = (p) => {
     const g = String(p).replace(/_/g, " ");
     return g[0].toUpperCase() + g.slice(1);
   }, oi = (p, g, v) => {
-    const x = v ? p === "aqi" ? g <= 50 ? "good" : g <= 100 ? "moderate" : "poor" : p === "pm25" ? Hs(g) : null : null;
-    return x === "good" || x === "fair" ? kt.advice.window : x === "moderate" || x === null ? kt.advice.fine : kt.advice.closed;
+    const k = v ? p === "aqi" ? g <= 50 ? "good" : g <= 100 ? "moderate" : "poor" : p === "pm25" ? Hs(g) : null : null;
+    return k === "good" || k === "fair" ? kt.advice.window : k === "moderate" || k === null ? kt.advice.fine : kt.advice.closed;
   }, tl = ["good", "fair", "moderate", "poor", "very_poor", "extremely_poor"], Or = (p) => tl[p <= 50 ? 0 : p <= 100 ? 1 : p <= 150 ? 2 : p <= 200 ? 3 : p <= 300 ? 4 : 5], hr = "M43 43q1 8 0 10M77 42q1 8 -1 10", Nr = {
     good: [hr, "M34 69Q61 98 86 67"],
     fair: [hr, "M40 74Q61 89 81 72"],
@@ -2640,70 +2640,70 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     extremely_poor: ["M37 41l12 11M49 41l-12 11M71 40l12 11M83 40l-12 11", "M36 84q6 -8 12 0t12 0t12 0t12 0"]
   }, Ji = (p) => '<svg class="wbAqFace" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 9C89 8 112 32 110 61C109 90 87 112 58 111C30 110 9 88 10 59C11 31 33 10 63 12"></path><path class="wbAqEyes" d="' + Nr[p][0] + '"></path><path d="' + Nr[p][1] + '"></path></svg>';
   function el(p) {
-    const g = no(p), v = g[0];
-    if (!v) return ma({ icon: ce.airFilter, name: kt.airQuality, sub: kt.noAir, visual: Qa("–", ""), cls: "wbBase" });
-    const x = v.attributes.device_class, B = Number(v.state), j = ve(v.state), Z = x === "aqi" && j ? Qs(B) : x === "pm25" && j ? Hr[Hs(B)] : ar(p, v), J = j ? oe(Math.round(B), p.locale) : String(v.state), $ = x === "aqi" ? "AQI" : v.attributes.unit_of_measurement || "", at = j && x === "aqi" ? Or(B) : j && x === "pm25" ? Hs(B) : null;
-    return ma(at ? {
-      icon: ce.airFilter,
+    const g = io(p), v = g[0];
+    if (!v) return ma({ icon: de.airFilter, name: kt.airQuality, sub: kt.noAir, visual: to("–", ""), cls: "wbBase" });
+    const k = v.attributes.device_class, B = Number(v.state), j = ve(v.state), Z = k === "aqi" && j ? Qs(B) : k === "pm25" && j ? Hr[Hs(B)] : ar(p, v), J = j ? oe(Math.round(B), p.locale) : String(v.state), $ = k === "aqi" ? "AQI" : v.attributes.unit_of_measurement || "", ot = j && k === "aqi" ? Or(B) : j && k === "pm25" ? Hs(B) : null;
+    return ma(ot ? {
+      icon: de.airFilter,
       name: kt.airQuality,
       sub: Z,
       cls: "wbAqSmile",
-      zone: '<div class="wbAqFill" style="background:' + dh[at] + '">' + Ji(at) + '<div class="wbAqBig"><span class="wbAqNum">' + At(J) + "</span>" + ($ ? '<span class="wbAqUnit">' + At($) + "</span>" : "") + "</div></div>" + Os(Qa(J, $)),
-      callouts: [oi(x, B, j), ...g.slice(1, 3).map((lt) => [Mr(p, lt), ar(p, lt)])]
+      zone: '<div class="wbAqFill" style="background:' + dh[ot] + '">' + Ji(ot) + '<div class="wbAqBig"><span class="wbAqNum">' + Lt(J) + "</span>" + ($ ? '<span class="wbAqUnit">' + Lt($) + "</span>" : "") + "</div></div>" + Os(to(J, $)),
+      callouts: [oi(k, B, j), ...g.slice(1, 3).map((lt) => [Mr(p, lt), ar(p, lt)])]
     } : {
-      icon: ce.airFilter,
+      icon: de.airFilter,
       name: kt.airQuality,
       sub: Z,
       cls: "wbBase",
-      zone: Qa(J, $),
-      callouts: [oi(x, B, j), ...g.slice(1, 3).map((lt) => [Mr(p, lt), ar(p, lt)])]
+      zone: to(J, $),
+      callouts: [oi(k, B, j), ...g.slice(1, 3).map((lt) => [Mr(p, lt), ar(p, lt)])]
     });
   }
   const al = [
     ["wbSeed", '<svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 28V11" fill="none" stroke="currentColor" stroke-width="1"></path><path d="M11 11L3 6M11 11L5 2.5M11 11L8.5 1M11 11L13.5 1M11 11L17 2.5M11 11L19 6" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round"></path><circle cx="11" cy="28.5" r="1.4" fill="currentColor"></circle></svg>'],
     ["wbGrain", '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.3" fill="currentColor"></circle><path d="M6 1.2v1.4M6 9.4v1.4M1.2 6h1.4M9.4 6h1.4M2.6 2.6l1 1M8.4 8.4l1 1M2.6 9.4l1-1M8.4 3.6l1-1" stroke="currentColor" stroke-width=".9" stroke-linecap="round"></path></svg>'],
     ["wbStem", '<svg viewBox="0 0 10 30" aria-hidden="true"><path d="M5 29Q3.6 18 5 8" fill="none" stroke="currentColor" stroke-width="1"></path><ellipse cx="5" cy="6" rx="2.3" ry="4.6" fill="currentColor"></ellipse></svg>']
-  ], xo = (p) => {
+  ], ko = (p) => {
     const g = [1, 3, 5, 7, 10, 13][Math.max(0, Math.min(5, Number.isFinite(p) ? Math.round(p) : 0))];
-    return '<div class="wbPollenAir" aria-hidden="true">' + Array.from({ length: g }, (v, x) => {
-      const [B, j] = al[x % 3], Z = 10 + x * 7 % 9, J = 2.6 + x * 5 % 4 * 0.4;
-      return '<span class="wbFloat ' + B + '" style="top:' + (4 + x * 37 % 52) + "%;--x:" + (x * 29 % 90 + 4) + "%;--s:" + (0.8 + x * 13 % 5 / 10).toFixed(1) + ";animation-duration:" + Z + "s;animation-delay:-" + (x * 2.3 % Z).toFixed(1) + 's"><span class="wbPush"><span class="wbBob" style="animation-duration:' + J.toFixed(1) + "s;animation-delay:-" + (x * 0.7 % J).toFixed(1) + 's">' + j + "</span></span></span>";
+    return '<div class="wbPollenAir" aria-hidden="true">' + Array.from({ length: g }, (v, k) => {
+      const [B, j] = al[k % 3], Z = 10 + k * 7 % 9, J = 2.6 + k * 5 % 4 * 0.4;
+      return '<span class="wbFloat ' + B + '" style="top:' + (4 + k * 37 % 52) + "%;--x:" + (k * 29 % 90 + 4) + "%;--s:" + (0.8 + k * 13 % 5 / 10).toFixed(1) + ";animation-duration:" + Z + "s;animation-delay:-" + (k * 2.3 % Z).toFixed(1) + 's"><span class="wbPush"><span class="wbBob" style="animation-duration:' + J.toFixed(1) + "s;animation-delay:-" + (k * 0.7 % J).toFixed(1) + 's">' + j + "</span></span></span>";
     }).join("") + "</div>";
   };
   function ol(p) {
     const g = vn(p).sort((B, j) => pr(j) - pr(B));
-    if (!g.length) return ma({ icon: ce.flower, name: kt.pollen, sub: kt.noPollen, visual: Qa("–", ""), cls: "wbBase" });
-    const v = g[0], x = (B) => ve(B.state) ? ar(p, B) : Va(B.state);
+    if (!g.length) return ma({ icon: de.flower, name: kt.pollen, sub: kt.noPollen, visual: to("–", ""), cls: "wbBase" });
+    const v = g[0], k = (B) => ve(B.state) ? ar(p, B) : Va(B.state);
     return ma({
-      icon: ce.flower,
+      icon: de.flower,
       name: kt.pollen,
-      sub: Mr(p, v) + " · " + x(v),
+      sub: Mr(p, v) + " · " + k(v),
       cls: "wbBase wbPollen",
-      zone: xo(pr(v)) + Qa(x(v), ""),
-      callouts: g.slice(0, 3).map((B) => [Mr(p, B), x(B)])
+      zone: ko(pr(v)) + to(k(v), ""),
+      callouts: g.slice(0, 3).map((B) => [Mr(p, B), k(B)])
     });
   }
   function ur(p) {
     var J;
     const g = Date.now(), v = O("hourly").filter(($) => {
-      const at = new Date($.datetime).getTime();
-      return at > g - le && at < g + 12 * le;
-    }), x = v.find(($) => ($.precipitation_probability ?? 0) >= 50 || ($.precipitation ?? 0) >= 0.2), B = x ? sa(kt.rainFrom, { time: ra(new Date(Math.max(g, new Date(x.datetime).getTime())), p) }) : v.length ? kt.noRain12 : void 0, j = (T == null ? void 0 : T()) || "rainviewer";
+      const ot = new Date($.datetime).getTime();
+      return ot > g - ce && ot < g + 12 * ce;
+    }), k = v.find(($) => ($.precipitation_probability ?? 0) >= 50 || ($.precipitation ?? 0) >= 0.2), B = k ? sa(kt.rainFrom, { time: ra(new Date(Math.max(g, new Date(k.datetime).getTime())), p) }) : v.length ? kt.noRain12 : void 0, j = (T == null ? void 0 : T()) || "rainviewer";
     let Z;
     if (j.startsWith("camera:")) {
-      const $ = p.states[j.slice(7)], at = $ && $.state !== "unavailable" && ((J = $.attributes) == null ? void 0 : J.entity_picture);
-      Z = at ? '<div class="wbRadar wbRadarCam" aria-hidden="true"><img class="wbRadarImg" src="' + At(at) + '" data-src="' + At(at) + '" alt=""></div>' : '<div class="wbRadar" aria-hidden="true"><span class="wbRadarNote">' + At(kt.cameraOff) + "</span></div>";
+      const $ = p.states[j.slice(7)], ot = $ && $.state !== "unavailable" && ((J = $.attributes) == null ? void 0 : J.entity_picture);
+      Z = ot ? '<div class="wbRadar wbRadarCam" aria-hidden="true"><img class="wbRadarImg" src="' + Lt(ot) + '" data-src="' + Lt(ot) + '" alt=""></div>' : '<div class="wbRadar" aria-hidden="true"><span class="wbRadarNote">' + Lt(kt.cameraOff) + "</span></div>";
     } else {
       const $ = Kn(p);
-      Z = $ ? '<div class="wbRadar wbRadarMap" aria-hidden="true" data-lat="' + $.lat + '" data-lon="' + $.lon + '"><i class="wbRadarHome"></i></div>' : '<div class="wbRadar" aria-hidden="true"><i class="wbRadarRing"></i><i class="wbRadarHome"></i><span class="wbRadarNote">' + At(kt.noLocation) + "</span></div>";
+      Z = $ ? '<div class="wbRadar wbRadarMap" aria-hidden="true" data-lat="' + $.lat + '" data-lon="' + $.lon + '"><i class="wbRadarHome"></i></div>' : '<div class="wbRadar" aria-hidden="true"><i class="wbRadarRing"></i><i class="wbRadarHome"></i><span class="wbRadarNote">' + Lt(kt.noLocation) + "</span></div>";
     }
-    return ma({ icon: ce.radar, name: kt.rainRadar, sub: B, cls: "wbBase wbRadarTile", visual: Z });
+    return ma({ icon: de.radar, name: kt.rainRadar, sub: B, cls: "wbBase wbRadarTile", visual: Z });
   }
   const qo = {
     current: fn,
     hourly: Qn,
     sun: Rr,
-    moon: yo,
+    moon: xo,
     wind: He,
     uv_index: Zi,
     compared_to_average: ai,
@@ -2715,7 +2715,7 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     aq_tile: el,
     pollen_tile: ol,
     radar_tile: ur
-  }, ko = [["day", "Last 24 hours", 1], ["week", "Last 7 days", 7], ["month", "Last 30 days", 30]], wa = (p, g) => {
+  }, Mo = [["day", "Last 24 hours", 1], ["week", "Last 7 days", 7], ["month", "Last 30 days", 30]], wa = (p, g) => {
     var v;
     return g.toLocaleDateString((v = p.locale) == null ? void 0 : v.language, { day: "numeric", month: "short" });
   }, ri = (p) => {
@@ -2724,116 +2724,116 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   }, ya = () => {
     const p = dt.range, g = Date.now();
     if (p.preset !== "custom") {
-      const B = ko.find(([j]) => j === p.preset)[2];
+      const B = Mo.find(([j]) => j === p.preset)[2];
       return [g - B * La, g];
     }
-    const v = Cr(/* @__PURE__ */ new Date(p.from + "T00:00")).getTime(), x = Math.min(g, Cr(/* @__PURE__ */ new Date(p.to + "T00:00")).getTime() + La);
-    return [Math.min(v, x - le), x];
+    const v = Cr(/* @__PURE__ */ new Date(p.from + "T00:00")).getTime(), k = Math.min(g, Cr(/* @__PURE__ */ new Date(p.to + "T00:00")).getTime() + La);
+    return [Math.min(v, k - ce), k];
   }, Ir = (p) => {
     const g = dt.range;
-    if (g.preset !== "custom") return ko.find(([B]) => B === g.preset)[1];
-    const [v, x] = ya();
-    return g.from === g.to ? wa(p, new Date(v)) : wa(p, new Date(v)) + " – " + wa(p, new Date(x - 1));
-  }, Fr = () => dt.range.preset === "custom" ? dt.range.from + "_" + dt.range.to : dt.range.preset, We = (p, g) => g - p <= 2 * La, wn = (p, g, v, x) => We(v, x) ? ra(g, p) : wa(p, g), ni = (p, g = 60) => {
+    if (g.preset !== "custom") return Mo.find(([B]) => B === g.preset)[1];
+    const [v, k] = ya();
+    return g.from === g.to ? wa(p, new Date(v)) : wa(p, new Date(v)) + " – " + wa(p, new Date(k - 1));
+  }, Fr = () => dt.range.preset === "custom" ? dt.range.from + "_" + dt.range.to : dt.range.preset, We = (p, g) => g - p <= 2 * La, wn = (p, g, v, k) => We(v, k) ? ra(g, p) : wa(p, g), ni = (p, g = 60) => {
     const v = Math.max(1, Math.ceil(p.length / g));
-    return p.filter((x, B) => B % v === 0 || B === p.length - 1);
-  }, Qi = (p, g, v, x, B = !1) => p.callWS({
+    return p.filter((k, B) => B % v === 0 || B === p.length - 1);
+  }, Qi = (p, g, v, k, B = !1) => p.callWS({
     type: "history/history_during_period",
     start_time: new Date(v).toISOString(),
-    end_time: new Date(x).toISOString(),
+    end_time: new Date(k).toISOString(),
     entity_ids: [g],
     minimal_response: B,
     no_attributes: B,
     significant_changes_only: !1
-  }), fr = (p) => async (g, v, x, B) => {
+  }), fr = (p) => async (g, v, k, B) => {
     const j = Ve(g, v, p);
     if (!j) return [];
-    const Z = j.stateObj.entity_id, J = await Qi(g, Z, x, B);
+    const Z = j.stateObj.entity_id, J = await Qi(g, Z, k, B);
     return ni(((J == null ? void 0 : J[Z]) ?? []).map(($) => {
       var xt;
-      const at = ((xt = $.a) == null ? void 0 : xt[p]) ?? (ve($.s) ? Number($.s) : void 0), lt = ($.lu ?? $.lc) * 1e3;
-      return typeof at == "number" && lt >= x && lt <= B ? { t: new Date(lt), value: at } : null;
-    }).filter(Boolean)).map(($) => ({ label: wn(g, $.t, x, B), value: $.value }));
-  }, ts = (p, g) => async (v, x, B, j) => {
+      const ot = ((xt = $.a) == null ? void 0 : xt[p]) ?? (ve($.s) ? Number($.s) : void 0), lt = ($.lu ?? $.lc) * 1e3;
+      return typeof ot == "number" && lt >= k && lt <= B ? { t: new Date(lt), value: ot } : null;
+    }).filter(Boolean)).map(($) => ({ label: wn(g, $.t, k, B), value: $.value }));
+  }, ts = (p, g) => async (v, k, B, j) => {
     const Z = p(v);
     if (!Z) return [];
     const J = Z.entity_id, $ = await Qi(v, J, B, j, !0);
-    return ni((($ == null ? void 0 : $[J]) ?? []).map((at) => {
-      const lt = g(at.s), xt = at.lu * 1e3;
+    return ni((($ == null ? void 0 : $[J]) ?? []).map((ot) => {
+      const lt = g(ot.s), xt = ot.lu * 1e3;
       return lt == null || !Number.isFinite(lt) || xt < B || xt > j ? null : { t: new Date(xt), value: lt };
-    }).filter(Boolean)).map((at) => ({ label: wn(v, at.t, B, j), value: at.value }));
-  }, es = (p, g) => async (v, x, B, j) => {
+    }).filter(Boolean)).map((ot) => ({ label: wn(v, ot.t, B, j), value: ot.value }));
+  }, es = (p, g) => async (v, k, B, j) => {
     const Z = Kn(v);
     if (!Z) return [];
     const J = [];
-    if (We(B, j)) for (let $ = B; $ <= j; $ += le / 2) J.push({ label: ra(new Date($), v), value: p(new Date($), Z) });
+    if (We(B, j)) for (let $ = B; $ <= j; $ += ce / 2) J.push({ label: ra(new Date($), v), value: p(new Date($), Z) });
     else for (let $ = j; $ >= B; $ -= La) {
-      const at = new Date($), lt = g(at, Z, v);
-      lt != null && J.unshift({ label: wa(v, at), value: lt });
+      const ot = new Date($), lt = g(ot, Z, v);
+      lt != null && J.unshift({ label: wa(v, ot), value: lt });
     }
     return ni(J);
   }, ja = (p) => vn(p).sort((g, v) => pr(v) - pr(g))[0], Wo = (p, g, v) => {
-    const x = Ve(p, g, v);
-    return x ? _r(p, x.stateObj, v) : "";
+    const k = Ve(p, g, v);
+    return k ? _r(p, k.stateObj, v) : "";
   }, qr = {
-    current: { name: () => kt.modes.temperature, icon: () => ce.sunny, load: fr("temperature"), fmt: (p, g, v) => Ae(p, v), now: (p, g) => {
+    current: { name: () => kt.modes.temperature, icon: () => de.sunny, load: fr("temperature"), fmt: (p, g, v) => Ae(p, v), now: (p, g) => {
       var v;
       return Ae(p, (v = Ve(p, g, "temperature")) == null ? void 0 : v.value);
     } },
     sun: {
       name: () => kt.sun,
-      icon: () => ce.sunny,
+      icon: () => de.sunny,
       load: es((p, g) => Math.round(Ks(p, g.lat, g.lon) / ba), (p, g, v) => {
-        const x = $n(v, p);
-        return x.rise && x.set ? Math.round((x.set - x.rise) / le * 10) / 10 : null;
+        const k = $n(v, p);
+        return k.rise && k.set ? Math.round((k.set - k.rise) / ce * 10) / 10 : null;
       }),
-      fmt: (p, g, v, x) => x ? oe(v, p.locale) + "°" : oe(v, p.locale) + " h",
+      fmt: (p, g, v, k) => k ? oe(v, p.locale) + "°" : oe(v, p.locale) + " h",
       sub: (p) => p ? "How high the sun was" : "Hours of daylight a day"
     },
     moon: {
       name: () => kt.moon,
-      icon: () => ce.night,
+      icon: () => de.night,
       load: es((p) => Math.round(Tc(p).fraction * 100), (p) => Math.round(Tc(p).fraction * 100)),
       fmt: (p, g, v) => oe(v, p.locale) + "%",
       sub: () => "How much of it was lit"
     },
-    uv_index: { name: () => kt.metrics.uv_index, icon: () => ce.sunnyAlert, load: fr("uv_index"), fmt: (p, g, v) => oe(Math.round(v * 10) / 10, p.locale), now: (p, g) => {
+    uv_index: { name: () => kt.metrics.uv_index, icon: () => de.sunnyAlert, load: fr("uv_index"), fmt: (p, g, v) => oe(Math.round(v * 10) / 10, p.locale), now: (p, g) => {
       const v = Ve(p, g, "uv_index");
       return v ? oe(Number(v.value), p.locale) : "";
     } },
-    humidity: { name: () => kt.metrics.humidity, icon: () => ce.waterPercent, load: fr("humidity"), fmt: (p, g, v) => oe(Math.round(v), p.locale) + "%", now: (p, g) => {
+    humidity: { name: () => kt.metrics.humidity, icon: () => de.waterPercent, load: fr("humidity"), fmt: (p, g, v) => oe(Math.round(v), p.locale) + "%", now: (p, g) => {
       const v = Ve(p, g, "humidity");
       return v ? oe(Math.round(Number(v.value)), p.locale) + "%" : "";
     } },
-    pressure: { name: () => kt.metrics.pressure, icon: () => ce.gauge, load: fr("pressure"), fmt: (p, g, v) => oe(Math.round(v), p.locale) + " " + Wo(p, g, "pressure"), now: (p, g) => {
+    pressure: { name: () => kt.metrics.pressure, icon: () => de.gauge, load: fr("pressure"), fmt: (p, g, v) => oe(Math.round(v), p.locale) + " " + Wo(p, g, "pressure"), now: (p, g) => {
       const v = Ve(p, g, "pressure");
       return v ? oe(Math.round(Number(v.value)), p.locale) + " " + Wo(p, g, "pressure") : "";
     } },
-    wind: { name: () => kt.wind, icon: () => ce.windy, load: fr("wind_speed"), fmt: (p, g, v) => oe(Math.round(v), p.locale) + " " + Wo(p, g, "wind_speed"), now: (p, g) => {
+    wind: { name: () => kt.wind, icon: () => de.windy, load: fr("wind_speed"), fmt: (p, g, v) => oe(Math.round(v), p.locale) + " " + Wo(p, g, "wind_speed"), now: (p, g) => {
       const v = Ve(p, g, "wind_speed");
       return v ? oe(Math.round(Number(v.value)), p.locale) + " " + Wo(p, g, "wind_speed") : "";
     } },
-    visibility: { name: () => kt.metrics.visibility, icon: () => ce.eyeOutline, load: fr("visibility"), fmt: (p, g, v) => oe(Math.round(v * 10) / 10, p.locale) + " " + Wo(p, g, "visibility"), now: (p, g) => {
+    visibility: { name: () => kt.metrics.visibility, icon: () => de.eyeOutline, load: fr("visibility"), fmt: (p, g, v) => oe(Math.round(v * 10) / 10, p.locale) + " " + Wo(p, g, "visibility"), now: (p, g) => {
       const v = Ve(p, g, "visibility");
       return v ? oe(Number(v.value), p.locale) + " " + Wo(p, g, "visibility") : "";
     } },
     aq_tile: {
-      name: (p) => no(p)[0] ? Mr(p, no(p)[0]) : kt.airQuality,
-      icon: () => ce.airFilter,
-      load: ts((p) => no(p)[0], (p) => ve(p) ? Number(p) : null),
+      name: (p) => io(p)[0] ? Mr(p, io(p)[0]) : kt.airQuality,
+      icon: () => de.airFilter,
+      load: ts((p) => io(p)[0], (p) => ve(p) ? Number(p) : null),
       fmt: (p, g, v) => {
         var j, Z;
-        const x = no(p)[0], B = (j = x == null ? void 0 : x.attributes) == null ? void 0 : j.device_class;
-        return oe(Math.round(v * 10) / 10, p.locale) + (B === "aqi" ? " AQI" : (Z = x == null ? void 0 : x.attributes) != null && Z.unit_of_measurement ? " " + x.attributes.unit_of_measurement : "");
+        const k = io(p)[0], B = (j = k == null ? void 0 : k.attributes) == null ? void 0 : j.device_class;
+        return oe(Math.round(v * 10) / 10, p.locale) + (B === "aqi" ? " AQI" : (Z = k == null ? void 0 : k.attributes) != null && Z.unit_of_measurement ? " " + k.attributes.unit_of_measurement : "");
       },
       now: (p) => {
-        const g = no(p)[0];
+        const g = io(p)[0];
         return g ? ar(p, g) : "";
       }
     },
     pollen_tile: {
       name: (p) => ja(p) ? Mr(p, ja(p)) : kt.pollen,
-      icon: () => ce.flower,
+      icon: () => de.flower,
       load: ts(ja, (p) => {
         const g = pr({ state: p });
         return g < 0 ? null : g;
@@ -2849,11 +2849,11 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   async function si(p) {
     const g = n == null ? void 0 : n();
     if (!g || !qr[p]) return;
-    const v = p + "|" + Fr(), [x, B] = ya();
+    const v = p + "|" + Fr(), [k, B] = ya();
     if (Vo[v] && Date.now() - Vo[v].at < 5 * Ze) return;
     Vo[v] = { at: Date.now(), points: null };
     try {
-      Vo[v].points = await qr[p].load(g, Fa(g), x, B);
+      Vo[v].points = await qr[p].load(g, Fa(g), k, B);
     } catch {
       Vo[v].points = [];
     }
@@ -2862,28 +2862,28 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     j && Su(j, j.querySelector(".wbLine"), j.querySelectorAll(".wbArea"));
   }
   function yn(p, g) {
-    const v = dt.range, x = ri(Date.now()), [B, j] = ya(), Z = v.pickFrom || ri(B), J = v.pickTo || ri(j - 1);
-    return '<div class="wbRangePick" role="dialog" aria-label="Choose date range"><div class="wbRangePresets">' + ko.map(([$, at]) => '<button class="wbRangePreset" aria-pressed="' + (v.preset === $) + '" data-wb="graph-preset" data-range="' + $ + '" data-wb-focus="graph-preset-' + $ + '">' + At(at) + "</button>").join("") + '</div><div class="wbRangeDates"><label><span>From</span><input type="date" data-range-from value="' + Z + '" max="' + x + '"></label><label><span>To</span><input type="date" data-range-to value="' + J + '" max="' + x + '"></label></div><button class="wbRangeApply" data-wb="graph-apply" data-wb-focus="graph-apply">Show these dates</button></div>';
+    const v = dt.range, k = ri(Date.now()), [B, j] = ya(), Z = v.pickFrom || ri(B), J = v.pickTo || ri(j - 1);
+    return '<div class="wbRangePick" role="dialog" aria-label="Choose date range"><div class="wbRangePresets">' + Mo.map(([$, ot]) => '<button class="wbRangePreset" aria-pressed="' + (v.preset === $) + '" data-wb="graph-preset" data-range="' + $ + '" data-wb-focus="graph-preset-' + $ + '">' + Lt(ot) + "</button>").join("") + '</div><div class="wbRangeDates"><label><span>From</span><input type="date" data-range-from value="' + Z + '" max="' + k + '"></label><label><span>To</span><input type="date" data-range-to value="' + J + '" max="' + k + '"></label></div><button class="wbRangeApply" data-wb="graph-apply" data-wb-focus="graph-apply">Show these dates</button></div>';
   }
   function as(p, g, v) {
     var xt;
-    const x = qr[v], [B, j] = ya(), Z = We(B, j), J = (xt = Vo[v + "|" + Fr()]) == null ? void 0 : xt.points, $ = Math.max(120, Math.min(520, innerWidth - (innerWidth <= 620 ? 0 : 32)) - 2 * 18 - 32), lt = J ? J.length > 1 ? kh(J, (Ot) => x.fmt(p, g, Ot, Z), 220, $) : '<span class="wbGraphNote"><span>No history for these dates</span></span>' : '<span class="wbGraphNote"><span>Loading…</span></span>';
-    return '<div class="wbPopupBox"><div class="wbCard wbSquare wbGraphCard" role="dialog" aria-modal="true" aria-label="' + At(x.name(p)) + '"><div class="wbHead"><div class="wbChip wbPlain">' + Lu(x.icon(p)) + '</div><div class="wbText"><span class="wbName">' + At(x.name(p)) + '</span><span class="wbSub">' + At(x.sub ? x.sub(Z) : x.now ? x.now(p, g) : "") + '</span></div><button class="wbBack" title="Close" data-wb="graph-close" data-wb-focus="graph-close">' + nr(ce.close) + '</button></div><button class="wbRangeBtn" aria-haspopup="dialog" aria-expanded="' + !!dt.picking + '" title="Choose date range" data-wb="graph-pick" data-wb-focus="graph-pick">' + nr(ce.calendar) + "<span>" + At(Ir(p)) + "</span>" + nr(ce.chevronDown) + '</button><div class="wbGraph">' + lt + "</div></div>" + (dt.picking ? yn() : "") + "</div>";
+    const k = qr[v], [B, j] = ya(), Z = We(B, j), J = (xt = Vo[v + "|" + Fr()]) == null ? void 0 : xt.points, $ = Math.max(120, Math.min(520, innerWidth - (innerWidth <= 620 ? 0 : 32)) - 2 * 18 - 32), lt = J ? J.length > 1 ? kh(J, (Ot) => k.fmt(p, g, Ot, Z), 220, $) : '<span class="wbGraphNote"><span>No history for these dates</span></span>' : '<span class="wbGraphNote"><span>Loading…</span></span>';
+    return '<div class="wbPopupBox"><div class="wbCard wbSquare wbGraphCard" role="dialog" aria-modal="true" aria-label="' + Lt(k.name(p)) + '"><div class="wbHead"><div class="wbChip wbPlain">' + Lu(k.icon(p)) + '</div><div class="wbText"><span class="wbName">' + Lt(k.name(p)) + '</span><span class="wbSub">' + Lt(k.sub ? k.sub(Z) : k.now ? k.now(p, g) : "") + '</span></div><button class="wbBack" title="Close" data-wb="graph-close" data-wb-focus="graph-close">' + nr(de.close) + '</button></div><button class="wbRangeBtn" aria-haspopup="dialog" aria-expanded="' + !!dt.picking + '" title="Choose date range" data-wb="graph-pick" data-wb-focus="graph-pick">' + nr(de.calendar) + "<span>" + Lt(Ir(p)) + "</span>" + nr(de.chevronDown) + '</button><div class="wbGraph">' + lt + "</div></div>" + (dt.picking ? yn() : "") + "</div>";
   }
   function Xe(p) {
-    var Ot, Ht, Tt, Ut, Et;
+    var Ot, Ht, Et, Ut, Bt;
     const g = n == null ? void 0 : n();
     if (!g || et) return;
     const v = Fa(g);
     Mt(g, v), U.lastFetch || Dr();
-    const x = Wt(g), B = yh(g), j = Dc(g), Z = [
+    const k = Wt(g), B = yh(g), j = Dc(g), Z = [
       ...v.map((ft) => g.states[ft]),
       g.states["sun.sun"],
       B && g.states[B],
       j && g.states[j],
-      ...x.air.map((ft) => g.states[ft]),
-      ...x.pollen.map((ft) => g.states[ft]),
-      ...Y.some((ft) => M.includes(ft)) ? [...no(g), ...vn(g)] : [],
+      ...k.air.map((ft) => g.states[ft]),
+      ...k.pollen.map((ft) => g.states[ft]),
+      ...Y.some((ft) => M.includes(ft)) ? [...io(g), ...vn(g)] : [],
       g.locale,
       g.config,
       g.entities,
@@ -2893,7 +2893,7 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     rt = Z;
     const J = S.getRootNode(), $ = J.activeElement || document.activeElement;
     for (const ft of Y) {
-      const Nt = H[ft];
+      const Nt = R[ft];
       let qt = "";
       try {
         qt = qo[ft](g, v) || "";
@@ -2901,28 +2901,28 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         qt = "";
       }
       if (qt === Nt.html) continue;
-      const Le = $ && Nt.el.contains($) ? (Ot = $.dataset) == null ? void 0 : Ot.wbFocus : void 0, Bt = Nt.el.querySelector(".wbStripScroll"), fe = Bt ? Bt.scrollLeft : null;
+      const Le = $ && Nt.el.contains($) ? (Ot = $.dataset) == null ? void 0 : Ot.wbFocus : void 0, Pt = Nt.el.querySelector(".wbStripScroll"), fe = Pt ? Pt.scrollLeft : null;
       Nt.html = qt, Nt.el.hidden = !qt, Nt.el.innerHTML = qt;
       const ge = Nt.el.querySelector(".wbStripScroll");
       ge && fe != null ? ge.scrollTo({ left: fe }) : ge != null && ge.dataset.start && ge.scrollTo({ left: Number(ge.dataset.start) * ge.clientWidth / Number(ge.dataset.span) }), Le && !G && ((Ht = Nt.el.querySelector('[data-wb-focus="' + Le + '"]')) == null || Ht.focus());
     }
-    let at = "";
+    let ot = "";
     if (dt.graph)
       try {
-        at = as(g, v, dt.graph) || "";
+        ot = as(g, v, dt.graph) || "";
       } catch {
-        at = "";
+        ot = "";
       }
-    if (at !== nt) {
-      const ft = $ && N.contains($) ? (Tt = $.dataset) == null ? void 0 : Tt.wbFocus : void 0;
-      nt = at, N.innerHTML = at, N.hidden = !at, at && !N.isConnected && (S.closest("#app") || S).appendChild(N), ft && !G && ((Ut = N.querySelector('[data-wb-focus="' + ft + '"]')) == null || Ut.focus({ preventScroll: !0 }));
+    if (ot !== nt) {
+      const ft = $ && N.contains($) ? (Et = $.dataset) == null ? void 0 : Et.wbFocus : void 0;
+      nt = ot, N.innerHTML = ot, N.hidden = !ot, ot && !N.isConnected && (S.closest("#app") || S).appendChild(N), ft && !G && ((Ut = N.querySelector('[data-wb-focus="' + ft + '"]')) == null || Ut.focus({ preventScroll: !0 }));
     }
     dr(), S.querySelectorAll(".wbRadarMap").forEach((ft) => {
       ft._tiles || xa(ft);
-    }), G && ((Et = S.querySelector('[data-wb-focus="' + G + '"]') || N.querySelector('[data-wb-focus="' + G + '"]')) == null || Et.focus({ preventScroll: !0 }), G = null);
+    }), G && ((Bt = S.querySelector('[data-wb-focus="' + G + '"]') || N.querySelector('[data-wb-focus="' + G + '"]')) == null || Bt.focus({ preventScroll: !0 }), G = null);
     let lt = !1, xt = !1;
     for (const ft of Y) {
-      const Nt = H[ft], qt = !Nt.el.hidden, Le = X[ft] === "wide" || z.includes(ft), Bt = Y.indexOf(ft) >= Y.indexOf("moon"), fe = qt && (Bt && Le && !lt || !Le && !xt);
+      const Nt = R[ft], qt = !Nt.el.hidden, Le = X[ft] === "wide" || z.includes(ft), Pt = Y.indexOf(ft) >= Y.indexOf("moon"), fe = qt && (Pt && Le && !lt || !Le && !xt);
       fe && Le && (lt = !0), fe && !Le && (xt = !0), Nt.el.toggleAttribute("data-break", fe);
     }
     jr(performance.now());
@@ -2937,8 +2937,8 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     [["skyClearDay", "--wx-clear"], ["skyClearNight", "--wx-night"], ["skyCloudyDay", "--wx-cloudy"], ["cloudDay", "--wx-cloud-bright"], ["cloudNight", "--wx-cloudy"], ["rain", "--primary"]].forEach(([Z, J]) => {
       g(J) && (v[Z] = g(J));
     });
-    const x = g("--color-text-primary") || "#f1f1f1", B = g("--color-bg-card") || "#222222", j = !!S.closest(".light");
-    return { colors: { ...ao, ...v }, ink: j ? x : B, paper: j ? B : x };
+    const k = g("--color-text-primary") || "#f1f1f1", B = g("--color-bg-card") || "#222222", j = !!S.closest(".light");
+    return { colors: { ...oo, ...v }, ink: j ? k : B, paper: j ? B : k };
   }
   const za = (p, g) => {
     var v;
@@ -2947,31 +2947,31 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
   function Vr(p, g) {
     S.querySelectorAll("canvas[data-wb-strip]").forEach((v) => xn(v, it[v.dataset.wbStrip], p, g));
   }
-  function xn(p, g, v, x) {
+  function xn(p, g, v, k) {
     if (!g || !p.getClientRects().length) return;
     const B = p.clientWidth, j = p.clientHeight;
     if (!B || !j) return;
-    const Z = { width: B, height: j, columns: g.columns || rh, colors: x.colors, clock: v, ambient: Rt(), seed: g.seed, soft: 1.5 };
+    const Z = { width: B, height: j, columns: g.columns || rh, colors: k.colors, clock: v, ambient: Rt(), seed: g.seed, soft: 1.5 };
     if (l === "smooth") {
-      const J = Math.min(2, window.devicePixelRatio || 1), $ = Math.round(B * J), at = Math.round(j * J);
-      p.width !== $ && (p.width = $), p.height !== at && (p.height = at);
+      const J = Math.min(2, window.devicePixelRatio || 1), $ = Math.round(B * J), ot = Math.round(j * J);
+      p.width !== $ && (p.width = $), p.height !== ot && (p.height = ot);
       const lt = p.getContext("2d");
       if (!lt) return;
       lt.setTransform(J, 0, 0, J, 0, 0), X0(lt, g.segs, Z);
-    } else za(p, K0(g.segs, { ...Z, px: 2, oneBit: l === "onebit", ink: x.ink, paper: x.paper }));
+    } else za(p, K0(g.segs, { ...Z, px: 2, oneBit: l === "onebit", ink: k.ink, paper: k.paper }));
   }
   function jr(p) {
     if (et) return;
     const g = ke();
     if (l !== "smooth") {
       const v = Rt();
-      S.querySelectorAll("canvas[data-wb-wx]").forEach((x) => {
-        x.getClientRects().length && za(x, R0(L0(x.dataset.wbWx, g.colors), { size: Number(x.dataset.size) || 40, px: 2, oneBit: l === "onebit", colors: g.colors, ink: g.ink, paper: g.paper, clock: p, idle: v }));
+      S.querySelectorAll("canvas[data-wb-wx]").forEach((k) => {
+        k.getClientRects().length && za(k, R0(L0(k.dataset.wbWx, g.colors), { size: Number(k.dataset.size) || 40, px: 2, oneBit: l === "onebit", colors: g.colors, ink: g.ink, paper: g.paper, clock: p, idle: v }));
       });
     }
     S.querySelectorAll("canvas[data-wb-sea]").forEach((v) => {
-      const x = v.clientWidth, B = v.clientHeight, j = Number(v.dataset.wbSea), Z = x + "x" + B + ":" + j + ":" + g.colors.skyClearDay;
-      !x || !B || !(j > 0) || v.dataset.painted === Z || (v.dataset.painted = Z, za(v, p1(x, B, j, g.colors)));
+      const k = v.clientWidth, B = v.clientHeight, j = Number(v.dataset.wbSea), Z = k + "x" + B + ":" + j + ":" + g.colors.skyClearDay;
+      !k || !B || !(j > 0) || v.dataset.painted === Z || (v.dataset.painted = Z, za(v, p1(k, B, j, g.colors)));
     }), Vr(p, g);
   }
   function mr(p) {
@@ -2989,23 +2989,23 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     S.classList.toggle("wbMotion", Rt()), !ut && !et && Rt() && (ut = requestAnimationFrame(mr));
   }
   function kn(p) {
-    var v, x, B, j, Z, J, $;
+    var v, k, B, j, Z, J, $;
     if (p.target === N) {
       dt.graph = void 0, dt.picking = !1, Xe(!0);
       return;
     }
-    const g = (x = (v = p.target).closest) == null ? void 0 : x.call(v, "[data-wb]");
+    const g = (k = (v = p.target).closest) == null ? void 0 : k.call(v, "[data-wb]");
     if (!g || !(S.contains(g) || N.contains(g))) {
-      const at = (j = (B = p.target).closest) == null ? void 0 : j.call(B, ".wbItem"), lt = at == null ? void 0 : at.dataset.card;
-      if (!at || !S.contains(at) || !qr[lt] || dt.graph === lt || S.closest(".tfEditing") || lt === "current" && m) return;
+      const ot = (j = (B = p.target).closest) == null ? void 0 : j.call(B, ".wbItem"), lt = ot == null ? void 0 : ot.dataset.card;
+      if (!ot || !S.contains(ot) || !qr[lt] || dt.graph === lt || S.closest(".tfEditing") || lt === "current" && m) return;
       dt.graph = lt, dt.picking = !1, G = "graph-close", Xe(!0), (Z = Vo[lt + "|" + Fr()]) != null && Z.points ? oh(N.querySelector(".wbGraphCard")) : ii = lt, si(lt);
       return;
     }
     switch (g.dataset.wb) {
       case "day": {
         dt.openDay = Number(g.dataset.index), dt.opener = g.dataset.wbFocus, G = "back-day";
-        const at = wo()[dt.openDay], lt = !U.todayHistory || U.todayHistory.day !== (/* @__PURE__ */ new Date()).toDateString() || Date.now() - U.todayHistory.fetched > L1;
-        at && Gn(new Date(at.datetime), /* @__PURE__ */ new Date()) && lt && Er();
+        const ot = yo()[dt.openDay], lt = !U.todayHistory || U.todayHistory.day !== (/* @__PURE__ */ new Date()).toDateString() || Date.now() - U.todayHistory.fetched > L1;
+        ot && Gn(new Date(ot.datetime), /* @__PURE__ */ new Date()) && lt && Er();
         break;
       }
       case "close-day":
@@ -3028,8 +3028,8 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         }
         break;
       case "hours-day": {
-        const at = S.querySelector(".wbStripScroll");
-        at && at.scrollTo({ left: Number(g.dataset.hours) * at.clientWidth / Number(at.dataset.span), behavior: "smooth" });
+        const ot = S.querySelector(".wbStripScroll");
+        ot && ot.scrollTo({ left: Number(g.dataset.hours) * ot.clientWidth / Number(ot.dataset.span), behavior: "smooth" });
         return;
       }
       case "aq-open":
@@ -3048,9 +3048,9 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         dt.range = { preset: g.dataset.range }, dt.picking = !1, G = "graph-pick", Xe(!0), si(dt.graph);
         return;
       case "graph-apply": {
-        let at = dt.range.pickFrom || ((J = S.querySelector("[data-range-from]")) == null ? void 0 : J.value), lt = dt.range.pickTo || (($ = S.querySelector("[data-range-to]")) == null ? void 0 : $.value);
-        if (!at || !lt) return;
-        at > lt && ([at, lt] = [lt, at]), dt.range = { preset: "custom", from: at, to: lt }, dt.picking = !1, G = "graph-pick", Xe(!0), si(dt.graph);
+        let ot = dt.range.pickFrom || ((J = S.querySelector("[data-range-from]")) == null ? void 0 : J.value), lt = dt.range.pickTo || (($ = S.querySelector("[data-range-to]")) == null ? void 0 : $.value);
+        if (!ot || !lt) return;
+        ot > lt && ([ot, lt] = [lt, ot]), dt.range = { preset: "custom", from: ot, to: lt }, dt.picking = !1, G = "graph-pick", Xe(!0), si(dt.graph);
         return;
       }
       default:
@@ -3059,13 +3059,13 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     Xe(!0);
   }
   function Mn(p) {
-    var g, v, x, B, j, Z;
-    p.key === "Escape" && dt.openDay !== void 0 && ((v = (g = p.target).closest) != null && v.call(g, '[data-wb-open="day"]')) ? (dt.openDay = void 0, G = dt.opener, dt.opener = void 0, Xe(!0)) : p.key === "Escape" && dt.picking && ((B = (x = p.target).closest) != null && B.call(x, ".wbGraphCard")) ? (dt.picking = !1, G = "graph-pick", Xe(!0)) : p.key === "Escape" && dt.graph && ((Z = (j = p.target).closest) != null && Z.call(j, ".wbGraphCard")) && (dt.graph = void 0, Xe(!0));
+    var g, v, k, B, j, Z;
+    p.key === "Escape" && dt.openDay !== void 0 && ((v = (g = p.target).closest) != null && v.call(g, '[data-wb-open="day"]')) ? (dt.openDay = void 0, G = dt.opener, dt.opener = void 0, Xe(!0)) : p.key === "Escape" && dt.picking && ((B = (k = p.target).closest) != null && B.call(k, ".wbGraphCard")) ? (dt.picking = !1, G = "graph-pick", Xe(!0)) : p.key === "Escape" && dt.graph && ((Z = (j = p.target).closest) != null && Z.call(j, ".wbGraphCard")) && (dt.graph = void 0, Xe(!0));
   }
   let Ga = null;
   function ci(p) {
-    var v, x;
-    const g = (x = (v = p.target).closest) == null ? void 0 : x.call(v, ".wbStripScroll");
+    var v, k;
+    const g = (k = (v = p.target).closest) == null ? void 0 : k.call(v, ".wbStripScroll");
     !g || p.button !== 0 || (Ga = { startX: p.pageX, left: g.scrollLeft, moved: !1 }, g.classList.add("wbHeld"), window.addEventListener("mousemove", $a), window.addEventListener("mouseup", di, { once: !0 }));
   }
   function $a(p) {
@@ -3081,39 +3081,39 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     p.classList.remove("wbDragging", "wbHeld");
     const g = [...p.querySelectorAll(".wbSnap")];
     if (g.length) {
-      const v = g.reduce((x, B) => Math.abs(B.offsetLeft - p.scrollLeft) < Math.abs(x.offsetLeft - p.scrollLeft) ? B : x);
+      const v = g.reduce((k, B) => Math.abs(B.offsetLeft - p.scrollLeft) < Math.abs(k.offsetLeft - p.scrollLeft) ? B : k);
       p.scrollTo({ left: v.offsetLeft, behavior: "smooth" });
     }
   }
   const zr = (p) => {
-    var v, x;
+    var v, k;
     const g = p.target;
-    (v = g.matches) != null && v.call(g, "[data-range-from]") ? dt.range.pickFrom = g.value : (x = g.matches) != null && x.call(g, "[data-range-to]") && (dt.range.pickTo = g.value);
+    (v = g.matches) != null && v.call(g, "[data-range-from]") ? dt.range.pickFrom = g.value : (k = g.matches) != null && k.call(g, "[data-range-to]") && (dt.range.pickTo = g.value);
   };
   S.addEventListener("change", zr), S.addEventListener("click", kn), S.addEventListener("keydown", Mn), N.addEventListener("change", zr), N.addEventListener("click", kn), N.addEventListener("keydown", Mn), S.addEventListener("mousedown", ci);
   const pi = 64, Sn = 30;
-  let io = null, so = 0;
-  const Mo = () => {
-    so = 0, S.querySelectorAll(".wbPollen .wbPush").forEach((p) => {
+  let so = null, lo = 0;
+  const So = () => {
+    lo = 0, S.querySelectorAll(".wbPollen .wbPush").forEach((p) => {
       let g = 0, v = 0;
-      if (io) {
-        const x = p.parentElement.getBoundingClientRect(), B = x.left + x.width / 2 - io.x, j = x.top + x.height / 2 - io.y, Z = Math.hypot(B, j) || 1;
+      if (so) {
+        const k = p.parentElement.getBoundingClientRect(), B = k.left + k.width / 2 - so.x, j = k.top + k.height / 2 - so.y, Z = Math.hypot(B, j) || 1;
         if (Z < pi) {
           const J = (1 - Z / pi) * Sn;
           g = B / Z * J, v = j / Z * J;
         }
       }
       p.style.transform = g || v ? "translate(" + g.toFixed(1) + "px," + v.toFixed(1) + "px)" : "";
-    }), io && (so = requestAnimationFrame(Mo));
+    }), so && (lo = requestAnimationFrame(So));
   }, _n = (p) => {
-    var v, x;
-    if (!((x = (v = p.target).closest) == null ? void 0 : x.call(v, ".wbPollen")) || Je != null && Je.matches) {
-      io && (io = null, so || (so = requestAnimationFrame(Mo)));
+    var v, k;
+    if (!((k = (v = p.target).closest) == null ? void 0 : k.call(v, ".wbPollen")) || Je != null && Je.matches) {
+      so && (so = null, lo || (lo = requestAnimationFrame(So)));
       return;
     }
-    io = { x: p.clientX, y: p.clientY }, so || (so = requestAnimationFrame(Mo));
+    so = { x: p.clientX, y: p.clientY }, lo || (lo = requestAnimationFrame(So));
   }, Gr = () => {
-    io = null, so || (so = requestAnimationFrame(Mo));
+    so = null, lo || (lo = requestAnimationFrame(So));
   };
   S.addEventListener("pointermove", _n), S.addEventListener("pointerleave", Gr);
   const jo = typeof ResizeObserver == "function" ? new ResizeObserver(() => jr(performance.now())) : null;
@@ -3126,9 +3126,9 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     var Z;
     const g = p.clientWidth, v = p.clientHeight;
     if (!g || !v || et) return;
-    const x = j1(Number(p.dataset.lat), Number(p.dataset.lon), g, v), B = !!((Z = S.closest("#app")) != null && Z.classList.contains("light")), j = (J) => ' style="left:' + J.left + "px;top:" + J.top + 'px"';
-    p._tiles = x, p._w = g, p._h = v, p._frames = null, p._built = Date.now(), p.innerHTML = '<div class="wbRadarLayer wbRadarBase">' + x.map((J) => '<img src="https://' + "abcd"[(J.x + J.y) % 4] + ".basemaps.cartocdn.com/" + (B ? "light_all" : "dark_all") + "/" + Kc + "/" + J.x + "/" + J.y + '.png"' + j(J) + ' alt="">').join("") + '</div><div class="wbRadarFrames"></div><i class="wbRadarHome"></i><span class="wbRadarTime"></span><span class="wbRadarCredit">© OpenStreetMap · CARTO · RainViewer</span>', gr == null || gr.observe(p), V1().then((J) => {
-      !p.isConnected || et || p._tiles !== x || (p.querySelector(".wbRadarFrames").innerHTML = J.frames.map(($, at) => '<div class="wbRadarLayer wbRadarRain" data-i="' + at + '" hidden>' + x.map((lt) => '<img src="' + J.host + $.path + "/" + or + "/" + Kc + "/" + lt.x + "/" + lt.y + '/2/1_1.png"' + j(lt) + ' alt="">').join("") + "</div>").join(""), p._frames = J.frames, p._hold = 0, Ea(p, J.frames.findLastIndex(($) => $.past)));
+    const k = j1(Number(p.dataset.lat), Number(p.dataset.lon), g, v), B = !!((Z = S.closest("#app")) != null && Z.classList.contains("light")), j = (J) => ' style="left:' + J.left + "px;top:" + J.top + 'px"';
+    p._tiles = k, p._w = g, p._h = v, p._frames = null, p._built = Date.now(), p.innerHTML = '<div class="wbRadarLayer wbRadarBase">' + k.map((J) => '<img src="https://' + "abcd"[(J.x + J.y) % 4] + ".basemaps.cartocdn.com/" + (B ? "light_all" : "dark_all") + "/" + Kc + "/" + J.x + "/" + J.y + '.png"' + j(J) + ' alt="">').join("") + '</div><div class="wbRadarFrames"></div><i class="wbRadarHome"></i><span class="wbRadarTime"></span><span class="wbRadarCredit">© OpenStreetMap · CARTO · RainViewer</span>', gr == null || gr.observe(p), V1().then((J) => {
+      !p.isConnected || et || p._tiles !== k || (p.querySelector(".wbRadarFrames").innerHTML = J.frames.map(($, ot) => '<div class="wbRadarLayer wbRadarRain" data-i="' + ot + '" hidden>' + k.map((lt) => '<img src="' + J.host + $.path + "/" + or + "/" + Kc + "/" + lt.x + "/" + lt.y + '/2/1_1.png"' + j(lt) + ' alt="">').join("") + "</div>").join(""), p._frames = J.frames, p._hold = 0, Ea(p, J.frames.findLastIndex(($) => $.past)));
     }).catch(() => {
       p.isConnected && (p.querySelector(".wbRadarTime").textContent = kt.radarOff);
     });
@@ -3139,8 +3139,8 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     p._i = g, p.querySelectorAll(".wbRadarRain").forEach((B) => {
       B.hidden = Number(B.dataset.i) !== g;
     });
-    const x = v[g];
-    p.querySelector(".wbRadarTime").textContent = ra(new Date(x.time * 1e3), n == null ? void 0 : n()) + (x.past ? "" : " · " + kt.forecastTag);
+    const k = v[g];
+    p.querySelector(".wbRadarTime").textContent = ra(new Date(k.time * 1e3), n == null ? void 0 : n()) + (k.past ? "" : " · " + kt.forecastTag);
   }
   function os() {
     S.querySelectorAll(".wbRadarMap").forEach((p) => {
@@ -3154,8 +3154,8 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
         p._hold -= lh;
         return;
       }
-      const g = p._frames.length - 1, v = p._frames.findLastIndex((B) => B.past), x = p._i >= g ? 0 : p._i + 1;
-      Ea(p, x), (x === v || x === g) && (p._hold = W1);
+      const g = p._frames.length - 1, v = p._frames.findLastIndex((B) => B.past), k = p._i >= g ? 0 : p._i + 1;
+      Ea(p, k), (k === v || k === g) && (p._hold = W1);
     });
   }
   const rs = () => S.querySelectorAll(".wbRadarImg").forEach((p) => {
@@ -3193,7 +3193,7 @@ function Sh(r, { getHass: n, entityId: i, style: l = "bitmap", motion: u = !0, c
     },
     destroy() {
       var p;
-      cancelAnimationFrame(so), S.removeEventListener("pointermove", _n), S.removeEventListener("pointerleave", Gr), et = !0, Cn.forEach(clearInterval), ut && cancelAnimationFrame(ut), ut = 0, jo == null || jo.disconnect(), gr == null || gr.disconnect(), zo == null || zo.disconnect(), (p = Je == null ? void 0 : Je.removeEventListener) == null || p.call(Je, "change", is), di(), S.removeEventListener("click", kn), S.removeEventListener("change", zr), S.removeEventListener("keydown", Mn), S.removeEventListener("mousedown", ci), N.removeEventListener("click", kn), N.removeEventListener("change", zr), N.removeEventListener("keydown", Mn), ["daily", "hourly"].forEach(pt), S.remove(), N.remove();
+      cancelAnimationFrame(lo), S.removeEventListener("pointermove", _n), S.removeEventListener("pointerleave", Gr), et = !0, Cn.forEach(clearInterval), ut && cancelAnimationFrame(ut), ut = 0, jo == null || jo.disconnect(), gr == null || gr.disconnect(), zo == null || zo.disconnect(), (p = Je == null ? void 0 : Je.removeEventListener) == null || p.call(Je, "change", is), di(), S.removeEventListener("click", kn), S.removeEventListener("change", zr), S.removeEventListener("keydown", Mn), S.removeEventListener("mousedown", ci), N.removeEventListener("click", kn), N.removeEventListener("change", zr), N.removeEventListener("keydown", Mn), ["daily", "hourly"].forEach(pt), S.remove(), N.remove();
     }
   };
 }
@@ -3245,13 +3245,13 @@ function qu(r, n, i) {
 const [Wu, Vu, ju] = Eg(Vi), Ch = qu(Wu, Vu, Math.max(6, ju - 14)), Bg = qu(Wu, Vu, Math.min(96, ju + 16));
 function Pg(r, n, i, l, u) {
   const b = se / 2, m = se * 0.12, w = b - (b - m) * r, T = (Y) => Y ** 1.3, E = Ho(i, -1.5, 1.5), S = (Y) => -(Math.abs(E) * 4.6 * Y ** 1.5) * Math.sign(E), D = r * 1.4, N = (Y, X) => {
-    const z = Math.min(4.8, Math.abs(i) * 2.6) * (X ? 1 : -1) * Math.sign(i || 1), H = X ? Y + w : Y, et = X ? Y : Y + w, rt = (mt) => H + S(mt) + z * Math.sin(mt * Math.PI * 1.2 + l) * T(mt) * 1.4 + D * Math.sin(mt * Math.PI * 2 + l * 0.6) * T(mt) * (X ? 1 : -1), ut = [[et, ie]];
+    const z = Math.min(4.8, Math.abs(i) * 2.6) * (X ? 1 : -1) * Math.sign(i || 1), R = X ? Y + w : Y, et = X ? Y : Y + w, rt = (mt) => R + S(mt) + z * Math.sin(mt * Math.PI * 1.2 + l) * T(mt) * 1.4 + D * Math.sin(mt * Math.PI * 2 + l * 0.6) * T(mt) * (X ? 1 : -1), ut = [[et, ie]];
     for (let mt = 0; mt <= 12; mt++) ut.push([rt(mt / 12), ie + se * mt / 12]);
     ut.push([et, ie + se]);
     let tt = '<path d="' + Bc(ut) + 'Z" fill="' + Vi + '"/>';
     if (u) return tt;
     const V = 1.35 + ((X ? i > 0 : i < 0) ? 0.35 : 0), G = (mt) => {
-      const Lt = mt / 7, dt = X ? 1 - Lt : Lt, U = (1 - dt) ** 1.3, Ft = Y + w * Lt;
+      const Dt = mt / 7, dt = X ? 1 - Dt : Dt, U = (1 - dt) ** 1.3, Ft = Y + w * Dt;
       return Array.from({ length: 13 }, (K, it) => {
         const ct = it / 12;
         return [Ft + S(ct) * U + z * V * Math.sin(ct * Math.PI * 1.2 + l - dt * 3.2) * T(ct) * 1.4 * U + D * 1.6 * Math.sin(ct * Math.PI * 2 + l * 0.6 - dt * 2.5) * T(ct) * r * (0.4 + 0.6 * U), ie + se * ct];
@@ -3274,8 +3274,8 @@ function Hg(r, n, i, l) {
   N.push(N[m - 2]);
   let M = "";
   return D.forEach((Y, X) => {
-    const z = E + (u - E) * N[X], H = Math.max(0.5, z / 2), et = Math.max(0.4, z * 0.114);
-    M += lr(ie, Y - H, se, Math.max(1, z), Vi), !l && z > 2.2 && (M += lr(ie, Y + H - et, se, et, Ch) + lr(ie, Y - H, se, et * 0.55, Bg, 0.75));
+    const z = E + (u - E) * N[X], R = Math.max(0.5, z / 2), et = Math.max(0.4, z * 0.114);
+    M += lr(ie, Y - R, se, Math.max(1, z), Vi), !l && z > 2.2 && (M += lr(ie, Y + R - et, se, et, Ch) + lr(ie, Y - R, se, et * 0.55, Bg, 0.75));
   }), l || [0.22, 0.78].forEach((Y) => {
     M += lr(ie + se * Y - 0.7, ie, 1.4, Math.max(0, D[m - 1] + 1 - ie), Ch, 0.85);
   }), { body: M, rails: [{ x: ie, y: ie + se * (1 - n) - 8, w: se, h: 8 }], head: 8.8 };
@@ -3309,8 +3309,8 @@ function Ig({ onMove: r, onSet: n }) {
     w = 0;
     const G = m.last ? Math.min(0.064, (V - m.last) / 1e3) : 1 / 60, nt = G * 60;
     m.last = V;
-    const mt = b.pos - m.pos, Lt = m.pos;
-    m.pos += Math.sign(mt) * Math.min(Math.abs(mt), Math.max(10.5, Math.abs(mt) * 1.4) * G), Math.abs(b.pos - m.pos) < 0.03 && (m.pos = b.pos), m.vel = m.vel * 0.86 + (m.pos - Lt) / nt * 0.14, Math.abs(m.vel) < 0.015 && m.pos === b.pos && (m.vel = 0), (m.pos !== Lt || m.vel) && (m.ph += (0.06 + Math.abs(m.vel) * 0.03) * nt);
+    const mt = b.pos - m.pos, Dt = m.pos;
+    m.pos += Math.sign(mt) * Math.min(Math.abs(mt), Math.max(10.5, Math.abs(mt) * 1.4) * G), Math.abs(b.pos - m.pos) < 0.03 && (m.pos = b.pos), m.vel = m.vel * 0.86 + (m.pos - Dt) / nt * 0.14, Math.abs(m.vel) < 0.015 && m.pos === b.pos && (m.vel = 0), (m.pos !== Dt || m.vel) && (m.ph += (0.06 + Math.abs(m.vel) * 0.03) * nt);
     const dt = b.tilt - m.tilt;
     m.tilt += Math.sign(dt) * Math.min(Math.abs(dt), Math.max(60, Math.abs(dt) * 4) * G);
     const U = Y();
@@ -3318,7 +3318,7 @@ function Ig({ onMove: r, onSet: n }) {
     const Ft = b.target != null && Math.abs(b.target - m.pos) > 0.5 ? 0.22 : 0;
     b.target != null && (m.gpos = b.target), m.ghost += (Ft - m.ghost) * Math.min(1, G * (Ft > m.ghost ? 16 : 3)), Math.abs(Ft - m.ghost) < 4e-3 && (m.ghost = Ft), X(), m.pos !== b.pos || m.vel || m.tilt !== b.tilt || m.grip !== U || m.ghost !== Ft ? w = requestAnimationFrame(z) : m.last = 0;
   }
-  const H = () => {
+  const R = () => {
     b && !w && (w = requestAnimationFrame(z));
   }, et = setInterval(() => {
     b && !w && X();
@@ -3331,7 +3331,7 @@ function Ig({ onMove: r, onSet: n }) {
     if (!(b != null && b.canSet) || V.button > 0) return;
     V.preventDefault(), (mt = l.setPointerCapture) == null || mt.call(l, V.pointerId);
     const G = b.target ?? b.pos, nt = l.getBoundingClientRect();
-    S = { p0: rt(V), from: G, x0: V.clientX, value: null, side: null }, b.kind === "curtain" && G > 0 && (S.side = (V.clientX - nt.left) / nt.width < 0.5 ? "L" : "R"), H();
+    S = { p0: rt(V), from: G, x0: V.clientX, value: null, side: null }, b.kind === "curtain" && G > 0 && (S.side = (V.clientX - nt.left) / nt.width < 0.5 ? "L" : "R"), R();
   }), l.addEventListener("pointermove", (V) => {
     if (!S) return;
     let G;
@@ -3349,28 +3349,28 @@ function Ig({ onMove: r, onSet: n }) {
   const ut = () => {
     if (!S) return;
     const V = S.value;
-    S = null, V != null && n(Math.round(V)), H();
+    S = null, V != null && n(Math.round(V)), R();
   };
   return l.addEventListener("pointerup", ut), l.addEventListener("pointercancel", ut), l.addEventListener("lostpointercapture", ut), l.addEventListener("pointerenter", () => {
-    T = !0, H();
+    T = !0, R();
   }), l.addEventListener("pointerleave", () => {
-    T = !1, H();
+    T = !1, R();
   }), l.addEventListener("focus", () => {
-    E = l.matches(":focus-visible"), H();
+    E = l.matches(":focus-visible"), R();
   }), l.addEventListener("blur", () => {
-    E = !1, H();
+    E = !1, R();
   }), l.addEventListener("keydown", (V) => {
     if (!(b != null && b.canSet)) return;
     const G = Math.round(b.target ?? b.pos), nt = V.shiftKey ? 10 : 1, mt = { ArrowUp: G + nt, ArrowRight: G + nt, ArrowDown: G - nt, ArrowLeft: G - nt, PageUp: G + 25, PageDown: G - 25, Home: 0, End: 100 }[V.key];
     if (mt == null) return;
     V.preventDefault();
-    const Lt = Ho(mt, 0, 100);
-    r(Lt), clearTimeout(D), D = setTimeout(() => n(Lt), 500);
+    const Dt = Ho(mt, 0, 100);
+    r(Dt), clearTimeout(D), D = setTimeout(() => n(Dt), 500);
   }), {
     el: l,
     update(V) {
       const G = !b;
-      b = V, G && (m.pos = b.pos, m.tilt = b.tilt, N = performance.now() + 1500, u && setTimeout(H, 1600)), l.classList.toggle("x", M() === "x"), l.classList.toggle("y", M() === "y"), b.canSet ? (l.tabIndex = 0, l.setAttribute("role", "slider"), l.setAttribute("aria-valuemin", "0"), l.setAttribute("aria-valuemax", "100"), l.setAttribute("aria-valuenow", String(Math.round(b.target ?? b.pos))), l.setAttribute("aria-orientation", M() === "x" ? "horizontal" : "vertical")) : l.setAttribute("role", "img"), l.setAttribute("aria-label", b.name + (b.canSet ? " position" : "")), l.setAttribute("aria-valuetext", b.text), H();
+      b = V, G && (m.pos = b.pos, m.tilt = b.tilt, N = performance.now() + 1500, u && setTimeout(R, 1600)), l.classList.toggle("x", M() === "x"), l.classList.toggle("y", M() === "y"), b.canSet ? (l.tabIndex = 0, l.setAttribute("role", "slider"), l.setAttribute("aria-valuemin", "0"), l.setAttribute("aria-valuemax", "100"), l.setAttribute("aria-valuenow", String(Math.round(b.target ?? b.pos))), l.setAttribute("aria-orientation", M() === "x" ? "horizontal" : "vertical")) : l.setAttribute("role", "img"), l.setAttribute("aria-label", b.name + (b.canSet ? " position" : "")), l.setAttribute("aria-valuetext", b.text), R();
     },
     destroy() {
       cancelAnimationFrame(w), w = 0, clearInterval(et), clearTimeout(D), l.remove();
@@ -3412,7 +3412,7 @@ function Lh(r, n, i, l = 45, u = 35.26) {
   };
 }
 const cr = (r, n = !0) => "M" + r.map(([i, l]) => `${da(i)} ${da(l)}`).join("L") + (n ? "Z" : "");
-function go(r, n, i, l = 7) {
+function bo(r, n, i, l = 7) {
   const u = [], b = [[r / 2 - i, n / 2 - i, 0], [-(r / 2 - i), n / 2 - i, 90], [-(r / 2 - i), -(n / 2 - i), 180], [r / 2 - i, -(n / 2 - i), 270]];
   for (const [m, w, T] of b)
     for (let E = 0; E <= l; E++) {
@@ -3456,7 +3456,7 @@ function zu(r, n = [1, 1, 1]) {
     return Th(b, Fg(Dh(u), i)) < 0 && (b = [-b[0], -b[1], -b[2]]), Th(b, n) > 1e-6 * Math.hypot(...b);
   });
 }
-const bo = (r, n, i) => cr(n.faces[i].idx.map((l) => r.p(n.verts[l])));
+const vo = (r, n, i) => cr(n.faces[i].idx.map((l) => r.p(n.verts[l])));
 function Ee(r, n, i = "", l = "") {
   const u = n.verts.map(r.p), b = zu(n, r.V);
   let m = "";
@@ -3627,8 +3627,8 @@ class Ug extends Tr {
   show() {
   }
   render(n) {
-    const i = this.v, l = 11 + this.h.x, [u, b] = this.size(68, 68), m = Math.min(u, b) / 68, w = De(go(u, b, 18 * m), 0, 8), T = De($e(25 * m), 8, 11), E = De($e(18.5 * m), 11, l), S = $e(12.5 * m).map(([N, M]) => [N, M, l]), D = Math.max(0, Math.min(1, this.glow.x));
-    return Ke(i, w, 0, n) + Ee(i, w) + Ee(i, T, "cap") + Ke(i, E, 11, n, bo(i, T, 1)) + Ee(i, E, "cap") + Lr(i, S) + (D > 0.01 ? `<g style="opacity:${D.toFixed(3)}">${Lr(i, S, "accent")}</g>` : "");
+    const i = this.v, l = 11 + this.h.x, [u, b] = this.size(68, 68), m = Math.min(u, b) / 68, w = De(bo(u, b, 18 * m), 0, 8), T = De($e(25 * m), 8, 11), E = De($e(18.5 * m), 11, l), S = $e(12.5 * m).map(([N, M]) => [N, M, l]), D = Math.max(0, Math.min(1, this.glow.x));
+    return Ke(i, w, 0, n) + Ee(i, w) + Ee(i, T, "cap") + Ke(i, E, 11, n, vo(i, T, 1)) + Ee(i, E, "cap") + Lr(i, S) + (D > 0.01 ? `<g style="opacity:${D.toFixed(3)}">${Lr(i, S, "accent")}</g>` : "");
   }
 }
 class Hc extends Tr {
@@ -3649,8 +3649,8 @@ class Hc extends Tr {
     this.held || (this.on = n, this.t.t = n ? 1 : 0, this.svg.setAttribute("aria-checked", n), this.kick());
   }
   render(n) {
-    const i = this.v, l = this.t.x, u = !!this.opts.bare, [b, m] = u ? this.size(48, 72) : this.size(72, 96), w = u ? b / 48 : b / 72, T = u ? m / 72 : m / 96, E = Math.min(w, T), S = u ? 0 : 6, D = S + 3, N = Ar(3, 12, l), M = Ar(12, 3, l), Y = (N + M) / 2 - 1.4, X = 31 * T, z = De(go(b, m, 16 * E), 0, 6), H = De(go(48 * w, 72 * T, 9 * E), S, D), et = [[-X, D], [X, D], [X, D + M], [0, D + Y], [-X, D + N]], rt = De(et, -20 * w, 20 * w, !1, (G, nt, mt) => [mt, G, nt]), ut = (G) => D + (G < 0 ? Ar(N, Y, (G + X) / X) : Ar(Y, M, G / X)) + 0.05, tt = $e(4.2 * E, 36).map(([G, nt]) => [G, nt - X / 2, ut(nt - X / 2)]), V = [[0, X * 0.32], [0, X * 0.68]].map(([G, nt]) => [G, nt, ut(nt)]);
-    return (u ? Ke(i, H, 0, n) : Ke(i, z, 0, n) + Ee(i, z)) + Ee(i, H, "paddle") + Ke(i, rt, D, n, bo(i, H, 1)) + Ee(i, rt, "paddle") + // words in place of O and I when it's given them (the light dial's Colour / White rocker, Matt 25 Nov): the
+    const i = this.v, l = this.t.x, u = !!this.opts.bare, [b, m] = u ? this.size(48, 72) : this.size(72, 96), w = u ? b / 48 : b / 72, T = u ? m / 72 : m / 96, E = Math.min(w, T), S = u ? 0 : 6, D = S + 3, N = Ar(3, 12, l), M = Ar(12, 3, l), Y = (N + M) / 2 - 1.4, X = 31 * T, z = De(bo(b, m, 16 * E), 0, 6), R = De(bo(48 * w, 72 * T, 9 * E), S, D), et = [[-X, D], [X, D], [X, D + M], [0, D + Y], [-X, D + N]], rt = De(et, -20 * w, 20 * w, !1, (G, nt, mt) => [mt, G, nt]), ut = (G) => D + (G < 0 ? Ar(N, Y, (G + X) / X) : Ar(Y, M, G / X)) + 0.05, tt = $e(4.2 * E, 36).map(([G, nt]) => [G, nt - X / 2, ut(nt - X / 2)]), V = [[0, X * 0.32], [0, X * 0.68]].map(([G, nt]) => [G, nt, ut(nt)]);
+    return (u ? Ke(i, R, 0, n) : Ke(i, z, 0, n) + Ee(i, z)) + Ee(i, R, "paddle") + Ke(i, rt, D, n, vo(i, R, 1)) + Ee(i, rt, "paddle") + // words in place of O and I when it's given them (the light dial's Colour / White rocker, Matt 25 Nov): the
     // pressed half's word is the choice. labels[0] is On, at the front; labels[1] Off, at the back
     (this.opts.labels ? un(i, [0, X / 2, ut(X / 2)], this.opts.labels[0], (this.opts.textSize || 6) * E, { part: "paddle", cls: this.on ? "sel" : "", w: 40 }) + un(i, [0, -X / 2, ut(-X / 2)], this.opts.labels[1], (this.opts.textSize || 6) * E, { part: "paddle", cls: this.on ? "" : "sel", w: 40 }) : Lr(i, tt, this.on ? "edge mark" : "accent mark") + va(i, V[0], V[1], this.on ? "accent mark" : "edge mark"));
   }
@@ -3683,14 +3683,14 @@ class Yg extends Tr {
   render(n) {
     const i = this.v, l = this.size(44, 136)[1], u = 44, b = 1, m = l / 136, w = 1, T = 48 * m, E = 6 + this.kh.x, S = T - this.L.x * 2 * T;
     this.travel = 2 * T;
-    const D = Math.min(32 * b, u - 12), N = D / 32, M = De(go(u, l, 16 * w), 0, 6), Y = Oo(De(go(D, 16 * w, 5 * w), 6, E), qi(0, S, 0));
+    const D = Math.min(32 * b, u - 12), N = D / 32, M = De(bo(u, l, 16 * w), 0, 6), Y = Oo(De(bo(D, 16 * w, 5 * w), 6, E), qi(0, S, 0));
     let X = "";
     for (let et = 0; et <= 10; et++) {
       const rt = T - et * (2 * T) / 10, ut = (et % 5 === 0 ? 7 : 4) * b, tt = 9 * w;
       X += va(i, [tt, rt, 6], [tt + ut, rt, 6]) + va(i, [-tt, rt, 6], [-tt - ut, rt, 6]);
     }
-    const z = go(6 * w, 2 * T + 6 * w, 3 * w).map(([et, rt]) => [et, rt, 6]), H = [[-3 * w, T + 3 * w, 6], [3 * w, T + 3 * w, 6], [3 * w, S, 6], [-3 * w, S, 6]];
-    return Ke(i, M, 0, n) + Ee(i, M, "plate") + `<g class="deco">${X}${Lr(i, z)}<path class="level" d="${cr(H.map(i.p))}"/></g>` + Ke(i, Y, 6, n, bo(i, M, 1)) + Ee(i, Y, "knob") + `<g class="deco">${va(i, [-12 * N, S, E], [12 * N, S, E])}${va(i, [-8 * N, S - 3.5 * w, E], [8 * N, S - 3.5 * w, E])}${va(i, [-8 * N, S + 3.5 * w, E], [8 * N, S + 3.5 * w, E])}</g>`;
+    const z = bo(6 * w, 2 * T + 6 * w, 3 * w).map(([et, rt]) => [et, rt, 6]), R = [[-3 * w, T + 3 * w, 6], [3 * w, T + 3 * w, 6], [3 * w, S, 6], [-3 * w, S, 6]];
+    return Ke(i, M, 0, n) + Ee(i, M, "plate") + `<g class="deco">${X}${Lr(i, z)}<path class="level" d="${cr(R.map(i.p))}"/></g>` + Ke(i, Y, 6, n, vo(i, M, 1)) + Ee(i, Y, "knob") + `<g class="deco">${va(i, [-12 * N, S, E], [12 * N, S, E])}${va(i, [-8 * N, S - 3.5 * w, E], [8 * N, S - 3.5 * w, E])}${va(i, [-8 * N, S + 3.5 * w, E], [8 * N, S + 3.5 * w, E])}</g>`;
   }
 }
 class Eh extends Tr {
@@ -3750,9 +3750,9 @@ class Eh extends Tr {
   render(n) {
     const i = this.v, l = 7 + this.kh.x, u = this.ang(this.val.x), [b, m] = this.size(92, 92), w = Math.min(b, m) / 92, T = w, E = w, S = (tt, V, G) => [tt * Math.cos(V) * T, tt * Math.sin(V) * E, G], D = De($e(46 * w, 72), 0, 7), N = De($e(22 * w, 64), 7, l), M = Math.min(this.now ?? this.value, this.value), Y = Math.max(this.now ?? this.value, this.value);
     let X = "";
-    const z = Math.round((this.max - this.min) / this.tickStep), H = Math.max(1, Math.round(this.major / 2));
+    const z = Math.round((this.max - this.min) / this.tickStep), R = Math.max(1, Math.round(this.major / 2));
     for (let tt = 0; tt <= z; tt++) {
-      const V = this.min + tt * this.tickStep, G = Ue(this.ang(V)), nt = tt % this.major === 0, mt = nt ? 36.5 : tt % H === 0 ? 34.5 : 33.2, Lt = !this.tint && this.now != null && V >= M && V <= Y && this.value > this.now, dt = this.tint ? 'edge tint" style="stroke:' + this.tint(V) : Lt ? "accent" : "edge";
+      const V = this.min + tt * this.tickStep, G = Ue(this.ang(V)), nt = tt % this.major === 0, mt = nt ? 36.5 : tt % R === 0 ? 34.5 : 33.2, Dt = !this.tint && this.now != null && V >= M && V <= Y && this.value > this.now, dt = this.tint ? 'edge tint" style="stroke:' + this.tint(V) : Dt ? "accent" : "edge";
       X += va(i, S(30, G, 7), S(this.tint ? 37 : mt, G, 7), dt);
       const U = nt ? this.labelOf(V) : null;
       U != null && U !== "" && (X += un(i, S(41.5, G, 7), U, 4 * w));
@@ -3764,7 +3764,7 @@ class Eh extends Tr {
     }
     this.title && (X += un(i, S(37, Ue(90 - this.yaw.x), 7), this.title, 4.6 * w, { cls: "sel" }));
     const rt = Ue(u), ut = $e(18.5 * w, 64).map(([tt, V]) => [tt, V, l]);
-    return Ke(i, D, 0, n) + Ee(i, D, "knob") + `<g class="deco">${X}</g>` + Ke(i, N, 7, n, bo(i, D, 1)) + Ee(i, N, "knob") + `<g class="deco">${et}${Lr(i, ut)}` + (this.tint ? `<path class="swatch" style="fill:${this.tint(this.value)}" d="${cr($e(8 * w, 40).map(([tt, V]) => i.p([tt, V, l])))}"/>` : "") + `${va(i, [(this.tint ? 10 : 5) * w * Math.cos(rt), (this.tint ? 10 : 5) * w * Math.sin(rt), l], [15.5 * w * Math.cos(rt), 15.5 * w * Math.sin(rt), l], "edge pointer")}</g>`;
+    return Ke(i, D, 0, n) + Ee(i, D, "knob") + `<g class="deco">${X}</g>` + Ke(i, N, 7, n, vo(i, D, 1)) + Ee(i, N, "knob") + `<g class="deco">${et}${Lr(i, ut)}` + (this.tint ? `<path class="swatch" style="fill:${this.tint(this.value)}" d="${cr($e(8 * w, 40).map(([tt, V]) => i.p([tt, V, l])))}"/>` : "") + `${va(i, [(this.tint ? 10 : 5) * w * Math.cos(rt), (this.tint ? 10 : 5) * w * Math.sin(rt), l], [15.5 * w * Math.cos(rt), 15.5 * w * Math.sin(rt), l], "edge pointer")}</g>`;
   }
 }
 class Zg extends Tr {
@@ -3818,12 +3818,12 @@ class Zg extends Tr {
     this.held || n === this.index || (this.index = n, this.A.t = this.positions[n].a, this.svg.setAttribute("aria-valuetext", this.positions[n].label), this.kick());
   }
   render(n) {
-    const i = this.v, l = this.A.x - this.yaw.x, u = 12 + this.ph.x, [b, m] = this.size(92, 92), w = b / 92, T = m / 92, E = Math.min(w, T), S = De(go(b, m, 20 * E), 0, 7), D = De($e(15 * E, 48), 7, 12), N = Oo(De([[-12, -5], [16, -5], [24, 0], [16, 5], [-12, 5]].map(([Y, X]) => [Y * E, X * E]), 12, u, !1), Gs(l));
+    const i = this.v, l = this.A.x - this.yaw.x, u = 12 + this.ph.x, [b, m] = this.size(92, 92), w = b / 92, T = m / 92, E = Math.min(w, T), S = De(bo(b, m, 20 * E), 0, 7), D = De($e(15 * E, 48), 7, 12), N = Oo(De([[-12, -5], [16, -5], [24, 0], [16, 5], [-12, 5]].map(([Y, X]) => [Y * E, X * E]), 12, u, !1), Gs(l));
     let M = "";
     return this.positions.forEach((Y, X) => {
-      const z = Ue(Y.a - this.yaw.x), H = X === this.index, et = Math.cos(z), rt = Math.sin(z), ut = $e(1.7 * E, 20).map(([tt, V]) => [tt + 26.5 * et * w, V + 26.5 * rt * T, 7]);
-      M += H ? `<path class="dotfill" d="${cr(ut.map(i.p))}"/>` : Lr(i, ut), M += un(i, [37.5 * et * w, 37.5 * rt * T, 7], Y.label, 5.6 * E, { part: `pos-${X}`, cls: H ? "sel" : "", w: 26 });
-    }), Ke(i, S, 0, n) + Ee(i, S) + M + Ke(i, N, 7, n, bo(i, S, 1)) + Ee(i, D, "knob") + Ee(i, N, "knob") + `<g class="deco">${va(i, Gs(l)([6 * E, 0, u]), Gs(l)([19 * E, 0, u]))}</g>`;
+      const z = Ue(Y.a - this.yaw.x), R = X === this.index, et = Math.cos(z), rt = Math.sin(z), ut = $e(1.7 * E, 20).map(([tt, V]) => [tt + 26.5 * et * w, V + 26.5 * rt * T, 7]);
+      M += R ? `<path class="dotfill" d="${cr(ut.map(i.p))}"/>` : Lr(i, ut), M += un(i, [37.5 * et * w, 37.5 * rt * T, 7], Y.label, 5.6 * E, { part: `pos-${X}`, cls: R ? "sel" : "", w: 26 });
+    }), Ke(i, S, 0, n) + Ee(i, S) + M + Ke(i, N, 7, n, vo(i, S, 1)) + Ee(i, D, "knob") + Ee(i, N, "knob") + `<g class="deco">${va(i, Gs(l)([6 * E, 0, u]), Gs(l)([19 * E, 0, u]))}</g>`;
   }
 }
 class Kg extends Tr {
@@ -3850,20 +3850,20 @@ class Kg extends Tr {
     this.held || (this.on = n, this.phi.t = n ? 24 : -24, this.svg.setAttribute("aria-checked", n), this.kick());
   }
   render(n) {
-    const i = this.v, l = 6, u = l - 23, b = 6, [m, w] = this.size(86, 104), T = Math.min(m / 86, w / 104), E = ([V, G, nt]) => [V * T, G * T, 6 + (nt - 6) * T], S = De(go(m, w, 18 * T), 0, 6), D = Oo(De($e(8, 40), 6, 10), (V) => E(qi(0, l, 0)(V))), N = (V) => E(qi(0, l, 10)(Xc(this.phi.x)(V))), M = Oo(De($e(2.2, 20), 0, 13.5), N), Y = Oo(De($e(3.8, 24), 12.5, 17.5), N), X = (V) => E(Xc(-this.lid.x, u, b)(V)), z = Oo(De(go(40, 46, 7), 6, 30), (V) => X(qi(0, l, 0)(V))), H = zu(z, i.V);
+    const i = this.v, l = 6, u = l - 23, b = 6, [m, w] = this.size(86, 104), T = Math.min(m / 86, w / 104), E = ([V, G, nt]) => [V * T, G * T, 6 + (nt - 6) * T], S = De(bo(m, w, 18 * T), 0, 6), D = Oo(De($e(8, 40), 6, 10), (V) => E(qi(0, l, 0)(V))), N = (V) => E(qi(0, l, 10)(Xc(this.phi.x)(V))), M = Oo(De($e(2.2, 20), 0, 13.5), N), Y = Oo(De($e(3.8, 24), 12.5, 17.5), N), X = (V) => E(Xc(-this.lid.x, u, b)(V)), z = Oo(De(bo(40, 46, 7), 6, 30), (V) => X(qi(0, l, 0)(V))), R = zu(z, i.V);
     let et = "";
-    if (H[1]) {
+    if (R[1]) {
       let V = "";
       for (let nt = -84; nt <= 84; nt += 12) {
-        const mt = [[nt - 40, l - 40], [nt - 34, l - 40], [nt + 46, l + 40], [nt + 40, l + 40]].map(([Lt, dt]) => i.p(X([Lt, dt, 30])));
+        const mt = [[nt - 40, l - 40], [nt - 34, l - 40], [nt + 46, l + 40], [nt + 40, l + 40]].map(([Dt, dt]) => i.p(X([Dt, dt, 30])));
         V += `<path class="level" d="${cr(mt)}"/>`;
       }
       const G = `${this.id}s`;
-      et += `<clipPath id="${G}"><path d="${bo(i, z, 1)}"/></clipPath><g clip-path="url(#${G})">${V}</g>`;
+      et += `<clipPath id="${G}"><path d="${vo(i, z, 1)}"/></clipPath><g clip-path="url(#${G})">${V}</g>`;
     }
-    H[0] && (et += Lr(i, go(32, 38, 4).map(([V, G]) => X([V, G + l, 6]))));
+    R[0] && (et += Lr(i, bo(32, 38, 4).map(([V, G]) => X([V, G + l, 6]))));
     const rt = `<g data-part="toggle">${Ee(i, D)}${Ee(i, M)}${Ee(i, Y)}</g>`, ut = `<g data-part="cover">${Ee(i, z)}<g class="deco">${et}</g></g>`, tt = this.lid.x > 45;
-    return Ke(i, S, 0, n) + Ee(i, S) + Ke(i, z, 6, n, bo(i, S, 1)) + Ke(i, Y, 6, n, bo(i, S, 1)) + (tt ? ut + rt : rt + ut);
+    return Ke(i, S, 0, n) + Ee(i, S) + Ke(i, z, 6, n, vo(i, S, 1)) + Ke(i, Y, 6, n, vo(i, S, 1)) + (tt ? ut + rt : rt + ut);
   }
 }
 class Bh extends Tr {
@@ -3886,8 +3886,8 @@ class Bh extends Tr {
     return n.key !== " " && n.key !== "Enter" ? !1 : (i && !n.repeat ? this.down("lever") : i || this.up(), !0);
   }
   render(n) {
-    const i = this.v, [l, u] = this.size(64, 84), b = Math.min(l / 64, u / 84), m = ([z, H, et]) => [z * b, H * b, 6 + (et - 6) * b], w = this.press.x * 1.2, T = De(go(l, u, 16 * b), 0, 6), E = Oo(De($e(10, 6).map(([z, H]) => [z, H]), 6, 9 - w, !1), (z) => m(Gs(30)(z))), S = Oo(De($e(6.5, 36), 9 - w, 12 - w), m), D = (z) => m(qi(0, 0, 12 - w)(Xc(this.phi.x)(z))), N = Oo(De($e(2.3, 20), 0, 15), D), M = Oo(De($e(4, 24), 14, 19), D), Y = u / 2 - 13 * b, X = (z, H, et) => un(i, [0, H, 6], z, (this.opts.textSize || 6) * b, { part: "lever", cls: et ? "sel" : "", w: 30 });
-    return Ke(i, T, 0, n) + Ee(i, T) + X(this.labels[0], -Y, this.on) + X(this.labels[1], Y, !this.on) + Ke(i, M, 6, n, bo(i, T, 1)) + Ke(i, N, 6, n, bo(i, T, 1)) + `<g data-part="lever">${Ee(i, E)}${Ee(i, S)}${Ee(i, N)}${Ee(i, M)}</g>`;
+    const i = this.v, [l, u] = this.size(64, 84), b = Math.min(l / 64, u / 84), m = ([z, R, et]) => [z * b, R * b, 6 + (et - 6) * b], w = this.press.x * 1.2, T = De(bo(l, u, 16 * b), 0, 6), E = Oo(De($e(10, 6).map(([z, R]) => [z, R]), 6, 9 - w, !1), (z) => m(Gs(30)(z))), S = Oo(De($e(6.5, 36), 9 - w, 12 - w), m), D = (z) => m(qi(0, 0, 12 - w)(Xc(this.phi.x)(z))), N = Oo(De($e(2.3, 20), 0, 15), D), M = Oo(De($e(4, 24), 14, 19), D), Y = u / 2 - 13 * b, X = (z, R, et) => un(i, [0, R, 6], z, (this.opts.textSize || 6) * b, { part: "lever", cls: et ? "sel" : "", w: 30 });
+    return Ke(i, T, 0, n) + Ee(i, T) + X(this.labels[0], -Y, this.on) + X(this.labels[1], Y, !this.on) + Ke(i, M, 6, n, vo(i, T, 1)) + Ke(i, N, 6, n, vo(i, T, 1)) + `<g data-part="lever">${Ee(i, E)}${Ee(i, S)}${Ee(i, N)}${Ee(i, M)}</g>`;
   }
 }
 class Xg extends Tr {
@@ -3949,32 +3949,32 @@ class Xg extends Tr {
     return i ? (this.set(u.value + (u.reverse ? -1 : 1) * l * u.step), this.kh.t = 12.5) : this.kh.t = 15, !0;
   }
   render(n) {
-    const i = this.v, l = 7 + this.kh.x, [u, b] = this.size(100, 100), m = Math.min(u, b) / 100, w = (nt, mt, Lt) => [nt * m * Math.cos(mt), nt * m * Math.sin(mt), Lt], T = De($e(50 * m, 80), 0, 7), E = De($e(19 * m, 64), 7, l), S = this.rings.bright, D = this.rings.second, N = this.active === "bright";
+    const i = this.v, l = 7 + this.kh.x, [u, b] = this.size(100, 100), m = Math.min(u, b) / 100, w = (nt, mt, Dt) => [nt * m * Math.cos(mt), nt * m * Math.sin(mt), Dt], T = De($e(50 * m, 80), 0, 7), E = De($e(19 * m, 64), 7, l), S = this.rings.bright, D = this.rings.second, N = this.active === "bright";
     let M = "";
     const Y = this.vals.bright.x, X = Math.round((S.max - S.min) / S.tick);
     for (let nt = 0; nt <= X; nt++) {
-      const mt = S.min + nt * S.tick, Lt = Ue(this.angF(this.frac("bright", mt))), dt = nt % S.major === 0;
-      M += va(i, w(22, Lt, 7), w(dt ? 28.5 : 27, Lt, 7), mt <= Y + 1e-6 && Y > S.min ? "accent" : "edge");
+      const mt = S.min + nt * S.tick, Dt = Ue(this.angF(this.frac("bright", mt))), dt = nt % S.major === 0;
+      M += va(i, w(22, Dt, 7), w(dt ? 28.5 : 27, Dt, 7), mt <= Y + 1e-6 && Y > S.min ? "accent" : "edge");
     }
     let z = "";
     if (D) {
       const nt = Math.round((D.max - D.min) / D.tick);
-      for (let Lt = 0; Lt <= nt; Lt++) {
-        const dt = D.min + Lt * D.tick, U = Ue(this.angF(this.frac("second", dt)));
-        Lt % D.major, z += va(i, w(34, U, 7), w(47, U, 7), D.tint ? 'edge tint" style="stroke-width:' + (3.4 * Math.min(1.6, m)).toFixed(2) + ";stroke:" + D.tint(dt) : "edge");
+      for (let Dt = 0; Dt <= nt; Dt++) {
+        const dt = D.min + Dt * D.tick, U = Ue(this.angF(this.frac("second", dt)));
+        Dt % D.major, z += va(i, w(34, U, 7), w(47, U, 7), D.tint ? 'edge tint" style="stroke-width:' + (3.4 * Math.min(1.6, m)).toFixed(2) + ";stroke:" + D.tint(dt) : "edge");
       }
       const mt = Ue(this.angF(this.frac("second", this.vals.second.x)));
       z += va(i, w(32, mt, 7), w(48.5, mt, 7), "edge pointer");
     }
-    const H = (nt, mt) => mt ? nt : '<g class="dim">' + nt + "</g>", et = un(i, w(40, Ue(90 - this.yaw.x), 7), (N ? S : D || S).title, 4.4 * m, { cls: "sel" });
+    const R = (nt, mt) => mt ? nt : '<g class="dim">' + nt + "</g>", et = un(i, w(40, Ue(90 - this.yaw.x), 7), (N ? S : D || S).title, 4.4 * m, { cls: "sel" });
     let rt = "";
     const ut = this.angF(this.knobF.x);
     for (let nt = 0; nt < 40; nt++) {
-      const mt = Ue(ut + nt * 9), Lt = Math.cos(mt), dt = Math.sin(mt), U = 19 * m;
-      Lt * i.V[0] + dt * i.V[1] > 0.12 * Math.hypot(i.V[0], i.V[1]) && (rt += va(i, [U * Lt, U * dt, 9], [U * Lt, U * dt, l - 2.2]));
+      const mt = Ue(ut + nt * 9), Dt = Math.cos(mt), dt = Math.sin(mt), U = 19 * m;
+      Dt * i.V[0] + dt * i.V[1] > 0.12 * Math.hypot(i.V[0], i.V[1]) && (rt += va(i, [U * Dt, U * dt, 9], [U * Dt, U * dt, l - 2.2]));
     }
     const tt = Ue(ut), V = $e(15.5 * m, 64).map(([nt, mt]) => [nt, mt, l]), G = D != null && D.tint ? `<path class="swatch" style="fill:${D.tint(D.value)}" d="${cr($e(6.5 * m, 40).map(([nt, mt]) => i.p([nt, mt, l])))}"/>` : "";
-    return Ke(i, T, 0, n) + Ee(i, T, "knob") + `<g class="deco">${H(M, N)}${H(z, !N)}${et}</g>` + Ke(i, E, 7, n, bo(i, T, 1)) + Ee(i, E, "knob") + `<g class="deco">${rt}${Lr(i, V)}${G}${va(i, [(G ? 8 : 4) * m * Math.cos(tt), (G ? 8 : 4) * m * Math.sin(tt), l], [13 * m * Math.cos(tt), 13 * m * Math.sin(tt), l], "edge pointer")}</g>`;
+    return Ke(i, T, 0, n) + Ee(i, T, "knob") + `<g class="deco">${R(M, N)}${R(z, !N)}${et}</g>` + Ke(i, E, 7, n, vo(i, T, 1)) + Ee(i, E, "knob") + `<g class="deco">${rt}${Lr(i, V)}${G}${va(i, [(G ? 8 : 4) * m * Math.cos(tt), (G ? 8 : 4) * m * Math.sin(tt), l], [13 * m * Math.cos(tt), 13 * m * Math.sin(tt), l], "edge pointer")}</g>`;
   }
 }
 const Ph = "homecore-density", Rh = "homecore-physical", Hh = "homecore-physical-view", Oh = "homecore-physical-fit", Nh = "homecore-physical-binary", Ih = "homecore-physical-preview-at", je = {
@@ -3991,7 +3991,7 @@ const Ph = "homecore-density", Rh = "homecore-physical", Hh = "homecore-physical
     } catch {
     }
   }
-}, F = (r) => String(r ?? "").replace(/[&<>"']/g, (n) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[n]), Fh = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>', Oc = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18L9 12L15 6"/></svg>', Nc = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18"/><path d="M18 6L6 18"/></svg>', Ns = {
+}, W = (r) => String(r ?? "").replace(/[&<>"']/g, (n) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[n]), Fh = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>', Oc = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18L9 12L15 6"/></svg>', Nc = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18"/><path d="M18 6L6 18"/></svg>', Ns = {
   prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12L18 18V6z"/></svg>',
   next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
@@ -4016,7 +4016,7 @@ const Ph = "homecore-density", Rh = "homecore-physical", Hh = "homecore-physical
   openings: { name: "Doors and windows", icon: "mdi:door-open", colour: "#ff9800" },
   leaks: { name: "Leaks", icon: "mdi:water", colour: "#2196f3" },
   vacuum: { name: "Vacuum", icon: "mdi:robot-vacuum", colour: "#4caf50" }
-}, Zh = ["covers", "people", "openings", "leaks", "vacuum"], Fc = "homecore_house", Kh = "homecore-house-used", Oi = ["switch", "fan", "input_boolean", "automation"], Xh = "homecore-house-look", ob = [["look", "Look"], ["house", "House page"], ["weather", "Weather"]], rb = [["popup", "Popup"], ["sheet", "Sheet"]], nb = [["auto", "Automatic"], ["cut", "Cut short"], ["wrap", "Two lines"], ["scroll", "Scroll"]], ib = [["day", "Daytime 06–22"], ["waking", "Waking 07–23"], ["all", "All day"]], sb = [["bitmap", "Pixel"], ["onebit", "1-bit"], ["smooth", "Smooth"], ["line", "Line"]], Ni = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7,19V17H9V19H7M11,19V17H13V19H11M15,19V17H17V19H15M7,15V13H9V15H7M11,15V13H13V15H11M15,15V13H17V15H15M7,11V9H9V11H7M11,11V9H13V11H11M15,11V9H17V11H15M7,7V5H9V7H7M11,7V5H13V7H11M15,7V5H17V7H15Z"/></svg>', lb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16,12A2,2 0 0,1 18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14A2,2 0 0,1 16,12M10,12A2,2 0 0,1 12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12M4,12A2,2 0 0,1 6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14A2,2 0 0,1 4,12Z"/></svg>', cb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/></svg>', Jh = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z"/></svg>', qc = '<svg class="hcBang" viewBox="2 2 20 20" aria-hidden="true"><path d="M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z"/></svg>', Wc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>', la = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13C6.14 13 4.59 14.28 4.14 16H2V18H4.14C4.59 19.72 6.14 21 8 21S11.41 19.72 11.86 18H22V16H11.86C11.41 14.28 9.86 13 8 13M8 19C6.9 19 6 18.1 6 17C6 15.9 6.9 15 8 15S10 15.9 10 17C10 18.1 9.1 19 8 19M19.86 6C19.41 4.28 17.86 3 16 3S12.59 4.28 12.14 6H2V8H12.14C12.59 9.72 14.14 11 16 11S19.41 9.72 19.86 8H22V6H19.86M16 9C14.9 9 14 8.1 14 7C14 5.9 14.9 5 16 5S18 5.9 18 7C18 8.1 17.1 9 16 9Z"/></svg>', Vc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"/></svg>', Is = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>', db = '<svg class="tfMoreDropArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', jc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', Gu = (r) => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + r.map((n) => '<path d="' + n + '"/>').join("") + "</svg>", Fs = Gu(["M12 20H21", "M16.5 3.5C17.33 2.67 18.67 2.67 19.5 3.5C20.33 4.33 20.33 5.67 19.5 6.5L7 19L3 20L4 16L16.5 3.5Z"]), Qh = Gu(["M20 6L9 17L4 12"]), Po = (r, n = "") => '<span class="tfAreaGlyph" data-icon-for="' + F(r || "") + '"' + (n ? ' data-icon-name="' + F(n) + '"' : "") + "></span>", pb = (r) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 6 6.6.6-5 4.4 1.5 6.5L12 17l-5.9 3.3 1.5-6.5-5-4.4 6.6-.6z" fill="' + (r ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>', tu = 1, eu = [["disarmed", "Off", "alarm_disarm", 0], ["armed_home", "Home", "alarm_arm_home", 1], ["armed_away", "Away", "alarm_arm_away", 2], ["armed_night", "Night", "alarm_arm_night", 4]], au = { disarmed: "Disarmed", armed_home: "Armed home", armed_away: "Armed away", armed_night: "Armed night", armed_vacation: "Armed vacation", arming: "Arming", pending: "Pending", triggered: "Triggered", disarming: "Disarming" }, qs = ["door", "window", "garage_door", "opening"], ou = { moisture: ["detected water", "dry"], smoke: ["detected smoke", "clear"], gas: ["detected gas", "clear"], carbon_monoxide: ["detected carbon monoxide", "clear"], safety: ["became unsafe", "safe"] }, Un = ["light", "climate", "cover", "humidifier", "media_player", "vacuum", "lock", "alarm_control_panel", "valve", "water_heater"], hb = ["light", "switch", "fan", "lock", "cover", "climate", "humidifier", "media_player", "alarm_control_panel", "vacuum", "valve", "binary_sensor"], ub = 10, fb = 20, mb = { electricity: "mdi:lightning-bolt", solar: "mdi:solar-power-variant", gas: "mdi:fire", water: "mdi:water" }, gb = ["living room", "bedroom", "office"];
+}, Zh = ["covers", "people", "openings", "leaks", "vacuum"], Fc = "homecore_house", Kh = "homecore-house-used", Oi = ["switch", "fan", "input_boolean", "automation"], Xh = "homecore-house-look", ob = [["look", "Look"], ["house", "House page"], ["weather", "Weather"]], rb = [["popup", "Popup"], ["sheet", "Sheet"]], nb = [["auto", "Automatic"], ["cut", "Cut short"], ["wrap", "Two lines"], ["scroll", "Scroll"]], ib = [["day", "Daytime 06–22"], ["waking", "Waking 07–23"], ["all", "All day"]], sb = [["bitmap", "Pixel"], ["onebit", "1-bit"], ["smooth", "Smooth"], ["line", "Line"]], Ni = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7,19V17H9V19H7M11,19V17H13V19H11M15,19V17H17V19H15M7,15V13H9V15H7M11,15V13H13V15H11M15,15V13H17V15H15M7,11V9H9V11H7M11,11V9H13V11H11M15,11V9H17V11H15M7,7V5H9V7H7M11,7V5H13V7H11M15,7V5H17V7H15Z"/></svg>', lb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16,12A2,2 0 0,1 18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14A2,2 0 0,1 16,12M10,12A2,2 0 0,1 12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12M4,12A2,2 0 0,1 6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14A2,2 0 0,1 4,12Z"/></svg>', cb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/></svg>', Jh = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z"/></svg>', qc = '<svg class="hcBang" viewBox="2 2 20 20" aria-hidden="true"><path d="M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z"/></svg>', Wc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>', la = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13C6.14 13 4.59 14.28 4.14 16H2V18H4.14C4.59 19.72 6.14 21 8 21S11.41 19.72 11.86 18H22V16H11.86C11.41 14.28 9.86 13 8 13M8 19C6.9 19 6 18.1 6 17C6 15.9 6.9 15 8 15S10 15.9 10 17C10 18.1 9.1 19 8 19M19.86 6C19.41 4.28 17.86 3 16 3S12.59 4.28 12.14 6H2V8H12.14C12.59 9.72 14.14 11 16 11S19.41 9.72 19.86 8H22V6H19.86M16 9C14.9 9 14 8.1 14 7C14 5.9 14.9 5 16 5S18 5.9 18 7C18 8.1 17.1 9 16 9Z"/></svg>', Vc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"/></svg>', Is = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>', db = '<svg class="tfMoreDropArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', jc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', Gu = (r) => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + r.map((n) => '<path d="' + n + '"/>').join("") + "</svg>", Fs = Gu(["M12 20H21", "M16.5 3.5C17.33 2.67 18.67 2.67 19.5 3.5C20.33 4.33 20.33 5.67 19.5 6.5L7 19L3 20L4 16L16.5 3.5Z"]), Qh = Gu(["M20 6L9 17L4 12"]), Po = (r, n = "") => '<span class="tfAreaGlyph" data-icon-for="' + W(r || "") + '"' + (n ? ' data-icon-name="' + W(n) + '"' : "") + "></span>", pb = (r) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 6 6.6.6-5 4.4 1.5 6.5L12 17l-5.9 3.3 1.5-6.5-5-4.4 6.6-.6z" fill="' + (r ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>', tu = 1, eu = [["disarmed", "Off", "alarm_disarm", 0], ["armed_home", "Home", "alarm_arm_home", 1], ["armed_away", "Away", "alarm_arm_away", 2], ["armed_night", "Night", "alarm_arm_night", 4]], au = { disarmed: "Disarmed", armed_home: "Armed home", armed_away: "Armed away", armed_night: "Armed night", armed_vacation: "Armed vacation", arming: "Arming", pending: "Pending", triggered: "Triggered", disarming: "Disarming" }, qs = ["door", "window", "garage_door", "opening"], ou = { moisture: ["detected water", "dry"], smoke: ["detected smoke", "clear"], gas: ["detected gas", "clear"], carbon_monoxide: ["detected carbon monoxide", "clear"], safety: ["became unsafe", "safe"] }, Un = ["light", "climate", "cover", "humidifier", "media_player", "vacuum", "lock", "alarm_control_panel", "valve", "water_heater"], hb = ["light", "switch", "fan", "lock", "cover", "climate", "humidifier", "media_player", "alarm_control_panel", "vacuum", "valve", "binary_sensor"], ub = 10, fb = 20, mb = { electricity: "mdi:lightning-bolt", solar: "mdi:solar-power-variant", gas: "mdi:fire", water: "mdi:water" }, gb = ["living room", "bedroom", "office"];
 function bb(r, { config: n, getHass: i }) {
   var Rp, Hp, Op;
   const l = (t) => r.getElementById(t), u = l("app"), b = n || {}, m = String(b.layout || "").toLowerCase().replace("_", "-") === "test-focus", w = String(b.page || "").toLowerCase() === "overview";
@@ -4031,15 +4031,15 @@ function bb(r, { config: n, getHass: i }) {
   ), l("densityToggle").addEventListener("click", () => {
     T = !T, je.set(Ph, T ? "1" : "0"), vt();
   }));
-  const H = [
+  const R = [
     ["weather", "Weather", "The forecast under Home.", (t) => t.startsWith("weather.")],
     ["grid", "Energy", "Power from the grid, for Energy.", (t) => t.startsWith("sensor.") && $t(t).device_class === "power" && /^(W|kW)$/.test($t(t).unit_of_measurement || "")],
     ["alarm", "Alarm", "The alarm in the Security popup.", (t) => t.startsWith("alarm_control_panel.")]
   ], et = (t, e, a, o) => '<div class="themeChoice" id="' + t + '" role="group" aria-label="' + e + '">' + o.map(([s, c]) => '<button class="wxLayoutBtn" type="button" aria-pressed="false" ' + a + '="' + s + '">' + c + "</button>").join("") + "</div>", rt = (t, e, a, o) => '<div class="toggleRow"' + (o ? ' id="' + o + '"' : "") + "><div><strong>" + t + "</strong>" + (e ? '<div class="status">' + e + "</div>" : "") + "</div>" + a + "</div>", ut = "homecore-card-reset-done", tt = "homecore-card-reset-copy", V = "homecore-card-reset-undone", G = (t) => /^homecore[-_]/.test(t) && !t.startsWith("homecore-dev:"), nt = (t) => Promise.race([Promise.resolve(Y({ type: "frontend/set_user_data", key: Fc, value: t })), new Promise((e) => setTimeout(e, 3e3))]).catch(() => {
   });
   function mt(t) {
-    var k;
-    (k = u.querySelector(".hcResetBack")) == null || k.remove(), u.insertAdjacentHTML("beforeend", '<div class="hcSecBack hcResetBack"><div class="hcSecDialog hcSecConfirm" role="alertdialog" aria-modal="true" aria-labelledby="hcResetTitle" aria-describedby="hcResetText"><div class="hcSecConfirmBody"><div class="activityTitle" id="hcResetTitle">Are you sure?</div><p id="hcResetText">Home, the dashboard and these settings go back to how HomeCore was when it was installed.</p></div><div class="hcLeFoot"><button class="hcLeCancel" type="button" data-reset-cancel>Cancel</button><button class="hcSecHold" type="button" data-reset-hold><span class="hcSecHoldFill"></span><span class="hcSecHoldLabel">Hold to reset</span></button></div></div></div>');
+    var x;
+    (x = u.querySelector(".hcResetBack")) == null || x.remove(), u.insertAdjacentHTML("beforeend", '<div class="hcSecBack hcResetBack"><div class="hcSecDialog hcSecConfirm" role="alertdialog" aria-modal="true" aria-labelledby="hcResetTitle" aria-describedby="hcResetText"><div class="hcSecConfirmBody"><div class="activityTitle" id="hcResetTitle">Are you sure?</div><p id="hcResetText">Home, the dashboard and these settings go back to how HomeCore was when it was installed.</p></div><div class="hcLeFoot"><button class="hcLeCancel" type="button" data-reset-cancel>Cancel</button><button class="hcSecHold" type="button" data-reset-hold><span class="hcSecHoldFill"></span><span class="hcSecHoldLabel">Hold to reset</span></button></div></div></div>');
     const e = u.querySelector(".hcResetBack"), a = e.querySelector("[data-reset-hold]"), o = a.querySelector(".hcSecHoldFill");
     let s = null, c = !1;
     const d = () => {
@@ -4119,28 +4119,28 @@ function bb(r, { config: n, getHass: i }) {
       return (o = l("settingsNav")) == null ? void 0 : o.click();
     }, 0), setTimeout(() => e ? Sa("Reset undone") : Sa("HomeCore reset", a, 4e3), 800);
   })();
-  function Lt() {
-    var Q, R;
+  function Dt() {
+    var at, H;
     if (!m || l("housePane")) return;
     const t = l("settingsView");
     t.querySelector(".settingsTitle").textContent = "HomeCore settings";
-    const e = [["look", "Appearance"], ["lights", "Lights"], ["sources", "Sources"], ["sums", "Summaries"], ["phys", "Physical"]], a = (W, ot) => '<div class="houseTab' + (W === "look" ? " active" : "") + '" data-house-pane="' + W + '"><section class="card">' + ot + "</section></div>";
-    t.querySelector(".rubberTabs").insertAdjacentHTML("afterend", '<div class="settingsPane active" id="housePane"><div class="tabs rubberTabs houseTabs"><div class="rubberIndicator" aria-hidden="true"></div>' + e.map(([W, ot]) => '<button class="tab segBtn' + (W === "look" ? " active" : "") + '" type="button" data-house-tab="' + W + '">' + ot + "</button>").join("") + "</div>" + // Appearance in groups (Matt, 8 Nov), each one's title inside its card as a card header (Matt, 9 Nov)
-    a("look", ob.map(([W, ot]) => '<div class="tfSetGroup"><div class="toggleList" data-look-group="' + W + '"><div class="tfCardTitle">' + ot + "</div></div></div>").join("")) + // Lights as cards by default, with a Cards | Table choice (Matt, 9 Nov)
-    a("lights", '<div class="tfLightView"><div class="themeChoice" role="group" aria-label="Show lights as"><button class="wxLayoutBtn" type="button" data-light-view="cards">Cards</button><button class="wxLayoutBtn" type="button" data-light-view="table">Table</button></div></div><p class="note tfTableNote">This is an example of a table. It is not how to control features in lights.</p><div class="metaTableWrap"><table class="metaTable tfLightTable"><thead><tr><th>Light</th><th>Room</th><th>Now</th><th class="metaSwitchCol">Favourite</th><th>Tile</th><th>Pad</th></tr></thead><tbody id="lightRows"></tbody></table></div><div class="tfLightCards" id="lightCards"></div>') + a("phys", '<div class="toggleList" data-phys-list></div>') + a("sources", '<div class="toggleList">' + H.map(([W, ot, Pt]) => rt(ot, Pt, '<select class="settingsSelect" data-source="' + W + '" aria-label="' + ot + '"></select>')).join("") + "</div>") + a("sums", '<div class="toggleList">' + Object.entries(Hi).map(([W, ot]) => rt(ot.name, "", '<button class="switch" type="button" role="switch" data-sum-toggle="' + W + '" aria-label="' + ot.name + ' summary"></button>')).join("") + "</div>") + "</div>");
-    const o = (W) => t.querySelector('[data-look-group="' + W + '"]'), s = (W) => W == null ? void 0 : W.closest(".toggleRow");
-    [s(t.querySelector(".themeBtn"))].forEach((W) => W && o("look").appendChild(W));
+    const e = [["look", "Appearance"], ["lights", "Lights"], ["sources", "Sources"], ["sums", "Summaries"], ["phys", "Physical"]], a = (q, Q) => '<div class="houseTab' + (q === "look" ? " active" : "") + '" data-house-pane="' + q + '"><section class="card">' + Q + "</section></div>";
+    t.querySelector(".rubberTabs").insertAdjacentHTML("afterend", '<div class="settingsPane active" id="housePane"><div class="tabs rubberTabs houseTabs"><div class="rubberIndicator" aria-hidden="true"></div>' + e.map(([q, Q]) => '<button class="tab segBtn' + (q === "look" ? " active" : "") + '" type="button" data-house-tab="' + q + '">' + Q + "</button>").join("") + "</div>" + // Appearance in groups (Matt, 8 Nov), each one's title inside its card as a card header (Matt, 9 Nov)
+    a("look", ob.map(([q, Q]) => '<div class="tfSetGroup"><div class="toggleList" data-look-group="' + q + '"><div class="tfCardTitle">' + Q + "</div></div></div>").join("")) + // Lights as cards by default, with a Cards | Table choice (Matt, 9 Nov)
+    a("lights", '<div class="tfLightView"><div class="themeChoice" role="group" aria-label="Show lights as"><button class="wxLayoutBtn" type="button" data-light-view="cards">Cards</button><button class="wxLayoutBtn" type="button" data-light-view="table">Table</button></div></div><p class="note tfTableNote">This is an example of a table. It is not how to control features in lights.</p><div class="metaTableWrap"><table class="metaTable tfLightTable"><thead><tr><th>Light</th><th>Room</th><th>Now</th><th class="metaSwitchCol">Favourite</th><th>Tile</th><th>Pad</th></tr></thead><tbody id="lightRows"></tbody></table></div><div class="tfLightCards" id="lightCards"></div>') + a("phys", '<div class="toggleList" data-phys-list></div>') + a("sources", '<div class="toggleList">' + R.map(([q, Q, Ct]) => rt(Q, Ct, '<select class="settingsSelect" data-source="' + q + '" aria-label="' + Q + '"></select>')).join("") + "</div>") + a("sums", '<div class="toggleList">' + Object.entries(Hi).map(([q, Q]) => rt(Q.name, "", '<button class="switch" type="button" role="switch" data-sum-toggle="' + q + '" aria-label="' + Q.name + ' summary"></button>')).join("") + "</div>") + "</div>");
+    const o = (q) => t.querySelector('[data-look-group="' + q + '"]'), s = (q) => q == null ? void 0 : q.closest(".toggleRow");
+    [s(t.querySelector(".themeBtn"))].forEach((q) => q && o("look").appendChild(q));
     const c = s(l("densityToggle"));
-    c && (c.hidden = !0), [s(l("moreInfoChoice")), s(l("namesChoice"))].forEach((W) => W && o("house").appendChild(W)), o("house").insertAdjacentHTML("beforeend", rt("Lights", "How lights show on the house page.", et("lightsChoice", "Lights", "data-lights", [["tile", "HomeCore tile"], ["dac", "Dual Axis Controller"]]), "lightsRow") + rt("Pad", "What the Dual Axis Controller’s pad sets on its tile.", et("dacPadChoice", "Pad", "data-dac-pad", [["temperature", "Temperature"], ["colour", "Colour"]]), "dacPadRow"));
+    c && (c.hidden = !0), [s(l("moreInfoChoice")), s(l("namesChoice"))].forEach((q) => q && o("house").appendChild(q)), o("house").insertAdjacentHTML("beforeend", rt("Lights", "How lights show on the house page.", et("lightsChoice", "Lights", "data-lights", [["tile", "HomeCore tile"], ["dac", "Dual Axis Controller"]]), "lightsRow") + rt("Pad", "What the Dual Axis Controller’s pad sets on its tile.", et("dacPadChoice", "Pad", "data-dac-pad", [["temperature", "Temperature"], ["colour", "Colour"]]), "dacPadRow"));
     const d = t.querySelector("[data-phys-list]");
     d.insertAdjacentHTML("beforeend", rt("Physical controls", "Buttons, rockers, faders, dials and switches you press, drawn in lines, in the more info space.", '<button class="switch" type="button" role="switch" id="physToggle" aria-label="Physical controls"></button>') + rt("Angle", "Where the physical controls are seen from.", et("physViewChoice", "Angle", "data-phys-view", [["iso", "Isometric"], ["three", "Three-quarter"], ["tilted", "Tilted"], ["front", "Front"], ["flat", "Flat"]]), "physViewRow") + rt("Fit", "Keep each control’s drawn size, or stretch it to fill the space.", et("physFitChoice", "Fit", "data-phys-fit", [["drawn", "As drawn"], ["fill", "Fill"]]), "physFitRow") + rt("On and off", "How anything that is only on or off shows: switches, plugs, locks, simple lights and fans.", et("physBinaryChoice", "On and off", "data-phys-binary", [["toggle", "Toggle"], ["rocker", "Rocker"]]), "physBinaryRow"));
     const f = () => {
-      const W = l("physToggle");
-      W.classList.toggle("on", E), W.setAttribute("aria-checked", String(E)), l("physViewRow").hidden = l("physFitRow").hidden = l("physBinaryRow").hidden = !E, t.querySelectorAll("[data-phys-view]").forEach((ot) => ot.setAttribute("aria-pressed", String(ot.dataset.physView === S))), t.querySelectorAll("[data-phys-fit]").forEach((ot) => ot.setAttribute("aria-pressed", String(ot.dataset.physFit === D))), t.querySelectorAll("[data-phys-binary]").forEach((ot) => ot.setAttribute("aria-pressed", String(ot.dataset.physBinary === N)));
+      const q = l("physToggle");
+      q.classList.toggle("on", E), q.setAttribute("aria-checked", String(E)), l("physViewRow").hidden = l("physFitRow").hidden = l("physBinaryRow").hidden = !E, t.querySelectorAll("[data-phys-view]").forEach((Q) => Q.setAttribute("aria-pressed", String(Q.dataset.physView === S))), t.querySelectorAll("[data-phys-fit]").forEach((Q) => Q.setAttribute("aria-pressed", String(Q.dataset.physFit === D))), t.querySelectorAll("[data-phys-binary]").forEach((Q) => Q.setAttribute("aria-pressed", String(Q.dataset.physBinary === N)));
     };
-    d.addEventListener("click", (W) => {
-      const ot = W.target.closest("#physToggle,[data-phys-view],[data-phys-fit],[data-phys-binary]");
-      ot && (ot.id === "physToggle" && (E = !E, je.set(Rh, E ? "1" : "0"), wr.clear()), ot.dataset.physView && (S = ot.dataset.physView, je.set(Hh, S), wr.forEach((Pt) => Pt.ctls.forEach((Dt) => Dt.setCamera(S)))), ot.dataset.physFit && (D = ot.dataset.physFit, je.set(Oh, D), wr.forEach((Pt) => Pt.ctls.forEach((Dt) => Dt.setFill(D === "fill")))), ot.dataset.physBinary && (N = ot.dataset.physBinary, je.set(Nh, N), wr.clear()), f(), (ot.id === "physToggle" || ot.dataset.physBinary) && Ka(), k(ot.closest(".toggleRow")));
+    d.addEventListener("click", (q) => {
+      const Q = q.target.closest("#physToggle,[data-phys-view],[data-phys-fit],[data-phys-binary]");
+      Q && (Q.id === "physToggle" && (E = !E, je.set(Rh, E ? "1" : "0"), wr.clear()), Q.dataset.physView && (S = Q.dataset.physView, je.set(Hh, S), wr.forEach((Ct) => Ct.ctls.forEach((Tt) => Tt.setCamera(S)))), Q.dataset.physFit && (D = Q.dataset.physFit, je.set(Oh, D), wr.forEach((Ct) => Ct.ctls.forEach((Tt) => Tt.setFill(D === "fill")))), Q.dataset.physBinary && (N = Q.dataset.physBinary, je.set(Nh, N), wr.clear()), f(), (Q.id === "physToggle" || Q.dataset.physBinary) && Xa(), x(Q.closest(".toggleRow")));
     }), f();
     let h = null;
     const y = () => {
@@ -4148,22 +4148,22 @@ function bb(r, { config: n, getHass: i }) {
         h.classList.contains("in") || (h.hidden = !0);
       }, 220));
     };
-    function _(W, ot) {
-      const Pt = h.offsetWidth, Dt = h.offsetHeight;
-      h.style.left = Math.max(8, Math.min(window.innerWidth - Pt - 8, W)) + "px", h.style.top = Math.max(8, Math.min(window.innerHeight - Dt - 8, ot)) + "px", h.classList.add("placed");
+    function _(q, Q) {
+      const Ct = h.offsetWidth, Tt = h.offsetHeight;
+      h.style.left = Math.max(8, Math.min(window.innerWidth - Ct - 8, q)) + "px", h.style.top = Math.max(8, Math.min(window.innerHeight - Tt - 8, Q)) + "px", h.classList.add("placed");
     }
-    function k(W) {
-      const ot = r.querySelector("#app");
-      if (!ot) return;
+    function x(q) {
+      const Q = r.querySelector("#app");
+      if (!Q) return;
       if (!h) {
-        h = document.createElement("div"), h.className = "tfPhysPreview", h.hidden = !0, h.setAttribute("role", "dialog"), h.setAttribute("aria-label", "Physical controls preview"), h.innerHTML = '<div class="tfPhysPreviewHead" title="Drag to move"><span class="tfPhysGrip" aria-hidden="true"></span><span class="activityTitle">Preview</span><button class="tfBack" type="button" data-preview-close aria-label="Close preview">' + Nc + '</button></div><div class="tfPhysPreviewRow"></div><div class="tfPhysPreviewNote">Off: popups show their usual controls.</div>', ot.appendChild(h), h.querySelector("[data-preview-close]").addEventListener("click", y);
+        h = document.createElement("div"), h.className = "tfPhysPreview", h.hidden = !0, h.setAttribute("role", "dialog"), h.setAttribute("aria-label", "Physical controls preview"), h.innerHTML = '<div class="tfPhysPreviewHead" title="Drag to move"><span class="tfPhysGrip" aria-hidden="true"></span><span class="activityTitle">Preview</span><button class="tfBack" type="button" data-preview-close aria-label="Close preview">' + Nc + '</button></div><div class="tfPhysPreviewRow"></div><div class="tfPhysPreviewNote">Off: popups show their usual controls.</div>', Q.appendChild(h), h.querySelector("[data-preview-close]").addEventListener("click", y);
         const gt = h.querySelector(".tfPhysPreviewHead");
-        gt.addEventListener("pointerdown", (Ct) => {
-          if (Ct.button > 0 || Ct.target.closest("button")) return;
-          Ct.preventDefault();
-          const ae = h.getBoundingClientRect(), re = Ct.clientX - ae.left, be = Ct.clientY - ae.top;
+        gt.addEventListener("pointerdown", (At) => {
+          if (At.button > 0 || At.target.closest("button")) return;
+          At.preventDefault();
+          const ae = h.getBoundingClientRect(), re = At.clientX - ae.left, be = At.clientY - ae.top;
           try {
-            gt.setPointerCapture(Ct.pointerId);
+            gt.setPointerCapture(At.pointerId);
           } catch {
           }
           h.classList.add("dragging");
@@ -4175,96 +4175,96 @@ function bb(r, { config: n, getHass: i }) {
           gt.addEventListener("pointermove", we), gt.addEventListener("pointerup", te), gt.addEventListener("pointercancel", te);
         }), window.addEventListener("resize", () => {
           if (h.classList.contains("placed")) {
-            const Ct = h.getBoundingClientRect();
-            _(Ct.left, Ct.top);
+            const At = h.getBoundingClientRect();
+            _(At.left, At.top);
           }
         });
       }
-      const Pt = (() => {
+      const Ct = (() => {
         try {
           return JSON.parse(je.get(Ih) || "null");
         } catch {
           return null;
         }
-      })(), Dt = h.querySelector(".tfPhysPreviewRow");
+      })(), Tt = h.querySelector(".tfPhysPreviewRow");
       if (h.dataset.binary !== N) {
         h.dataset.binary = N;
         const gt = [[N === "rocker" ? "Rocker" : "Toggle", "Switch"], ["Fader", "Light"], ["Dial", "Thermostat"]];
-        Dt.innerHTML = gt.map(([, re]) => '<div class="tfPhysPreviewCell"><div class="tfMoreSpace tfPhys"></div><span>' + re + "</span></div>").join("");
-        const Ct = Dt.querySelectorAll(".tfPhys"), ae = { camera: S, fill: D === "fill" };
+        Tt.innerHTML = gt.map(([, re]) => '<div class="tfPhysPreviewCell"><div class="tfMoreSpace tfPhys"></div><span>' + re + "</span></div>").join("");
+        const At = Tt.querySelectorAll(".tfPhys"), ae = { camera: S, fill: D === "fill" };
         h.ctls = [
-          N === "rocker" ? new Hc(Ct[0], { ...ae, on: !0, label: "Sample switch" }) : new Bh(Ct[0], { ...ae, on: !0, label: "Sample switch" }),
-          ...vp(Ct[1], { ...ae, label: "Sample light" }, null, () => {
+          N === "rocker" ? new Hc(At[0], { ...ae, on: !0, label: "Sample switch" }) : new Bh(At[0], { ...ae, on: !0, label: "Sample switch" }),
+          ...vp(At[1], { ...ae, label: "Sample light" }, null, () => {
           }).ctls,
-          new Eh(Ct[2], { ...ae, value: 21.5, now: 19.5, min: 10, max: 30, label: "Sample thermostat target" })
+          new Eh(At[2], { ...ae, value: 21.5, now: 19.5, min: 10, max: 30, label: "Sample thermostat target" })
         ];
       } else h.ctls.forEach((gt) => {
         gt.setCamera(S), gt.setFill(D === "fill");
       });
-      h.classList.toggle("off", !E), h.hidden && (h.hidden = !1, Pt && _(Pt[0], Pt[1]), h.offsetWidth), h.classList.add("in"), (W && !h.classList.contains("placed") ? W.getBoundingClientRect().bottom - (h.getBoundingClientRect().top - 16) : 0) > 0 && W.scrollIntoView({ block: "center", behavior: Ge() ? "instant" : "smooth" });
+      h.classList.toggle("off", !E), h.hidden && (h.hidden = !1, Ct && _(Ct[0], Ct[1]), h.offsetWidth), h.classList.add("in"), (q && !h.classList.contains("placed") ? q.getBoundingClientRect().bottom - (h.getBoundingClientRect().top - 16) : 0) > 0 && q.scrollIntoView({ block: "center", behavior: Ge() ? "instant" : "smooth" });
     }
-    ["#homeNav", "#settingsBack", "#tvNav"].forEach((W) => {
-      var ot;
-      return (ot = r.querySelector(W)) == null ? void 0 : ot.addEventListener("click", y);
-    }), [s(l("hoursChoice")), s(l("wxStyleChoice"))].forEach((W) => W && o("weather").appendChild(W)), o("weather").closest(".tfSetGroup").insertAdjacentHTML("afterend", '<div class="tfSetGroup"><div class="toggleList"><div class="tfCardTitle">Reset</div>' + rt("Back to the start", "Home, the dashboard and these settings go back to how HomeCore was when it was installed.", '<button class="pill" type="button" data-card-reset>Reset</button>') + "</div></div>"), t.querySelector("[data-card-reset]").addEventListener("click", (W) => mt(W.currentTarget));
-    const C = l("housePane"), A = C.querySelector(".houseTabs"), I = A.querySelector(".rubberIndicator"), q = "homecore-light-view", P = (W) => {
-      C.classList.toggle("tfLightCardsOn", W === "cards"), C.querySelectorAll("[data-light-view]").forEach((ot) => ot.setAttribute("aria-pressed", String(ot.dataset.lightView === W))), je.set(q, W);
+    ["#homeNav", "#settingsBack", "#tvNav"].forEach((q) => {
+      var Q;
+      return (Q = r.querySelector(q)) == null ? void 0 : Q.addEventListener("click", y);
+    }), [s(l("hoursChoice")), s(l("wxStyleChoice"))].forEach((q) => q && o("weather").appendChild(q)), o("weather").closest(".tfSetGroup").insertAdjacentHTML("afterend", '<div class="tfSetGroup"><div class="toggleList"><div class="tfCardTitle">Reset</div>' + rt("Back to the start", "Home, the dashboard and these settings go back to how HomeCore was when it was installed.", '<button class="pill" type="button" data-card-reset>Reset</button>') + "</div></div>"), t.querySelector("[data-card-reset]").addEventListener("click", (q) => mt(q.currentTarget));
+    const C = l("housePane"), A = C.querySelector(".houseTabs"), I = A.querySelector(".rubberIndicator"), F = "homecore-light-view", P = (q) => {
+      C.classList.toggle("tfLightCardsOn", q === "cards"), C.querySelectorAll("[data-light-view]").forEach((Q) => Q.setAttribute("aria-pressed", String(Q.dataset.lightView === q))), je.set(F, q);
     };
-    P(je.get(q) === "table" ? "table" : "cards"), C.querySelector(".tfLightView").addEventListener("click", (W) => {
-      const ot = W.target.closest("[data-light-view]");
-      ot && P(ot.dataset.lightView);
-    }), new ResizeObserver(() => U()).observe(C), (R = (Q = document.fonts) == null ? void 0 : Q.ready) == null || R.then(() => U());
-    const L = (W) => {
-      const ot = A.querySelector(".tab.active");
-      I.style.transition = "none", W ? Ii(I, I.offsetLeft, I.offsetWidth, ot.offsetLeft, ot.offsetWidth) : (I.style.left = ot.offsetLeft + "px", I.style.width = ot.offsetWidth + "px");
+    P(je.get(F) === "table" ? "table" : "cards"), C.querySelector(".tfLightView").addEventListener("click", (q) => {
+      const Q = q.target.closest("[data-light-view]");
+      Q && P(Q.dataset.lightView);
+    }), new ResizeObserver(() => U()).observe(C), (H = (at = document.fonts) == null ? void 0 : at.ready) == null || H.then(() => U());
+    const L = (q) => {
+      const Q = A.querySelector(".tab.active");
+      I.style.transition = "none", q ? Ii(I, I.offsetLeft, I.offsetWidth, Q.offsetLeft, Q.offsetWidth) : (I.style.left = Q.offsetLeft + "px", I.style.width = Q.offsetWidth + "px");
     };
-    new ResizeObserver(() => L(!1)).observe(A), C.addEventListener("click", (W) => {
-      const ot = W.target.closest("[data-house-tab]");
-      if (ot) {
-        A.querySelectorAll(".tab").forEach((gt) => gt.classList.toggle("active", gt === ot)), C.querySelectorAll(".houseTab").forEach((gt) => gt.classList.toggle("active", gt.dataset.housePane === ot.dataset.houseTab)), ot.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }), L(!0), U();
+    new ResizeObserver(() => L(!1)).observe(A), C.addEventListener("click", (q) => {
+      const Q = q.target.closest("[data-house-tab]");
+      if (Q) {
+        A.querySelectorAll(".tab").forEach((gt) => gt.classList.toggle("active", gt === Q)), C.querySelectorAll(".houseTab").forEach((gt) => gt.classList.toggle("active", gt.dataset.housePane === Q.dataset.houseTab)), Q.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }), L(!0), U();
         return;
       }
-      const Pt = W.target.closest("[data-light-fav]");
-      if (Pt) {
-        od(Pt.dataset.lightFav);
+      const Ct = q.target.closest("[data-light-fav]");
+      if (Ct) {
+        od(Ct.dataset.lightFav);
         return;
       }
-      const Dt = W.target.closest("[data-light-pick]");
-      if (Dt) {
-        const [gt, Ct] = Dt.dataset.lightPick.split("|"), ae = { ...Qt[gt] };
-        Dt.dataset.v ? ae[Ct] = Dt.dataset.v : delete ae[Ct], Qt[gt] = ae, Io(), [...B.keys()].filter((re) => re.endsWith(":" + Ct)).forEach((re) => B.delete(re)), Ka();
+      const Tt = q.target.closest("[data-light-pick]");
+      if (Tt) {
+        const [gt, At] = Tt.dataset.lightPick.split("|"), ae = { ...Qt[gt] };
+        Tt.dataset.v ? ae[At] = Tt.dataset.v : delete ae[At], Qt[gt] = ae, Io(), [...B.keys()].filter((re) => re.endsWith(":" + At)).forEach((re) => B.delete(re)), Xa();
         return;
       }
-      const Vt = W.target.closest("[data-lights],[data-dac-pad],[data-sum-toggle]");
+      const Vt = q.target.closest("[data-lights],[data-dac-pad],[data-sum-toggle]");
       if (!(!Vt || Vt.disabled)) {
         if (Vt.dataset.lights && (Qt.lights = Vt.dataset.lights), Vt.dataset.dacPad && (Qt.dacPad = Vt.dataset.dacPad), (Vt.dataset.lights || Vt.dataset.dacPad) && (Io(), B.clear()), Vt.dataset.sumToggle) {
-          const gt = Vt.dataset.sumToggle, Ct = new Set(St.hiddenSums || []);
-          Ct.has(gt) ? Ct.delete(gt) : Ct.add(gt), St = { ...St, hiddenSums: [...Ct] }, Wa();
+          const gt = Vt.dataset.sumToggle, At = new Set(St.hiddenSums || []);
+          At.has(gt) ? At.delete(gt) : At.add(gt), St = { ...St, hiddenSums: [...At] }, Wa();
         }
-        Ka();
+        Xa();
       }
-    }), C.addEventListener("change", (W) => {
-      const ot = W.target;
-      ot.dataset.source && (St = { ...St, sources: { ...St.sources || {}, [ot.dataset.source]: ot.value || void 0 } }, Wa());
-      const Pt = ot.dataset.lightStyle || ot.dataset.lightPad;
-      if (Pt) {
-        const Dt = ot.dataset.lightStyle ? "lightStyles" : "lightPads", Vt = { ...Qt[Dt] };
-        ot.value ? Vt[Pt] = ot.value : delete Vt[Pt], Qt[Dt] = Vt, Io(), [...B.keys()].filter((gt) => gt.endsWith(":" + Pt)).forEach((gt) => B.delete(gt));
+    }), C.addEventListener("change", (q) => {
+      const Q = q.target;
+      Q.dataset.source && (St = { ...St, sources: { ...St.sources || {}, [Q.dataset.source]: Q.value || void 0 } }, Wa());
+      const Ct = Q.dataset.lightStyle || Q.dataset.lightPad;
+      if (Ct) {
+        const Tt = Q.dataset.lightStyle ? "lightStyles" : "lightPads", Vt = { ...Qt[Tt] };
+        Q.value ? Vt[Ct] = Q.value : delete Vt[Ct], Qt[Tt] = Vt, Io(), [...B.keys()].filter((gt) => gt.endsWith(":" + Ct)).forEach((gt) => B.delete(gt));
       }
-      Ka();
+      Xa();
     });
   }
   function dt() {
-    var k, C;
-    Z() && x();
+    var x, C;
+    Z() && k();
     const t = l("housePane");
     if (!t) return;
     const e = !!customElements.get(p);
     t.querySelectorAll("[data-lights]").forEach((A) => A.setAttribute("aria-pressed", String(A.dataset.lights === Qt.lights))), l("lightsRow").querySelector(".status").textContent = e || !Z() ? "How lights show on the house page." : v === "failed" ? "The Dual Axis Controller didn't load. Check the connection, or install it from HACS." : "Getting the Dual Axis Controller…", t.querySelectorAll("[data-dac-pad]").forEach((A) => A.setAttribute("aria-pressed", String(A.dataset.dacPad === Qt.dacPad))), l("dacPadRow").hidden = !Z();
     for (const A of t.querySelectorAll("[data-source]")) {
       if (A === r.activeElement) continue;
-      const [I] = H.find(([P]) => P === A.dataset.source), q = Object.keys(M).filter(H.find(([P]) => P === I)[3]).sort((P, L) => wt(P).localeCompare(wt(L)));
-      A.dataset.sig !== q.join(",") && (A.innerHTML = '<option value="">Automatic</option>' + q.map((P) => '<option value="' + F(P) + '">' + F(wt(P)) + "</option>").join(""), A.dataset.sig = q.join(",")), A.value = q.includes((k = St.sources) == null ? void 0 : k[I]) ? St.sources[I] : "";
+      const [I] = R.find(([P]) => P === A.dataset.source), F = Object.keys(M).filter(R.find(([P]) => P === I)[3]).sort((P, L) => wt(P).localeCompare(wt(L)));
+      A.dataset.sig !== F.join(",") && (A.innerHTML = '<option value="">Automatic</option>' + F.map((P) => '<option value="' + W(P) + '">' + W(wt(P)) + "</option>").join(""), A.dataset.sig = F.join(",")), A.value = F.includes((x = St.sources) == null ? void 0 : x[I]) ? St.sources[I] : "";
     }
     t.querySelectorAll("[data-sum-toggle]").forEach((A) => {
       const I = !(St.hiddenSums || []).includes(A.dataset.sumToggle);
@@ -4275,12 +4275,12 @@ function bb(r, { config: n, getHass: i }) {
       U();
       return;
     }
-    const d = new Set(ia()), f = (A, I, q, P) => '<option value="' + A + '"' + (A === q ? " selected" : "") + ">" + I + "</option>", h = Object.keys(M).filter((A) => A.startsWith("light.")).sort((A, I) => !Se.get(A) - !Se.get(I) || (Se.get(A) || "").localeCompare(Se.get(I) || "") || wt(A).localeCompare(wt(I))).map((A) => {
-      const I = Qt.lightStyles[A] || "", q = Qt.lightPads[A] || "", P = d.has(A), L = F(wt(A));
-      return "<tr><td><strong>" + L + "</strong></td><td>" + F(Se.get(A) || "—") + "</td><td>" + F(We(A)) + '</td><td class="metaSwitchCol"><button class="switch' + (P ? " on" : "") + '" type="button" role="switch" aria-checked="' + P + '" data-light-fav="' + F(A) + '" aria-label="' + L + ' is a favourite"></button></td><td><select class="settingsSelect" data-light-style="' + F(A) + '" aria-label="' + L + ' tile">' + f("", "Default", I) + f("tile", "HomeCore tile", I) + f("dac", "Dual Axis Controller", I) + '</select></td><td><select class="settingsSelect" data-light-pad="' + F(A) + '" aria-label="' + L + ' pad"' + (j(A) ? "" : " disabled") + ">" + f("", "Default", q) + f("temperature", "Temperature", q) + f("colour", "Colour", q) + "</select></td></tr>";
-    }).join(""), y = (A, I, q, P, L) => '<div class="themeChoice" role="group" aria-label="' + q + '">' + P.map(([Q, R]) => '<button class="wxLayoutBtn" type="button" aria-pressed="' + (Q === L) + '" data-light-pick="' + A + "|" + F(I) + '" data-v="' + Q + '">' + R + "</button>").join("") + "</div>", _ = Object.keys(M).filter((A) => A.startsWith("light.")).sort((A, I) => !Se.get(A) - !Se.get(I) || (Se.get(A) || "").localeCompare(Se.get(I) || "") || wt(A).localeCompare(wt(I))).map((A) => {
-      const I = d.has(A), q = F(wt(A)), P = [Se.get(A), We(A)].filter(Boolean).map(F).join(" · ");
-      return '<div class="toggleList"><div class="toggleRow"><div><strong>' + q + '</strong><div class="status">' + P + "</div></div></div>" + rt("Favourite", "", '<button class="switch' + (I ? " on" : "") + '" type="button" role="switch" aria-checked="' + I + '" data-light-fav="' + F(A) + '" aria-label="' + q + ' is a favourite"></button>') + rt("Tile", "", y("lightStyles", A, q + " tile", [["", "Default"], ["tile", "HomeCore tile"], ["dac", "Dual Axis Controller"]], Qt.lightStyles[A] || "")) + (j(A) ? rt("Pad", "", y("lightPads", A, q + " pad", [["", "Default"], ["temperature", "Temperature"], ["colour", "Colour"]], Qt.lightPads[A] || "")) : "") + "</div>";
+    const d = new Set(ia()), f = (A, I, F, P) => '<option value="' + A + '"' + (A === F ? " selected" : "") + ">" + I + "</option>", h = Object.keys(M).filter((A) => A.startsWith("light.")).sort((A, I) => !Se.get(A) - !Se.get(I) || (Se.get(A) || "").localeCompare(Se.get(I) || "") || wt(A).localeCompare(wt(I))).map((A) => {
+      const I = Qt.lightStyles[A] || "", F = Qt.lightPads[A] || "", P = d.has(A), L = W(wt(A));
+      return "<tr><td><strong>" + L + "</strong></td><td>" + W(Se.get(A) || "—") + "</td><td>" + W(We(A)) + '</td><td class="metaSwitchCol"><button class="switch' + (P ? " on" : "") + '" type="button" role="switch" aria-checked="' + P + '" data-light-fav="' + W(A) + '" aria-label="' + L + ' is a favourite"></button></td><td><select class="settingsSelect" data-light-style="' + W(A) + '" aria-label="' + L + ' tile">' + f("", "Default", I) + f("tile", "HomeCore tile", I) + f("dac", "Dual Axis Controller", I) + '</select></td><td><select class="settingsSelect" data-light-pad="' + W(A) + '" aria-label="' + L + ' pad"' + (j(A) ? "" : " disabled") + ">" + f("", "Default", F) + f("temperature", "Temperature", F) + f("colour", "Colour", F) + "</select></td></tr>";
+    }).join(""), y = (A, I, F, P, L) => '<div class="themeChoice" role="group" aria-label="' + F + '">' + P.map(([at, H]) => '<button class="wxLayoutBtn" type="button" aria-pressed="' + (at === L) + '" data-light-pick="' + A + "|" + W(I) + '" data-v="' + at + '">' + H + "</button>").join("") + "</div>", _ = Object.keys(M).filter((A) => A.startsWith("light.")).sort((A, I) => !Se.get(A) - !Se.get(I) || (Se.get(A) || "").localeCompare(Se.get(I) || "") || wt(A).localeCompare(wt(I))).map((A) => {
+      const I = d.has(A), F = W(wt(A)), P = [Se.get(A), We(A)].filter(Boolean).map(W).join(" · ");
+      return '<div class="toggleList"><div class="toggleRow"><div><strong>' + F + '</strong><div class="status">' + P + "</div></div></div>" + rt("Favourite", "", '<button class="switch' + (I ? " on" : "") + '" type="button" role="switch" aria-checked="' + I + '" data-light-fav="' + W(A) + '" aria-label="' + F + ' is a favourite"></button>') + rt("Tile", "", y("lightStyles", A, F + " tile", [["", "Default"], ["tile", "HomeCore tile"], ["dac", "Dual Axis Controller"]], Qt.lightStyles[A] || "")) + (j(A) ? rt("Pad", "", y("lightPads", A, F + " pad", [["", "Default"], ["temperature", "Temperature"], ["colour", "Colour"]], Qt.lightPads[A] || "")) : "") + "</div>";
     }).join("");
     a.dataset.html !== h && (a.innerHTML = h, a.dataset.html = h), o.dataset.html !== _ && (o.innerHTML = _, o.dataset.html = _), c != null && c.dataset.lightFav && ((C = (o.contains(c) ? o : a).querySelector('[data-light-fav="' + CSS.escape(c.dataset.lightFav) + '"]')) == null || C.focus({ preventScroll: !0 })), U();
   }
@@ -4293,13 +4293,13 @@ function bb(r, { config: n, getHass: i }) {
         let d = (e = s.nextElementSibling) != null && e.classList.contains("tfChoiceList") ? s.nextElementSibling : null;
         if (!d) {
           d = document.createElement("select"), d.className = "settingsSelect tfChoiceList", d.setAttribute("aria-label", s.getAttribute("aria-label") || ((o = (a = s.closest(".toggleRow")) == null ? void 0 : a.querySelector("strong")) == null ? void 0 : o.textContent) || ""), d.addEventListener("change", () => {
-            var k;
-            return (k = c[Number(d.value)]) == null ? void 0 : k.click();
+            var x;
+            return (x = c[Number(d.value)]) == null ? void 0 : x.click();
           }), s.after(d);
           const _ = () => {
-            d.innerHTML = c.map((C, A) => '<option value="' + A + '"' + (C.disabled ? " disabled" : "") + ">" + F(C.textContent) + "</option>").join("");
-            const k = c.findIndex((C) => C.getAttribute("aria-pressed") === "true" || C.classList.contains("active"));
-            k >= 0 && (d.value = String(k));
+            d.innerHTML = c.map((C, A) => '<option value="' + A + '"' + (C.disabled ? " disabled" : "") + ">" + W(C.textContent) + "</option>").join("");
+            const x = c.findIndex((C) => C.getAttribute("aria-pressed") === "true" || C.classList.contains("active"));
+            x >= 0 && (d.value = String(x));
           };
           new MutationObserver(_).observe(s, { subtree: !0, attributes: !0, attributeFilter: ["aria-pressed", "class", "disabled"] }), _();
         }
@@ -4369,8 +4369,8 @@ function bb(r, { config: n, getHass: i }) {
       yt.has(h) || (yt.add(h), pt.observe(h));
       const _ = c[y];
       d + _ > o && (d = 0);
-      const k = d + 1;
-      return d = (d + _) % o, '#homeView .grid.tfStack>[data-k="' + CSS.escape(h.dataset.k) + '"]{grid-column:' + k + " / span " + _ + ";grid-row-end:span " + Math.max(1, Math.ceil(Mt(h) + a)) + "}";
+      const x = d + 1;
+      return d = (d + _) % o, '#homeView .grid.tfStack>[data-k="' + CSS.escape(h.dataset.k) + '"]{grid-column:' + x + " / span " + _ + ";grid-row-end:span " + Math.max(1, Math.ceil(Mt(h) + a)) + "}";
     }).join(`
 `);
     st.textContent !== f && (st.textContent = f);
@@ -4378,7 +4378,7 @@ function bb(r, { config: n, getHass: i }) {
   new MutationObserver(Yt).observe(O, { childList: !0 }), new MutationObserver(Yt).observe(u, { attributes: !0, attributeFilter: ["class"] });
   let Jt = null, Me = null, ht = null;
   const Dr = /* @__PURE__ */ new Map(), Er = /* @__PURE__ */ new Map(), Ia = /* @__PURE__ */ new Map(), pa = /* @__PURE__ */ new Set(), Fa = /* @__PURE__ */ new Map(), Wt = (t) => Fa.set(t, (Fa.get(t) || 0) + 1), ye = () => [.../* @__PURE__ */ new Set([...Ia.keys(), ...pa])];
-  let wo = !1, oo = 0;
+  let yo = !1, ro = 0;
   const ji = 6;
   let fn = null;
   const No = /* @__PURE__ */ new Map(), qa = /* @__PURE__ */ new Map(), zi = /* @__PURE__ */ new Map();
@@ -4440,7 +4440,7 @@ function bb(r, { config: n, getHass: i }) {
   ), l("wxStyleChoice").addEventListener("click", (t) => {
     const e = t.target.closest("[data-wx-style]");
     e && (Qt.wxStyle = e.dataset.wxStyle, Io(), Re == null || Re.setStyle(Qt.wxStyle), He == null || He.forEach((a) => a.setStyle(Qt.wxStyle)), l("wxStyleChoice").querySelectorAll("[data-wx-style]").forEach((a) => a.setAttribute("aria-pressed", String(a === e))));
-  })), Lt();
+  })), Dt();
   let Gt = { rooms: [], vacuums: [], homeVacuums: [], grid: null, security: { alarms: [], locks: [], openings: [] } };
   const Ta = /* @__PURE__ */ new Map();
   let ti = "";
@@ -4470,33 +4470,33 @@ function bb(r, { config: n, getHass: i }) {
     ["pressure", ["pressure"]],
     ["wind", ["wind"]],
     ["visibility", ["visibility"]]
-  ], Fo = bn.map(([t]) => t), dr = ["aq", "pollen", "radar", "hourly", "sun", "moon", "uv", "humidity", "pressure", "wind", "visibility"], Xs = { hourly: 2 }, yo = Object.fromEntries(bn.map(([t]) => [t, Object.assign(document.createElement("div"), { className: "tfDashBento tfDash-" + t })]));
+  ], Fo = bn.map(([t]) => t), dr = ["aq", "pollen", "radar", "hourly", "sun", "moon", "uv", "humidity", "pressure", "wind", "visibility"], Xs = { hourly: 2 }, xo = Object.fromEntries(bn.map(([t]) => [t, Object.assign(document.createElement("div"), { className: "tfDashBento tfDash-" + t })]));
   let He = null, ei = null;
   function Zi(t) {
     const e = mi();
-    He && ei !== e && (He.forEach((a) => a.destroy()), He = null), Object.values(yo).forEach((a) => e ? !a.isConnected && O.append(a) : a.remove()), e && !He && !Rr && (He = /* @__PURE__ */ new Map(), ei = e), Ki();
+    He && ei !== e && (He.forEach((a) => a.destroy()), He = null), Object.values(xo).forEach((a) => e ? !a.isConnected && O.append(a) : a.remove()), e && !He && !Rr && (He = /* @__PURE__ */ new Map(), ei = e), Ki();
   }
   const ai = () => {
     var t;
-    return ((t = de().opts.radar) == null ? void 0 : t.source) || "rainviewer";
+    return ((t = le().opts.radar) == null ? void 0 : t.source) || "rainviewer";
   }, Js = () => [["rainviewer", "RainViewer"], ...Object.values(M).filter((t) => t.entity_id.startsWith("camera.")).sort((t, e) => wt(t.entity_id).localeCompare(wt(e.entity_id))).map((t) => ["camera:" + t.entity_id, wt(t.entity_id)])];
   function Ki() {
     if (!He || Rr) return;
-    const t = new Set(de().hidden);
+    const t = new Set(le().hidden);
     bn.forEach(([e, a]) => {
-      He.has(e) || t.has(e) && !(ne != null && ne.fromTray && ne.key === e) || He.set(e, Sh(yo[e], { getHass: i, entityId: ei, style: Qt.wxStyle, cards: a, onOpen: e === "wx" ? () => Gl("weather") : void 0, radarSource: ai }));
+      He.has(e) || t.has(e) && !(ne != null && ne.fromTray && ne.key === e) || He.set(e, Sh(xo[e], { getHass: i, entityId: ei, style: Qt.wxStyle, cards: a, onOpen: e === "wx" ? () => Gl("weather") : void 0, radarSource: ai }));
     });
   }
   const $t = (t) => {
     var e;
     return ((e = M[t]) == null ? void 0 : e.attributes) || {};
-  }, wt = (t) => $t(t).friendly_name || t, xe = (t, e) => mo(t) || (Number($t(t).supported_features) & e) === e, zt = (t) => {
+  }, wt = (t) => $t(t).friendly_name || t, xe = (t, e) => go(t) || (Number($t(t).supported_features) & e) === e, zt = (t) => {
     const e = String(t ?? "").replace(/_/g, " ");
     return e.charAt(0).toUpperCase() + e.slice(1);
-  }, ze = (t, e = 1) => Number(t).toLocaleString(void 0, { minimumFractionDigits: e, maximumFractionDigits: e }), ro = (t) => (t == null ? void 0 : t.state) === "on" ? t.attributes.brightness != null ? Math.max(1, Math.round(t.attributes.brightness / 2.55)) : 100 : 0, Hr = (t) => $t(t).supported_color_modes || [], Qs = (t, e) => [5, 3, 1].map((a) => {
+  }, ze = (t, e = 1) => Number(t).toLocaleString(void 0, { minimumFractionDigits: e, maximumFractionDigits: e }), no = (t) => (t == null ? void 0 : t.state) === "on" ? t.attributes.brightness != null ? Math.max(1, Math.round(t.attributes.brightness / 2.55)) : 100 : 0, Hr = (t) => $t(t).supported_color_modes || [], Qs = (t, e) => [5, 3, 1].map((a) => {
     const o = (a + t / 60) % 6;
     return 255 * (1 - e / 100 * Math.max(0, Math.min(o, 4 - o, 1)));
-  }), no = (t) => (t /= 255, t <= 0.03928 ? t / 12.92 : Math.pow((t + 0.055) / 1.055, 2.4)), vn = (t) => 0.2126 * no(t[0]) + 0.7152 * no(t[1]) + 0.0722 * no(t[2]), Xi = (t, e) => {
+  }), io = (t) => (t /= 255, t <= 0.03928 ? t / 12.92 : Math.pow((t + 0.055) / 1.055, 2.4)), vn = (t) => 0.2126 * io(t[0]) + 0.7152 * io(t[1]) + 0.0722 * io(t[2]), Xi = (t, e) => {
     const a = vn(t), o = vn(e);
     return (Math.max(a, o) + 0.05) / (Math.min(a, o) + 0.05);
   }, pr = 0.55, Va = ["hs", "xy", "rgb", "rgbw", "rgbww"], oi = (t) => {
@@ -4509,29 +4509,29 @@ function bb(r, { config: n, getHass: i }) {
     return !a || a === "unavailable" || a === "unknown" ? null : e === "light" ? a === "on" ? oi(t) : null : e === "climate" ? tl[a] || null : e === "cover" ? a !== "closed" ? [146, 107, 199] : null : e === "lock" ? a !== "locked" ? [244, 67, 54] : null : e === "media_player" ? ["playing", "paused", "on", "buffering"].includes(a) ? [3, 169, 244] : null : e === "humidifier" || e === "valve" ? ["on", "open", "opening", "closing"].includes(a) ? [33, 150, 243] : null : e === "vacuum" ? ["cleaning", "returning"].includes(a) ? [0, 150, 136] : null : e === "alarm_control_panel" ? a !== "disarmed" && a !== "triggered" ? [76, 175, 80] : null : e === "fan" ? a === "on" ? [0, 188, 212] : null : (e === "switch" || e === "input_boolean") && a === "on" ? [255, 193, 7] : null;
   }
   function hr(t, e, a = !1) {
-    const [o, s, c] = t.map((I) => I / 255), d = Math.max(o, s, c), f = Math.min(o, s, c), h = d - f, y = h ? (d === o ? (s - c) / h + (s < c ? 6 : 0) : d === s ? (c - o) / h + 2 : (o - s) / h + 4) * 60 : 0, _ = (d + f) / 2, k = h ? h / (1 - Math.abs(2 * _ - 1)) : 0, C = h < 0.1 ? Math.min(k, 0.25) : 1, A = (I) => {
-      const q = (L) => (L + y / 30) % 12, P = C * Math.min(I, 1 - I);
-      return [0, 8, 4].map((L) => Math.round(255 * (I - P * Math.max(-1, Math.min(q(L) - 3, 9 - q(L), 1)))));
+    const [o, s, c] = t.map((I) => I / 255), d = Math.max(o, s, c), f = Math.min(o, s, c), h = d - f, y = h ? (d === o ? (s - c) / h + (s < c ? 6 : 0) : d === s ? (c - o) / h + 2 : (o - s) / h + 4) * 60 : 0, _ = (d + f) / 2, x = h ? h / (1 - Math.abs(2 * _ - 1)) : 0, C = h < 0.1 ? Math.min(x, 0.25) : 1, A = (I) => {
+      const F = (L) => (L + y / 30) % 12, P = C * Math.min(I, 1 - I);
+      return [0, 8, 4].map((L) => Math.round(255 * (I - P * Math.max(-1, Math.min(F(L) - 3, 9 - F(L), 1)))));
     };
     for (let I = 0.5; a ? I < 0.96 : I > 0.04; I += a ? 0.01 : -0.01) {
-      const q = A(I);
-      if (Xi(q, e) >= 3) return "rgb(" + q.join(",") + ")";
+      const F = A(I);
+      if (Xi(F, e) >= 3) return "rgb(" + F.join(",") + ")";
     }
     return a ? "#ffffff" : "#26221e";
   }
   const Nr = (t) => {
     const e = [1, 3, 5].map((a) => parseInt(t.slice(a, a + 2), 16));
     return Math.max(...e) - Math.min(...e) < 26 ? "" : ";--sum-d:" + hr(e, [58, 58, 58], !0) + ";--sum-l:" + hr(e, [230, 230, 230]);
-  }, Ji = { d: ["#ffb894", "#d2b4ff", "#9dcbff"], l: ["#f0946a", "#b48ae6", "#6fa8e8"] }, el = () => [0, 1, 2].map((t) => "--g" + t + "-d:" + Ji.d[t] + ";--g" + t + "-l:" + Ji.l[t]).join(";"), al = '<svg class="tfGradDefs" aria-hidden="true" focusable="false"><defs><linearGradient id="hcClimateGrad" x1="0" y1="0" x2="0" y2="1">' + [0.15, 0.5, 0.85].map((t, e) => '<stop offset="' + t + '" style="stop-color:var(--g' + e + ')"/>').join("") + "</linearGradient></defs></svg>", xo = (t) => {
+  }, Ji = { d: ["#ffb894", "#d2b4ff", "#9dcbff"], l: ["#f0946a", "#b48ae6", "#6fa8e8"] }, el = () => [0, 1, 2].map((t) => "--g" + t + "-d:" + Ji.d[t] + ";--g" + t + "-l:" + Ji.l[t]).join(";"), al = '<svg class="tfGradDefs" aria-hidden="true" focusable="false"><defs><linearGradient id="hcClimateGrad" x1="0" y1="0" x2="0" y2="1">' + [0.15, 0.5, 0.85].map((t, e) => '<stop offset="' + t + '" style="stop-color:var(--g' + e + ')"/>').join("") + "</linearGradient></defs></svg>", ko = (t) => {
     const e = t.map((a) => Math.round(a + (255 - a) * pr));
     return "--light-soft:rgb(" + e.join(",") + ");--light-ink:" + hr(t, e);
-  }, ol = (t) => xo(oi(t)), ur = (t) => {
+  }, ol = (t) => ko(oi(t)), ur = (t) => {
     const e = Or(t);
-    return e ? ' data-light style="' + xo(e) + '"' : "";
+    return e ? ' data-light style="' + ko(e) + '"' : "";
   }, qo = (t) => {
     const e = Hr(t);
     return e.length ? e.some((a) => a !== "onoff") : $t(t).brightness != null;
-  }, ko = (t) => [$t(t).min_color_temp_kelvin || 2e3, $t(t).max_color_temp_kelvin || 6500], wa = (t) => new Date(t).toLocaleTimeString(void 0, { hour: "2-digit", minute: "2-digit" });
+  }, Mo = (t) => [$t(t).min_color_temp_kelvin || 2e3, $t(t).max_color_temp_kelvin || 6500], wa = (t) => new Date(t).toLocaleTimeString(void 0, { hour: "2-digit", minute: "2-digit" });
   function ri(t) {
     const e = Math.max(1, Math.round((Date.now() - t) / 1e3));
     if (e < 10) return "Just now";
@@ -4548,10 +4548,10 @@ function bb(r, { config: n, getHass: i }) {
     return $t(t).current_position ?? (((e = M[t]) == null ? void 0 : e.state) === "closed" ? 0 : 100);
   }, Ir = (t) => {
     var e;
-    return Et("pos", t, ((e = No.get(t)) == null ? void 0 : e.pos) ?? ya(t));
+    return Bt("pos", t, ((e = No.get(t)) == null ? void 0 : e.pos) ?? ya(t));
   }, Fr = (t) => {
     var e;
-    return Et("tilt", t, ((e = No.get(t)) == null ? void 0 : e.tilt) ?? $t(t).current_tilt_position);
+    return Bt("tilt", t, ((e = No.get(t)) == null ? void 0 : e.tilt) ?? $t(t).current_tilt_position);
   };
   function We(t) {
     var d;
@@ -4562,7 +4562,7 @@ function bb(r, { config: n, getHass: i }) {
     if (o === "light") {
       if (e.state !== "on") return "Off";
       const f = a.color_temp_kelvin;
-      return (qo(t) ? ro(e) + "%" : "On") + (a.color_mode === "color_temp" && f ? " · " + Number(f).toLocaleString() + "k" : Va.includes(a.color_mode) ? " · Colour" : "");
+      return (qo(t) ? no(e) + "%" : "On") + (a.color_mode === "color_temp" && f ? " · " + Number(f).toLocaleString() + "k" : Va.includes(a.color_mode) ? " · Colour" : "");
     }
     if (o === "climate") return (e.state === "off" ? "Off" : zt(a.hvac_action || e.state)) + " · " + ze(a.current_temperature) + " °C now";
     if (o === "cover") {
@@ -4580,7 +4580,7 @@ function bb(r, { config: n, getHass: i }) {
       return a.device_class === "battery" ? e.state === "on" ? "Low" : "Normal" : a.device_class === "problem" ? e.state === "on" ? "Problem" : "OK" : a.device_class === "moisture" ? e.state === "on" ? "Wet" : "Dry" : qs.includes(a.device_class) ? e.state === "on" ? "Open" : "Closed" : e.state === "on" ? "Detected" : "Clear";
     if (a.rang) return "Rang at " + wa(a.rang);
     const s = i();
-    if (s != null && s.formatEntityState && !mo(t))
+    if (s != null && s.formatEntityState && !go(t))
       try {
         return s.formatEntityState(e);
       } catch {
@@ -4675,27 +4675,27 @@ function bb(r, { config: n, getHass: i }) {
     return null;
   };
   function si(t) {
-    var A, I, q, P, L, Q, R;
-    const e = t.localName === "svg" ? t : ii(t), a = e ? [...e.querySelectorAll("path,rect,circle,ellipse,polygon,polyline,line")].filter((W) => !W.closest("defs,mask")) : [];
+    var A, I, F, P, L, at, H;
+    const e = t.localName === "svg" ? t : ii(t), a = e ? [...e.querySelectorAll("path,rect,circle,ellipse,polygon,polyline,line")].filter((q) => !q.closest("defs,mask")) : [];
     if (!a.length) return !e;
     const o = (A = t.closest(".tfIcon")) == null ? void 0 : A.offsetWidth;
     if (o === void 0) return !0;
     if (!o) return !1;
-    const s = o + "|" + a.map((W) => W.getAttribute("d") || W.localName).join("|");
+    const s = o + "|" + a.map((q) => q.getAttribute("d") || q.localName).join("|");
     if (t.dataset.fitted === s) return !0;
     let c = 1 / 0, d = 1 / 0, f = -1 / 0, h = -1 / 0;
-    for (const W of a) {
-      const ot = W.getBBox(), Pt = getComputedStyle(W), Dt = Pt.stroke !== "none" ? (parseFloat(Pt.strokeWidth) || 0) / 2 : 0;
-      if (!ot.width && !ot.height) continue;
-      const Vt = (L = (P = (q = (I = W.transform) == null ? void 0 : I.baseVal) == null ? void 0 : q.consolidate) == null ? void 0 : P.call(q)) == null ? void 0 : L.matrix, gt = Vt ? (() => {
-        const Ct = [[ot.x, ot.y], [ot.x + ot.width, ot.y], [ot.x, ot.y + ot.height], [ot.x + ot.width, ot.y + ot.height]].map(([be, we]) => [Vt.a * be + Vt.c * we + Vt.e, Vt.b * be + Vt.d * we + Vt.f]), ae = Ct.map((be) => be[0]), re = Ct.map((be) => be[1]);
+    for (const q of a) {
+      const Q = q.getBBox(), Ct = getComputedStyle(q), Tt = Ct.stroke !== "none" ? (parseFloat(Ct.strokeWidth) || 0) / 2 : 0;
+      if (!Q.width && !Q.height) continue;
+      const Vt = (L = (P = (F = (I = q.transform) == null ? void 0 : I.baseVal) == null ? void 0 : F.consolidate) == null ? void 0 : P.call(F)) == null ? void 0 : L.matrix, gt = Vt ? (() => {
+        const At = [[Q.x, Q.y], [Q.x + Q.width, Q.y], [Q.x, Q.y + Q.height], [Q.x + Q.width, Q.y + Q.height]].map(([be, we]) => [Vt.a * be + Vt.c * we + Vt.e, Vt.b * be + Vt.d * we + Vt.f]), ae = At.map((be) => be[0]), re = At.map((be) => be[1]);
         return { x: Math.min(...ae), y: Math.min(...re), width: Math.max(...ae) - Math.min(...ae), height: Math.max(...re) - Math.min(...re) };
-      })() : ot;
-      c = Math.min(c, gt.x - Dt), d = Math.min(d, gt.y - Dt), f = Math.max(f, gt.x + gt.width + Dt), h = Math.max(h, gt.y + gt.height + Dt);
+      })() : Q;
+      c = Math.min(c, gt.x - Tt), d = Math.min(d, gt.y - Tt), f = Math.max(f, gt.x + gt.width + Tt), h = Math.max(h, gt.y + gt.height + Tt);
     }
     if (!(f > c)) return !1;
-    const y = (R = (Q = e.viewBox) == null ? void 0 : Q.baseVal) != null && R.width ? e.viewBox.baseVal : { x: 0, y: 0, width: 24, height: 24 }, _ = o > 40 ? o * (26 / 40) : o - 14, k = _ * y.width / Math.max(f - c, h - d), C = k / y.width;
-    return t.localName === "svg" ? (t.style.width = k + "px", t.style.height = k + "px") : t.style.setProperty("--mdc-icon-size", k + "px"), e.style.translate = ((y.x + y.width / 2 - (c + f) / 2) * C).toFixed(2) + "px " + ((y.y + y.height / 2 - (d + h) / 2) * C).toFixed(2) + "px", t.dataset.fitted = s, !0;
+    const y = (H = (at = e.viewBox) == null ? void 0 : at.baseVal) != null && H.width ? e.viewBox.baseVal : { x: 0, y: 0, width: 24, height: 24 }, _ = o > 40 ? o * (26 / 40) : o - 14, x = _ * y.width / Math.max(f - c, h - d), C = x / y.width;
+    return t.localName === "svg" ? (t.style.width = x + "px", t.style.height = x + "px") : t.style.setProperty("--mdc-icon-size", x + "px"), e.style.translate = ((y.x + y.width / 2 - (c + f) / 2) * C).toFixed(2) + "px " + ((y.y + y.height / 2 - (d + h) / 2) * C).toFixed(2) + "px", t.dataset.fitted = s, !0;
   }
   let yn = 0;
   function as(t = 0) {
@@ -4707,14 +4707,14 @@ function bb(r, { config: n, getHass: i }) {
   const Wr = (t) => {
     var e, a, o;
     return t.startsWith("light.") && M[t] && !$t(t).icon && !((o = (a = (e = i()) == null ? void 0 : e.entities) == null ? void 0 : a[t]) != null && o.icon) ? "mdi:lightbulb" : "";
-  }, ke = (t, e, a) => (e = e || Wr(t), ' data-icon-for="' + F(t) + '"' + (e ? ' data-icon-name="' + F(e) + '"' : "") + (a ? ' data-letter="' + F(a) + '"' : "")), za = (t) => t.endsWith("_solar_power") ? "mdi:solar-power-variant" : $t(t).rang ? "mdi:doorbell" : "", Rt = (t, e, a, o) => F([t, e, a, o ? JSON.stringify(o) : ""].join("|")), Vr = (t) => F(JSON.stringify(t));
+  }, ke = (t, e, a) => (e = e || Wr(t), ' data-icon-for="' + W(t) + '"' + (e ? ' data-icon-name="' + W(e) + '"' : "") + (a ? ' data-letter="' + W(a) + '"' : "")), za = (t) => t.endsWith("_solar_power") ? "mdi:solar-power-variant" : $t(t).rang ? "mdi:doorbell" : "", Rt = (t, e, a, o) => W([t, e, a, o ? JSON.stringify(o) : ""].join("|")), Vr = (t) => W(JSON.stringify(t));
   function xn(t) {
-    const e = F(wt(t) + ", " + We(t));
-    return '<div class="activityRow tap" role="button" tabindex="0" data-more="' + F(t) + '" aria-label="' + e + '. More info"><div class="tfIcon" aria-hidden="true"' + ke(t, za(t)) + '></div><div><div class="activityRowName">' + F(wt(t)) + '</div><div class="activityRowMeta">' + F(We(t)) + "</div></div></div>";
+    const e = W(wt(t) + ", " + We(t));
+    return '<div class="activityRow tap" role="button" tabindex="0" data-more="' + W(t) + '" aria-label="' + e + '. More info"><div class="tfIcon" aria-hidden="true"' + ke(t, za(t)) + '></div><div><div class="activityRowName">' + W(wt(t)) + '</div><div class="activityRowMeta">' + W(We(t)) + "</div></div></div>";
   }
-  const jr = (t, e, a) => '<div class="activityRow" aria-label="' + F(t + ", " + e) + '"><div class="tfIcon" aria-hidden="true"' + ke("", a, t) + '></div><div><div class="activityRowName">' + F(t) + '</div><div class="activityRowMeta">' + F(e) + "</div></div></div>";
+  const jr = (t, e, a) => '<div class="activityRow" aria-label="' + W(t + ", " + e) + '"><div class="tfIcon" aria-hidden="true"' + ke("", a, t) + '></div><div><div class="activityRowName">' + W(t) + '</div><div class="activityRowMeta">' + W(e) + "</div></div></div>";
   function mr(t, e, a, o, s = "", c = null, d = "") {
-    return '<section class="card tfCard' + (d ? " " + d : "") + '" data-tf data-k="' + F(t) + '" style="order:' + e + '" aria-label="' + F(a) + '"><div class="activityHeader">' + (c ? '<button class="activityTitle tfTitleBtn" type="button" data-more="' + F(c) + '" aria-label="' + F(a + (M[c] ? ", " + We(c) : "") + ". More info") + '">' + F(a) + "</button>" : '<div class="activityTitle">' + F(a) + "</div>") + '</div><div class="activityRows">' + o.join("") + "</div>" + s + "</section>";
+    return '<section class="card tfCard' + (d ? " " + d : "") + '" data-tf data-k="' + W(t) + '" style="order:' + e + '" aria-label="' + W(a) + '"><div class="activityHeader">' + (c ? '<button class="activityTitle tfTitleBtn" type="button" data-more="' + W(c) + '" aria-label="' + W(a + (M[c] ? ", " + We(c) : "") + ". More info") + '">' + W(a) + "</button>" : '<div class="activityTitle">' + W(a) + "</div>") + '</div><div class="activityRows">' + o.join("") + "</div>" + s + "</section>";
   }
   function li(t, e) {
     const a = "readings:" + t.id, o = t.readings.map((s) => xn(s));
@@ -4728,7 +4728,7 @@ function bb(r, { config: n, getHass: i }) {
   const Mn = (t, e) => mr("plant:" + t.id, e, wt(t.id), t.readings.map((a) => xn(a)), "", t.id);
   function Ga(t, e, a, o, s, c, d = null) {
     const f = a == null ? null : Math.max(0, Math.min(1, a)), h = f == null ? 0 : Math.round(f * 100);
-    return '<div class="tfBar ' + t + '" role="slider" tabindex="0" aria-label="' + F(o) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + h + '"' + (s ? ' aria-valuetext="' + F(s) + '"' : "") + ' data-drag="' + F(t + "|" + e) + '">' + (d != null ? '<span class="was" aria-hidden="true" style="left:' + d + '%"></span>' : "") + (c ? f == null ? "" : '<b style="left:' + h + '%"></b>' : '<i style="width:' + h + '%"></i>') + "</div>";
+    return '<div class="tfBar ' + t + '" role="slider" tabindex="0" aria-label="' + W(o) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + h + '"' + (s ? ' aria-valuetext="' + W(s) + '"' : "") + ' data-drag="' + W(t + "|" + e) + '">' + (d != null ? '<span class="was" aria-hidden="true" style="left:' + d + '%"></span>' : "") + (c ? f == null ? "" : '<b style="left:' + h + '%"></b>' : '<i style="width:' + h + '%"></i>') + "</div>";
   }
   const ci = "homecore-house-last-bright", $a = (() => {
     try {
@@ -4747,21 +4747,21 @@ function bb(r, { config: n, getHass: i }) {
       return {};
     }
   })();
-  let io = 0;
-  const so = (t, e, a) => {
+  let so = 0;
+  const lo = (t, e, a) => {
     const o = Sn[t] || {}, s = { k: e ?? o.k, h: a ?? o.h };
-    s.k === o.k && s.h === o.h || (Sn[t] = s, clearTimeout(io), io = setTimeout(() => je.set(pi, JSON.stringify(Sn)), 500));
-  }, Mo = [[0, [255, 196, 114]], [0.2, [255, 210, 150]], [0.38, [255, 230, 196]], [0.53, [255, 246, 236]], [0.68, [238, 243, 255]], [0.83, [219, 231, 255]], [1, [201, 220, 255]]], _n = [[78, 76], [85, 74], [80, 72], [60, 72], [50, 72], [50, 72], [55, 72], [65, 76], [70, 79], [60, 80], [58, 79], [70, 78], [78, 76]], Gr = (t) => {
+    s.k === o.k && s.h === o.h || (Sn[t] = s, clearTimeout(so), so = setTimeout(() => je.set(pi, JSON.stringify(Sn)), 500));
+  }, So = [[0, [255, 196, 114]], [0.2, [255, 210, 150]], [0.38, [255, 230, 196]], [0.53, [255, 246, 236]], [0.68, [238, 243, 255]], [0.83, [219, 231, 255]], [1, [201, 220, 255]]], _n = [[78, 76], [85, 74], [80, 72], [60, 72], [50, 72], [50, 72], [55, 72], [65, 76], [70, 79], [60, 80], [58, 79], [70, 78], [78, 76]], Gr = (t) => {
     const e = (t % 2 + 2) % 2;
     return e <= 1 ? e : 2 - e;
   }, jo = (t, e) => {
     if (t === "huev") {
-      const y = (e % 1 + 1) % 1 * 12, _ = Math.min(11, Math.floor(y)), k = y - _, [C, A] = _n[_], [I, q] = _n[_ + 1];
-      return "hsl(" + Math.round(y * 30) + " " + Math.round(C + (I - C) * k) + "% " + Math.round(A + (q - A) * k) + "%)";
+      const y = (e % 1 + 1) % 1 * 12, _ = Math.min(11, Math.floor(y)), x = y - _, [C, A] = _n[_], [I, F] = _n[_ + 1];
+      return "hsl(" + Math.round(y * 30) + " " + Math.round(C + (I - C) * x) + "% " + Math.round(A + (F - A) * x) + "%)";
     }
-    const a = Gr(e), o = Math.max(1, Mo.findIndex(([y]) => y >= a)), [s, c] = Mo[o], [d, f] = Mo[o - 1], h = (a - d) / (s - d || 1);
+    const a = Gr(e), o = Math.max(1, So.findIndex(([y]) => y >= a)), [s, c] = So[o], [d, f] = So[o - 1], h = (a - d) / (s - d || 1);
     return "rgb(" + f.map((y, _) => Math.round(y + (c[_] - y) * h)).join(" ") + ")";
-  }, gr = (t) => t === "huev" ? "linear-gradient(180deg," + _n.map(([e, a], o) => "hsl(" + o * 30 + " " + e + "% " + a + "%) " + Math.round(o / 12 * 1e4) / 100 + "%").join(",") + ")" : "linear-gradient(180deg," + [...Mo.map(([e, a]) => [e / 2, a]), ...Mo.slice(0, -1).reverse().map(([e, a]) => [1 - e / 2, a])].map(([e, a]) => "rgb(" + a.join(" ") + ") " + Math.round(e * 1e4) / 100 + "%").join(",") + ")", xa = (t, e, a, o) => '<div class="tfStep" role="group" aria-label="' + F(t) + '"><button type="button" data-act="' + a + '" aria-label="Lower ' + F(t.toLowerCase()) + '">' + qh.down + "</button><output>" + F(e) + '</output><button type="button" data-act="' + o + '" aria-label="Raise ' + F(t.toLowerCase()) + '">' + qh.up + "</button></div>", Ea = (t, e, a) => '<div class="' + t + '" role="group" aria-label="' + F(e) + '">' + a.filter(Boolean).map((o) => '<button type="button" data-act="' + o.act + '"' + (o.pressed != null ? ' aria-pressed="' + o.pressed + '"' : "") + (o.disabled ? " disabled" : "") + (o.aria ? ' aria-label="' + F(o.aria) + '"' : "") + ">" + (o.html || F(o.label)) + "</button>").join("") + "</div>", os = (t, e) => "width:" + Math.round(Math.max(0, Math.min(1, (t - e * 25) / 25)) * 1e3) / 10 + "%;opacity:" + (0.6 + 0.4 * e / 3).toFixed(2), rs = (t) => "left:calc(4px + " + t / 100 + " * (100% - 8px))", zo = (t, e) => '<div class="tfBlocks" role="slider" tabindex="0" aria-label="' + F(wt(t)) + ' position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(e) + '" aria-valuetext="' + Math.round(e) + '% open" data-blocks="' + F(t) + '">' + [0, 1, 2, 3].map((a) => '<span><i style="' + os(e, a) + '"></i><b' + (e >= (a + 1) * 25 - 12 ? ' class="lit"' : "") + ">" + (a + 1) * 25 + "<small>%</small></b></span>").join("") + '<output class="tfTip" aria-hidden="true" style="' + rs(e) + '">' + Math.round(e) + "%</output></div>";
+  }, gr = (t) => t === "huev" ? "linear-gradient(180deg," + _n.map(([e, a], o) => "hsl(" + o * 30 + " " + e + "% " + a + "%) " + Math.round(o / 12 * 1e4) / 100 + "%").join(",") + ")" : "linear-gradient(180deg," + [...So.map(([e, a]) => [e / 2, a]), ...So.slice(0, -1).reverse().map(([e, a]) => [1 - e / 2, a])].map(([e, a]) => "rgb(" + a.join(" ") + ") " + Math.round(e * 1e4) / 100 + "%").join(",") + ")", xa = (t, e, a, o) => '<div class="tfStep" role="group" aria-label="' + W(t) + '"><button type="button" data-act="' + a + '" aria-label="Lower ' + W(t.toLowerCase()) + '">' + qh.down + "</button><output>" + W(e) + '</output><button type="button" data-act="' + o + '" aria-label="Raise ' + W(t.toLowerCase()) + '">' + qh.up + "</button></div>", Ea = (t, e, a) => '<div class="' + t + '" role="group" aria-label="' + W(e) + '">' + a.filter(Boolean).map((o) => '<button type="button" data-act="' + o.act + '"' + (o.pressed != null ? ' aria-pressed="' + o.pressed + '"' : "") + (o.disabled ? " disabled" : "") + (o.aria ? ' aria-label="' + W(o.aria) + '"' : "") + ">" + (o.html || W(o.label)) + "</button>").join("") + "</div>", os = (t, e) => "width:" + Math.round(Math.max(0, Math.min(1, (t - e * 25) / 25)) * 1e3) / 10 + "%;opacity:" + (0.6 + 0.4 * e / 3).toFixed(2), rs = (t) => "left:calc(4px + " + t / 100 + " * (100% - 8px))", zo = (t, e) => '<div class="tfBlocks" role="slider" tabindex="0" aria-label="' + W(wt(t)) + ' position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(e) + '" aria-valuetext="' + Math.round(e) + '% open" data-blocks="' + W(t) + '">' + [0, 1, 2, 3].map((a) => '<span><i style="' + os(e, a) + '"></i><b' + (e >= (a + 1) * 25 - 12 ? ' class="lit"' : "") + ">" + (a + 1) * 25 + "<small>%</small></b></span>").join("") + '<output class="tfTip" aria-hidden="true" style="' + rs(e) + '">' + Math.round(e) + "%</output></div>";
   function ns(t, e) {
     t.querySelectorAll(":scope>span").forEach((o, s) => {
       o.firstElementChild.setAttribute("style", os(e, s)), o.lastElementChild.classList.toggle("lit", e >= (s + 1) * 25 - 12);
@@ -4769,18 +4769,18 @@ function bb(r, { config: n, getHass: i }) {
     const a = t.querySelector(".tfTip");
     a.setAttribute("style", rs(e)), a.textContent = Math.round(e) + "%", t.setAttribute("aria-valuenow", String(Math.round(e))), t.setAttribute("aria-valuetext", Math.round(e) + "% open");
   }
-  const Je = (t, e) => '<div class="tfTilt" role="slider" tabindex="0" aria-label="' + F(wt(t)) + ' tilt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(e) + '" aria-valuetext="' + Math.round(e) + '% open" data-drag="tilt|' + F(t) + '"><i style="width:calc((100% - 8px) * ' + e / 100 + ')"></i><span' + (e > 8 ? ' class="lit"' : "") + ">Shut</span><span" + (e > 92 ? ' class="lit"' : "") + ">Open</span></div>", is = (t, e, a) => '<div class="tfSeg tfCoverBtns" role="group" aria-label="' + F(wt(t)) + '">' + [
+  const Je = (t, e) => '<div class="tfTilt" role="slider" tabindex="0" aria-label="' + W(wt(t)) + ' tilt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(e) + '" aria-valuetext="' + Math.round(e) + '% open" data-drag="tilt|' + W(t) + '"><i style="width:calc((100% - 8px) * ' + e / 100 + ')"></i><span' + (e > 8 ? ' class="lit"' : "") + ">Shut</span><span" + (e > 92 ? ' class="lit"' : "") + ">Open</span></div>", is = (t, e, a) => '<div class="tfSeg tfCoverBtns" role="group" aria-label="' + W(wt(t)) + '">' + [
     xe(t, Gh) && ["open", "Open", "open_cover", e >= 100 && !a],
     xe(t, Uh) && ["stop", "Stop", "stop_cover", !1],
     xe(t, $h) && ["close", "Close", "close_cover", e <= 0 && !a]
-  ].filter(Boolean).map(([o, s, c, d]) => '<button type="button" data-act="' + Rt("cover", c, t) + '" aria-label="' + s + '"' + (d ? " disabled" : "") + ">" + eb[o] + "</button>").join("") + "</div>", Cn = (t, e) => '<button class="tfIcon' + (e.art ? " art" : "") + '" type="button" data-act="' + e.button.act + '" aria-label="' + F(e.button.label) + '"' + (e.art ? ' style="background-image:url(&quot;' + F(e.art) + '&quot;)"' : ke(t, e.icon)) + "></button>", ss = (t) => '<button class="tfName" type="button" data-more="' + F(t) + '" aria-label="' + F(wt(t) + ", " + We(t) + ". More info") + '"><span class="activityRowName">' + F(wt(t)) + '</span><span class="activityRowMeta">' + F(We(t)) + "</span></button>";
+  ].filter(Boolean).map(([o, s, c, d]) => '<button type="button" data-act="' + Rt("cover", c, t) + '" aria-label="' + s + '"' + (d ? " disabled" : "") + ">" + eb[o] + "</button>").join("") + "</div>", Cn = (t, e) => '<button class="tfIcon' + (e.art ? " art" : "") + '" type="button" data-act="' + e.button.act + '" aria-label="' + W(e.button.label) + '"' + (e.art ? ' style="background-image:url(&quot;' + W(e.art) + '&quot;)"' : ke(t, e.icon)) + "></button>", ss = (t) => '<button class="tfName" type="button" data-more="' + W(t) + '" aria-label="' + W(wt(t) + ", " + We(t) + ". More info") + '"><span class="activityRowName">' + W(wt(t)) + '</span><span class="activityRowMeta">' + W(We(t)) + "</span></button>";
   function An(t, e = !1, a = null) {
-    const o = ft(t), s = t.startsWith("light.") && J(t) && !(a && $r(t) < 3), c = a || (e && t.startsWith("light.") ? ["bright"] : null), d = s ? ['<div class="tfDacPad" data-dac="' + (e ? "more:" : a ? "dash:" : "tile:") + F(t) + '"></div>'] : o.sections.map((f, h) => f && (!c || c.includes((o.parts || [])[h])) ? f : "").filter(Boolean);
-    return '<div class="tfAction' + (s ? " tfDac" : "") + (o.on ? " on" : "") + (!s && !d.length ? " tfHeadOnly" : "") + '" data-k="' + F(t) + '"' + (o.tone ? ' data-tone="' + o.tone + '"' : "") + ur(t) + '><div class="tfActionHead">' + Cn(t, o) + ss(t) + "</div>" + d.join("") + "</div>";
+    const o = ft(t), s = t.startsWith("light.") && J(t) && !(a && $r(t) < 3), c = a || (e && t.startsWith("light.") ? ["bright"] : null), d = s ? ['<div class="tfDacPad" data-dac="' + (e ? "more:" : a ? "dash:" : "tile:") + W(t) + '"></div>'] : o.sections.map((f, h) => f && (!c || c.includes((o.parts || [])[h])) ? f : "").filter(Boolean);
+    return '<div class="tfAction' + (s ? " tfDac" : "") + (o.on ? " on" : "") + (!s && !d.length ? " tfHeadOnly" : "") + '" data-k="' + W(t) + '"' + (o.tone ? ' data-tone="' + o.tone + '"' : "") + ur(t) + '><div class="tfActionHead">' + Cn(t, o) + ss(t) + "</div>" + d.join("") + "</div>";
   }
   const p = "dual-controller-v3", g = "https://cdn.jsdelivr.net/gh/mbb365/Dual-Axis-Controller-v4@v9.0.5/dist/dual-axis-controller-v4.js";
   let v = null;
-  async function x() {
+  async function k() {
     if (v || customElements.get(p)) return;
     v = "loading";
     const t = await Promise.resolve().then(() => Y({ type: "lovelace/resources" })).catch(() => null), e = Array.isArray(t) && t.some((o) => /dual-axis-controller/i.test(o.url || ""));
@@ -4794,7 +4794,7 @@ function bb(r, { config: n, getHass: i }) {
   function J(t) {
     return j(t) && !!customElements.get(p);
   }
-  const $ = (t) => Qt.lightPads[t] || Qt.dacPad, at = () => {
+  const $ = (t) => Qt.lightPads[t] || Qt.dacPad, ot = () => {
     const t = i();
     return t && {
       ...t,
@@ -4807,7 +4807,7 @@ function bb(r, { config: n, getHass: i }) {
     const a = e.parentElement;
     !a || !e.offsetHeight || (a.style.removeProperty("min-height"), Ot.set(a.dataset.dac, a.offsetHeight));
   }));
-  function Tt(t) {
+  function Et(t) {
     t.querySelectorAll("[data-dac]").forEach((e) => {
       const a = e.dataset.dac;
       let o = B.get(a);
@@ -4815,28 +4815,28 @@ function bb(r, { config: n, getHass: i }) {
         const s = a.slice(a.indexOf(":") + 1);
         o = document.createElement(p), o.setConfig({ type: "custom:" + p, entity: s, pad: $(s), tap_action: { action: "none" } }), B.set(a, o);
       }
-      o.hass = at(), o.parentNode !== e && e.replaceChildren(o), !o.offsetHeight && Ot.has(a) && (e.style.minHeight = Ot.get(a) + "px"), Ht.observe(o), xt(o);
+      o.hass = ot(), o.parentNode !== e && e.replaceChildren(o), !o.offsetHeight && Ot.has(a) && (e.style.minHeight = Ot.get(a) + "px"), Ht.observe(o), xt(o);
     });
   }
   function Ut() {
-    const t = at();
+    const t = ot();
     B.forEach((e, a) => {
       e.isConnected ? e.hass = t : B.delete(a);
     });
   }
   customElements.whenDefined(p).then(() => {
-    m && (O != null && O.querySelector("[data-tf]")) && ip(Ka);
+    m && (O != null && O.querySelector("[data-tf]")) && ip(Xa);
   });
-  const Et = (t, e, a) => Ia.has(t + "|" + e) ? Ia.get(t + "|" + e) : a;
+  const Bt = (t, e, a) => Ia.has(t + "|" + e) ? Ia.get(t + "|" + e) : a;
   function ft(t) {
     var c, d;
     const e = M[t], a = e.attributes, o = t.split(".")[0], s = (f, h) => ({ act: Rt(f, "toggle", t), label: h });
     if (o === "light") {
-      const f = e.state === "on", h = Hr(t), [y, _] = ko(t), k = Et("bright", t, ro(e));
-      f && zr(t, ro(e));
-      const C = Et("ct", t, f && a.color_mode === "color_temp" ? a.color_temp_kelvin : null), A = Et("hue", t, f && Va.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null);
+      const f = e.state === "on", h = Hr(t), [y, _] = Mo(t), x = Bt("bright", t, no(e));
+      f && zr(t, no(e));
+      const C = Bt("ct", t, f && a.color_mode === "color_temp" ? a.color_temp_kelvin : null), A = Bt("hue", t, f && Va.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null);
       return { on: f, button: s("light", "Turn " + wt(t) + (f ? " off" : " on")), parts: ["bright", "ct", "hue"], sections: [
-        qo(t) && Ga("bright", t, k / 100, wt(t) + " brightness", k + "%", !1, f ? null : $a[t] ?? null),
+        qo(t) && Ga("bright", t, x / 100, wt(t) + " brightness", x + "%", !1, f ? null : $a[t] ?? null),
         h.includes("color_temp") && Ga("ct", t, C == null ? null : (C - y) / (_ - y), wt(t) + " warm to cool", C == null ? "" : Math.round(C) + " kelvin", !0),
         h.some((I) => Va.includes(I)) && Ga("hue", t, A == null ? null : A / 360, wt(t) + " colour", "", !0)
       ] };
@@ -4864,7 +4864,7 @@ function bb(r, { config: n, getHass: i }) {
       ] };
     }
     if (o === "media_player") {
-      const f = e.state === "playing", h = e.state === "off" || e.state === "standby", y = Et("vol", t, a.volume_level), _ = h ? { act: Rt("media_player", xe(t, Qg) ? "turn_on" : "toggle", t), label: "Turn " + wt(t) + " on" } : e.state === "playing" || e.state === "paused" ? { act: Rt("media_player", "media_play_pause", t), label: (f ? "Pause " : "Play ") + wt(t) } : { act: Rt("media_player", xe(t, tb) ? "turn_off" : "toggle", t), label: "Turn " + wt(t) + " off" };
+      const f = e.state === "playing", h = e.state === "off" || e.state === "standby", y = Bt("vol", t, a.volume_level), _ = h ? { act: Rt("media_player", xe(t, Qg) ? "turn_on" : "toggle", t), label: "Turn " + wt(t) + " on" } : e.state === "playing" || e.state === "paused" ? { act: Rt("media_player", "media_play_pause", t), label: (f ? "Pause " : "Play ") + wt(t) } : { act: Rt("media_player", xe(t, tb) ? "turn_off" : "toggle", t), label: "Turn " + wt(t) + " off" };
       return { on: !h, tone: "blue", art: !h && a.entity_picture ? a.entity_picture : null, button: _, parts: ["playback", "volume"], sections: h ? [] : [
         (xe(t, Vh) || xe(t, jh) || xe(t, Wh) || xe(t, zh)) && Ea("tfSeg", "Playback", [
           { html: Ns.prev, aria: "Previous", act: Rt("media_player", "media_previous_track", t), disabled: !xe(t, Vh) },
@@ -4875,14 +4875,14 @@ function bb(r, { config: n, getHass: i }) {
       ] };
     }
     if (o === "vacuum") {
-      const f = e.state === "cleaning", h = a.rooms || [], y = (k) => h.includes(k) ? h.filter((C) => C !== k) : h.concat(k), _ = Rt("vacuum", f ? "pause" : "start", t, mo(t) ? { rooms: h } : null);
+      const f = e.state === "cleaning", h = a.rooms || [], y = (x) => h.includes(x) ? h.filter((C) => C !== x) : h.concat(x), _ = Rt("vacuum", f ? "pause" : "start", t, go(t) ? { rooms: h } : null);
       return { on: f || e.state === "returning", tone: "blue", button: { act: _, label: (f ? "Pause " : "Start ") + wt(t) }, parts: ["controls", "rooms"], sections: [
         Ea("tfSeg", wt(t), [
           { label: f ? "Pause" : "Start", act: _ },
           { label: "Dock", act: Rt("vacuum", "return_to_base", t), disabled: e.state === "docked" },
           { label: "Locate", act: Rt("vacuum", "locate", t) }
         ]),
-        mo(t) && Ea("tfChips", "Rooms to clean", Gt.rooms.filter((k) => k.id !== "balcony").map((k) => ({ label: k.name, act: Rt("vacuum", "set_rooms", t, { rooms: y(k.name) }), pressed: h.includes(k.name) })))
+        go(t) && Ea("tfChips", "Rooms to clean", Gt.rooms.filter((x) => x.id !== "balcony").map((x) => ({ label: x.name, act: Rt("vacuum", "set_rooms", t, { rooms: y(x.name) }), pressed: h.includes(x.name) })))
       ] };
     }
     if (o === "lock") {
@@ -4926,26 +4926,26 @@ function bb(r, { config: n, getHass: i }) {
   const Nt = (t) => (Number.isInteger(Number(t)) ? String(Number(t)) : ze(t)) + "°";
   function qt(t) {
     var P;
-    const e = (L) => t.readings.find((Q) => $t(Q).device_class === L), a = e("temperature"), o = e("humidity"), s = (L) => {
-      var Q;
-      return Number((Q = M[L]) == null ? void 0 : Q.state);
-    }, c = (L) => t.actions.filter((Q) => L.test(Q)), d = t.lights.filter((L) => {
-      var Q;
-      return ((Q = M[L]) == null ? void 0 : Q.state) === "on";
+    const e = (L) => t.readings.find((at) => $t(at).device_class === L), a = e("temperature"), o = e("humidity"), s = (L) => {
+      var at;
+      return Number((at = M[L]) == null ? void 0 : at.state);
+    }, c = (L) => t.actions.filter((at) => L.test(at)), d = t.lights.filter((L) => {
+      var at;
+      return ((at = M[L]) == null ? void 0 : at.state) === "on";
     }), f = c(/^cover\./), h = f.filter((L) => {
-      var Q;
-      return ((Q = M[L]) == null ? void 0 : Q.state) !== "closed";
-    }), y = [...new Set(f.map((L) => Pc(M[L])))], _ = c(/^climate\./)[0], k = c(/^humidifier\./)[0], C = c(/^media_player\./), A = C.find((L) => {
-      var Q;
-      return ((Q = M[L]) == null ? void 0 : Q.state) === "playing";
+      var at;
+      return ((at = M[L]) == null ? void 0 : at.state) !== "closed";
+    }), y = [...new Set(f.map((L) => Pc(M[L])))], _ = c(/^climate\./)[0], x = c(/^humidifier\./)[0], C = c(/^media_player\./), A = C.find((L) => {
+      var at;
+      return ((at = M[L]) == null ? void 0 : at.state) === "playing";
     }) || C.find((L) => {
-      var Q;
-      return ((Q = M[L]) == null ? void 0 : Q.state) === "paused";
+      var at;
+      return ((at = M[L]) == null ? void 0 : at.state) === "paused";
     }), I = t.plugs.filter((L) => {
-      var Q;
-      return ((Q = M[L]) == null ? void 0 : Q.state) === "on";
-    }), q = [];
-    if (a && Number.isFinite(s(a)) && q.push({ key: "temp", id: a, kind: "reading", icon: Po(a), label: "Temperature", value: ze(s(a)) + "°" }), o && Number.isFinite(s(o)) && q.push({ key: "hum", id: o, kind: "reading", icon: Po(o), label: "Humidity", value: Math.round(s(o)) + "%" }), t.lights.length && q.push({
+      var at;
+      return ((at = M[L]) == null ? void 0 : at.state) === "on";
+    }), F = [];
+    if (a && Number.isFinite(s(a)) && F.push({ key: "temp", id: a, kind: "reading", icon: Po(a), label: "Temperature", value: ze(s(a)) + "°" }), o && Number.isFinite(s(o)) && F.push({ key: "hum", id: o, kind: "reading", icon: Po(o), label: "Humidity", value: Math.round(s(o)) + "%" }), t.lights.length && F.push({
       key: "lights",
       kind: "control",
       tone: "light",
@@ -4958,74 +4958,74 @@ function bb(r, { config: n, getHass: i }) {
       acts: t.lights.map((L) => ["light", d.length ? "turn_off" : "turn_on", L]),
       aria: (d.length ? "Turn off" : "Turn on") + " the lights in " + t.name
     }), f.length) {
-      const L = y.length === 1 ? ab[y[0]] : "covers", Q = Math.round(f.reduce((R, W) => R + ya(W), 0) / f.length);
-      q.push({
+      const L = y.length === 1 ? ab[y[0]] : "covers", at = Math.round(f.reduce((H, q) => H + ya(q), 0) / f.length);
+      F.push({
         key: "covers",
         kind: "control",
         tone: "blue",
-        light: h.length ? xo([146, 107, 199]) : "",
+        light: h.length ? ko([146, 107, 199]) : "",
         icon: Po("", ((P = Yh[y[0]]) == null ? void 0 : P[h.length ? 0 : 1]) || "mdi:window-shutter"),
         label: zt(L),
-        value: Q <= 0 ? "Closed" : Q >= 100 ? "Open" : Q + "% open",
-        short: Q <= 0 ? "Closed" : Q + "%",
+        value: at <= 0 ? "Closed" : at >= 100 ? "Open" : at + "% open",
+        short: at <= 0 ? "Closed" : at + "%",
         on: h.length > 0,
-        acts: f.map((R) => ["cover", h.length ? "close_cover" : "open_cover", R]),
+        acts: f.map((H) => ["cover", h.length ? "close_cover" : "open_cover", H]),
         aria: (h.length ? "Close the " : "Open the ") + L + " in " + t.name
       });
     }
     if (_) {
-      const L = $t(_), Q = M[_].state === "off";
-      q.push({
+      const L = $t(_), at = M[_].state === "off";
+      F.push({
         key: "climate",
         kind: "control",
         tone: L.hvac_action === "cooling" ? "cool" : "heat",
-        light: Or(_) ? xo(Or(_)) : "",
+        light: Or(_) ? ko(Or(_)) : "",
         icon: Po(_),
         label: wt(_),
-        value: Q ? "Off" : zt(L.hvac_action || M[_].state) + " · " + Nt(L.temperature),
-        short: Q ? "Off" : Nt(L.temperature),
-        on: !Q,
+        value: at ? "Off" : zt(L.hvac_action || M[_].state) + " · " + Nt(L.temperature),
+        short: at ? "Off" : Nt(L.temperature),
+        on: !at,
         acts: [["climate", "toggle", _]],
-        aria: "Turn " + wt(_) + (Q ? " on" : " off")
+        aria: "Turn " + wt(_) + (at ? " on" : " off")
       });
     }
-    if (k) {
-      const L = M[k].state === "on";
-      q.push({
+    if (x) {
+      const L = M[x].state === "on";
+      F.push({
         key: "humidifier",
         kind: "control",
         tone: "blue",
-        light: L ? xo([33, 150, 243]) : "",
+        light: L ? ko([33, 150, 243]) : "",
         icon: Po("", "mdi:air-humidifier"),
-        label: wt(k),
-        value: L ? "On · " + $t(k).humidity + "%" : "Off",
-        short: L ? $t(k).humidity + "%" : "Off",
+        label: wt(x),
+        value: L ? "On · " + $t(x).humidity + "%" : "Off",
+        short: L ? $t(x).humidity + "%" : "Off",
         on: L,
-        acts: [["humidifier", "toggle", k]],
-        aria: "Turn " + wt(k) + (L ? " off" : " on")
+        acts: [["humidifier", "toggle", x]],
+        aria: "Turn " + wt(x) + (L ? " off" : " on")
       });
     }
     if (C.length) {
-      const L = A || C[0], Q = M[L], R = Q.state === "playing";
-      q.push({
+      const L = A || C[0], at = M[L], H = at.state === "playing";
+      F.push({
         key: "media",
         kind: "control",
         tone: "blue",
-        light: Or(L) ? xo(Or(L)) : "",
+        light: Or(L) ? ko(Or(L)) : "",
         icon: Po(L),
         label: wt(L),
         value: We(L),
-        short: R ? "Playing" : Q.state === "paused" ? "Paused" : zt(Q.state),
-        on: R,
-        acts: [["media_player", Q.state === "playing" || Q.state === "paused" ? "media_play_pause" : "toggle", L]],
-        aria: (R ? "Pause " : "Play ") + wt(L)
+        short: H ? "Playing" : at.state === "paused" ? "Paused" : zt(at.state),
+        on: H,
+        acts: [["media_player", at.state === "playing" || at.state === "paused" ? "media_play_pause" : "toggle", L]],
+        aria: (H ? "Pause " : "Play ") + wt(L)
       });
     }
-    return t.plugs.length && q.push({
+    return t.plugs.length && F.push({
       key: "plugs",
       kind: "control",
       tone: "blue",
-      light: I.length ? xo([255, 193, 7]) : "",
+      light: I.length ? ko([255, 193, 7]) : "",
       icon: Po("", "mdi:power-plug"),
       label: "Plugs",
       value: I.length ? I.length + " of " + t.plugs.length + " on" : "All off",
@@ -5033,7 +5033,7 @@ function bb(r, { config: n, getHass: i }) {
       on: I.length > 0,
       acts: t.plugs.map((L) => ["switch", I.length ? "turn_off" : "turn_on", L]),
       aria: (I.length ? "Turn off" : "Turn on") + " the plugs in " + t.name
-    }), t.alerts.forEach((L) => q.push($t(L).device_class === "moisture" ? { key: "alert:" + L, kind: "alert", icon: Po(L), label: "Water leak" } : { key: "note:" + L, kind: "note", icon: Po(L), label: wt(L) + " " + We(L).toLowerCase() })), q;
+    }), t.alerts.forEach((L) => F.push($t(L).device_class === "moisture" ? { key: "alert:" + L, kind: "alert", icon: Po(L), label: "Water leak" } : { key: "note:" + L, kind: "note", icon: Po(L), label: wt(L) + " " + We(L).toLowerCase() })), F;
   }
   const Le = (t, e) => {
     const a = (o) => t.actions.filter((s) => o.test(s));
@@ -5055,9 +5055,9 @@ function bb(r, { config: n, getHass: i }) {
       })()
     }[e] || [];
   };
-  function Bt(t, e, a = !1) {
+  function Pt(t, e, a = !1) {
     const o = e.find((f) => f.key === "lights"), s = !!(o != null && o.on), c = "", d = '<span class="tfAreaGlyph"' + ke("area:" + t.id, t.icon || "mdi:texture-box", t.name) + "></span>";
-    return a || !o ? '<span class="tfIcon tfAreaIcon' + (s ? " on" : "") + '"' + c + ' aria-hidden="true">' + d + "</span>" : '<button class="tfIcon tfAreaIcon' + (s ? " on" : "") + '" type="button"' + c + ' data-acts="' + Vr(o.acts) + '" aria-label="' + F(o.aria) + '" aria-pressed="' + s + '">' + d + "</button>";
+    return a || !o ? '<span class="tfIcon tfAreaIcon' + (s ? " on" : "") + '"' + c + ' aria-hidden="true">' + d + "</span>" : '<button class="tfIcon tfAreaIcon' + (s ? " on" : "") + '" type="button"' + c + ' data-acts="' + Vr(o.acts) + '" aria-label="' + W(o.aria) + '" aria-pressed="' + s + '">' + d + "</button>";
   }
   const fe = (t) => {
     var a, o, s;
@@ -5065,8 +5065,8 @@ function bb(r, { config: n, getHass: i }) {
     return e ? "/config/devices/device/" + e : null;
   }, ge = (t, e) => {
     const a = fe(t), o = wt(t);
-    return '<button class="tfRoomReading hcDown" type="button" ' + (a ? 'data-path="' + F(a) + '"' : 'data-more="' + F(t) + '"') + ' title="' + F(o) + ' is unavailable" aria-label="' + F(o + " is unavailable. " + (a ? "Open its device page" : "More info")) + '"><span class="tfRoomBig">' + qc + "</span>" + (e ? '<span class="tfRoomSub">' + F(e) + "</span>" : "") + "</button>";
-  }, ka = (t) => t.readings.find((e) => $t(e).device_class === "temperature") || [...t.readings, ...t.solar, ...t.openings, ...t.actions, ...t.plugs].find((e) => M[e]) || null, So = (t, e) => {
+    return '<button class="tfRoomReading hcDown" type="button" ' + (a ? 'data-path="' + W(a) + '"' : 'data-more="' + W(t) + '"') + ' title="' + W(o) + ' is unavailable" aria-label="' + W(o + " is unavailable. " + (a ? "Open its device page" : "More info")) + '"><span class="tfRoomBig">' + qc + "</span>" + (e ? '<span class="tfRoomSub">' + W(e) + "</span>" : "") + "</button>";
+  }, ka = (t) => t.readings.find((e) => $t(e).device_class === "temperature") || [...t.readings, ...t.solar, ...t.openings, ...t.actions, ...t.plugs].find((e) => M[e]) || null, _o = (t, e) => {
     const a = wt(e);
     return a.toLowerCase().startsWith(t.name.toLowerCase() + " ") ? zt(a.slice(t.name.length + 1)) : a;
   };
@@ -5079,7 +5079,7 @@ function bb(r, { config: n, getHass: i }) {
       return c === "%" ? { text: Math.round(s) + "%" } : { text: ze(s, Number.isInteger(s) ? 0 : 1), unit: c };
     }
     if (o === "climate" && (a.current_temperature ?? a.temperature) != null) return { text: Nt(a.current_temperature ?? a.temperature) };
-    if (o === "light") return { text: e.state !== "on" ? "Off" : qo(t) ? ro(e) + "%" : "On" };
+    if (o === "light") return { text: e.state !== "on" ? "Off" : qo(t) ? no(e) + "%" : "On" };
     if (o === "cover") {
       const c = ya(t);
       return { text: c <= 0 ? "Closed" : c >= 100 ? "Open" : c + "%" };
@@ -5088,11 +5088,11 @@ function bb(r, { config: n, getHass: i }) {
   }
   const ui = (t, e, a) => {
     const o = a.find((f) => f.key === "temp"), s = a.find((f) => f.key === "hum"), c = $t(e), d = M[e].state === "off";
-    return e.startsWith("climate.") ? [So(t, e), d ? "Off" : zt(c.hvac_action || M[e].state) + (c.temperature != null ? " · " + Nt(c.temperature) : ""), s && s.value].filter(Boolean).join(" · ") : [!(o && o.id === e) && So(t, e), o && o.id !== e && o.value, s && s.id !== e && s.value + (o ? "" : " humidity")].filter(Boolean).join(" · ");
+    return e.startsWith("climate.") ? [_o(t, e), d ? "Off" : zt(c.hvac_action || M[e].state) + (c.temperature != null ? " · " + Nt(c.temperature) : ""), s && s.value].filter(Boolean).join(" · ") : [!(o && o.id === e) && _o(t, e), o && o.id !== e && o.value, s && s.id !== e && s.value + (o ? "" : " humidity")].filter(Boolean).join(" · ");
   };
   function ls(t) {
     const e = t.id === Jt, a = qt(t), o = ka(t), s = o && hi(o), c = [...a.filter((d) => d.kind === "control"), ...a.filter((d) => d.kind !== "control" && d.kind !== "reading")].slice(0, 4);
-    return '<article class="hcAreaPanel tfAreaPanel' + (e ? " active" : "") + '" data-area="' + F(t.id) + '" tabindex="0" aria-expanded="' + e + '" aria-label="' + F(t.name) + '"><div class="panelExpanded"' + (e ? "" : " inert") + ">" + cs(t, null, ' data-cols="2" data-rows="' + $r("areas") + '"') + '</div><div class="panelCollapsed tfACollapsed"><div class="tfACTop">' + Bt(t, a, !0) + '<span class="tfACName">' + F(t.name) + '</span></div><span class="tfACMain">' + (s ? s.down ? qc : F(s.text + (s.unit ? " " + s.unit : "")) : "") + '</span><span class="tfACTiles" aria-hidden="true">' + c.map((d) => '<span class="tfACTile"><span class="tfIcon' + (d.kind === "alert" ? " alert" : "") + '"' + (d.on && d.light ? ' data-light style="' + d.light + '"' : "") + ">" + d.icon + "</span></span>").join("") + "</span></div></article>";
+    return '<article class="hcAreaPanel tfAreaPanel' + (e ? " active" : "") + '" data-area="' + W(t.id) + '" tabindex="0" aria-expanded="' + e + '" aria-label="' + W(t.name) + '"><div class="panelExpanded"' + (e ? "" : " inert") + ">" + cs(t, null, ' data-cols="2" data-rows="' + $r("areas") + '"') + '</div><div class="panelCollapsed tfACollapsed"><div class="tfACTop">' + Pt(t, a, !0) + '<span class="tfACName">' + W(t.name) + '</span></div><span class="tfACMain">' + (s ? s.down ? qc : W(s.text + (s.unit ? " " + s.unit : "")) : "") + '</span><span class="tfACTiles" aria-hidden="true">' + c.map((d) => '<span class="tfACTile"><span class="tfIcon' + (d.kind === "alert" ? " alert" : "") + '"' + (d.on && d.light ? ' data-light style="' + d.light + '"' : "") + ">" + d.icon + "</span></span>").join("") + "</span></div></article>";
   }
   let jt = [];
   const Ba = (t) => {
@@ -5105,23 +5105,23 @@ function bb(r, { config: n, getHass: i }) {
     var e;
     const t = new Set(((e = St.dash) == null ? void 0 : e.areasOff) || []);
     return Ba(jt).filter((a) => !t.has(a.id));
-  }, Ln = xo([255, 162, 75]), fi = (t) => {
+  }, Ln = ko([255, 162, 75]), fi = (t) => {
     const e = t.id === Jt;
-    return '<button class="tfIcon tfAreaPick' + (e ? " on" : "") + '" type="button" data-area-pick="' + F(t.id) + '"' + (e ? ' data-light style="' + Ln + '"' : "") + ' aria-label="' + F(t.name) + '" aria-pressed="' + e + '"><span class="tfAreaGlyph"' + ke("area:" + t.id, t.icon || "mdi:texture-box", t.name) + "></span></button>";
+    return '<button class="tfIcon tfAreaPick' + (e ? " on" : "") + '" type="button" data-area-pick="' + W(t.id) + '"' + (e ? ' data-light style="' + Ln + '"' : "") + ' aria-label="' + W(t.name) + '" aria-pressed="' + e + '"><span class="tfAreaGlyph"' + ke("area:" + t.id, t.icon || "mdi:texture-box", t.name) + "></span></button>";
   }, Tn = (t) => {
     var o;
     const e = Pa();
     e.some((s) => s.id === Jt) || (Jt = ((o = e[0]) == null ? void 0 : o.id) || null);
     const a = e.find((s) => s.id === Jt);
     return '<div class="tfAreas" data-tf data-k="areas" style="order:' + t + '"><section class="hcAreaGallery tfAreaGallery" aria-label="Areas">' + e.map(ls).join("") + '</section><div class="tfAreaPhone"><div class="tfAreaStage">' + (a ? cs(a, null, ' data-cols="2" data-rows="' + $r("areas") + '"') : "") + '</div><div class="tfAreaPicks" role="group" aria-label="Areas">' + e.map(fi).join("") + "</div></div></div>";
-  }, _o = (t) => t.startsWith("room:"), na = (t) => jt.find((e) => "room:" + e.id === t);
+  }, Ua = (t) => t.startsWith("room:"), na = (t) => jt.find((e) => "room:" + e.id === t);
   function cs(t, e, a = "") {
     const o = qt(t), s = ka(t), c = s && hi(s), d = s ? ui(t, s, o) : "", f = c ? c.text + (c.unit ? " " + c.unit : "") : "", h = (L) => {
-      const Q = Le(t, L.key);
-      return Q.length === 1 ? Q[0] : "group:" + t.id + ":" + L.key;
-    }, y = o.filter((L) => L.kind === "control").slice(0, 4), _ = (L) => L.on && L.light ? ' data-light style="' + L.light + '"' : "", k = (L) => '<button class="tfIcon' + (L.on ? " on" : "") + '" type="button" data-tone="' + L.tone + '"' + _(L) + ' data-acts="' + Vr(L.acts) + '" aria-label="' + F(L.aria) + '" aria-pressed="' + L.on + '">' + L.icon + "</button>", C = (L) => '<button class="tfIcon' + (L.on ? " on" : "") + '" type="button" data-tone="' + L.tone + '"' + _(L) + ' data-more="' + F(h(L)) + '" aria-label="' + F(t.name + " " + L.label.toLowerCase() + ", " + L.value + ". Open") + '">' + L.icon + "</button>", A = y.map(C), I = y.map((L) => '<div class="tfRoomDev' + (L.on ? " on" : "") + '" data-more="' + F(h(L)) + '">' + (L.acts ? k(L) : C(L)) + '<button class="tfName tfRoomDevName" type="button" data-more="' + F(h(L)) + '" aria-label="' + F(t.name + " " + L.label.toLowerCase() + ", " + L.value + ". Open") + '"><span class="activityRowName">' + F(L.label) + '</span><span class="activityRowMeta">' + F(L.value) + "</span></button></div>"), q = '<span class="tfAreaGlyph"' + ke("area:" + t.id, t.icon || "mdi:texture-box", t.name) + "></span>", P = '<button class="tfIcon tfIconOpen tfRoomIcon" type="button" data-go="' + F(t.id) + '" aria-label="Open ' + F(t.name) + '">' + q + "</button>";
-    return '<div class="tfAction tfRoomTile"' + (e ? ' data-k="' + F(e) + '"' : "") + a + ' data-go="' + F(t.id) + '"><div class="tfActionHead">' + P + '<button class="tfName" type="button" data-go="' + F(t.id) + '" aria-label="Open ' + F(t.name) + '"><span class="activityRowName">' + F(t.name) + "</span>" + (f || d || c != null && c.down ? '<span class="activityRowMeta">' + (f || c != null && c.down ? '<span class="tfRoomInline">' + (c != null && c.down ? qc : F(f)) + (d ? " · " : "") + "</span>" : "") + F(d) + "</span>" : "") + "</button></div>" + // the reading opens its more-info (the thermometer's, say); unavailable, the device's page
-    (c != null && c.down ? ge(s, d) : f ? '<button class="tfRoomReading" type="button" data-more="' + F(s) + '" aria-label="' + F(wt(s) + ", " + We(s) + ". More info") + '"><span class="tfRoomBig">' + F(f) + "</span>" + (d ? '<span class="tfRoomSub">' + F(d) + "</span>" : "") + "</button>" : "") + (A.length ? '<div class="tfRoomDevices">' + A.join("") + '</div><div class="tfRoomHeads">' + I.join("") + "</div>" : "") + "</div>";
+      const at = Le(t, L.key);
+      return at.length === 1 ? at[0] : "group:" + t.id + ":" + L.key;
+    }, y = o.filter((L) => L.kind === "control").slice(0, 4), _ = (L) => L.on && L.light ? ' data-light style="' + L.light + '"' : "", x = (L) => '<button class="tfIcon' + (L.on ? " on" : "") + '" type="button" data-tone="' + L.tone + '"' + _(L) + ' data-acts="' + Vr(L.acts) + '" aria-label="' + W(L.aria) + '" aria-pressed="' + L.on + '">' + L.icon + "</button>", C = (L) => '<button class="tfIcon' + (L.on ? " on" : "") + '" type="button" data-tone="' + L.tone + '"' + _(L) + ' data-more="' + W(h(L)) + '" aria-label="' + W(t.name + " " + L.label.toLowerCase() + ", " + L.value + ". Open") + '">' + L.icon + "</button>", A = y.map(C), I = y.map((L) => '<div class="tfRoomDev' + (L.on ? " on" : "") + '" data-more="' + W(h(L)) + '">' + (L.acts ? x(L) : C(L)) + '<button class="tfName tfRoomDevName" type="button" data-more="' + W(h(L)) + '" aria-label="' + W(t.name + " " + L.label.toLowerCase() + ", " + L.value + ". Open") + '"><span class="activityRowName">' + W(L.label) + '</span><span class="activityRowMeta">' + W(L.value) + "</span></button></div>"), F = '<span class="tfAreaGlyph"' + ke("area:" + t.id, t.icon || "mdi:texture-box", t.name) + "></span>", P = '<button class="tfIcon tfIconOpen tfRoomIcon" type="button" data-go="' + W(t.id) + '" aria-label="Open ' + W(t.name) + '">' + F + "</button>";
+    return '<div class="tfAction tfRoomTile"' + (e ? ' data-k="' + W(e) + '"' : "") + a + ' data-go="' + W(t.id) + '"><div class="tfActionHead">' + P + '<button class="tfName" type="button" data-go="' + W(t.id) + '" aria-label="Open ' + W(t.name) + '"><span class="activityRowName">' + W(t.name) + "</span>" + (f || d || c != null && c.down ? '<span class="activityRowMeta">' + (f || c != null && c.down ? '<span class="tfRoomInline">' + (c != null && c.down ? qc : W(f)) + (d ? " · " : "") + "</span>" : "") + W(d) + "</span>" : "") + "</button></div>" + // the reading opens its more-info (the thermometer's, say); unavailable, the device's page
+    (c != null && c.down ? ge(s, d) : f ? '<button class="tfRoomReading" type="button" data-more="' + W(s) + '" aria-label="' + W(wt(s) + ", " + We(s) + ". More info") + '"><span class="tfRoomBig">' + W(f) + "</span>" + (d ? '<span class="tfRoomSub">' + W(d) + "</span>" : "") + "</button>" : "") + (A.length ? '<div class="tfRoomDevices">' + A.join("") + '</div><div class="tfRoomHeads">' + I.join("") + "</div>" : "") + "</div>";
   }
   const $u = () => [
     { key: "home", name: "Home", ids: Gt.homeVacuums },
@@ -5139,7 +5139,7 @@ function bb(r, { config: n, getHass: i }) {
   const ed = 6;
   function ad() {
     if (!td || St.favSeeded || !Gt.rooms.length || w) return;
-    const t = (a) => Object.keys(M).find((o) => mo(o) && a(o)), e = [t((a) => a.startsWith("climate.")), t((a) => a.startsWith("cover.") && /curtain/.test(a)), t((a) => a.startsWith("valve.")), Gt.security.locks[0]];
+    const t = (a) => Object.keys(M).find((o) => go(o) && a(o)), e = [t((a) => a.startsWith("climate.")), t((a) => a.startsWith("cover.") && /curtain/.test(a)), t((a) => a.startsWith("valve.")), Gt.security.locks[0]];
     St = { ...St, favourites: [.../* @__PURE__ */ new Set([...St.favourites ?? Br.favorite_entities ?? [], ...e.filter(Boolean)])].slice(0, ed), favSeeded: !0 }, Wa();
   }
   const En = () => St.suggest ?? !Br.hide_suggested_entities;
@@ -5149,12 +5149,12 @@ function bb(r, { config: n, getHass: i }) {
   }
   const Zu = (t) => {
     const e = ia().includes(t);
-    return '<button class="tfStar" type="button" data-star="' + F(t) + '" aria-pressed="' + e + '" aria-label="Favourite: ' + F(wt(t)) + '">' + pb(e) + "</button>";
+    return '<button class="tfStar" type="button" data-star="' + W(t) + '" aria-pressed="' + e + '" aria-label="Favourite: ' + W(wt(t)) + '">' + pb(e) + "</button>";
   };
   function rl(t, { area: e = !1, star: a = !1, plain: o = !1, say: s = null, alert: c = !1 } = {}) {
-    var I, q, P, L, Q, R;
-    const d = o && ((Q = (I = i()) == null ? void 0 : I.devices) == null ? void 0 : Q[(L = (P = (q = i()) == null ? void 0 : q.entities) == null ? void 0 : P[t]) == null ? void 0 : L.device_id]), f = d && (d.name_by_user || d.name) || wt(t), h = t.split(".")[0], y = !o && Un.includes(h) ? ft(t) : null, _ = y ? y.on : ["on", "open", "playing"].includes((R = M[t]) == null ? void 0 : R.state), k = o ? null : y ? y.button : Oi.includes(h) ? { act: Rt(h, "toggle", t), label: "Turn " + wt(t) + (_ ? " off" : " on") } : h === "scene" || h === "script" ? { act: Rt(h, "turn_on", t), label: "Run " + wt(t) } : null, C = (s ?? We(t)) + (e && Se.get(t) ? " · " + Se.get(t) : ""), A = (y == null ? void 0 : y.icon) || za(t);
-    return '<div class="activityRow' + (k ? " tfPlug" : "") + (_ ? " on" : "") + (a ? " tfPick" : "") + (c ? " alert" : "") + '" data-k="' + F((e ? "fav:" : "row:") + t) + '" data-tone="' + (h === "light" ? "light" : (y == null ? void 0 : y.tone) || "blue") + '"' + ur(t) + ">" + (k && !a ? '<button class="tfIcon" type="button" data-act="' + k.act + '" aria-label="' + F(k.label) + '"' + ke(t, A) + "></button>" : '<div class="tfIcon" aria-hidden="true"' + ke(t, A) + "></div>") + '<button class="tfName" type="button" data-more="' + F(t) + '" aria-label="' + F(f + ", " + C + ". More info") + '"><span class="activityRowName">' + F(f) + '</span><span class="activityRowMeta">' + F(C) + "</span></button>" + (a ? Zu(t) : "") + "</div>";
+    var I, F, P, L, at, H;
+    const d = o && ((at = (I = i()) == null ? void 0 : I.devices) == null ? void 0 : at[(L = (P = (F = i()) == null ? void 0 : F.entities) == null ? void 0 : P[t]) == null ? void 0 : L.device_id]), f = d && (d.name_by_user || d.name) || wt(t), h = t.split(".")[0], y = !o && Un.includes(h) ? ft(t) : null, _ = y ? y.on : ["on", "open", "playing"].includes((H = M[t]) == null ? void 0 : H.state), x = o ? null : y ? y.button : Oi.includes(h) ? { act: Rt(h, "toggle", t), label: "Turn " + wt(t) + (_ ? " off" : " on") } : h === "scene" || h === "script" ? { act: Rt(h, "turn_on", t), label: "Run " + wt(t) } : null, C = (s ?? We(t)) + (e && Se.get(t) ? " · " + Se.get(t) : ""), A = (y == null ? void 0 : y.icon) || za(t);
+    return '<div class="activityRow' + (x ? " tfPlug" : "") + (_ ? " on" : "") + (a ? " tfPick" : "") + (c ? " alert" : "") + '" data-k="' + W((e ? "fav:" : "row:") + t) + '" data-tone="' + (h === "light" ? "light" : (y == null ? void 0 : y.tone) || "blue") + '"' + ur(t) + ">" + (x && !a ? '<button class="tfIcon" type="button" data-act="' + x.act + '" aria-label="' + W(x.label) + '"' + ke(t, A) + "></button>" : '<div class="tfIcon" aria-hidden="true"' + ke(t, A) + "></div>") + '<button class="tfName" type="button" data-more="' + W(t) + '" aria-label="' + W(f + ", " + C + ". More info") + '"><span class="activityRowName">' + W(f) + '</span><span class="activityRowMeta">' + W(C) + "</span></button>" + (a ? Zu(t) : "") + "</div>";
   }
   const mi = () => {
     var t;
@@ -5181,38 +5181,38 @@ function bb(r, { config: n, getHass: i }) {
   }
   function Ju() {
     var P;
-    const t = ((P = i()) == null ? void 0 : P.entities) || {}, e = (L) => $t(L).device_class, a = Object.keys(M).filter((L) => L.startsWith("sensor.") && e(L) === "battery" || L.startsWith("binary_sensor.") && ["battery", "problem"].includes(e(L))), o = Gt.rooms.flatMap((L) => L.plants.map((Q) => Q.id));
+    const t = ((P = i()) == null ? void 0 : P.entities) || {}, e = (L) => $t(L).device_class, a = Object.keys(M).filter((L) => L.startsWith("sensor.") && e(L) === "battery" || L.startsWith("binary_sensor.") && ["battery", "problem"].includes(e(L))), o = Gt.rooms.flatMap((L) => L.plants.map((at) => at.id));
     if (!a.length && !o.length) return null;
     const s = (L) => {
-      var R;
-      const Q = (R = t[L]) == null ? void 0 : R.device_id;
-      return !!Q && Object.keys(M).some((W) => {
-        var ot;
-        return W.startsWith("binary_sensor.") && ((ot = t[W]) == null ? void 0 : ot.device_id) === Q && e(W) === "battery_charging" && M[W].state === "on";
+      var H;
+      const at = (H = t[L]) == null ? void 0 : H.device_id;
+      return !!at && Object.keys(M).some((q) => {
+        var Q;
+        return q.startsWith("binary_sensor.") && ((Q = t[q]) == null ? void 0 : Q.device_id) === at && e(q) === "battery_charging" && M[q].state === "on";
       });
     }, c = (L) => L.startsWith("vacuum.") ? $t(L).battery_level <= 20 && M[L].state !== "docked" : L.startsWith("binary_sensor.") ? e(L) === "battery" && M[L].state === "on" : parseFloat(M[L].state) <= 20 && !s(L), d = [...a, ...Gt.vacuums].filter((L) => M[L] && c(L)), f = [...a.filter((L) => e(L) === "problem" && M[L].state === "on"), ...o.filter((L) => {
-      var Q;
-      return ((Q = M[L]) == null ? void 0 : Q.state) === "problem";
+      var at;
+      return ((at = M[L]) == null ? void 0 : at.state) === "problem";
     })], h = a.filter((L) => M[L].state === "unavailable"), y = [.../* @__PURE__ */ new Set([...d, ...f, ...h])], _ = (L) => {
-      const Q = parseFloat(M[L].state);
-      return e(L) === "battery" && Number.isFinite(Q) ? Q : 101;
-    }, k = [...o, ...Gt.vacuums, ...[...a].sort((L, Q) => _(L) - _(Q))].filter((L) => M[L] && !y.includes(L)), C = /* @__PURE__ */ new Map();
-    k.forEach((L) => {
-      var R;
-      const Q = ((R = Gt.areaOf) == null ? void 0 : R.call(Gt, L)) || "";
-      C.set(Q, [...C.get(Q) || [], L]);
+      const at = parseFloat(M[L].state);
+      return e(L) === "battery" && Number.isFinite(at) ? at : 101;
+    }, x = [...o, ...Gt.vacuums, ...[...a].sort((L, at) => _(L) - _(at))].filter((L) => M[L] && !y.includes(L)), C = /* @__PURE__ */ new Map();
+    x.forEach((L) => {
+      var H;
+      const at = ((H = Gt.areaOf) == null ? void 0 : H.call(Gt, L)) || "";
+      C.set(at, [...C.get(at) || [], L]);
     });
     const A = (L) => {
-      const Q = Gt.rooms.findIndex((R) => R.id === L);
-      return L === "" ? 1 / 0 : Q < 0 ? Gt.rooms.length : Q;
-    }, I = [...C.keys()].sort((L, Q) => A(L) - A(Q)), q = (L) => {
-      var Q, R, W, ot;
-      return ((Q = Gt.rooms.find((Pt) => Pt.id === L)) == null ? void 0 : Q.name) || ((ot = (W = (R = i()) == null ? void 0 : R.areas) == null ? void 0 : W[L]) == null ? void 0 : ot.name) || L;
+      const at = Gt.rooms.findIndex((H) => H.id === L);
+      return L === "" ? 1 / 0 : at < 0 ? Gt.rooms.length : at;
+    }, I = [...C.keys()].sort((L, at) => A(L) - A(at)), F = (L) => {
+      var at, H, q, Q;
+      return ((at = Gt.rooms.find((Ct) => Ct.id === L)) == null ? void 0 : at.name) || ((Q = (q = (H = i()) == null ? void 0 : H.areas) == null ? void 0 : q[L]) == null ? void 0 : Q.name) || L;
     };
     return {
       value: [d.length && Dn(d.length, "low battery", "low batteries"), f.length && Dn(f.length, "problem", "problems"), h.length && Dn(h.length, "unavailable device", "unavailable devices")].filter(Boolean).join(", ") || "All good",
       plain: !0,
-      groups: [{ name: "Needs attention", ids: y, alert: !0 }, ...I.map((L) => ({ name: L ? q(L) : I.length > 1 ? "Other devices" : "Devices", ids: C.get(L) }))].filter((L) => L.ids.length)
+      groups: [{ name: "Needs attention", ids: y, alert: !0 }, ...I.map((L) => ({ name: L ? F(L) : I.length > 1 ? "Other devices" : "Devices", ids: C.get(L) }))].filter((L) => L.ids.length)
     };
   }
   const nl = () => w ? St.home || {} : St, il = (t) => Zh.includes(t) ? (nl().shownSums || []).includes(t) : !(nl().hiddenSums || []).includes(t);
@@ -5223,43 +5223,43 @@ function bb(r, { config: n, getHass: i }) {
     }).length, c = Object.keys(M).filter((C) => C.startsWith("person.")), d = c.filter((C) => {
       var A;
       return ((A = M[C]) == null ? void 0 : A.state) === "home";
-    }).length, f = Gt.security.openings.filter((C) => M[C]), h = f.filter((C) => M[C].state === "on").length, y = Object.keys(M).filter((C) => C.startsWith("binary_sensor.") && $t(C).device_class === "moisture"), _ = y.filter((C) => M[C].state === "on").length, k = Gt.vacuums.filter((C) => M[C]);
+    }).length, f = Gt.security.openings.filter((C) => M[C]), h = f.filter((C) => M[C].state === "on").length, y = Object.keys(M).filter((C) => C.startsWith("binary_sensor.") && $t(C).device_class === "moisture"), _ = y.filter((C) => M[C].state === "on").length, x = Gt.vacuums.filter((C) => M[C]);
     return {
       covers: o.length && { value: s ? s + " open" : "All closed", groups: e((C) => a(C, /^cover\./)) },
       people: c.length && { value: d ? d + " home" : "Nobody home", groups: [{ name: "People", ids: c }] },
       openings: f.length && { value: h ? h + " open" : "All closed", groups: [{ name: "Doors and windows", ids: f }] },
       leaks: y.length && { value: _ ? Dn(_, "leak", "leaks") : "All dry", groups: [{ name: "Leak sensors", ids: y }] },
-      vacuum: k.length && { value: zt(M[k[0]].state), groups: [{ name: "Vacuum", ids: k }] }
+      vacuum: x.length && { value: zt(M[x[0]].state), groups: [{ name: "Vacuum", ids: x }] }
     };
   }
   function ds(t = !1) {
     var Vt;
-    const e = Gt.rooms, a = Gt.security, o = (gt, Ct) => gt.actions.filter((ae) => Ct.test(ae)), s = (gt) => e.map((Ct) => ({ name: Ct.name, ids: gt(Ct) })).filter((Ct) => Ct.ids.length), c = e.flatMap((gt) => gt.lights), d = c.filter((gt) => {
-      var Ct;
-      return ((Ct = M[gt]) == null ? void 0 : Ct.state) === "on";
-    }).length, f = e.map((gt) => gt.readings.find((Ct) => $t(Ct).device_class === "temperature")).filter(Boolean).map((gt) => Number(M[gt].state)).filter(Number.isFinite), [h, y] = [ze(Math.min(...f)), ze(Math.max(...f))], _ = e.flatMap((gt) => o(gt, /^media_player\./)), k = _.filter((gt) => {
-      var Ct;
-      return ((Ct = M[gt]) == null ? void 0 : Ct.state) === "playing";
+    const e = Gt.rooms, a = Gt.security, o = (gt, At) => gt.actions.filter((ae) => At.test(ae)), s = (gt) => e.map((At) => ({ name: At.name, ids: gt(At) })).filter((At) => At.ids.length), c = e.flatMap((gt) => gt.lights), d = c.filter((gt) => {
+      var At;
+      return ((At = M[gt]) == null ? void 0 : At.state) === "on";
+    }).length, f = e.map((gt) => gt.readings.find((At) => $t(At).device_class === "temperature")).filter(Boolean).map((gt) => Number(M[gt].state)).filter(Number.isFinite), [h, y] = [ze(Math.min(...f)), ze(Math.max(...f))], _ = e.flatMap((gt) => o(gt, /^media_player\./)), x = _.filter((gt) => {
+      var At;
+      return ((At = M[gt]) == null ? void 0 : At.state) === "playing";
     }).length, C = Ku(), A = C.filter((gt) => gt.severity === "warning" && gt.on).length, I = a.locks.filter((gt) => {
-      var Ct;
-      return ["unlocked", "jammed", "open"].includes((Ct = M[gt]) == null ? void 0 : Ct.state);
-    }).length, q = a.alarms.filter((gt) => {
-      var Ct;
-      return ((Ct = M[gt]) == null ? void 0 : Ct.state) === "disarmed";
-    }).length, P = A ? Dn(A, "warning", "warnings") : null, L = I ? I + " unlocked" : q ? q + " disarmed" : P ? null : "All secure", Q = Ju(), R = e.flatMap((gt) => gt.solar), W = R.find((gt) => gt.endsWith("_power")), ot = {
+      var At;
+      return ["unlocked", "jammed", "open"].includes((At = M[gt]) == null ? void 0 : At.state);
+    }).length, F = a.alarms.filter((gt) => {
+      var At;
+      return ((At = M[gt]) == null ? void 0 : At.state) === "disarmed";
+    }).length, P = A ? Dn(A, "warning", "warnings") : null, L = I ? I + " unlocked" : F ? F + " disarmed" : P ? null : "All secure", at = Ju(), H = e.flatMap((gt) => gt.solar), q = H.find((gt) => gt.endsWith("_power")), Q = {
       light: c.length && { value: d ? d + " on" : "All off", groups: s((gt) => gt.lights) },
-      climate: f.length && { value: h === y ? h + "°" : h + " - " + y + "°", groups: s((gt) => [...gt.readings.filter((Ct) => ["temperature", "humidity"].includes($t(Ct).device_class)), ...o(gt, /^(climate|humidifier)\./)]) },
+      climate: f.length && { value: h === y ? h + "°" : h + " - " + y + "°", groups: s((gt) => [...gt.readings.filter((At) => ["temperature", "humidity"].includes($t(At).device_class)), ...o(gt, /^(climate|humidifier)\./)]) },
       security: (a.alarms.length || a.locks.length) && { value: [P, L].filter(Boolean).join(", "), groups: [{ name: "Alarm and locks", ids: [...a.alarms, ...a.locks] }, { name: "Doors and windows", ids: a.openings }].filter((gt) => gt.ids.length) },
-      media_players: _.length && { value: k ? k + " playing" : "No media playing", groups: s((gt) => o(gt, /^media_player\./)) },
-      maintenance: Q,
-      energy: Gt.grid && { value: wn(Number(((Vt = M[W]) == null ? void 0 : Vt.state) || 0) * 1e3 + Number(M[Gt.grid].state)) + " now", groups: [{ name: "Energy", ids: [...R, Gt.grid] }] },
+      media_players: _.length && { value: x ? x + " playing" : "No media playing", groups: s((gt) => o(gt, /^media_player\./)) },
+      maintenance: at,
+      energy: Gt.grid && { value: wn(Number(((Vt = M[q]) == null ? void 0 : Vt.state) || 0) * 1e3 + Number(M[Gt.grid].state)) + " now", groups: [{ name: "Energy", ids: [...H, Gt.grid] }] },
       ...Qu(e, s, o)
-    }, Pt = [], Dt = C.filter((gt) => gt.severity !== "warning" && gt.on);
-    return Dt.length && Pt.push({ key: "alerts", name: "Alerts", icon: "mdi:alarm-plus", colour: "#f44336", value: Dn(Dt.length, "active alert", "active alerts"), groups: [{ name: "Active", ids: Dt.map((gt) => gt.entity) }] }), Xu().forEach((gt) => {
-      gt.type !== "summary" ? Pt.push({ key: "path:" + gt.path, name: gt.label || gt.path, icon: gt.icon || "mdi:link-variant", colour: "", value: "" }) : !gt.hidden && ot[gt.key] && (t || il(gt.key)) && Pt.push({ key: gt.key, ...Hi[gt.key], ...ot[gt.key] });
-    }), Pt;
+    }, Ct = [], Tt = C.filter((gt) => gt.severity !== "warning" && gt.on);
+    return Tt.length && Ct.push({ key: "alerts", name: "Alerts", icon: "mdi:alarm-plus", colour: "#f44336", value: Dn(Tt.length, "active alert", "active alerts"), groups: [{ name: "Active", ids: Tt.map((gt) => gt.entity) }] }), Xu().forEach((gt) => {
+      gt.type !== "summary" ? Ct.push({ key: "path:" + gt.path, name: gt.label || gt.path, icon: gt.icon || "mdi:link-variant", colour: "", value: "" }) : !gt.hidden && Q[gt.key] && (t || il(gt.key)) && Ct.push({ key: gt.key, ...Hi[gt.key], ...Q[gt.key] });
+    }), Ct;
   }
-  const tf = (t) => '<div class="activityRow tap tfSum" role="button" tabindex="0" data-summary="' + F(t.key) + '" data-k="sum:' + F(t.key) + '" aria-label="' + F(t.name + (t.value ? ", " + t.value : "")) + '"' + (t.key === "alerts" ? ' style="--sum:' + t.colour + ';--sum-ink:#ffffff"' : t.key === "climate" ? ' style="' + el() + '"' : t.colour && Nr(t.colour) ? ' style="' + Nr(t.colour).slice(1) + '"' : "") + ">" + (t.key === "climate" ? al : "") + '<div class="tfIcon" aria-hidden="true"' + ke(t.id || "", t.icon, t.name) + '></div><div><div class="activityRowName">' + F(t.name) + "</div>" + (t.value ? '<div class="activityRowMeta">' + F(t.value) + "</div>" : "") + "</div></div>";
+  const tf = (t) => '<div class="activityRow tap tfSum" role="button" tabindex="0" data-summary="' + W(t.key) + '" data-k="sum:' + W(t.key) + '" aria-label="' + W(t.name + (t.value ? ", " + t.value : "")) + '"' + (t.key === "alerts" ? ' style="--sum:' + t.colour + ';--sum-ink:#ffffff"' : t.key === "climate" ? ' style="' + el() + '"' : t.colour && Nr(t.colour) ? ' style="' + Nr(t.colour).slice(1) + '"' : "") + ">" + (t.key === "climate" ? al : "") + '<div class="tfIcon" aria-hidden="true"' + ke(t.id || "", t.icon, t.name) + '></div><div><div class="activityRowName">' + W(t.name) + "</div>" + (t.value ? '<div class="activityRowMeta">' + W(t.value) + "</div>" : "") + "</div></div>";
   function od(t) {
     const e = ia();
     St = { ...St, favourites: e.includes(t) ? e.filter((a) => a !== t) : [...e, t], favHidden: (St.favHidden || []).filter((a) => a !== t) }, Wa(), Ne();
@@ -5354,9 +5354,9 @@ function bb(r, { config: n, getHass: i }) {
   }
   function lf(t) {
     const e = t.entity_id, a = t.alarm && cl(e), o = wt(e) + " " + (a ? a[0] : sf(t)), s = a ? wa(t.when * 1e3) + (t.cleared ? " · " + a[1] + " since " + wa(t.cleared * 1e3) : "") : [nf(t), wa(t.when * 1e3)].filter(Boolean).join(" · ");
-    return '<div class="activityRow' + (a ? " alert" : "") + '"><div class="tfIcon' + (a ? " alert" : "") + '" aria-hidden="true"' + ke(e, za(e)) + '></div><button class="tfName" type="button" data-more="' + F(e) + '" data-at="' + Math.round(t.when * 1e3) + '" aria-label="' + F(o + ", " + s + ". More info") + '"><span class="activityRowName">' + F(o) + '</span><span class="activityRowMeta">' + F(s) + "</span></button></div>";
+    return '<div class="activityRow' + (a ? " alert" : "") + '"><div class="tfIcon' + (a ? " alert" : "") + '" aria-hidden="true"' + ke(e, za(e)) + '></div><button class="tfName" type="button" data-more="' + W(e) + '" data-at="' + Math.round(t.when * 1e3) + '" aria-label="' + W(o + ", " + s + ". More info") + '"><span class="activityRowName">' + W(o) + '</span><span class="activityRowMeta">' + W(s) + "</span></button></div>";
   }
-  let lo = null, ld = 0;
+  let co = null, ld = 0;
   const cf = [["electricity", "Electricity", 4.3, "kWh"], ["solar", "Solar", 2.3, "kWh"], ["gas", "Gas", 0.21, "m³"], ["water", "Water", 0.2, "m³"]];
   async function cd() {
     var e;
@@ -5372,15 +5372,15 @@ function bb(r, { config: n, getHass: i }) {
       }
     } catch {
     }
-    lo = t, Ne();
+    co = t, Ne();
   }
   let Bn = null, dd = [];
   function dl() {
     var c;
-    const t = dd = lo != null && lo.length ? lo : cf.map(([d, f, h, y]) => {
+    const t = dd = co != null && co.length ? co : cf.map(([d, f, h, y]) => {
       if (d === "solar") {
-        const k = Object.keys(M).find((C) => C.endsWith("_solar_today") && !C.includes("made_up_energy"));
-        k && Number.isFinite(Number(M[k].state)) && (h = Number(M[k].state));
+        const x = Object.keys(M).find((C) => C.endsWith("_solar_today") && !C.includes("made_up_energy"));
+        x && Number.isFinite(Number(M[x].state)) && (h = Number(M[x].state));
       }
       const _ = "sensor.made_up_energy_" + d;
       return M[_] = { entity_id: _, state: String(h), last_changed: (/* @__PURE__ */ new Date()).toISOString(), attributes: { friendly_name: f + " today", unit_of_measurement: y, state_class: "total_increasing" } }, { key: d, name: f, id: _, value: h, unit: y };
@@ -5388,8 +5388,8 @@ function bb(r, { config: n, getHass: i }) {
     Er.clear(), t.some((d) => d.id === Bn) || (Bn = t[0].id);
     const e = t.map((d) => {
       const f = Number(d.value).toLocaleString(void 0, { maximumFractionDigits: d.value < 10 ? 2 : 1 }) + " " + d.unit, h = mb[d.key], y = d.id === Bn;
-      return Er.set(d.id, { name: d.name, text: f, icon: h }), '<div class="activityRow tap' + (y ? " picked" : "") + '" role="button" tabindex="0" data-energy-pick="' + F(d.id) + '" aria-pressed="' + y + '" aria-label="' + F(d.name + ", " + f) + '. Show its day in the graph"><div class="tfIcon" aria-hidden="true"' + ke("", h, d.name) + '></div><div><div class="activityRowName">' + F(d.name) + '</div><div class="activityRowMeta">' + F(f) + "</div></div></div>";
-    }), a = t.find((d) => d.id === Bn), o = (((c = de().opts.energy) == null ? void 0 : c.graph) || "above") === "below", s = '<div class="tfCardGraph tfDashGraph"><svg class="tfGraph" data-graph="' + F(a.id) + '" role="img" aria-label="' + F(a.name) + ', last 24 hours"></svg></div>';
+      return Er.set(d.id, { name: d.name, text: f, icon: h }), '<div class="activityRow tap' + (y ? " picked" : "") + '" role="button" tabindex="0" data-energy-pick="' + W(d.id) + '" aria-pressed="' + y + '" aria-label="' + W(d.name + ", " + f) + '. Show its day in the graph"><div class="tfIcon" aria-hidden="true"' + ke("", h, d.name) + '></div><div><div class="activityRowName">' + W(d.name) + '</div><div class="activityRowMeta">' + W(f) + "</div></div></div>";
+    }), a = t.find((d) => d.id === Bn), o = (((c = le().opts.energy) == null ? void 0 : c.graph) || "above") === "below", s = '<div class="tfCardGraph tfDashGraph"><svg class="tfGraph" data-graph="' + W(a.id) + '" role="img" aria-label="' + W(a.name) + ', last 24 hours"></svg></div>';
     return mr("dash:energy", 0, "Energy today", e, s, ds().some((d) => d.key === "energy") ? "summary:energy" : null, "tfDashCard tfDash-energy" + (o ? "" : " graphAbove"));
   }
   function pd(t) {
@@ -5407,19 +5407,19 @@ function bb(r, { config: n, getHass: i }) {
   async function df(t) {
     const e = /* @__PURE__ */ new Date(), a = new Date(e).setHours(0, 0, 0, 0), o = e.getHours(), s = e.getMinutes() / 60, c = Array.from({ length: 24 }, (f, h) => h <= o ? 0 : null);
     if (!t.ids) {
-      const f = hd[t.key] || hd.electricity, h = f.map((_, k) => k < o ? _ : k === o ? _ * s : 0), y = h.reduce((_, k) => _ + k, 0) || 1;
-      return c.map((_, k) => _ == null ? null : t.value * h[k] / y);
+      const f = hd[t.key] || hd.electricity, h = f.map((_, x) => x < o ? _ : x === o ? _ * s : 0), y = h.reduce((_, x) => _ + x, 0) || 1;
+      return c.map((_, x) => _ == null ? null : t.value * h[x] / y);
     }
     const d = ud.get(t.id);
     if (d && d.day === a && Date.now() - d.at < 5 * 60 * 1e3) return d.hours;
     try {
       const f = await Y({ type: "recorder/statistics_during_period", start_time: new Date(a).toISOString(), end_time: e.toISOString(), statistic_ids: t.ids, period: "hour", types: ["change"] });
-      t.ids.forEach((_) => ((f == null ? void 0 : f[_]) || []).forEach((k) => {
-        const C = typeof k.start == "number" ? k.start : Date.parse(k.start), A = new Date(C).getHours();
-        C >= a && A < o && (c[A] += Number(k.change) || 0);
+      t.ids.forEach((_) => ((f == null ? void 0 : f[_]) || []).forEach((x) => {
+        const C = typeof x.start == "number" ? x.start : Date.parse(x.start), A = new Date(C).getHours();
+        C >= a && A < o && (c[A] += Number(x.change) || 0);
       }));
-      const h = new Date(e).setMinutes(0, 0, 0), y = await Promise.all(t.ids.map((_) => Promise.resolve(Y({ type: "recorder/statistic_during_period", statistic_id: _, fixed_period: { start_time: new Date(h).toISOString(), end_time: e.toISOString() }, types: ["change"] })).then((k) => Number(k == null ? void 0 : k.change) || 0, () => 0)));
-      c[o] = y.reduce((_, k) => _ + k, 0);
+      const h = new Date(e).setMinutes(0, 0, 0), y = await Promise.all(t.ids.map((_) => Promise.resolve(Y({ type: "recorder/statistic_during_period", statistic_id: _, fixed_period: { start_time: new Date(h).toISOString(), end_time: e.toISOString() }, types: ["change"] })).then((x) => Number(x == null ? void 0 : x.change) || 0, () => 0)));
+      c[o] = y.reduce((_, x) => _ + x, 0);
     } catch {
     }
     return ud.set(t.id, { at: Date.now(), day: a, hours: c }), c;
@@ -5427,8 +5427,8 @@ function bb(r, { config: n, getHass: i }) {
   async function pf(t, e) {
     const a = await df(e);
     if (!t.isConnected) return;
-    const o = Math.max(120, t.clientWidth || 260), s = Math.max(60, t.clientHeight || 130), c = 18, d = s - 18, f = o / 24, h = f * 0.72, y = (/* @__PURE__ */ new Date()).getHours(), _ = a.map((P) => P ?? 0), k = Math.max(0, ..._), C = (P) => d - (k > 0 ? P / k * (d - c) : 0), A = (P) => P.toLocaleString(void 0, { maximumFractionDigits: P < 10 ? 2 : 1 }) + " " + e.unit, I = (P) => String(P).padStart(2, "0") + ":00", q = k > 0 ? _.indexOf(k) : -1;
-    t.setAttribute("viewBox", "0 0 " + o + " " + s), t.setAttribute("aria-label", e.name + " today by the hour: " + A(e.value) + (q >= 0 ? ", most " + A(k) + " at " + I(q) : "")), t.innerHTML = [c, (c + d) / 2, d].map((P) => '<line x1="0" x2="' + o + '" y1="' + P + '" y2="' + P + '" stroke="var(--line)" stroke-width="1"/>').join("") + a.map((P, L) => P > 0 ? '<rect x="' + (L * f + (f - h) / 2).toFixed(1) + '" y="' + C(P).toFixed(1) + '" width="' + h.toFixed(1) + '" height="' + (d - C(P)).toFixed(1) + '" rx="2" fill="' + (L === y ? "var(--primary)" : "var(--text)") + '"' + (L === y ? "" : ' fill-opacity=".5"') + "/>" : "").join("") + [0, 6, 12, 18].map((P) => '<text x="' + (P * f).toFixed(1) + '" y="' + (s - 3) + '">' + String(P).padStart(2, "0") + "</text>").join("") + (q >= 0 ? '<text x="0" y="11">Most: ' + F(A(k)) + " at " + I(q) + "</text>" : "");
+    const o = Math.max(120, t.clientWidth || 260), s = Math.max(60, t.clientHeight || 130), c = 18, d = s - 18, f = o / 24, h = f * 0.72, y = (/* @__PURE__ */ new Date()).getHours(), _ = a.map((P) => P ?? 0), x = Math.max(0, ..._), C = (P) => d - (x > 0 ? P / x * (d - c) : 0), A = (P) => P.toLocaleString(void 0, { maximumFractionDigits: P < 10 ? 2 : 1 }) + " " + e.unit, I = (P) => String(P).padStart(2, "0") + ":00", F = x > 0 ? _.indexOf(x) : -1;
+    t.setAttribute("viewBox", "0 0 " + o + " " + s), t.setAttribute("aria-label", e.name + " today by the hour: " + A(e.value) + (F >= 0 ? ", most " + A(x) + " at " + I(F) : "")), t.innerHTML = [c, (c + d) / 2, d].map((P) => '<line x1="0" x2="' + o + '" y1="' + P + '" y2="' + P + '" stroke="var(--line)" stroke-width="1"/>').join("") + a.map((P, L) => P > 0 ? '<rect x="' + (L * f + (f - h) / 2).toFixed(1) + '" y="' + C(P).toFixed(1) + '" width="' + h.toFixed(1) + '" height="' + (d - C(P)).toFixed(1) + '" rx="2" fill="' + (L === y ? "var(--primary)" : "var(--text)") + '"' + (L === y ? "" : ' fill-opacity=".5"') + "/>" : "").join("") + [0, 6, 12, 18].map((P) => '<text x="' + (P * f).toFixed(1) + '" y="' + (s - 3) + '">' + String(P).padStart(2, "0") + "</text>").join("") + (F >= 0 ? '<text x="0" y="11">Most: ' + W(A(x)) + " at " + I(F) + "</text>" : "");
   }
   function hf(t) {
     var e;
@@ -5446,7 +5446,7 @@ function bb(r, { config: n, getHass: i }) {
     return e.sections.map((a, o) => a && (e.parts || [])[o]).filter(Boolean);
   }, uf = (t) => md(t).slice(0, $r(t) - 1);
   function gd(t) {
-    const e = de().tiles;
+    const e = le().tiles;
     if (e) return e.filter((o) => M[o] || na(o));
     if (!ps) {
       const o = (s) => {
@@ -5507,7 +5507,7 @@ function bb(r, { config: n, getHass: i }) {
     const t = mi(), e = t && M[t];
     if (!e) return "";
     const a = (d = e.attributes) == null ? void 0 : d.temperature, o = ((f = e.attributes) == null ? void 0 : f.temperature_unit) || "", s = bu(e.state, !1, e.state === "clear-night", "homewx");
-    return '<span class="hcHomeWx"><button class="hcHomeWxIcon" type="button" data-hc-home-wx aria-label="Open the Weather page" title="Weather"><span class="wbWx ' + ("wb" + s.k[0].toUpperCase() + s.k.slice(1) + (s.night ? " wbNight" : "")) + '" aria-hidden="true">' + s.svg + '</span></button><span class="hcHomeWxWords">' + F(mf[e.state] || e.state) + "</span>" + (a != null ? '<span class="hcHomeWxTemp">' + F(Math.round(a) + o) + "</span>" : "") + "</span>";
+    return '<span class="hcHomeWx"><button class="hcHomeWxIcon" type="button" data-hc-home-wx aria-label="Open the Weather page" title="Weather"><span class="wbWx ' + ("wb" + s.k[0].toUpperCase() + s.k.slice(1) + (s.night ? " wbNight" : "")) + '" aria-hidden="true">' + s.svg + '</span></button><span class="hcHomeWxWords">' + W(mf[e.state] || e.state) + "</span>" + (a != null ? '<span class="hcHomeWxTemp">' + W(Math.round(a) + o) + "</span>" : "") + "</span>";
   }
   function vd() {
     const t = O == null ? void 0 : O.querySelector(".tfDashTitle"), e = O == null ? void 0 : O.querySelector(".tfDashBarRow > *");
@@ -5523,13 +5523,13 @@ function bb(r, { config: n, getHass: i }) {
   function vf(t, e) {
     var d, f;
     t.dash = !0;
-    const a = F(((f = (d = i()) == null ? void 0 : d.config) == null ? void 0 : f.location_name) || "Home");
-    t.push({ key: "dash:title", html: '<h1 class="settingsTitle tfDashTitle" data-tf data-k="dash:title">' + ((w ? fl() : de().welcome) ? '<span class="tfGreeting">' + F(bf()) + "</span>" : "") + (w ? '<span class="hcTitleLine"><span>' + a + '</span><span class="hcHomeClock" data-wx-clock>' + F(bd()) + "</span></span>" + gf() : a) + "</h1>" }), e.length && t.push({ key: "sums", wrap: (h) => '<div class="tfDashBarRow" data-tf data-k="sums">' + wd("tfDash-bar", "sums-bar", "Summaries", !1)(h).replace(" data-tf", "") + "</div>", tiles: e.map((h) => ({ key: "sum:" + h.key, html: tf(h) })) }), !w && Pa().length && t.push({ key: "areas", html: Tn(0) });
+    const a = W(((f = (d = i()) == null ? void 0 : d.config) == null ? void 0 : f.location_name) || "Home");
+    t.push({ key: "dash:title", html: '<h1 class="settingsTitle tfDashTitle" data-tf data-k="dash:title">' + ((w ? fl() : le().welcome) ? '<span class="tfGreeting">' + W(bf()) + "</span>" : "") + (w ? '<span class="hcTitleLine"><span>' + a + '</span><span class="hcHomeClock" data-wx-clock>' + W(bd()) + "</span></span>" + gf() : a) + "</h1>" }), e.length && t.push({ key: "sums", wrap: (h) => '<div class="tfDashBarRow" data-tf data-k="sums">' + wd("tfDash-bar", "sums-bar", "Summaries", !1)(h).replace(" data-tf", "") + "</div>", tiles: e.map((h) => ({ key: "sum:" + h.key, html: tf(h) })) }), !w && Pa().length && t.push({ key: "areas", html: Tn(0) });
     const o = Yu();
     if (o.length && t.push({ key: "favs", wrap: wd("tfDash-favs", "favs", "Favourites", us()), tiles: o.map((h) => ({ key: "fav:" + h, html: rl(h, { area: !0 }) })) }), w)
       return cd(), Bd() && t.push({ key: "dash:energy", html: dl() }), pl = ul(), gd(0).forEach((h) => t.push({
         key: "dash:tile:" + h,
-        wrap: (y) => '<div class="tfDashTiles" data-tf data-k="dash:tile:' + F(h) + '">' + y + "</div>",
+        wrap: (y) => '<div class="tfDashTiles" data-tf data-k="dash:tile:' + W(h) + '">' + y + "</div>",
         tiles: [{ key: h, html: cs(na(h), h) }]
       })), t;
     const s = rf();
@@ -5537,11 +5537,11 @@ function bb(r, { config: n, getHass: i }) {
     const c = ul();
     return pl = c, gd(c >= 3 ? c : c * 2).forEach((h) => t.push({
       key: "dash:tile:" + h,
-      wrap: (y) => '<div class="tfDashTiles" data-tf data-k="dash:tile:' + F(h) + '">' + y + "</div>",
-      tiles: [{ key: h, html: _o(h) ? cs(na(h), h) : An(h, !1, uf(h)) }]
+      wrap: (y) => '<div class="tfDashTiles" data-tf data-k="dash:tile:' + W(h) + '">' + y + "</div>",
+      tiles: [{ key: h, html: Ua(h) ? cs(na(h), h) : An(h, !1, uf(h)) }]
     })), of(), cd(), t;
   }
-  const bi = 252, me = 16, wf = 200, yf = Math.round(bi * 1.25), xf = 56, Ua = xf + me, kf = 3, yd = {
+  const bi = 252, me = 16, wf = 200, yf = Math.round(bi * 1.25), xf = 56, Ya = xf + me, kf = 3, yd = {
     title: "The name",
     sums: "Summaries",
     wx: "Weather",
@@ -5562,9 +5562,9 @@ function bb(r, { config: n, getHass: i }) {
     wind: "Wind",
     visibility: "Visibility"
   }, Mf = ["wx", "favs", "act", "energy", "avg"], xd = ["XS", "S", "M", "L", "XL"], kd = xd.length, Sf = ["Narrow", "Wide", "Really wide"], _f = { wx: 5, areas: 5, favs: 5, act: 5, energy: 4, avg: 4, aq: 4, pollen: 4, radar: 4, hourly: 4, sun: 4, moon: 4, uv: 4, humidity: 4, pressure: 4, wind: 4, visibility: 4 }, Md = (t) => !t.includes(".") || !M[t] || t.startsWith("light.") && j(t) ? kd : Math.min(kd, md(t).length + 1), $r = (t) => {
-    const e = de().opts[t] || {}, a = Md(t), o = Number(e.h) || (e.tall ? 5 : _f[t] || Sd);
+    const e = le().opts[t] || {}, a = Md(t), o = Number(e.h) || (e.tall ? 5 : _f[t] || Sd);
     return Math.max(1, Math.min(a, o));
-  }, Sd = 2, Cf = 90, Af = 56, Ya = (t) => {
+  }, Sd = 2, Cf = 90, Af = 56, Za = (t) => {
     var e;
     return yd[t] || (t.startsWith("room:") ? ((e = jt.find((a) => "room:" + a.id === t)) == null ? void 0 : e.name) || "Area" : wt(t));
   }, Lf = 128;
@@ -5592,7 +5592,7 @@ function bb(r, { config: n, getHass: i }) {
       areasOff: []
     };
   }
-  const de = () => w ? Df() : bl(), bl = () => {
+  const le = () => w ? Df() : bl(), bl = () => {
     let t = { cells: {}, spans: {}, hidden: [], opts: {}, ...St.dash || {} };
     t.sumsOff && (t = { ...t, hidden: [...t.hidden, "sums"] });
     const e = dr.filter((a) => !(t.known || []).includes(a) && !t.hidden.includes(a));
@@ -5606,13 +5606,13 @@ function bb(r, { config: n, getHass: i }) {
     return [
       ["title", t(".tfDashTitle"), "full"],
       ["sums", t(".tfDashBarRow"), "full"],
-      ["wx", yo.wx, 2],
+      ["wx", xo.wx, 2],
       ["areas", t(".tfAreas"), "areas"],
       ["favs", t(".tfDash-favs"), 2],
       ["act", t(".tfDash-act"), 2],
       ["energy", t(".tfDash-energy"), 2],
-      ["avg", yo.avg, 2],
-      ...dr.map((e) => [e, yo[e], Xs[e] || 1]),
+      ["avg", xo.avg, 2],
+      ...dr.map((e) => [e, xo[e], Xs[e] || 1]),
       ...[...O.querySelectorAll(".tfDashTiles > [data-k]")].map((e) => [e.dataset.k, e, 1, !0])
     ].filter(([, e]) => e == null ? void 0 : e.isConnected).map(([e, a, o, s = !1]) => ({ key: e, el: a, span: o, tile: s }));
   }
@@ -5623,34 +5623,34 @@ function bb(r, { config: n, getHass: i }) {
       const s = 2 * a + me;
       t.el.style.setProperty("--area-open", s + "px");
       const c = Math.ceil((s + Math.max(0, Pa().length - 1) * (Lf + me) + me) / (a + me));
-      return Math.max(Math.min(e, 2), Math.min(c, e - (((o = de().cells.areas) == null ? void 0 : o.col) || 0)));
+      return Math.max(Math.min(e, 2), Math.min(c, e - (((o = le().cells.areas) == null ? void 0 : o.col) || 0)));
     }
-    return Math.min(e, de().spans[t.key] ?? t.span);
+    return Math.min(e, le().spans[t.key] ?? t.span);
   }, Cd = (t) => $r(t.key), Ad = window.matchMedia("(max-width: 620px)"), Ef = (t) => {
     const e = (t - 32 - 56) / 8, a = Math.ceil(Pa().length / 8);
-    return Math.max(1, Math.ceil((t * 982 / 1325 + 14 + a * e + (a - 1) * 8 + me) / Ua));
+    return Math.max(1, Math.ceil((t * 982 / 1325 + 14 + a * e + (a - 1) * 8 + me) / Ya));
   };
   function Ld(t, e, a = null) {
-    const o = de().cells, s = t.every((f) => !o[f.key] || o[f.key].col + f.cols <= e), c = (f) => o[f.key] || { row: 1e9, col: 0 };
+    const o = le().cells, s = t.every((f) => !o[f.key] || o[f.key].col + f.cols <= e), c = (f) => o[f.key] || { row: 1e9, col: 0 };
     return (() => {
-      const f = /* @__PURE__ */ new Set(), h = /* @__PURE__ */ new Map(), y = (q, P, L, Q) => {
-        for (let R = P; R < P + Q; R++) for (let W = q; W < q + L; W++) if (f.has(W + "," + R)) return !1;
+      const f = /* @__PURE__ */ new Set(), h = /* @__PURE__ */ new Map(), y = (F, P, L, at) => {
+        for (let H = P; H < P + at; H++) for (let q = F; q < F + L; q++) if (f.has(q + "," + H)) return !1;
         return !0;
-      }, _ = (q, P, L) => {
-        for (let Q = L; Q < L + q.rows; Q++) for (let R = P; R < P + q.cols; R++) f.add(R + "," + Q);
-        h.set(q.key, { col: P, row: L, cols: q.cols, rows: q.rows });
-      }, k = (q, P, L) => {
-        for (P = Math.max(0, Math.min(e - q.cols, P)), L = Math.max(0, L); !y(P, L, q.cols, q.rows); ) L++;
-        _(q, P, L);
-      }, C = (q) => {
-        for (let P = 0; ; P++) for (let L = 0; L <= e - q.cols; L++) if (y(L, P, q.cols, q.rows)) {
-          _(q, L, P);
+      }, _ = (F, P, L) => {
+        for (let at = L; at < L + F.rows; at++) for (let H = P; H < P + F.cols; H++) f.add(H + "," + at);
+        h.set(F.key, { col: P, row: L, cols: F.cols, rows: F.rows });
+      }, x = (F, P, L) => {
+        for (P = Math.max(0, Math.min(e - F.cols, P)), L = Math.max(0, L); !y(P, L, F.cols, F.rows); ) L++;
+        _(F, P, L);
+      }, C = (F) => {
+        for (let P = 0; ; P++) for (let L = 0; L <= e - F.cols; L++) if (y(L, P, F.cols, F.rows)) {
+          _(F, L, P);
           return;
         }
       };
-      a && k(a, ne.col, ne.row);
-      const A = t.filter((q) => q !== a), I = (q, P) => c(q).row - c(P).row || c(q).col - c(P).col;
-      return s ? (A.filter((q) => o[q.key]).sort(I).forEach((q) => k(q, o[q.key].col, o[q.key].row)), A.filter((q) => !o[q.key]).forEach(C), h) : ([...A].sort(I).forEach(C), h);
+      a && x(a, ne.col, ne.row);
+      const A = t.filter((F) => F !== a), I = (F, P) => c(F).row - c(P).row || c(F).col - c(P).col;
+      return s ? (A.filter((F) => o[F.key]).sort(I).forEach((F) => x(F, o[F.key].col, o[F.key].row)), A.filter((F) => !o[F.key]).forEach(C), h) : ([...A].sort(I).forEach(C), h);
     })();
   }
   function Bf(t, e) {
@@ -5671,7 +5671,7 @@ function bb(r, { config: n, getHass: i }) {
     }), o;
   }
   function vl() {
-    const t = de(), e = new Set(t.hidden), a = Zr().filter((d) => !Go.includes(d.key));
+    const t = le(), e = new Set(t.hidden), a = Zr().filter((d) => !Go.includes(d.key));
     let o = Ur;
     if (!o.size) {
       const d = t.pegs || 4, f = a.filter((h) => !e.has(h.key));
@@ -5715,24 +5715,24 @@ function bb(r, { config: n, getHass: i }) {
     c && e.scrollBy({ left: c, behavior: t ? "smooth" : "auto" });
   }
   function Qe() {
-    var Q;
+    var at;
     if (requestAnimationFrame(() => yl(!1)), setTimeout(() => yl(!1), 360), !m || !O) return;
     const t = O.clientWidth, e = t < 2 * bi + me, a = u.classList.contains("tfDash");
     w && (Ma = !1), u.classList.toggle("tfOverview", w);
     const { n: o, w: s } = e ? { n: 2, w: Math.floor((t - me) / 2) } : vr(t);
     Da.classList.add("tfPegs"), Da.style.setProperty("--peg-n", o), Da.style.setProperty("--peg-w", s + "px");
-    const c = new Set(de().hidden);
-    dr.forEach((R) => {
-      var W;
-      return (W = yo[R]) == null ? void 0 : W.classList.toggle("tfNotAdded", c.has(R) && !(ne != null && ne.fromTray && ne.key === R));
+    const c = new Set(le().hidden);
+    dr.forEach((H) => {
+      var q;
+      return (q = xo[H]) == null ? void 0 : q.classList.toggle("tfNotAdded", c.has(H) && !(ne != null && ne.fromTray && ne.key === H));
     }), Ki(), u.classList.toggle("tfBoard", a), u.classList.toggle("tfEditing", a && Ma && !e);
     const d = l("dashEditNav");
     !a && Lo && ql(!1), d && w ? (d.hidden = !a, Lo || (d.classList.remove("active"), d.setAttribute("aria-pressed", "false"), d.setAttribute("aria-label", "Edit Home page"), d.title = "Edit", d.innerHTML = Fs)) : d && (d.hidden = !a || e, d.classList.toggle("active", Ma), d.setAttribute("aria-pressed", String(Ma)), d.setAttribute("aria-label", Ma ? "Done editing" : "Edit custom dashboard"), d.title = Ma ? "Done" : "Edit", d.innerHTML = Ma ? Qh : Fs);
     const f = a ? Zr() : [];
-    if ((!a || !w) && O.querySelectorAll(":scope > :is(.hcFloor,.hcFloorBox)").forEach((R) => R.remove()), !a) {
-      O.style.height = "", O.querySelectorAll(".tfBoardItem").forEach((R) => {
-        R.classList.remove("tfBoardItem", "tfBoardHidden"), R.style.left = R.style.top = R.style.width = R.style.height = "";
-      }), (Q = O.querySelector(".tfDash-act > .activityRows")) == null || Q.style.removeProperty("max-height"), Sl(!1), u.classList.contains("tfDash") && Pf(), Oe();
+    if ((!a || !w) && O.querySelectorAll(":scope > :is(.hcFloor,.hcFloorBox)").forEach((H) => H.remove()), !a) {
+      O.style.height = "", O.querySelectorAll(".tfBoardItem").forEach((H) => {
+        H.classList.remove("tfBoardItem", "tfBoardHidden"), H.style.left = H.style.top = H.style.width = H.style.height = "";
+      }), (at = O.querySelector(".tfDash-act > .activityRows")) == null || at.style.removeProperty("max-height"), Sl(!1), u.classList.contains("tfDash") && Pf(), Oe();
       return;
     }
     if (w) {
@@ -5740,36 +5740,37 @@ function bb(r, { config: n, getHass: i }) {
       return;
     }
     O.style.setProperty("--peg-w", s + "px");
-    const h = new Set(de().hidden), y = s + me;
-    ne != null && ne.fromTray && h.delete(ne.key), f.forEach((R) => R.el.classList.toggle("tfBoardHidden", h.has(R.key)));
-    const _ = f.filter((R) => !h.has(R.key) && getComputedStyle(R.el).display !== "none");
-    let k = 0;
-    _.filter((R) => Go.includes(R.key)).forEach((R) => {
-      R.el.classList.add("tfBoardItem"), Object.assign(R.el.style, { width: t + "px", height: "", left: "0px", top: k + "px" });
-      const W = R.key === "sums" && R.el.querySelector(".tfDash-bar"), ot = W ? W.querySelectorAll(".activityRow").length : 0;
-      W && (W.style.maxWidth = "none");
-      for (let Pt = 1; W && Pt <= ot && (W.style.setProperty("--bar-cols", String(Math.ceil(ot / Pt))), !(W.offsetWidth <= t)); Pt++)
+    const h = new Set(le().hidden), y = s + me;
+    ne != null && ne.fromTray && h.delete(ne.key), f.forEach((H) => H.el.classList.toggle("tfBoardHidden", h.has(H.key)));
+    const _ = f.filter((H) => !h.has(H.key) && getComputedStyle(H.el).display !== "none");
+    let x = 0;
+    _.filter((H) => Go.includes(H.key)).forEach((H) => {
+      H.el.classList.add("tfBoardItem"), Object.assign(H.el.style, { width: t + "px", height: "", left: "0px", top: x + "px" });
+      const q = H.key === "sums" && H.el.querySelector(".tfDash-bar"), Q = q ? q.querySelectorAll(".activityRow").length : 0;
+      q && (q.style.maxWidth = "none");
+      for (let Ct = 1; q && Ct <= Q && (q.style.setProperty("--bar-cols", String(Math.ceil(Q / Ct))), !(q.offsetWidth <= t)); Ct++)
         ;
-      W && (W.style.maxWidth = ""), k += R.el.offsetHeight + me;
-    }), br = k;
-    const C = _.filter((R) => !Go.includes(R.key));
-    C.forEach((R) => {
-      R.cols = _d(R, o, s), R.el.classList.add("tfBoardItem"), R.el.style.width = (R.cols === o ? t : R.cols * s + (R.cols - 1) * me) + "px", R.el.style.height = "", R.rows = Cd(R) ?? Math.max(1, Math.ceil((R.el.offsetHeight + me - 6) / Ua)), R.key === "areas" && Ad.matches && (R.rows = Ef(parseFloat(R.el.style.width)));
+      q && (q.style.maxWidth = ""), x += H.el.offsetHeight + me;
+    }), br = x;
+    const C = _.filter((H) => !Go.includes(H.key));
+    C.forEach((H) => {
+      H.cols = _d(H, o, s), H.el.classList.add("tfBoardItem"), H.el.style.width = (H.cols === o ? t : H.cols * s + (H.cols - 1) * me) + "px", H.el.style.height = "", H.rows = Cd(H) ?? Math.max(1, Math.ceil((H.el.offsetHeight + me - 6) / Ya)), H.key === "areas" && Ad.matches && (H.rows = Ef(parseFloat(H.el.style.width)));
     });
-    const A = ne && C.find((R) => R.key === ne.key), I = e && vl().map((R) => R.key), q = (R) => I.includes(R.key) ? I.indexOf(R.key) : -1, P = e ? Bf([...C].sort((R, W) => q(R) - q(W)), o) : Ld(C, o, A);
-    P.forEach((R) => Object.assign(R, { x: R.cols === o ? 0 : R.col * y, y: br + R.row * Ua, w: R.cols === o ? t : R.cols * s + (R.cols - 1) * me, h: R.rows * Ua - me })), C.forEach((R) => {
-      const W = P.get(R.key);
-      R.el.style.height = W.h + "px", R.el.dataset.rows = e && R.key === "wx" ? 5 : $r(R.key), R.key === "areas" && R.el.querySelectorAll(".tfAreaPanel .tfRoomTile, .tfAreaStage>.tfRoomTile").forEach((ot) => {
-        ot.dataset.rows = R.el.dataset.rows;
-      }), R.el.toggleAttribute("data-narrow", !e && W.cols === 1 && o > 1), R.el.dataset.cols = W.cols, R.el.classList.contains("tfDac") && R.el.style.setProperty("--tf-dac-pad", W.h - Cf + "px"), !(R === A && !ne.fromTray) && (R.el.style.left = W.x + "px", R.el.style.top = W.y + "px");
-    }), e || (Ur = P), wl([..._.filter((R) => Go.includes(R.key)), ...C.slice().sort((R, W) => P.get(R.key).row - P.get(W.key).row || P.get(R.key).col - P.get(W.key).col)].map((R) => R.el)), [["favs", ".tfDash-favs"], ["act", ".tfDash-act"]].forEach(([R, W]) => {
-      const ot = P.get(R), Pt = ot && O.querySelector(W), Dt = Pt == null ? void 0 : Pt.querySelector(":scope > .activityRows"), Vt = Pt == null ? void 0 : Pt.querySelector(":scope > .activityHeader");
-      if (!Dt || !Vt) return;
-      const gt = Dt.getBoundingClientRect().top - Pt.getBoundingClientRect().top, Ct = ot.rows === 1 ? ot.h : Math.floor(ot.h - gt - parseFloat(getComputedStyle(Pt).paddingBottom));
-      Dt.style.setProperty("--fill-gap", "8px"), Dt.style.setProperty("--fill-row", Af + "px"), Dt.style.maxHeight = Ct + "px";
-    }), hs = Math.max(0, ...[...P.values()].map((R) => R.row + R.rows));
-    let L = br + hs * Ua - me;
-    L = Sl(Ma && !e, C, P, L, o, s), O.style.height = L + "px", requestAnimationFrame(() => u.classList.add("tfBoardReady")), f.forEach((R) => Ml.observe(R.el)), tp(), Oe();
+    const A = ne && C.find((H) => H.key === ne.key), I = e && vl().map((H) => H.key), F = (H) => I.includes(H.key) ? I.indexOf(H.key) : -1, P = e ? Bf([...C].sort((H, q) => F(H) - F(q)), o) : Ld(C, o, A);
+    P.forEach((H) => Object.assign(H, { x: H.cols === o ? 0 : H.col * y, y: br + H.row * Ya, w: H.cols === o ? t : H.cols * s + (H.cols - 1) * me, h: H.rows * Ya - me })), C.forEach((H) => {
+      var Q;
+      const q = P.get(H.key);
+      H.el.style.height = q.h + "px", H.el.dataset.rows = e && H.key === "wx" ? 5 : $r(H.key), H.key === "areas" && H.el.querySelectorAll(".tfAreaPanel .tfRoomTile, .tfAreaStage>.tfRoomTile").forEach((Ct) => {
+        Ct.dataset.rows = H.el.dataset.rows;
+      }), H.el.toggleAttribute("data-narrow", !e && q.cols === 1 && o > 1), H.el.dataset.cols = q.cols, Ua(H.key) && (H.el.dataset.xs = ((Q = le().opts[H.key]) == null ? void 0 : Q.xs) || "callout"), H.el.classList.contains("tfDac") && H.el.style.setProperty("--tf-dac-pad", q.h - Cf + "px"), !(H === A && !ne.fromTray) && (H.el.style.left = q.x + "px", H.el.style.top = q.y + "px");
+    }), e || (Ur = P), wl([..._.filter((H) => Go.includes(H.key)), ...C.slice().sort((H, q) => P.get(H.key).row - P.get(q.key).row || P.get(H.key).col - P.get(q.key).col)].map((H) => H.el)), [["favs", ".tfDash-favs"], ["act", ".tfDash-act"]].forEach(([H, q]) => {
+      const Q = P.get(H), Ct = Q && O.querySelector(q), Tt = Ct == null ? void 0 : Ct.querySelector(":scope > .activityRows"), Vt = Ct == null ? void 0 : Ct.querySelector(":scope > .activityHeader");
+      if (!Tt || !Vt) return;
+      const gt = Tt.getBoundingClientRect().top - Ct.getBoundingClientRect().top, At = Q.rows === 1 ? Q.h : Math.floor(Q.h - gt - parseFloat(getComputedStyle(Ct).paddingBottom));
+      Tt.style.setProperty("--fill-gap", "8px"), Tt.style.setProperty("--fill-row", Af + "px"), Tt.style.maxHeight = At + "px";
+    }), hs = Math.max(0, ...[...P.values()].map((H) => H.row + H.rows));
+    let L = br + hs * Ya - me;
+    L = Sl(Ma && !e, C, P, L, o, s), O.style.height = L + "px", requestAnimationFrame(() => u.classList.add("tfBoardReady")), f.forEach((H) => Ml.observe(H.el)), tp(), Oe();
   }
   const $o = { row: 337, nameGap: 16, sumsGap: 16, full: 1336, floorTop: 12, floorHead: 24, floorGap: 16 }, Td = { s: { w: 252, h: 128, rows: 2 }, m: { w: 252, h: 200, rows: 3 }, l: { w: 252, h: 272, rows: 4 } }, Dd = () => {
     var t;
@@ -5785,7 +5786,7 @@ function bb(r, { config: n, getHass: i }) {
     return !!((t = St.home) != null && t.weather && mi());
   }, Bd = () => {
     var t;
-    return !!((t = St.home) != null && t.energy && (lo != null && lo.length));
+    return !!((t = St.home) != null && t.energy && (co != null && co.length));
   }, Uo = (t) => {
     var e;
     return ((e = St.home) == null ? void 0 : e[t]) ?? Rf[t];
@@ -5808,7 +5809,7 @@ function bb(r, { config: n, getHass: i }) {
   function Nf(t) {
     if (!w || !Lo || t.button !== 0 || O.clientWidth < 2 * bi + me) return;
     const e = t.target.closest(".tfBoardItem"), a = e && Zr().find((f) => f.el === e);
-    if (!a || Go.includes(a.key) || _o(a.key)) return;
+    if (!a || Go.includes(a.key) || Ua(a.key)) return;
     t.preventDefault();
     const o = O.getBoundingClientRect(), s = vi.get(a.key);
     Be = { key: a.key, el: e, on: !1, x0: t.clientX, y0: t.clientY, left: s.x, top: s.y, order: [...Rd] };
@@ -5816,14 +5817,14 @@ function bb(r, { config: n, getHass: i }) {
       const h = f.clientX - Be.x0, y = f.clientY - Be.y0;
       if (!Be.on && Math.hypot(h, y) < 5) return;
       Be.on || (Be.on = !0, e.classList.add("tfDragging"), Ge() || e.animate([{ scale: "1" }, { scale: "1.05" }, { scale: "1.02" }], { duration: 260, easing: "cubic-bezier(.2,1.35,.4,1)" })), Object.assign(e.style, { left: Be.left + h + "px", top: Be.top + y + "px" });
-      const _ = f.clientX - o.left, k = f.clientY - o.top + O.scrollTop;
+      const _ = f.clientX - o.left, x = f.clientY - o.top + O.scrollTop;
       let C = null, A = 1 / 0;
-      if (vi.forEach((L, Q) => {
-        if (Q === a.key || !Be.order.includes(Q)) return;
-        const R = Math.hypot(_ - (L.x + L.w / 2), k - (L.y + L.h / 2));
-        R < A && (A = R, C = { key: Q, b: L });
+      if (vi.forEach((L, at) => {
+        if (at === a.key || !Be.order.includes(at)) return;
+        const H = Math.hypot(_ - (L.x + L.w / 2), x - (L.y + L.h / 2));
+        H < A && (A = H, C = { key: at, b: L });
       }), !C) return;
-      const I = Be.order.filter((L) => L !== a.key), q = I.indexOf(C.key) + (_ > C.b.x + C.b.w / 2 ? 1 : 0), P = [...I.slice(0, q), a.key, ...I.slice(q)];
+      const I = Be.order.filter((L) => L !== a.key), F = I.indexOf(C.key) + (_ > C.b.x + C.b.w / 2 ? 1 : 0), P = [...I.slice(0, F), a.key, ...I.slice(F)];
       P.join() !== Be.order.join() ? (Be.order = P, Qe()) : kl(vi.get(a.key));
     }, d = () => {
       removeEventListener("pointermove", c), removeEventListener("pointerup", d), removeEventListener("pointercancel", d);
@@ -5834,7 +5835,7 @@ function bb(r, { config: n, getHass: i }) {
   }
   function If(t, e, a) {
     var Fp;
-    const o = new Set(de().hidden);
+    const o = new Set(le().hidden);
     t.forEach((bt) => bt.el.classList.toggle("tfBoardHidden", o.has(bt.key)));
     const s = t.filter((bt) => !o.has(bt.key) && getComputedStyle(bt.el).display !== "none"), c = me, d = a ? { w: Math.floor((e - c) / 2) } : vr(e), f = Math.min(e, $o.full);
     let h = 0;
@@ -5849,36 +5850,36 @@ function bb(r, { config: n, getHass: i }) {
           ;
       h += bt.el.offsetHeight + (bt.key === "title" ? $o.nameGap : $o.sumsGap);
     });
-    const k = ["favs", "wx", "energy"], C = (Be == null ? void 0 : Be.order) || ((Fp = St.home) == null ? void 0 : Fp.order), A = C ? [...C.filter((bt) => k.includes(bt)), ...k.filter((bt) => !C.includes(bt))] : k;
+    const x = ["favs", "wx", "energy"], C = (Be == null ? void 0 : Be.order) || ((Fp = St.home) == null ? void 0 : Fp.order), A = C ? [...C.filter((bt) => x.includes(bt)), ...x.filter((bt) => !C.includes(bt))] : x;
     Rd = A;
-    const I = s.filter((bt) => k.includes(bt.key) && !(y && bt.key === "favs")).sort((bt, It) => A.indexOf(bt.key) - A.indexOf(It.key));
+    const I = s.filter((bt) => x.includes(bt.key) && !(y && bt.key === "favs")).sort((bt, It) => A.indexOf(bt.key) - A.indexOf(It.key));
     vi = /* @__PURE__ */ new Map();
-    const q = (bt, It) => {
+    const F = (bt, It) => {
       if (vi.set(bt.key, It), Object.assign(bt.el.style, { width: It.w + "px", height: It.h + "px" }), Be != null && Be.on && Be.key === bt.key) {
         kl(It);
         return;
       }
       Object.assign(bt.el.style, { left: It.x + "px", top: It.y + "px" });
-    }, P = a ? e : 2 * d.w + c, L = $o.row, Q = Ed() === "stacked" && !a && I.length > 0;
-    let R = 0, W = 0, ot = h;
+    }, P = a ? e : 2 * d.w + c, L = $o.row, at = Ed() === "stacked" && !a && I.length > 0;
+    let H = 0, q = 0, Q = h;
     I.forEach((bt) => {
-      bt.el.classList.add("tfBoardItem"), bt.el.dataset.rows = 5, bt.el.dataset.cols = 2, bt.el.toggleAttribute("data-narrow", !1), !Q && R && R + P > e && (h += W + c, R = 0, W = 0);
+      bt.el.classList.add("tfBoardItem"), bt.el.dataset.rows = 5, bt.el.dataset.cols = 2, bt.el.toggleAttribute("data-narrow", !1), !at && H && H + P > e && (h += q + c, H = 0, q = 0);
       let It = L;
-      if ((a || bt.key === "favs") && (Object.assign(bt.el.style, { width: P + "px", height: "" }), It = bt.el.offsetHeight), Q) {
-        q(bt, { x: 0, y: ot, w: P, h: It }), ot += It + c;
+      if ((a || bt.key === "favs") && (Object.assign(bt.el.style, { width: P + "px", height: "" }), It = bt.el.offsetHeight), at) {
+        F(bt, { x: 0, y: Q, w: P, h: It }), Q += It + c;
         return;
       }
-      q(bt, { x: R, y: h, w: P, h: It }), R += P + c, W = Math.max(W, It);
-    }), I.length && !Q && (h += W + c);
-    const Pt = Q ? P + c : 0, Dt = Q ? e - P - c : e, Vt = a ? "l" : Dd(), gt = Td[Vt], Ct = xl(), ae = Uo("byFloor"), re = d.w, be = gt.h, we = a ? 2 : Math.max(1, Math.floor((Dt + c) / (re + c))), te = new Map(s.filter((bt) => _o(bt.key)).map((bt) => [bt.key, bt])), aa = (ae ? Of() : [{ id: "", name: "", icon: "", rooms: jt }]).map((bt) => ({ ...bt, cards: bt.rooms.map((It) => te.get("room:" + It.id)).filter(Boolean) })).filter((bt) => bt.cards.length), fa = Ct === "bento", Eo = fa && Uo("bentoMixed"), xr = fa && ae && Uo("bentoBoxes"), Ti = Ct === "columns" && ae && !a, uo = 12, Np = (bt) => bt.name ? $o.floorHead + $o.floorGap : 0, Di = (bt, It, Ie) => {
+      F(bt, { x: H, y: h, w: P, h: It }), H += P + c, q = Math.max(q, It);
+    }), I.length && !at && (h += q + c);
+    const Ct = at ? P + c : 0, Tt = at ? e - P - c : e, Vt = a ? "l" : Dd(), gt = Td[Vt], At = xl(), ae = Uo("byFloor"), re = d.w, be = gt.h, we = a ? 2 : Math.max(1, Math.floor((Tt + c) / (re + c))), te = new Map(s.filter((bt) => Ua(bt.key)).map((bt) => [bt.key, bt])), aa = (ae ? Of() : [{ id: "", name: "", icon: "", rooms: jt }]).map((bt) => ({ ...bt, cards: bt.rooms.map((It) => te.get("room:" + It.id)).filter(Boolean) })).filter((bt) => bt.cards.length), fa = At === "bento", Eo = fa && Uo("bentoMixed"), xr = fa && ae && Uo("bentoBoxes"), Ti = At === "columns" && ae && !a, fo = 12, Np = (bt) => bt.name ? $o.floorHead + $o.floorGap : 0, Di = (bt, It, Ie) => {
       const Kt = /* @__PURE__ */ new Set(), pe = [];
       bt.cards.forEach((ee, Bo) => {
         const kr = Eo && Bo === 0 && It >= 2 && bt.cards.length > 1, ea = kr ? 2 : 1, Qo = kr && !a ? 2 : 1;
         ee.el.classList.add("tfBoardItem"), ee.el.dataset.cols = ea, ee.el.toggleAttribute("data-narrow", !1);
         for (let on = 0; ; on++) {
-          const rn = [...Array(Math.max(0, It - ea + 1)).keys()].find((Ei) => [...Array(ea).keys()].every((fo) => [...Array(Qo).keys()].every((Ls) => !Kt.has(on + Ls + "," + (Ei + fo)))));
+          const rn = [...Array(Math.max(0, It - ea + 1)).keys()].find((Ei) => [...Array(ea).keys()].every((mo) => [...Array(Qo).keys()].every((Ls) => !Kt.has(on + Ls + "," + (Ei + mo)))));
           if (rn != null) {
-            [...Array(ea).keys()].forEach((Ei) => [...Array(Qo).keys()].forEach((fo) => Kt.add(on + fo + "," + (rn + Ei)))), pe.push({ it: ee, r: on, c: rn, sc: ea, sr: Qo });
+            [...Array(ea).keys()].forEach((Ei) => [...Array(Qo).keys()].forEach((mo) => Kt.add(on + mo + "," + (rn + Ei)))), pe.push({ it: ee, r: on, c: rn, sc: ea, sr: Qo });
             break;
           }
         }
@@ -5898,21 +5899,21 @@ function bb(r, { config: n, getHass: i }) {
     }, uc = new Map([...O.querySelectorAll(":scope > .hcFloor")].map((bt) => [bt.dataset.floor, bt])), fc = new Map([...O.querySelectorAll(":scope > .hcFloorBox")].map((bt) => [bt.dataset.floor, bt])), Ip = [], r0 = (bt, It, Ie, Kt) => {
       if (!bt.name) return;
       let pe = uc.get(bt.id);
-      uc.delete(bt.id), pe || (pe = Object.assign(document.createElement("div"), { className: "hcFloor" }), pe.dataset.floor = bt.id, O.appendChild(pe)), pe.dataset.sig !== bt.name && (pe.dataset.sig = bt.name, pe.innerHTML = '<h2 class="hcFloorName">' + F(bt.name) + "</h2>"), Object.assign(pe.style, { left: It + "px", top: Ie + "px", width: Kt + "px" }), Ip.push(pe);
+      uc.delete(bt.id), pe || (pe = Object.assign(document.createElement("div"), { className: "hcFloor" }), pe.dataset.floor = bt.id, O.appendChild(pe)), pe.dataset.sig !== bt.name && (pe.dataset.sig = bt.name, pe.innerHTML = '<h2 class="hcFloorName">' + W(bt.name) + "</h2>"), Object.assign(pe.style, { left: It + "px", top: Ie + "px", width: Kt + "px" }), Ip.push(pe);
     }, n0 = (bt, It, Ie, Kt, pe) => {
       let he = fc.get(bt.id);
       fc.delete(bt.id), he || (he = Object.assign(document.createElement("div"), { className: "hcFloorBox" }), he.dataset.floor = bt.id, he.setAttribute("aria-hidden", "true"), O.prepend(he)), Object.assign(he.style, { left: It + "px", top: Ie + "px", width: Kt + "px", height: pe + "px" });
     }, i0 = (bt) => parseFloat(getComputedStyle(bt.cards[0].el).paddingLeft) || 0, mc = (bt, It, Ie, Kt, pe = 0) => {
-      r0(bt, Ie + pe, Kt, (It.w ?? e) - pe), It.places.forEach((he) => q(he.it, { x: Ie + he.x, y: Kt + he.y, w: he.w, h: he.h }));
+      r0(bt, Ie + pe, Kt, (It.w ?? e) - pe), It.places.forEach((he) => F(he.it, { x: Ie + he.x, y: Kt + he.y, w: he.w, h: he.h }));
     };
-    if (aa.length && I.length && !Q && (h += $o.floorTop), Ti) {
+    if (aa.length && I.length && !at && (h += $o.floorTop), Ti) {
       let bt = 0, It = h;
       aa.forEach((Ie) => {
         const Kt = { ...Di(Ie, 1, re), w: re };
-        bt && bt + re > Dt && (h = It + c + $o.floorTop, bt = 0), mc(Ie, Kt, Pt + bt, h), It = Math.max(It, h + Kt.h), bt += re + c;
+        bt && bt + re > Tt && (h = It + c + $o.floorTop, bt = 0), mc(Ie, Kt, Ct + bt, h), It = Math.max(It, h + Kt.h), bt += re + c;
       }), h = It + c;
     } else if (xr) {
-      let bt = [{ x0: 0, x1: Dt, t: h }];
+      let bt = [{ x0: 0, x1: Tt, t: h }];
       const It = (Kt, pe) => Math.max(...bt.filter((he) => he.x1 > Kt && he.x0 < pe).map((he) => he.t)), Ie = (Kt, pe, he) => {
         const Xt = [];
         bt.forEach((Ce) => {
@@ -5922,27 +5923,27 @@ function bb(r, { config: n, getHass: i }) {
       aa.forEach((Kt) => {
         const pe = Kt.cards.length + (Eo && Kt.cards.length > 1 ? 3 : 0);
         let he = a ? 2 : Math.min(we, Math.max(Eo && Kt.cards.length > 1 ? 2 : 1, pe <= 3 ? pe : Math.ceil(pe / 2)));
-        for (; !a && he > 1 && he * re + (he - 1) * c + 2 * uo > Dt; ) he--;
+        for (; !a && he > 1 && he * re + (he - 1) * c + 2 * fo > Tt; ) he--;
         let Xt = null;
         for (let ea = he; ea >= (a ? he : 1); ea--) {
-          const Qo = Math.min(re, Math.floor((Dt - 2 * uo - (ea - 1) * c) / ea)), on = { ...Di(Kt, ea, Qo), w: ea * Qo + (ea - 1) * c }, rn = on.w + 2 * uo, Ei = on.h + 2 * uo;
-          bt.map((fo) => fo.x0).filter((fo) => fo + rn <= Dt + 0.5).forEach((fo) => {
-            const Ls = It(fo, fo + rn);
-            (!Xt || Ls < Xt.t - 0.5) && (Xt = { cc: ea, inner: Qo, bw: rn, h: Ei, t: Ls, x: fo });
+          const Qo = Math.min(re, Math.floor((Tt - 2 * fo - (ea - 1) * c) / ea)), on = { ...Di(Kt, ea, Qo), w: ea * Qo + (ea - 1) * c }, rn = on.w + 2 * fo, Ei = on.h + 2 * fo;
+          bt.map((mo) => mo.x0).filter((mo) => mo + rn <= Tt + 0.5).forEach((mo) => {
+            const Ls = It(mo, mo + rn);
+            (!Xt || Ls < Xt.t - 0.5) && (Xt = { cc: ea, inner: Qo, bw: rn, h: Ei, t: Ls, x: mo });
           });
         }
         if (!Xt) {
-          const ea = Math.min(re, Dt - 2 * uo), Qo = Di(Kt, 1, ea);
-          Xt = { cc: 1, inner: ea, bw: ea + 2 * uo, h: Qo.h + 2 * uo, t: It(0, Dt), x: 0 };
+          const ea = Math.min(re, Tt - 2 * fo), Qo = Di(Kt, 1, ea);
+          Xt = { cc: 1, inner: ea, bw: ea + 2 * fo, h: Qo.h + 2 * fo, t: It(0, Tt), x: 0 };
         }
         const Ce = { ...Di(Kt, Xt.cc, Xt.inner), w: Xt.cc * Xt.inner + (Xt.cc - 1) * c }, Oa = Xt.bw, ee = Xt.h, Bo = Xt.x, kr = Xt.t;
-        n0(Kt, Pt + Bo, kr, Oa, ee), mc(Kt, Ce, Pt + Bo + uo, kr + uo, i0(Kt)), Ie(Bo, Math.min(Dt, Bo + Oa + c), kr + ee + c);
+        n0(Kt, Ct + Bo, kr, Oa, ee), mc(Kt, Ce, Ct + Bo + fo, kr + fo, i0(Kt)), Ie(Bo, Math.min(Tt, Bo + Oa + c), kr + ee + c);
       }), h = Math.max(...bt.map((Kt) => Kt.t));
     } else {
       const bt = (It) => {
         var he;
         if (!((he = St.home) != null && he.fitTogether) || a) return we;
-        const Ie = Q ? ot - c - h : null, Kt = (Xt) => {
+        const Ie = at ? Q - c - h : null, Kt = (Xt) => {
           const Ce = It.cards.length + (Eo && It.cards.length > 1 && Xt >= 2 ? 3 : 0), Oa = Math.ceil(Ce / Xt);
           return { holes: Oa * Xt - Ce, rows: Oa, h: Np(It) + Oa * be + (Oa - 1) * c, w: Xt * re + (Xt - 1) * c };
         }, pe = (Xt) => Xt.holes === 0 || fa && Xt.holes === 1 && Xt.rows > 1;
@@ -5959,10 +5960,10 @@ function bb(r, { config: n, getHass: i }) {
       aa.forEach((It, Ie) => {
         Ie && (h += $o.floorTop);
         const Kt = Di(It, bt(It), re);
-        mc(It, { ...Kt, w: Dt }, Pt, h), h += Kt.h + c;
+        mc(It, { ...Kt, w: Tt }, Ct, h), h += Kt.h + c;
       });
     }
-    Q && (h = Math.max(h, ot)), uc.forEach((bt) => bt.remove()), fc.forEach((bt) => bt.remove()), Be != null && Be.on || kl(null), O.style.height = Math.max(0, h - c) + "px", wl([..._.map((bt) => bt.el), ...I.map((bt) => bt.el), ...Ip, ...aa.flatMap((bt) => bt.cards.map((It) => It.el))]), Sl(!1), t.forEach((bt) => [...bt.el.children].forEach((It) => It.toggleAttribute("inert", Lo)));
+    at && (h = Math.max(h, Q)), uc.forEach((bt) => bt.remove()), fc.forEach((bt) => bt.remove()), Be != null && Be.on || kl(null), O.style.height = Math.max(0, h - c) + "px", wl([..._.map((bt) => bt.el), ...I.map((bt) => bt.el), ...Ip, ...aa.flatMap((bt) => bt.cards.map((It) => It.el))]), Sl(!1), t.forEach((bt) => [...bt.el.children].forEach((It) => It.toggleAttribute("inert", Lo)));
     const gc = O.querySelector(".tfDash-favs>.activityRows");
     gc && (gc.classList.toggle("hcFadeList", !y), Pd(gc)), requestAnimationFrame(() => u.classList.add("tfBoardReady")), t.forEach((bt) => Ml.observe(bt.el)), Oe();
   }
@@ -5974,10 +5975,10 @@ function bb(r, { config: n, getHass: i }) {
     ne || fs();
   });
   function Ff(t, e, a) {
-    const o = a + me, s = t * a + (t - 1) * me, c = e * Ua - me, d = me / 2, f = o / Math.max(1, Math.round(o / (Ua / 4))), h = Ua / 4, y = 6;
+    const o = a + me, s = t * a + (t - 1) * me, c = e * Ya - me, d = me / 2, f = o / Math.max(1, Math.round(o / (Ya / 4))), h = Ya / 4, y = 6;
     let _ = "";
-    for (let k = 0; k <= t; k++) for (let C = 0; C <= e; C++) {
-      const A = k * o - d, I = C * Ua - d;
+    for (let x = 0; x <= t; x++) for (let C = 0; C <= e; C++) {
+      const A = x * o - d, I = C * Ya - d;
       _ += "M" + (A - y) + " " + I + "H" + (A + y) + "M" + A + " " + (I - y) + "V" + (I + y);
     }
     return '<svg width="' + s + '" height="' + c + '" viewBox="0 0 ' + s + " " + c + '"><defs><pattern id="tfGridDots" patternUnits="userSpaceOnUse" x="' + -d + '" y="' + -d + '" width="' + f.toFixed(3) + '" height="' + h + '"><circle cx="0" cy="0" r="1.4"></circle><circle cx="' + f.toFixed(3) + '" cy="0" r="1.4"></circle><circle cx="0" cy="' + h + '" r="1.4"></circle><circle cx="' + f.toFixed(3) + '" cy="' + h + '" r="1.4"></circle></pattern></defs><rect class="tfGridDots" x="' + -d + '" y="' + -d + '" width="' + (s + me) + '" height="' + (c + me) + '" fill="url(#tfGridDots)"></rect><path class="tfGridCross" d="' + _ + '"></path></svg>';
@@ -5985,16 +5986,16 @@ function bb(r, { config: n, getHass: i }) {
   function Sl(t, e = [], a = /* @__PURE__ */ new Map(), o = 0, s = 1, c = bi) {
     O.querySelectorAll(".tfEditChips").forEach((_) => {
       (!t || !_.closest(".tfBoardItem")) && _.remove();
-    }), O.querySelectorAll(".tfFavHides").forEach((_) => _.remove()), O.querySelectorAll(".tfBoardItem").forEach((_) => [..._.children].forEach((k) => {
-      k.classList.contains("tfEditChips") || k.toggleAttribute("inert", t);
+    }), O.querySelectorAll(".tfFavHides").forEach((_) => _.remove()), O.querySelectorAll(".tfBoardItem").forEach((_) => [..._.children].forEach((x) => {
+      x.classList.contains("tfEditChips") || x.toggleAttribute("inert", t);
     }));
     let d = O.querySelector(".tfBoardCells"), f = O.querySelector(".tfBoardLand");
     if (!t)
       return d == null || d.remove(), f == null || f.remove(), Co(), o;
     const h = hs + kf;
-    if (d || (d = Object.assign(document.createElement("div"), { className: "tfBoardCells" }), d.setAttribute("aria-hidden", "true"), O.prepend(d)), d.style.top = br + "px", d.dataset.size !== s + "x" + h + "x" + c && (d.dataset.size = s + "x" + h + "x" + c, d.innerHTML = Ff(s, h, c)), o = Math.max(o, br + h * Ua - me), e.forEach((_) => {
-      const k = _.el;
-      !k || k.querySelector(":scope > .tfEditChips") || k.insertAdjacentHTML("beforeend", '<div class="tfEditChips"><span class="tfEditGrip" aria-hidden="true">' + Ni + '</span><button class="tfEditChip" type="button" data-board-more="' + F(_.key) + '" aria-label="' + F(Ya(_.key)) + ' options" aria-haspopup="menu">' + lb + "</button></div>");
+    if (d || (d = Object.assign(document.createElement("div"), { className: "tfBoardCells" }), d.setAttribute("aria-hidden", "true"), O.prepend(d)), d.style.top = br + "px", d.dataset.size !== s + "x" + h + "x" + c && (d.dataset.size = s + "x" + h + "x" + c, d.innerHTML = Ff(s, h, c)), o = Math.max(o, br + h * Ya - me), e.forEach((_) => {
+      const x = _.el;
+      !x || x.querySelector(":scope > .tfEditChips") || x.insertAdjacentHTML("beforeend", '<div class="tfEditChips"><span class="tfEditGrip" aria-hidden="true">' + Ni + '</span><button class="tfEditChip" type="button" data-board-more="' + W(_.key) + '" aria-label="' + W(Za(_.key)) + ' options" aria-haspopup="menu">' + lb + "</button></div>");
     }), ne && a.has(ne.key)) {
       f || (f = Object.assign(document.createElement("div"), { className: "tfBoardLand" }), O.appendChild(f));
       const _ = a.get(ne.key);
@@ -6003,9 +6004,9 @@ function bb(r, { config: n, getHass: i }) {
     const y = O.querySelector(".tfDash-favs.tfBoardItem:not(.tfBoardHidden)");
     if (y) {
       const _ = y.getBoundingClientRect();
-      y.insertAdjacentHTML("beforeend", '<div class="tfFavHides">' + [...y.querySelectorAll('[data-k^="fav:"]')].map((k) => {
-        const C = k.getBoundingClientRect(), A = k.dataset.k.slice(4);
-        return '<button class="tfFavHide" type="button" data-fav-hide="' + F(A) + '" aria-label="Hide ' + F(wt(A)) + ' from the dashboard" style="left:' + Math.round(C.right - _.left - 42) + "px;top:" + Math.round(C.top - _.top + (C.height - 32) / 2) + 'px">' + Jh + "</button>";
+      y.insertAdjacentHTML("beforeend", '<div class="tfFavHides">' + [...y.querySelectorAll('[data-k^="fav:"]')].map((x) => {
+        const C = x.getBoundingClientRect(), A = x.dataset.k.slice(4);
+        return '<button class="tfFavHide" type="button" data-fav-hide="' + W(A) + '" aria-label="Hide ' + W(wt(A)) + ' from the dashboard" style="left:' + Math.round(C.right - _.left - 42) + "px;top:" + Math.round(C.top - _.top + (C.height - 32) / 2) + 'px">' + Jh + "</button>";
       }).join("") + "</div>");
     }
     return o;
@@ -6015,16 +6016,16 @@ function bb(r, { config: n, getHass: i }) {
     Ma = t, t || (ne = null, Yo = Zo = !1, Co()), Qe(), t ? (_l = JSON.stringify(St), Hn(Zt, "Edit custom dashboard", null)) : _l && JSON.stringify(St) !== _l && Sa("Changes saved");
   }
   function qf(t, e) {
-    var P, L;
+    var at, H, q;
     Co();
-    const a = Ur.get(t), { n: o } = vr(O.clientWidth), s = de(), c = s.spans[t] ?? (_o(t) ? 1 : 2);
+    const a = Ur.get(t), { n: o } = vr(O.clientWidth), s = le(), c = s.spans[t] ?? (Ua(t) ? 1 : 2);
     if (!a) return;
-    const d = a.cols >= o, f = (Q, R, W) => '<button type="button" role="menuitem" data-board-act="' + Q + '"' + (W ? " disabled" : "") + ">" + R + "</button>", h = Object.assign(document.createElement("div"), { className: "tfBoardMenu" });
-    h.setAttribute("role", "menu"), h.setAttribute("aria-label", Ya(t) + " options");
-    const y = O.querySelector('.tfDashTiles > [data-k="' + CSS.escape(t) + '"]'), _ = Md(t), k = $r(t), C = '<div class="tfHeight" role="group" aria-label="Height"><span class="tfHeightLabel" aria-hidden="true">Height</span><div class="tfHeightTabs">' + xd.map((Q, R) => '<button type="button" role="menuitemradio" aria-checked="' + (R + 1 === k) + '" aria-label="' + Q + ", " + (R + 1) + (R ? " rows" : " row") + '" data-board-act="h:' + (R + 1) + '"' + (R < _ ? "" : " disabled") + ">" + Q + "</button>").join("") + "</div></div>", A = Mf.includes(t) || _o(t) ? '<div class="tfHeight tfWidth" role="group" aria-label="Width"><span class="tfHeightLabel" aria-hidden="true">Width</span><div class="tfHeightTabs">' + Sf.map((Q, R) => '<button type="button" role="menuitemradio" aria-checked="' + (R + 1 === Math.min(c, o)) + '" aria-label="' + Q + ", " + (R + 1) + (R ? " columns" : " column") + '" data-board-act="w:' + (R + 1) + '"' + (R < o ? "" : " disabled") + ">" + Q + "</button>").join("") + "</div></div>" : "", I = t === "radar" ? '<div class="tfHeight tfSource" role="group" aria-label="Source"><span class="tfHeightLabel" aria-hidden="true">Source</span><div class="tfSourceList">' + Js().map(([Q, R]) => '<button type="button" role="menuitemradio" aria-checked="' + (Q === ai()) + '" data-board-act="src:' + F(Q) + '">' + F(R) + "</button>").join("") + "</div></div>" : "";
-    h.innerHTML = C + A + I + (t === "energy" ? f("graph", (((P = s.opts.energy) == null ? void 0 : P.graph) || "above") === "above" ? "Graph below" : "Graph above") : "") + f("left", "Move left", d || a.col === 0) + f("right", "Move right", d || a.col + a.cols >= o) + f("up", "Move up", a.row <= 0) + f("down", "Move down") + (y ? f("remove", "Remove") : f("hide", "Hide")), O.appendChild(h);
-    const q = Math.min(a.x + a.w - h.offsetWidth, O.clientWidth - h.offsetWidth);
-    Object.assign(h.style, { left: Math.max(0, q) + "px", top: a.y + 28 + "px" }), ha = { key: t, menu: h, opener: e }, (L = h.querySelector("button:not([disabled])")) == null || L.focus();
+    const d = a.cols >= o, f = (Q, Ct, Tt) => '<button type="button" role="menuitem" data-board-act="' + Q + '"' + (Tt ? " disabled" : "") + ">" + Ct + "</button>", h = Object.assign(document.createElement("div"), { className: "tfBoardMenu" });
+    h.setAttribute("role", "menu"), h.setAttribute("aria-label", Za(t) + " options");
+    const y = O.querySelector('.tfDashTiles > [data-k="' + CSS.escape(t) + '"]'), _ = Md(t), x = $r(t), C = '<div class="tfHeight" role="group" aria-label="Height"><span class="tfHeightLabel" aria-hidden="true">Height</span><div class="tfHeightTabs">' + xd.map((Q, Ct) => '<button type="button" role="menuitemradio" aria-checked="' + (Ct + 1 === x) + '" aria-label="' + Q + ", " + (Ct + 1) + (Ct ? " rows" : " row") + '" data-board-act="h:' + (Ct + 1) + '"' + (Ct < _ ? "" : " disabled") + ">" + Q + "</button>").join("") + "</div></div>", A = Mf.includes(t) || Ua(t) ? '<div class="tfHeight tfWidth" role="group" aria-label="Width"><span class="tfHeightLabel" aria-hidden="true">Width</span><div class="tfHeightTabs">' + Sf.map((Q, Ct) => '<button type="button" role="menuitemradio" aria-checked="' + (Ct + 1 === Math.min(c, o)) + '" aria-label="' + Q + ", " + (Ct + 1) + (Ct ? " columns" : " column") + '" data-board-act="w:' + (Ct + 1) + '"' + (Ct < o ? "" : " disabled") + ">" + Q + "</button>").join("") + "</div></div>" : "", I = t === "radar" ? '<div class="tfHeight tfSource" role="group" aria-label="Source"><span class="tfHeightLabel" aria-hidden="true">Source</span><div class="tfSourceList">' + Js().map(([Q, Ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Q === ai()) + '" data-board-act="src:' + W(Q) + '">' + W(Ct) + "</button>").join("") + "</div></div>" : "", F = Ua(t) && x === 1 ? ((at = s.opts[t]) == null ? void 0 : at.xs) || "callout" : null, P = F ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Show"><span class="tfHeightLabel" aria-hidden="true">Show</span><div class="tfHeightTabs">' + [["callout", "Callout"], ["devices", "Devices"]].map(([Q, Ct]) => '<button type="button" role="menuitemradio" aria-checked="' + (Q === F) + '" data-board-act="xs:' + Q + '">' + Ct + "</button>").join("") + "</div></div>" : "";
+    h.innerHTML = C + A + P + I + (t === "energy" ? f("graph", (((H = s.opts.energy) == null ? void 0 : H.graph) || "above") === "above" ? "Graph below" : "Graph above") : "") + f("left", "Move left", d || a.col === 0) + f("right", "Move right", d || a.col + a.cols >= o) + f("up", "Move up", a.row <= 0) + f("down", "Move down") + (y ? f("remove", "Remove") : f("hide", "Hide")), O.appendChild(h);
+    const L = Math.min(a.x + a.w - h.offsetWidth, O.clientWidth - h.offsetWidth);
+    Object.assign(h.style, { left: Math.max(0, L) + "px", top: a.y + 28 + "px" }), ha = { key: t, menu: h, opener: e }, (q = h.querySelector("button:not([disabled])")) == null || q.focus();
   }
   function Co(t) {
     if (!ha) return;
@@ -6038,35 +6039,35 @@ function bb(r, { config: n, getHass: i }) {
       Co(), Vf(t);
       return;
     }
-    const a = St, o = de(), s = Kr(), c = s[t] || { col: 0, row: 0 };
-    e.startsWith("w:") && (o.spans = { ...o.spans, [t]: e === "w:full" ? "full" : Number(e.slice(2)) }), e.startsWith("h:") && (o.opts = { ...o.opts, [t]: { ...o.opts[t] || {}, h: Number(e.slice(2)), tall: void 0 } }), e.startsWith("src:") && (o.opts = { ...o.opts, radar: { ...o.opts.radar || {}, source: e.slice(4) } }), e === "graph" && (o.opts = { ...o.opts, energy: { ...o.opts.energy || {}, graph: (((f = o.opts.energy) == null ? void 0 : f.graph) || "above") === "above" ? "below" : "above" } }), e === "left" && (s[t] = { ...c, col: c.col - 1 }), e === "right" && (s[t] = { ...c, col: c.col + 1 }), e === "up" && (s[t] = { ...c, row: c.row - 1 }), e === "down" && (s[t] = { ...c, row: c.row + 1 }), e === "hide" && (o.hidden = [.../* @__PURE__ */ new Set([...o.hidden, t])]), ["left", "right", "up", "down"].includes(e) && (ne = { key: t, col: s[t].col, row: s[t].row }), Pn(o, s), ne && (Qe(), ne = null, Pn(de(), Kr()));
-    const d = /^[hw]:/.test(e) && !Ge() && (ha == null ? void 0 : ha.menu.querySelector('[data-board-act="' + CSS.escape(e) + '"]'));
+    const a = St, o = le(), s = Kr(), c = s[t] || { col: 0, row: 0 };
+    e.startsWith("w:") && (o.spans = { ...o.spans, [t]: e === "w:full" ? "full" : Number(e.slice(2)) }), e.startsWith("h:") && (o.opts = { ...o.opts, [t]: { ...o.opts[t] || {}, h: Number(e.slice(2)), tall: void 0 } }), e.startsWith("xs:") && (o.opts = { ...o.opts, [t]: { ...o.opts[t] || {}, xs: e.slice(3) } }), e.startsWith("src:") && (o.opts = { ...o.opts, radar: { ...o.opts.radar || {}, source: e.slice(4) } }), e === "graph" && (o.opts = { ...o.opts, energy: { ...o.opts.energy || {}, graph: (((f = o.opts.energy) == null ? void 0 : f.graph) || "above") === "above" ? "below" : "above" } }), e === "left" && (s[t] = { ...c, col: c.col - 1 }), e === "right" && (s[t] = { ...c, col: c.col + 1 }), e === "up" && (s[t] = { ...c, row: c.row - 1 }), e === "down" && (s[t] = { ...c, row: c.row + 1 }), e === "hide" && (o.hidden = [.../* @__PURE__ */ new Set([...o.hidden, t])]), ["left", "right", "up", "down"].includes(e) && (ne = { key: t, col: s[t].col, row: s[t].row }), Pn(o, s), ne && (Qe(), ne = null, Pn(le(), Kr()));
+    const d = /^([hw]|xs):/.test(e) && !Ge() && (ha == null ? void 0 : ha.menu.querySelector('[data-board-act="' + CSS.escape(e) + '"]'));
     if (d) {
       const _ = ha;
-      d.parentElement.querySelectorAll("[aria-checked]").forEach((k) => k.setAttribute("aria-checked", String(k === d))), setTimeout(() => {
+      d.parentElement.querySelectorAll("[aria-checked]").forEach((x) => x.setAttribute("aria-checked", String(x === d))), setTimeout(() => {
         ha === _ && Co();
       }, Fe.tabs.dur);
     } else Co();
-    e === "graph" && (Ta.delete("dash:energy"), Ne()), e.startsWith("src:") && ((h = He == null ? void 0 : He.get("radar")) == null || h.refresh(), Re == null || Re.refresh()), e.startsWith("h:") && t.includes(".") && Ne(), Qe(), e !== "hide" ? (y = O.querySelector('[data-board-more="' + CSS.escape(t) + '"]')) == null || y.focus() : Sa(Ya(t) + " hidden", ys(a));
+    e === "graph" && (Ta.delete("dash:energy"), Ne()), e.startsWith("src:") && ((h = He == null ? void 0 : He.get("radar")) == null || h.refresh(), Re == null || Re.refresh()), e.startsWith("h:") && t.includes(".") && Ne(), Qe(), e !== "hide" ? (y = O.querySelector('[data-board-more="' + CSS.escape(t) + '"]')) == null || y.focus() : Sa(Za(t) + " hidden", ys(a));
   }
   const Hd = (t) => {
     var e;
     return dr.includes(t) && !(((e = St.dash) == null ? void 0 : e.cells) || {})[t] ? " added" : " put back";
   };
   function Al(t) {
-    const e = de(), a = Ya(t) + Hd(t);
+    const e = le(), a = Za(t) + Hd(t);
     Yr({ ...e, hidden: e.hidden.filter((o) => o !== t) }), Qe(), Sa(a);
   }
-  const ms = () => de().tiles || [...O.querySelectorAll(".tfDashTiles > [data-k]")].map((t) => t.dataset.k).filter((t) => !de().hidden.includes(t));
+  const ms = () => le().tiles || [...O.querySelectorAll(".tfDashTiles > [data-k]")].map((t) => t.dataset.k).filter((t) => !le().hidden.includes(t));
   function Od(t, e) {
-    const a = de();
+    const a = le();
     Pn({ ...a, tiles: t, hidden: a.hidden.filter((o) => !o.includes(".")) }, e), Ne(), Oe();
   }
   const Nd = (t) => {
-    Od([...ms().filter((e) => e !== t), t], Kr()), Sa(Ya(t) + " added"), $f(t);
+    Od([...ms().filter((e) => e !== t), t], Kr()), Sa(Za(t) + " added"), $f(t);
   }, Vf = (t) => {
     const e = St, a = Kr();
-    delete a[t], Od(ms().filter((o) => o !== t), a), Sa(Ya(t) + " removed", ys(e));
+    delete a[t], Od(ms().filter((o) => o !== t), a), Sa(Za(t) + " removed", ys(e));
   };
   let Ll = 0;
   function Sa(t, e = null, a = null) {
@@ -6205,20 +6206,20 @@ function bb(r, { config: n, getHass: i }) {
     if (c(e.col)) return !1;
     const d = /* @__PURE__ */ new Set();
     Ur.forEach((h, y) => {
-      if (y !== t) for (let _ = h.row; _ < h.row + h.rows; _++) for (let k = h.col; k < h.col + h.cols; k++) d.add(k + "," + _);
+      if (y !== t) for (let _ = h.row; _ < h.row + h.rows; _++) for (let x = h.col; x < h.col + h.cols; x++) d.add(x + "," + _);
     });
     const f = (h, y) => {
-      for (let _ = y; _ < y + e.rows; _++) for (let k = h; k < h + e.cols; k++) if (d.has(k + "," + _)) return !1;
+      for (let _ = y; _ < y + e.rows; _++) for (let x = h; x < h + e.cols; x++) if (d.has(x + "," + _)) return !1;
       return !0;
     };
     for (let h = 0; h <= hs; h++) for (let y = 0; y + e.cols <= a && c(y); y++)
       if (f(y, h))
-        return Pn(de(), { ...Kr(), [t]: { col: y, row: h } }), Qe(), !0;
+        return Pn(le(), { ...Kr(), [t]: { col: y, row: h } }), Qe(), !0;
     return !1;
   }
   const qd = /^(light|switch|cover|climate|fan|lock|valve|media_player|humidifier|vacuum|scene|script|alarm_control_panel|water_heater|input_boolean)\./, Wd = [["page", "Page"], ["cards", "Cards"], ["areas", "Areas"], ["favs", "Favourites"]];
   let Rn = "page";
-  const Yf = (t, e) => '<section class="hcRowsCard hcTrayList">' + t.map(([a, o]) => '<button class="hcRow hcConfigRow" type="button" ' + e + '="' + a + '"><span class="hcRowText"><span class="hcRowName">' + F(o) + '</span></span><span class="hcRowEnd">' + jc + "</span></button>").join("") + "</section>", Hn = (t, e, a, o) => {
+  const Yf = (t, e) => '<section class="hcRowsCard hcTrayList">' + t.map(([a, o]) => '<button class="hcRow hcConfigRow" type="button" ' + e + '="' + a + '"><span class="hcRowText"><span class="hcRowName">' + W(o) + '</span></span><span class="hcRowEnd">' + jc + "</span></button>").join("") + "</section>", Hn = (t, e, a, o) => {
     t.classList.toggle("hcTrayIn", !!a), t.querySelector(".tfTrayHead .activityTitle").textContent = a ? o : e, t.querySelector(".tfTrayInner").scrollTop = 0;
   }, Zf = '<button class="back hcTrayBack" type="button" data-tray-back aria-label="Back">' + Oc + "</button>", Kf = (t) => t.matches('[data-tray="welcome"],[data-tray="phone"]') ? "page" : t.querySelector("[data-room-add]") ? "areas" : t.querySelector('[data-tray="favs"]') ? "favs" : "cards";
   function Bl(t = !1) {
@@ -6236,18 +6237,18 @@ function bb(r, { config: n, getHass: i }) {
   const Zt = Object.assign(document.createElement("aside"), { className: "tfEditTray" });
   Zt.setAttribute("aria-label", "Edit custom dashboard"), Zt.innerHTML = '<button class="tfTrayTuck" type="button" data-tray-tuck></button><div class="tfTrayInner"><div class="tfTrayHead"><div class="activityTitle">Edit custom dashboard</div><button class="pill" type="button" data-tray-done>Done</button></div><div class="tabs rubberTabs hcTrayTabs" role="tablist" aria-label="Edit custom dashboard"><div class="rubberIndicator" aria-hidden="true"></div>' + Wd.map(([t, e], a) => '<button class="tab segBtn' + (a ? "" : " active") + '" type="button" role="tab" aria-selected="' + !a + '" data-tray-tab="' + t + '">' + e + "</button>").join("") + '</div><section class="tfTraySection" data-tray="welcome"></section><section class="tfTraySection" data-tray="cards"></section><section class="tfTraySection" data-tray="weather"></section><section class="tfTraySection"><div class="sectionLabel">Tiles</div><p class="tfTrayNote">Remove a tile from its ⋯.</p><button class="pill tfTrayAdd hcAddBtn" type="button" data-tile-add aria-expanded="false">' + Is + '<span>Add tile</span></button><div class="tfTrayPick" data-pick="tiles" hidden><input class="addInput" type="search" placeholder="Search devices" aria-label="Search devices" autocomplete="off" data-tile-search><ul class="tfTrayList" data-tray="tilepick"></ul></div></section><section class="tfTraySection"><div class="sectionLabel">Areas</div><p class="tfTrayNote">Which areas the Areas card shows. Drag to change their order, here and on Home.</p><button class="pill tfTrayAdd hcAddBtn" type="button" data-room-add aria-expanded="false">' + Is + '<span>Add area</span></button><ul class="tfTrayList" data-tray="roompick" hidden></ul><ul class="tfTrayList hcHeList" data-tray="areas"></ul></section><section class="tfTraySection" data-tray="phone"></section><section class="tfTraySection"><div class="sectionLabel">Favourites</div><ul class="tfTrayList" data-tray="favs"></ul><button class="pill tfTrayAdd hcAddBtn" type="button" data-fav-add aria-expanded="false">' + Is + '<span>Add favourite</span></button><div class="tfTrayPick" data-pick="favs" hidden><input class="addInput" type="search" placeholder="Search devices" aria-label="Search devices" autocomplete="off" data-fav-search><ul class="tfTrayList" data-tray="pick"></ul></div><div class="toggleRow tfTraySuggest" data-tray="favtitle"></div><div class="toggleRow tfTraySuggest" data-tray="suggest"></div></section></div>', u.appendChild(Zt);
   let Ao = !1, Yo = !1, Zo = !1, xi = !1, ua = null, Ko = !1;
-  const Pl = {}, co = (t, e) => {
+  const Pl = {}, po = (t, e) => {
     if (Pl[t] === e) return;
     Pl[t] = e;
     const a = Zt.querySelector('[data-tray="' + t + '"]');
     a.innerHTML = e, ja(a);
-  }, Rl = (t, e) => '<span class="tfTrayName"><span class="activityRowName">' + F(wt(t)) + '</span><span class="activityRowMeta">' + F(e) + "</span></span>", Xf = (t, e, a) => '<li class="tfTrayFav' + (e ? " off" : "") + '" data-tray-fav="' + F(t) + '"><span class="tfTrayGrip" aria-hidden="true">' + Ni + '</span><span class="tfIcon"' + ke(t, za(t)) + "></span>" + Rl(t, e ? "Hidden" + (Se.get(t) ? " · " + Se.get(t) : "") : Se.get(t) || We(t)) + '<button class="tfTrayBtn" type="button" data-fav-eye="' + F(t) + '" aria-pressed="' + !e + '" aria-label="' + (e ? "Show " : "Hide ") + F(wt(t)) + ' on the dashboard">' + (e ? Jh : cb) + "</button>" + (a ? '<button class="tfTrayBtn" type="button" data-fav-remove="' + F(t) + '" aria-label="Remove ' + F(wt(t)) + ' from favourites">' + Wc + "</button>" : "<span></span>") + "</li>";
+  }, Rl = (t, e) => '<span class="tfTrayName"><span class="activityRowName">' + W(wt(t)) + '</span><span class="activityRowMeta">' + W(e) + "</span></span>", Xf = (t, e, a) => '<li class="tfTrayFav' + (e ? " off" : "") + '" data-tray-fav="' + W(t) + '"><span class="tfTrayGrip" aria-hidden="true">' + Ni + '</span><span class="tfIcon"' + ke(t, za(t)) + "></span>" + Rl(t, e ? "Hidden" + (Se.get(t) ? " · " + Se.get(t) : "") : Se.get(t) || We(t)) + '<button class="tfTrayBtn" type="button" data-fav-eye="' + W(t) + '" aria-pressed="' + !e + '" aria-label="' + (e ? "Show " : "Hide ") + W(wt(t)) + ' on the dashboard">' + (e ? Jh : cb) + "</button>" + (a ? '<button class="tfTrayBtn" type="button" data-fav-remove="' + W(t) + '" aria-label="Remove ' + W(wt(t)) + ' from favourites">' + Wc + "</button>" : "<span></span>") + "</li>";
   function Hl(t, e, a, o) {
     const s = t.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return Object.keys(M).filter((d) => e(d) && !a.has(d) && M[d].state !== "unavailable").filter((d) => {
       const f = (wt(d) + " " + (Se.get(d) || "") + " " + d).toLowerCase();
       return s.every((h) => f.includes(h));
-    }).sort((d, f) => (Se.get(d) || "~").localeCompare(Se.get(f) || "~") || wt(d).localeCompare(wt(f))).slice(0, 40).map((d) => '<li><button class="tfTrayPickItem" type="button" ' + o + '="' + F(d) + '"><span class="tfIcon"' + ke(d, za(d)) + "></span>" + Rl(d, Se.get(d) || "—") + "</button></li>").join("") || '<li class="tfTrayNote">Nothing matches.</li>';
+    }).sort((d, f) => (Se.get(d) || "~").localeCompare(Se.get(f) || "~") || wt(d).localeCompare(wt(f))).slice(0, 40).map((d) => '<li><button class="tfTrayPickItem" type="button" ' + o + '="' + W(d) + '"><span class="tfIcon"' + ke(d, za(d)) + "></span>" + Rl(d, Se.get(d) || "—") + "</button></li>").join("") || '<li class="tfTrayNote">Nothing matches.</li>';
   }
   const Jf = "https://www.home-assistant.io/dashboards/", Vd = {
     welcome: ["Welcome message", "<p>Shows a <strong>greeting</strong> above your home's name: good morning, afternoon or evening, then your name.</p>"],
@@ -6258,7 +6259,7 @@ function bb(r, { config: n, getHass: i }) {
     sums: ["Summaries", "<p>Each summary sums up one kind of thing across your home, like <strong>Lights</strong>: how many are on.</p><ul><li>Switch one off to hide it</li><li><strong>Drag</strong> one to change the order</li></ul>"]
   }, _e = Object.assign(document.createElement("aside"), { className: "tfEditTray hcHomeTray" });
   _e.setAttribute("aria-label", "Edit Home page"), _e.toggleAttribute("inert", !0);
-  let Lo = !1, Za = !1, Ol = "", Nl = null, On = "page";
+  let Lo = !1, Ka = !1, Ol = "", Nl = null, On = "page";
   function Il(t, e) {
     const a = _e.querySelector(".hcTrayTabs"), o = a == null ? void 0 : a.querySelector(".rubberIndicator"), s = a == null ? void 0 : a.querySelector(".tab.active");
     if (!(s != null && s.offsetWidth)) {
@@ -6270,55 +6271,55 @@ function bb(r, { config: n, getHass: i }) {
     }
     o.style.transition = "none", t && e ? Ii(o, e.left, e.width, s.offsetLeft, s.offsetWidth) : (o.style.left = s.offsetLeft + "px", o.style.width = s.offsetWidth + "px");
   }
-  const Jr = (t) => '<button class="hcInfoBtn" type="button" data-info="' + t + '" aria-expanded="false" aria-label="About ' + F(Vd[t][0]) + '">' + Vc + "</button>", Ra = (t, e, a) => '<button class="switch' + (t ? " on" : "") + '" type="button" role="switch" aria-checked="' + t + '" aria-label="' + F(e) + '" ' + a + "></button>", Fl = (t) => '<button class="tfTrayBtn hcHeGrip" type="button" data-he-grip aria-label="Move ' + F(t) + '. Use the up and down arrows">' + Ni + "</button>", jd = () => {
+  const Jr = (t) => '<button class="hcInfoBtn" type="button" data-info="' + t + '" aria-expanded="false" aria-label="About ' + W(Vd[t][0]) + '">' + Vc + "</button>", Ra = (t, e, a) => '<button class="switch' + (t ? " on" : "") + '" type="button" role="switch" aria-checked="' + t + '" aria-label="' + W(e) + '" ' + a + "></button>", Fl = (t) => '<button class="tfTrayBtn hcHeGrip" type="button" data-he-grip aria-label="Move ' + W(t) + '. Use the up and down arrows">' + Ni + "</button>", jd = () => {
     var t;
     return ((t = St.home) == null ? void 0 : t.sumsWidth) === "fit";
   }, xs = () => {
     var t;
     return ((t = St.home) == null ? void 0 : t.favsAs) === "strip";
-  }, ki = (t, e, a, o) => '<div class="hcHeLine hcHeChoiceLine"><span class="activityRowName">' + t + '</span><div class="themeChoice hcHeChoice" role="group" aria-label="' + F(t) + '">' + o.map(([s, c]) => '<button class="wxLayoutBtn" type="button" ' + e + '="' + s + '" aria-pressed="' + (a === s) + '">' + c + "</button>").join("") + "</div></div>", zd = () => ds(!0).filter((t) => Hi[t.key]).map((t) => t.key);
+  }, ki = (t, e, a, o) => '<div class="hcHeLine hcHeChoiceLine"><span class="activityRowName">' + t + '</span><div class="themeChoice hcHeChoice" role="group" aria-label="' + W(t) + '">' + o.map(([s, c]) => '<button class="wxLayoutBtn" type="button" ' + e + '="' + s + '" aria-pressed="' + (a === s) + '">' + c + "</button>").join("") + "</div></div>", zd = () => ds(!0).filter((t) => Hi[t.key]).map((t) => t.key);
   function Qr() {
-    var h, y, _, k, C, A, I;
+    var h, y, _, x, C, A, I;
     if (!Lo) return;
-    const t = ia(), e = (q) => '<li class="hcHeRow" data-he-id="' + F(q) + '">' + Fl(wt(q)) + '<span class="tfIcon"' + ke(q, za(q)) + "></span>" + Rl(q, Se.get(q) || We(q)) + '<button class="tfTrayBtn" type="button" data-he-remove="' + F(q) + '" aria-label="Take ' + F(wt(q)) + ' off Favourites">' + Wc + "</button></li>", a = (q) => {
-      const P = Hi[q];
-      return '<li class="hcHeRow hcHeSum" data-he-id="' + F(q) + '"' + (P.colour && Nr(P.colour) ? ' style="' + Nr(P.colour).slice(1) + '"' : "") + ">" + Fl(P.name) + '<span class="tfIcon"' + ke("", P.icon, P.name) + '></span><span class="activityRowName">' + F(P.name) + "</span>" + Ra(il(q), P.name, 'data-he-sum="' + F(q) + '"') + "</li>";
-    }, o = ((h = _e.querySelector("[data-he-search]")) == null ? void 0 : h.value) || "", s = [["page", "Page"], ["favs", "Favourites"], ["sums", "Summaries"], ["areas", "Areas"]], c = new Set(((y = St.home) == null ? void 0 : y.areasOff) || []), d = (q) => '<li class="hcHeRow" data-he-id="' + F(q.id) + '">' + Fl(q.name) + '<span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + q.id, q.icon || "mdi:texture-box", q.name) + '></span></span><span class="activityRowName">' + F(q.name) + "</span>" + Ra(!c.has(q.id), "Show " + q.name + " on Home", 'data-he-area="' + F(q.id) + '"') + "</li>", f = {
+    const t = ia(), e = (F) => '<li class="hcHeRow" data-he-id="' + W(F) + '">' + Fl(wt(F)) + '<span class="tfIcon"' + ke(F, za(F)) + "></span>" + Rl(F, Se.get(F) || We(F)) + '<button class="tfTrayBtn" type="button" data-he-remove="' + W(F) + '" aria-label="Take ' + W(wt(F)) + ' off Favourites">' + Wc + "</button></li>", a = (F) => {
+      const P = Hi[F];
+      return '<li class="hcHeRow hcHeSum" data-he-id="' + W(F) + '"' + (P.colour && Nr(P.colour) ? ' style="' + Nr(P.colour).slice(1) + '"' : "") + ">" + Fl(P.name) + '<span class="tfIcon"' + ke("", P.icon, P.name) + '></span><span class="activityRowName">' + W(P.name) + "</span>" + Ra(il(F), P.name, 'data-he-sum="' + W(F) + '"') + "</li>";
+    }, o = ((h = _e.querySelector("[data-he-search]")) == null ? void 0 : h.value) || "", s = [["page", "Page"], ["favs", "Favourites"], ["sums", "Summaries"], ["areas", "Areas"]], c = new Set(((y = St.home) == null ? void 0 : y.areasOff) || []), d = (F) => '<li class="hcHeRow" data-he-id="' + W(F.id) + '">' + Fl(F.name) + '<span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + F.id, F.icon || "mdi:texture-box", F.name) + '></span></span><span class="activityRowName">' + W(F.name) + "</span>" + Ra(!c.has(F.id), "Show " + F.name + " on Home", 'data-he-area="' + W(F.id) + '"') + "</li>", f = {
       page: '<div class="hcHeLine"><span class="activityRowName">Welcome message</span>' + Jr("welcome") + Ra(fl(), "Welcome message", "data-he-welcome") + "</div>" + // the weather card and Energy today, where the house has them
-      (mi() ? '<div class="hcHeLine"><span class="activityRowName">Weather</span>' + Jr("weather") + Ra(!!((_ = St.home) != null && _.weather), "Weather", 'data-he-card="weather"') + "</div>" : "") + (lo != null && lo.length ? '<div class="hcHeLine"><span class="activityRowName">Energy today</span>' + Jr("energy") + Ra(!!((k = St.home) != null && k.energy), "Energy today", 'data-he-card="energy"') + "</div>" : "") + ki("Cards", "data-he-cards-as", Ed(), [["stacked", "Stacked"], ["rows", "Rows"]]) + '<hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Group by floor</span>' + Ra(Uo("byFloor"), "Group by floor", 'data-he-flag="byFloor"') + "</div>" + ki("Layout", "data-he-area-layout", xl(), [["rows", "Rows"], ["columns", "Columns"], ["bento", "Bento"]]) + (xl() === "bento" ? '<div class="hcHeLine"><span class="activityRowName">Floors as boxes</span>' + Ra(Uo("bentoBoxes"), "Floors as boxes", 'data-he-flag="bentoBoxes"') + '</div><div class="hcHeLine"><span class="activityRowName">Mixed sizes</span>' + Ra(Uo("bentoMixed"), "Mixed sizes", 'data-he-flag="bentoMixed"') + "</div>" : "") + ki("Area cards", "data-he-area-size", Dd(), [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) + // Fit together (Matt, 17 Nov): the areas as a neat block, not spread over every column that fits
+      (mi() ? '<div class="hcHeLine"><span class="activityRowName">Weather</span>' + Jr("weather") + Ra(!!((_ = St.home) != null && _.weather), "Weather", 'data-he-card="weather"') + "</div>" : "") + (co != null && co.length ? '<div class="hcHeLine"><span class="activityRowName">Energy today</span>' + Jr("energy") + Ra(!!((x = St.home) != null && x.energy), "Energy today", 'data-he-card="energy"') + "</div>" : "") + ki("Cards", "data-he-cards-as", Ed(), [["stacked", "Stacked"], ["rows", "Rows"]]) + '<hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Group by floor</span>' + Ra(Uo("byFloor"), "Group by floor", 'data-he-flag="byFloor"') + "</div>" + ki("Layout", "data-he-area-layout", xl(), [["rows", "Rows"], ["columns", "Columns"], ["bento", "Bento"]]) + (xl() === "bento" ? '<div class="hcHeLine"><span class="activityRowName">Floors as boxes</span>' + Ra(Uo("bentoBoxes"), "Floors as boxes", 'data-he-flag="bentoBoxes"') + '</div><div class="hcHeLine"><span class="activityRowName">Mixed sizes</span>' + Ra(Uo("bentoMixed"), "Mixed sizes", 'data-he-flag="bentoMixed"') + "</div>" : "") + ki("Area cards", "data-he-area-size", Dd(), [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) + // Fit together (Matt, 17 Nov): the areas as a neat block, not spread over every column that fits
       '<div class="hcHeLine"><span class="activityRowName">Fit together</span>' + Ra(!!((C = St.home) != null && C.fitTogether), "Fit together", "data-he-fit") + "</div>",
-      favs: '<div class="hcHeLine"><span class="activityRowName">Show favourites</span>' + Ra(((A = St.home) == null ? void 0 : A.favs) !== !1, "Show favourites", 'data-he-card="favs"') + '</div><hr class="hcHeRule"><div class="hcHeLabel"><span class="activityRowName">Favourite entities</span>' + Jr("favs") + "</div>" + ki("Show as", "data-he-favs-as", xs() ? "strip" : "card", [["card", "Card"], ["strip", "Strip"]]) + (xs() ? "" : '<div class="hcHeLine"><span class="activityRowName">Title</span>' + Ra(Uo("favsTitle"), "Title", 'data-he-flag="favsTitle"') + "</div>") + '<ul class="tfTrayList hcHeList" data-he-list="favs">' + (t.map(e).join("") || '<li class="tfTrayNote">No favourites yet.</li>') + '</ul><button class="pill tfTrayAdd hcAddBtn" type="button" data-he-add aria-expanded="' + Za + '">' + Is + '<span>Add favourite</span></button><div class="tfTrayPick" data-he-pick' + (Za ? "" : " hidden") + '><input class="addInput" type="search" placeholder="Search devices" aria-label="Search devices" autocomplete="off" data-he-search value="' + F(o) + '"><ul class="tfTrayList">' + (Za ? Hl(o, (q) => qd.test(q), new Set(t), "data-he-pick-id") : "") + '</ul></div><hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Suggested entities</span>' + Jr("suggest") + Ra(En(), "Suggested entities", "data-he-suggest") + "</div>",
+      favs: '<div class="hcHeLine"><span class="activityRowName">Show favourites</span>' + Ra(((A = St.home) == null ? void 0 : A.favs) !== !1, "Show favourites", 'data-he-card="favs"') + '</div><hr class="hcHeRule"><div class="hcHeLabel"><span class="activityRowName">Favourite entities</span>' + Jr("favs") + "</div>" + ki("Show as", "data-he-favs-as", xs() ? "strip" : "card", [["card", "Card"], ["strip", "Strip"]]) + (xs() ? "" : '<div class="hcHeLine"><span class="activityRowName">Title</span>' + Ra(Uo("favsTitle"), "Title", 'data-he-flag="favsTitle"') + "</div>") + '<ul class="tfTrayList hcHeList" data-he-list="favs">' + (t.map(e).join("") || '<li class="tfTrayNote">No favourites yet.</li>') + '</ul><button class="pill tfTrayAdd hcAddBtn" type="button" data-he-add aria-expanded="' + Ka + '">' + Is + '<span>Add favourite</span></button><div class="tfTrayPick" data-he-pick' + (Ka ? "" : " hidden") + '><input class="addInput" type="search" placeholder="Search devices" aria-label="Search devices" autocomplete="off" data-he-search value="' + W(o) + '"><ul class="tfTrayList">' + (Ka ? Hl(o, (F) => qd.test(F), new Set(t), "data-he-pick-id") : "") + '</ul></div><hr class="hcHeRule"><div class="hcHeLine"><span class="activityRowName">Suggested entities</span>' + Jr("suggest") + Ra(En(), "Suggested entities", "data-he-suggest") + "</div>",
       sums: '<div class="hcHeLine"><span class="activityRowName">Show summaries</span>' + Jr("sums") + Ra(((I = St.home) == null ? void 0 : I.sums) !== !1, "Show summaries", 'data-he-card="sums"') + "</div>" + ki("Width", "data-he-sums-width", jd() ? "fit" : "match", [["match", "Match the cards"], ["fit", "Fit the summaries"]]) + '<hr class="hcHeRule"><ul class="tfTrayList hcHeList" data-he-list="sums">' + zd().map(a).join("") + "</ul>",
       areas: '<p class="tfTrayNote">Which areas show on Home. Drag to change their order, here and on the custom dashboard.</p><ul class="tfTrayList hcHeList" data-he-list="areas">' + gl().map(d).join("") + "</ul>"
     };
     _e.querySelector("[data-he-body]").innerHTML = // the note about the areas page first (Matt, 12 Nov: "to the top of the rollover"), as Home Assistant's dialog has it
-    '<p class="tfTrayNote hcHeAreasNote">You can rearrange your floors and areas in the order that best represents your house on the <button type="button" class="hcHeLink" data-path="/config/areas/dashboard">areas page</button>.</p><div class="tabs rubberTabs hcTrayTabs" role="tablist" aria-label="Edit Home page"><div class="rubberIndicator" aria-hidden="true"></div>' + s.map(([q, P]) => '<button class="tab segBtn' + (q === On ? " active" : "") + '" type="button" role="tab" aria-selected="' + (q === On) + '" data-he-tab="' + q + '">' + P + "</button>").join("") + "</div>" + Yf(s, "data-he-go") + '<div class="hcHeTabBody" role="tabpanel">' + f[On] + "</div>", Il(!1), ja(_e);
+    '<p class="tfTrayNote hcHeAreasNote">You can rearrange your floors and areas in the order that best represents your house on the <button type="button" class="hcHeLink" data-path="/config/areas/dashboard">areas page</button>.</p><div class="tabs rubberTabs hcTrayTabs" role="tablist" aria-label="Edit Home page"><div class="rubberIndicator" aria-hidden="true"></div>' + s.map(([F, P]) => '<button class="tab segBtn' + (F === On ? " active" : "") + '" type="button" role="tab" aria-selected="' + (F === On) + '" data-he-tab="' + F + '">' + P + "</button>").join("") + "</div>" + Yf(s, "data-he-go") + '<div class="hcHeTabBody" role="tabpanel">' + f[On] + "</div>", Il(!1), ja(_e);
   }
   const Nn = (t) => {
     St = { ...St, ...t }, Wa(), Ne(), Qr();
   }, Ha = (t) => Nn({ home: { ...St.home || {}, ...t } });
   function ql(t) {
-    tn(), Lo = t, Za = !1, _e.classList.toggle("open", t), _e.toggleAttribute("inert", !t), u.classList.toggle("hcHomeEditing", t), m && O && Qe();
+    tn(), Lo = t, Ka = !1, _e.classList.toggle("open", t), _e.toggleAttribute("inert", !t), u.classList.toggle("hcHomeEditing", t), m && O && Qe();
     const e = l("dashEditNav"), a = _e.querySelector(".tfTrayHead");
     e && t && (Nl = e.parentElement, a.appendChild(e)), e && !t && Nl && Nl.appendChild(e), e && (e.classList.toggle("active", t), e.setAttribute("aria-pressed", String(t)), e.setAttribute("aria-label", t ? "Done editing Home" : "Edit Home page"), e.title = t ? "Done" : "Edit", e.innerHTML = t ? Qh : Fs), t ? (Ol = JSON.stringify(St), Qr(), Hn(_e, "Edit Home page", null)) : Ol && JSON.stringify(St) !== Ol && Sa("Changes saved");
   }
   _e.innerHTML = '<div class="tfTrayInner"><div class="tfTrayHead">' + Zf + '<div class="activityTitle">Edit Home page</div></div><div class="hcHeBody" data-he-body></div></div>', u.appendChild(_e);
   let Xo = null;
-  const po = Object.assign(document.createElement("div"), { className: "card hcInfoPop", hidden: !0 });
-  po.setAttribute("role", "dialog"), u.appendChild(po);
+  const ho = Object.assign(document.createElement("div"), { className: "card hcInfoPop", hidden: !0 });
+  ho.setAttribute("role", "dialog"), u.appendChild(ho);
   function tn() {
-    Xo && (Xo.setAttribute("aria-expanded", "false"), Xo = null, po.hidden = !0);
+    Xo && (Xo.setAttribute("aria-expanded", "false"), Xo = null, ho.hidden = !0);
   }
   function Gd(t) {
     const e = Xo;
     if (tn(), e === t) return;
     const [a, o] = Vd[t.dataset.info];
-    po.setAttribute("aria-label", a), po.innerHTML = '<div class="hcInfoTitle">' + F(a) + '</div><div class="hcInfoText">' + o + '</div><a class="hcInfoMore" href="' + Jf + '" target="_blank" rel="noopener">Learn more</a>', po.hidden = !1, Xo = t, t.setAttribute("aria-expanded", "true");
-    const s = t.getBoundingClientRect(), c = po.offsetWidth, d = po.offsetHeight;
-    po.style.left = Math.max(8, Math.min(innerWidth - c - 8, s.left + s.width / 2 - c / 2)) + "px", po.style.top = (s.bottom + 8 + d > innerHeight - 8 ? Math.max(8, s.top - 8 - d) : s.bottom + 8) + "px";
+    ho.setAttribute("aria-label", a), ho.innerHTML = '<div class="hcInfoTitle">' + W(a) + '</div><div class="hcInfoText">' + o + '</div><a class="hcInfoMore" href="' + Jf + '" target="_blank" rel="noopener">Learn more</a>', ho.hidden = !1, Xo = t, t.setAttribute("aria-expanded", "true");
+    const s = t.getBoundingClientRect(), c = ho.offsetWidth, d = ho.offsetHeight;
+    ho.style.left = Math.max(8, Math.min(innerWidth - c - 8, s.left + s.width / 2 - c / 2)) + "px", ho.style.top = (s.bottom + 8 + d > innerHeight - 8 ? Math.max(8, s.top - 8 - d) : s.bottom + 8) + "px";
   }
   r.addEventListener("pointerdown", (t) => {
-    Xo && !t.composedPath().some((e) => e === po || e === Xo) && tn();
+    Xo && !t.composedPath().some((e) => e === ho || e === Xo) && tn();
   }, !0), r.addEventListener("keydown", (t) => {
     var e;
     if (t.key === "Escape") {
@@ -6328,8 +6329,8 @@ function bb(r, { config: n, getHass: i }) {
         tn(), a.focus();
         return;
       }
-      if (Za) {
-        t.stopPropagation(), Za = !1, Qr();
+      if (Ka) {
+        t.stopPropagation(), Ka = !1, Qr();
         return;
       }
       Lo && (t.stopPropagation(), ql(!1), (e = l("dashEditNav")) == null || e.focus());
@@ -6356,7 +6357,7 @@ function bb(r, { config: n, getHass: i }) {
       a.focus(), a.setSelectionRange(e, e);
     }
   }), _e.addEventListener("click", (t) => {
-    var P, L, Q, R;
+    var P, L, at, H;
     const e = t.target, a = e.closest("[data-info]");
     if (a) {
       Gd(a);
@@ -6364,7 +6365,7 @@ function bb(r, { config: n, getHass: i }) {
     }
     const o = e.closest("[data-he-go]");
     if (o) {
-      On = o.dataset.heGo, Za = !1, tn(), Qr(), Hn(_e, "Edit Home page", On, o.textContent);
+      On = o.dataset.heGo, Ka = !1, tn(), Qr(), Hn(_e, "Edit Home page", On, o.textContent);
       return;
     }
     if (e.closest("[data-tray-back]")) {
@@ -6373,8 +6374,8 @@ function bb(r, { config: n, getHass: i }) {
     }
     const s = e.closest("[data-he-tab]");
     if (s) {
-      const W = _e.querySelector(".hcTrayTabs .rubberIndicator"), ot = { left: W.offsetLeft, width: W.offsetWidth };
-      On = s.dataset.heTab, Za = !1, tn(), Qr(), Il(!0, ot), _e.querySelector(".tfTrayInner").scrollTop = 0;
+      const q = _e.querySelector(".hcTrayTabs .rubberIndicator"), Q = { left: q.offsetLeft, width: q.offsetWidth };
+      On = s.dataset.heTab, Ka = !1, tn(), Qr(), Il(!0, Q), _e.querySelector(".tfTrayInner").scrollTop = 0;
       return;
     }
     if (e.closest("[data-he-welcome]")) {
@@ -6383,8 +6384,8 @@ function bb(r, { config: n, getHass: i }) {
     }
     const c = e.closest("[data-he-card]");
     if (c) {
-      const W = c.dataset.heCard, ot = ["sums", "favs"].includes(W) ? ((P = St.home) == null ? void 0 : P[W]) !== !1 : !!((L = St.home) != null && L[W]);
-      Ha({ [W]: !ot });
+      const q = c.dataset.heCard, Q = ["sums", "favs"].includes(q) ? ((P = St.home) == null ? void 0 : P[q]) !== !1 : !!((L = St.home) != null && L[q]);
+      Ha({ [q]: !Q });
       return;
     }
     const d = e.closest("[data-he-favs-as]");
@@ -6408,7 +6409,7 @@ function bb(r, { config: n, getHass: i }) {
       return;
     }
     if (e.closest("[data-he-fit]")) {
-      Ha({ fitTogether: !((Q = St.home) != null && Q.fitTogether) });
+      Ha({ fitTogether: !((at = St.home) != null && at.fitTogether) });
       return;
     }
     const _ = e.closest("[data-he-cards-as]");
@@ -6416,10 +6417,10 @@ function bb(r, { config: n, getHass: i }) {
       Ha({ cardsAs: _.dataset.heCardsAs });
       return;
     }
-    const k = e.closest("[data-he-flag]");
-    if (k) {
-      const W = k.dataset.heFlag;
-      Ha({ [W]: !Uo(W) }), W === "favsTitle" && Ka();
+    const x = e.closest("[data-he-flag]");
+    if (x) {
+      const q = x.dataset.heFlag;
+      Ha({ [q]: !Uo(q) }), q === "favsTitle" && Xa();
       return;
     }
     if (e.closest("[data-he-suggest]")) {
@@ -6428,44 +6429,44 @@ function bb(r, { config: n, getHass: i }) {
     }
     const C = e.closest("[data-he-area]");
     if (C) {
-      const W = new Set(((R = St.home) == null ? void 0 : R.areasOff) || []), ot = C.dataset.heArea;
-      W.has(ot) ? W.delete(ot) : W.add(ot), Ha({ areasOff: [...W] });
+      const q = new Set(((H = St.home) == null ? void 0 : H.areasOff) || []), Q = C.dataset.heArea;
+      q.has(Q) ? q.delete(Q) : q.add(Q), Ha({ areasOff: [...q] });
       return;
     }
     const A = e.closest("[data-he-sum]");
     if (A) {
-      const W = A.dataset.heSum, ot = !il(W), Pt = St.home || {};
-      Ha(Zh.includes(W) ? { shownSums: ot ? [...Pt.shownSums || [], W] : (Pt.shownSums || []).filter((Dt) => Dt !== W) } : { hiddenSums: ot ? (Pt.hiddenSums || []).filter((Dt) => Dt !== W) : [...Pt.hiddenSums || [], W] });
+      const q = A.dataset.heSum, Q = !il(q), Ct = St.home || {};
+      Ha(Zh.includes(q) ? { shownSums: Q ? [...Ct.shownSums || [], q] : (Ct.shownSums || []).filter((Tt) => Tt !== q) } : { hiddenSums: Q ? (Ct.hiddenSums || []).filter((Tt) => Tt !== q) : [...Ct.hiddenSums || [], q] });
       return;
     }
     const I = e.closest("[data-he-remove]");
     if (I) {
-      Nn({ favourites: ia().filter((W) => W !== I.dataset.heRemove) });
+      Nn({ favourites: ia().filter((q) => q !== I.dataset.heRemove) });
       return;
     }
     if (e.closest("[data-he-add]")) {
-      Za = !Za, Qr(), Za && _e.querySelector("[data-he-search]").focus({ preventScroll: !0 });
+      Ka = !Ka, Qr(), Ka && _e.querySelector("[data-he-search]").focus({ preventScroll: !0 });
       return;
     }
-    const q = e.closest("[data-he-pick-id]");
-    q && (Za = !1, _e.querySelector("[data-he-search]").value = "", Nn({ favourites: [...ia(), q.dataset.hePickId] }));
+    const F = e.closest("[data-he-pick-id]");
+    F && (Ka = !1, _e.querySelector("[data-he-search]").value = "", Nn({ favourites: [...ia(), F.dataset.hePickId] }));
   });
   function Oe() {
-    var _, k, C;
+    var _, x, C;
     const t = Ma && u.classList.contains("tfBoard");
     if (Zt.classList.toggle("open", t), Zt.classList.toggle("tucked", t && Ao), Zt.toggleAttribute("inert", !t), t || (Ko = !1), Jd(), !t) return;
     const e = Zt.querySelector("[data-tray-tuck]");
     e.innerHTML = Ao ? Oc : jc, e.setAttribute("aria-expanded", String(!Ao)), e.setAttribute("aria-label", Ao ? "Show the edit tray" : "Tuck the edit tray away");
-    const a = de().hidden.filter((A) => !Go.includes(A) && Zr().some((I) => I.key === A)), o = (A, I) => '<button class="tfTrayCard" type="button" data-tray-card="' + F(A) + '" aria-label="' + F(Ya(A)) + ": drag it onto the board, or press to " + I + '"><span class="tfTrayGrip" aria-hidden="true">' + Ni + "</span>" + F(Ya(A)) + "</button>", s = a.filter((A) => !Fo.includes(A)), c = Fo.filter((A) => a.includes(A));
-    co("welcome", '<div class="hcHeLine"><span class="activityRowName">Welcome message</span>' + Jr("welcome") + '<button class="switch' + (de().welcome ? " on" : "") + '" type="button" role="switch" aria-checked="' + !!de().welcome + '" aria-label="Welcome message" data-dash-welcome></button></div><div class="hcHeLine"><span class="activityRowName">Show summaries</span><button class="switch' + ((_ = St.dash) != null && _.sumsOff ? "" : " on") + '" type="button" role="switch" aria-checked="' + !((k = St.dash) != null && k.sumsOff) + '" aria-label="Show summaries" data-dash-sums></button></div>'), requestAnimationFrame(() => Bl(!1)), co("cards", '<div class="sectionLabel">Hidden and new cards</div>' + (s.length ? '<div class="tfTrayCards">' + s.map((A) => o(A, "put it back")).join("") + "</div>" : '<p class="tfTrayNote">Cards you hide, and new ones, wait here.</p>')), co("weather", '<div class="sectionLabel">Weather</div>' + (c.length ? `<p class="tfTrayNote">The Weather page's widgets. Drag one onto the board, or press to add it.</p><div class="tfTrayCards">` + c.map((A) => o(A, "add it")).join("") + "</div>" : '<p class="tfTrayNote">Every weather widget is on the board.</p>')), co("phone", '<div class="sectionLabel">Phone</div><p class="tfTrayNote">' + (de().phone ? "Phones have an order of their own." : "Phones follow the board's order.") + '</p><button class="pill tfTrayAdd" type="button" data-phone-toggle aria-pressed="' + Ko + '">' + (Ko ? "Hide the phone" : "Show the phone") + "</button>");
+    const a = le().hidden.filter((A) => !Go.includes(A) && Zr().some((I) => I.key === A)), o = (A, I) => '<button class="tfTrayCard" type="button" data-tray-card="' + W(A) + '" aria-label="' + W(Za(A)) + ": drag it onto the board, or press to " + I + '"><span class="tfTrayGrip" aria-hidden="true">' + Ni + "</span>" + W(Za(A)) + "</button>", s = a.filter((A) => !Fo.includes(A)), c = Fo.filter((A) => a.includes(A));
+    po("welcome", '<div class="hcHeLine"><span class="activityRowName">Welcome message</span>' + Jr("welcome") + '<button class="switch' + (le().welcome ? " on" : "") + '" type="button" role="switch" aria-checked="' + !!le().welcome + '" aria-label="Welcome message" data-dash-welcome></button></div><div class="hcHeLine"><span class="activityRowName">Show summaries</span><button class="switch' + ((_ = St.dash) != null && _.sumsOff ? "" : " on") + '" type="button" role="switch" aria-checked="' + !((x = St.dash) != null && x.sumsOff) + '" aria-label="Show summaries" data-dash-sums></button></div>'), requestAnimationFrame(() => Bl(!1)), po("cards", '<div class="sectionLabel">Hidden and new cards</div>' + (s.length ? '<div class="tfTrayCards">' + s.map((A) => o(A, "put it back")).join("") + "</div>" : '<p class="tfTrayNote">Cards you hide, and new ones, wait here.</p>')), po("weather", '<div class="sectionLabel">Weather</div>' + (c.length ? `<p class="tfTrayNote">The Weather page's widgets. Drag one onto the board, or press to add it.</p><div class="tfTrayCards">` + c.map((A) => o(A, "add it")).join("") + "</div>" : '<p class="tfTrayNote">Every weather widget is on the board.</p>')), po("phone", '<div class="sectionLabel">Phone</div><p class="tfTrayNote">' + (le().phone ? "Phones have an order of their own." : "Phones follow the board's order.") + '</p><button class="pill tfTrayAdd" type="button" data-phone-toggle aria-pressed="' + Ko + '">' + (Ko ? "Hide the phone" : "Show the phone") + "</button>");
     const d = new Set(St.favHidden || []), f = ia(), h = [...f, ...[...d].filter((A) => !f.includes(A) && M[A])];
-    co("favs", h.map((A) => Xf(A, d.has(A), f.includes(A))).join("") || '<li class="tfTrayNote">No favourites yet.</li>'), Zt.querySelector('[data-pick="tiles"]').hidden = !Zo, Zt.querySelector("[data-tile-add]").setAttribute("aria-expanded", String(Zo)), Zo && co("tilepick", Hl(Zt.querySelector("[data-tile-search]").value, (A) => Un.includes(A.split(".")[0]), new Set(ms()), "data-tile-pick")), Zt.querySelector('[data-tray="roompick"]').hidden = !xi, Zt.querySelector("[data-room-add]").setAttribute("aria-expanded", String(xi));
+    po("favs", h.map((A) => Xf(A, d.has(A), f.includes(A))).join("") || '<li class="tfTrayNote">No favourites yet.</li>'), Zt.querySelector('[data-pick="tiles"]').hidden = !Zo, Zt.querySelector("[data-tile-add]").setAttribute("aria-expanded", String(Zo)), Zo && po("tilepick", Hl(Zt.querySelector("[data-tile-search]").value, (A) => Un.includes(A.split(".")[0]), new Set(ms()), "data-tile-pick")), Zt.querySelector('[data-tray="roompick"]').hidden = !xi, Zt.querySelector("[data-room-add]").setAttribute("aria-expanded", String(xi));
     const y = new Set(((C = St.dash) == null ? void 0 : C.areasOff) || []);
-    if (co("areas", Ba(jt).map((A) => '<li class="hcHeRow" data-area-id="' + F(A.id) + '"><button class="tfTrayBtn hcHeGrip" type="button" data-area-grip aria-label="Move ' + F(A.name) + '. Use the up and down arrows">' + Ni + '</button><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + A.id, A.icon || "mdi:texture-box", A.name) + '></span></span><span class="activityRowName">' + F(A.name) + '</span><button class="switch' + (y.has(A.id) ? "" : " on") + '" type="button" role="switch" aria-checked="' + !y.has(A.id) + '" aria-label="Show ' + F(A.name) + ' in the Areas card" data-area-on="' + F(A.id) + '"></button></li>').join("")), xi) {
+    if (po("areas", Ba(jt).map((A) => '<li class="hcHeRow" data-area-id="' + W(A.id) + '"><button class="tfTrayBtn hcHeGrip" type="button" data-area-grip aria-label="Move ' + W(A.name) + '. Use the up and down arrows">' + Ni + '</button><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + A.id, A.icon || "mdi:texture-box", A.name) + '></span></span><span class="activityRowName">' + W(A.name) + '</span><button class="switch' + (y.has(A.id) ? "" : " on") + '" type="button" role="switch" aria-checked="' + !y.has(A.id) + '" aria-label="Show ' + W(A.name) + ' in the Areas card" data-area-on="' + W(A.id) + '"></button></li>').join("")), xi) {
       const A = new Set(ms());
-      co("roompick", Ba(jt).filter((I) => !A.has("room:" + I.id)).map((I) => '<li><button class="tfTrayPickItem" type="button" data-room-pick="' + F(I.id) + '"><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + I.id, I.icon || "mdi:texture-box", I.name) + '></span></span><span class="tfTrayName"><span class="activityRowName">' + F(I.name) + "</span></span></button></li>").join("") || '<li class="tfTrayNote">Every area is on the board.</li>');
+      po("roompick", Ba(jt).filter((I) => !A.has("room:" + I.id)).map((I) => '<li><button class="tfTrayPickItem" type="button" data-room-pick="' + W(I.id) + '"><span class="tfIcon"><span class="tfAreaGlyph"' + ke("area:" + I.id, I.icon || "mdi:texture-box", I.name) + '></span></span><span class="tfTrayName"><span class="activityRowName">' + W(I.name) + "</span></span></button></li>").join("") || '<li class="tfTrayNote">Every area is on the board.</li>');
     }
-    Zt.querySelector('[data-pick="favs"]').hidden = !Yo, Zt.querySelector("[data-fav-add]").setAttribute("aria-expanded", String(Yo)), Yo && co("pick", Hl(Zt.querySelector("[data-fav-search]").value, (A) => qd.test(A), new Set(ia()), "data-fav-pick")), co("favtitle", '<div><strong>Title</strong><div class="status">Favourites, at the top of the card.</div></div><button class="switch' + (us() ? " on" : "") + '" type="button" role="switch" aria-checked="' + us() + '" data-fav-title aria-label="Title"></button>'), co("suggest", '<div><strong>Show suggestions</strong><div class="status">Fills the card after your favourites.</div></div><button class="switch' + (En() ? " on" : "") + '" type="button" role="switch" aria-checked="' + En() + '" data-fav-suggest aria-label="Show suggestions"></button>');
+    Zt.querySelector('[data-pick="favs"]').hidden = !Yo, Zt.querySelector("[data-fav-add]").setAttribute("aria-expanded", String(Yo)), Yo && po("pick", Hl(Zt.querySelector("[data-fav-search]").value, (A) => qd.test(A), new Set(ia()), "data-fav-pick")), po("favtitle", '<div><strong>Title</strong><div class="status">Favourites, at the top of the card.</div></div><button class="switch' + (us() ? " on" : "") + '" type="button" role="switch" aria-checked="' + us() + '" data-fav-title aria-label="Title"></button>'), po("suggest", '<div><strong>Show suggestions</strong><div class="status">Fills the card after your favourites.</div></div><button class="switch' + (En() ? " on" : "") + '" type="button" role="switch" aria-checked="' + En() + '" data-fav-suggest aria-label="Show suggestions"></button>');
   }
   const en = (t) => {
     St = { ...St, ...t }, Wa(), Ne(), Oe();
@@ -6501,7 +6502,7 @@ function bb(r, { config: n, getHass: i }) {
       else if (e.hasAttribute("data-dash-sums"))
         Yr({ ...bl(), hidden: bl().hidden.filter((c) => c !== "sums"), sumsOff: !((a = St.dash) != null && a.sumsOff) }), Ne(), Oe();
       else if (e.hasAttribute("data-dash-welcome")) {
-        const c = de();
+        const c = le();
         Yr({ ...c, welcome: !c.welcome }), Ne(), Oe();
       } else if (e.hasAttribute("data-tray-tuck"))
         Ao = !Ao, Oe();
@@ -6522,8 +6523,8 @@ function bb(r, { config: n, getHass: i }) {
       else if (e.dataset.roomPick) Nd("room:" + e.dataset.roomPick);
       else if (e.dataset.areaOn) {
         const c = new Set(((s = St.dash) == null ? void 0 : s.areasOff) || []);
-        c.has(e.dataset.areaOn) ? c.delete(e.dataset.areaOn) : c.add(e.dataset.areaOn), Yr({ ...de(), areasOff: [...c] }), Ne(), Oe();
-      } else e.hasAttribute("data-fav-suggest") ? en({ suggest: !En() }) : e.hasAttribute("data-fav-title") && (en({ favsTitle: !us() }), Ka());
+        c.has(e.dataset.areaOn) ? c.delete(e.dataset.areaOn) : c.add(e.dataset.areaOn), Yr({ ...le(), areasOff: [...c] }), Ne(), Oe();
+      } else e.hasAttribute("data-fav-suggest") ? en({ suggest: !En() }) : e.hasAttribute("data-fav-title") && (en({ favsTitle: !us() }), Xa());
     }
   }), Zt.addEventListener("input", (t) => {
     t.target.matches("[data-fav-search],[data-tile-search]") && Oe();
@@ -6561,26 +6562,26 @@ function bb(r, { config: n, getHass: i }) {
     t.preventDefault();
     const s = t.clientX, c = t.clientY;
     let d = null, f = 0;
-    const h = Object.assign(document.createElement("div"), { className: "tfFavDrop" }), y = (k) => {
+    const h = Object.assign(document.createElement("div"), { className: "tfFavDrop" }), y = (x) => {
       if (!d) {
-        if (Math.hypot(k.clientX - s, k.clientY - c) < 4) return;
+        if (Math.hypot(x.clientX - s, x.clientY - c) < 4) return;
         d = e.cloneNode(!0), d.classList.add("tfTrayGhost"), d.style.width = e.offsetWidth + "px", u.appendChild(d);
       }
-      d.style.transform = "translate(" + (k.clientX - 24) + "px," + (k.clientY - 24) + "px)";
-      const C = !Ao && k.clientX >= Zt.getBoundingClientRect().left;
+      d.style.transform = "translate(" + (x.clientX - 24) + "px," + (x.clientY - 24) + "px)";
+      const C = !Ao && x.clientX >= Zt.getBoundingClientRect().left;
       if (a === "card") {
-        const q = O.getBoundingClientRect(), { w: P } = vr(O.clientWidth);
-        ne = !C && k.clientX >= q.left && k.clientX <= q.right && k.clientY >= q.top + br ? { key: o, col: Math.max(0, Math.floor((k.clientX - q.left) / (P + me))), row: Math.max(0, Math.floor((k.clientY - q.top - br) / Ua)), fromTray: !0 } : null, f || (f = requestAnimationFrame(() => {
+        const F = O.getBoundingClientRect(), { w: P } = vr(O.clientWidth);
+        ne = !C && x.clientX >= F.left && x.clientX <= F.right && x.clientY >= F.top + br ? { key: o, col: Math.max(0, Math.floor((x.clientX - F.left) / (P + me))), row: Math.max(0, Math.floor((x.clientY - F.top - br) / Ya)), fromTray: !0 } : null, f || (f = requestAnimationFrame(() => {
           f = 0, Qe();
         }));
         return;
       }
       const A = O.querySelector(".tfDash-favs"), I = A == null ? void 0 : A.getBoundingClientRect();
-      if (ua = null, I && !C && k.clientX >= I.left && k.clientX <= I.right && k.clientY >= I.top && k.clientY <= I.bottom) {
-        let q = 1 / 0;
+      if (ua = null, I && !C && x.clientX >= I.left && x.clientX <= I.right && x.clientY >= I.top && x.clientY <= I.bottom) {
+        let F = 1 / 0;
         A.querySelectorAll('[data-k^="fav:"]').forEach((P, L) => {
-          const Q = P.getBoundingClientRect(), R = Math.hypot(k.clientX - (Q.left + Q.width / 2), k.clientY - (Q.top + Q.height / 2));
-          R < q && (q = R, ua = { i: L, r: Q, after: k.clientX > Q.left + Q.width / 2 });
+          const at = P.getBoundingClientRect(), H = Math.hypot(x.clientX - (at.left + at.width / 2), x.clientY - (at.top + at.height / 2));
+          H < F && (F = H, ua = { i: L, r: at, after: x.clientX > at.left + at.width / 2 });
         }), ua || (ua = { i: 0, r: null, after: !1 });
       }
       ua != null && ua.r ? (h.isConnected || u.appendChild(h), Object.assign(h.style, { left: (ua.after ? ua.r.right : ua.r.left) - 2 + "px", top: ua.r.top + 8 + "px", height: ua.r.height - 16 + "px" })) : h.remove();
@@ -6589,17 +6590,17 @@ function bb(r, { config: n, getHass: i }) {
         if (!d) Al(o);
         else if (ne != null && ne.fromTray) {
           Qe();
-          const q = Ya(o) + Hd(o), P = de(), L = Kr();
-          ne = null, Pn({ ...P, hidden: P.hidden.filter((Q) => Q !== o) }, L), Sa(q);
+          const F = Za(o) + Hd(o), P = le(), L = Kr();
+          ne = null, Pn({ ...P, hidden: P.hidden.filter((at) => at !== o) }, L), Sa(F);
         }
         ne = null, Qe(), Ne(), Oe();
         return;
       }
       if (!ua) return;
-      const k = new Set(St.favHidden || []);
-      k.delete(o);
-      const C = ia().filter((q) => q !== o), A = C.filter((q) => !k.has(q)), I = A[Math.min(ua.i + (ua.after ? 1 : 0), A.length)];
-      C.splice(I ? C.indexOf(I) : C.length, 0, o), ua = null, en({ favourites: C, favHidden: [...k] }), Sa(wt(o) + " put back");
+      const x = new Set(St.favHidden || []);
+      x.delete(o);
+      const C = ia().filter((F) => F !== o), A = C.filter((F) => !x.has(F)), I = A[Math.min(ua.i + (ua.after ? 1 : 0), A.length)];
+      C.splice(I ? C.indexOf(I) : C.length, 0, o), ua = null, en({ favourites: C, favHidden: [...x] }), Sa(wt(o) + " put back");
     };
     window.addEventListener("pointermove", y), window.addEventListener("pointerup", _), window.addEventListener("pointercancel", _);
   }
@@ -6629,18 +6630,18 @@ function bb(r, { config: n, getHass: i }) {
     var f;
     const t = Ko && Ma && u.classList.contains("tfBoard") && !Ao;
     if (Ca.classList.toggle("open", t), Ca.toggleAttribute("inert", !t), !t) return;
-    const e = vl().filter((h) => !de().hidden.includes(h.key)), a = e.length, o = (h) => Math.round(h * om * 10) / 10 + "px", s = (h, y) => {
-      const _ = h.el.classList.contains("tfDac"), k = h.tile ? _ ? am : Xd : Kd[h.key] || Xd;
-      return '<button class="tfPhoneBlock' + (h.tile ? " tile" : "") + '" type="button" data-phone-key="' + F(h.key) + '" style="min-height:' + o(k) + '" aria-label="' + F(Ya(h.key) + ", " + (y + 1) + " of " + a + ". Drag, or use the arrow keys, to move it") + '"><span class="tfIcon"' + (h.tile ? ke(h.key, za(h.key)) : ke(h.key, rm[h.key])) + '></span><span class="tfPhoneName">' + F(Ya(h.key)) + "</span></button>";
-    }, c = '<div class="tfPhoneTitle">' + F(((f = O.querySelector(".tfDashTitle")) == null ? void 0 : f.textContent) || "") + '</div><div class="tfPhoneBlock fixed" style="min-height:' + o(Kd.sums) + '"><span class="tfPhoneName">' + F(Ya("sums")) + "</span></div>" + e.map(s).join("");
-    if (Ca.querySelector('[data-phone="note"]').innerHTML = de().phone ? 'Phones use this order. <button class="tfLinkBtn" type="button" data-phone-reset>Follow the board</button>' : "Phones follow the board. Drag a card to give them an order of their own.", c === Vl) return;
+    const e = vl().filter((h) => !le().hidden.includes(h.key)), a = e.length, o = (h) => Math.round(h * om * 10) / 10 + "px", s = (h, y) => {
+      const _ = h.el.classList.contains("tfDac"), x = h.tile ? _ ? am : Xd : Kd[h.key] || Xd;
+      return '<button class="tfPhoneBlock' + (h.tile ? " tile" : "") + '" type="button" data-phone-key="' + W(h.key) + '" style="min-height:' + o(x) + '" aria-label="' + W(Za(h.key) + ", " + (y + 1) + " of " + a + ". Drag, or use the arrow keys, to move it") + '"><span class="tfIcon"' + (h.tile ? ke(h.key, za(h.key)) : ke(h.key, rm[h.key])) + '></span><span class="tfPhoneName">' + W(Za(h.key)) + "</span></button>";
+    }, c = '<div class="tfPhoneTitle">' + W(((f = O.querySelector(".tfDashTitle")) == null ? void 0 : f.textContent) || "") + '</div><div class="tfPhoneBlock fixed" style="min-height:' + o(Kd.sums) + '"><span class="tfPhoneName">' + W(Za("sums")) + "</span></div>" + e.map(s).join("");
+    if (Ca.querySelector('[data-phone="note"]').innerHTML = le().phone ? 'Phones use this order. <button class="tfLinkBtn" type="button" data-phone-reset>Follow the board</button>' : "Phones follow the board. Drag a card to give them an order of their own.", c === Vl) return;
     Vl = c;
     const d = Ca.querySelector('[data-phone="list"]');
     d.innerHTML = c, ja(d);
   }
   function Qd(t, e) {
     var a;
-    Yr({ ...de(), phone: t }), Oe(), e && ((a = Ca.querySelector('[data-phone-key="' + CSS.escape(e) + '"]')) == null || a.focus({ preventScroll: !0 }));
+    Yr({ ...le(), phone: t }), Oe(), e && ((a = Ca.querySelector('[data-phone-key="' + CSS.escape(e) + '"]')) == null || a.focus({ preventScroll: !0 }));
   }
   const jl = () => [...Ca.querySelectorAll("[data-phone-key]")].map((t) => t.dataset.phoneKey);
   function nm(t, e) {
@@ -6655,8 +6656,8 @@ function bb(r, { config: n, getHass: i }) {
         return C !== e && f.clientX >= A.left && f.clientX <= A.right && f.clientY >= A.top && f.clientY <= A.bottom;
       });
       if (!y) return;
-      const _ = y.getBoundingClientRect(), k = y.classList.contains("tile") ? f.clientX < _.left + _.width / 2 : f.clientY < _.top + _.height / 2;
-      a.insertBefore(e, k ? y : y.nextSibling);
+      const _ = y.getBoundingClientRect(), x = y.classList.contains("tile") ? f.clientX < _.left + _.width / 2 : f.clientY < _.top + _.height / 2;
+      a.insertBefore(e, x ? y : y.nextSibling);
     }, d = () => {
       window.removeEventListener("pointermove", c), window.removeEventListener("pointerup", d), window.removeEventListener("pointercancel", d), e.classList.remove("moving");
       const f = jl();
@@ -6673,7 +6674,7 @@ function bb(r, { config: n, getHass: i }) {
     if (e != null && e.hasAttribute("data-phone-close"))
       Ko = !1, Oe(), (a = Zt.querySelector("[data-phone-toggle]")) == null || a.focus({ preventScroll: !0 });
     else if (e != null && e.hasAttribute("data-phone-reset")) {
-      const { phone: o, ...s } = de();
+      const { phone: o, ...s } = le();
       Yr(s), Oe();
     }
   }), Ca.addEventListener("keydown", (t) => {
@@ -6690,41 +6691,41 @@ function bb(r, { config: n, getHass: i }) {
   });
   function zl(t, e, a, o, s) {
     t.preventDefault();
-    const c = Fe.drag, d = Ge(), f = 1 + c.lift / 100, h = [...e.parentElement.children].filter((Ct) => Ct.dataset[a]), y = h.indexOf(e), _ = h.map((Ct) => Ct.getBoundingClientRect()), k = h.length - 1, C = _[y].height + (h.length > 1 ? _[1].top - _[0].bottom : 0), A = (Ct) => _[Ct].top + _[Ct].height / 2, I = t.clientY, q = _[0].top - _[y].top, P = _[k].top - _[y].top;
-    let L = 0, Q = 0, R = 0, W = 1, ot = y, Pt = 0;
-    e.classList.add("hcListDragging"), h.forEach((Ct) => {
-      Ct !== e && (Ct.style.transition = d ? "none" : "transform " + c.gap + "ms " + qe.land);
+    const c = Fe.drag, d = Ge(), f = 1 + c.lift / 100, h = [...e.parentElement.children].filter((At) => At.dataset[a]), y = h.indexOf(e), _ = h.map((At) => At.getBoundingClientRect()), x = h.length - 1, C = _[y].height + (h.length > 1 ? _[1].top - _[0].bottom : 0), A = (At) => _[At].top + _[At].height / 2, I = t.clientY, F = _[0].top - _[y].top, P = _[x].top - _[y].top;
+    let L = 0, at = 0, H = 0, q = 1, Q = y, Ct = 0;
+    e.classList.add("hcListDragging"), h.forEach((At) => {
+      At !== e && (At.style.transition = d ? "none" : "transform " + c.gap + "ms " + qe.land);
     });
-    const Dt = () => {
-      if (Pt = requestAnimationFrame(Dt), d) {
-        Q = L, e.style.transform = "translateY(" + Q + "px)";
+    const Tt = () => {
+      if (Ct = requestAnimationFrame(Tt), d) {
+        at = L, e.style.transform = "translateY(" + at + "px)";
         return;
       }
-      R = _c(R, L - Q, c.pull / 100, c.keep / 100), Q += R, W += (f - W) * 0.25;
-      const Ct = Math.min(Math.abs(R) / 48, 1);
-      e.style.transform = "translateY(" + Q.toFixed(2) + "px) scale(" + (W * (1 - 0.063 * Ct)).toFixed(4) + "," + (W * (1 + 0.1 * Ct)).toFixed(4) + ")";
+      H = _c(H, L - at, c.pull / 100, c.keep / 100), at += H, q += (f - q) * 0.25;
+      const At = Math.min(Math.abs(H) / 48, 1);
+      e.style.transform = "translateY(" + at.toFixed(2) + "px) scale(" + (q * (1 - 0.063 * At)).toFixed(4) + "," + (q * (1 + 0.1 * At)).toFixed(4) + ")";
     };
-    Pt = requestAnimationFrame(Dt);
-    const Vt = (Ct) => {
-      L = Math.max(q, Math.min(P, Ct.clientY - I));
+    Ct = requestAnimationFrame(Tt);
+    const Vt = (At) => {
+      L = Math.max(F, Math.min(P, At.clientY - I));
       const ae = A(y) + L, re = h.filter((be, we) => we !== y && A(we) < ae).length;
-      re !== ot && (ot = re, h.forEach((be, we) => {
-        be !== e && (be.style.transform = y < ot && we > y && we <= ot ? "translateY(" + -C + "px)" : ot < y && we >= ot && we < y ? "translateY(" + C + "px)" : "");
+      re !== Q && (Q = re, h.forEach((be, we) => {
+        be !== e && (be.style.transform = y < Q && we > y && we <= Q ? "translateY(" + -C + "px)" : Q < y && we >= Q && we < y ? "translateY(" + C + "px)" : "");
       }));
     }, gt = () => {
-      window.removeEventListener("pointermove", Vt), window.removeEventListener("pointerup", gt), window.removeEventListener("pointercancel", gt), cancelAnimationFrame(Pt);
-      const Ct = e.getBoundingClientRect(), ae = e.dataset[a];
+      window.removeEventListener("pointermove", Vt), window.removeEventListener("pointerup", gt), window.removeEventListener("pointercancel", gt), cancelAnimationFrame(Ct);
+      const At = e.getBoundingClientRect(), ae = e.dataset[a];
       h.forEach((aa) => {
         aa.style.transition = "none", aa.style.transform = "";
       }), e.classList.remove("hcListDragging");
       const re = h.map((aa) => aa.dataset[a]);
-      re.splice(ot, 0, re.splice(y, 1)[0]), o(re);
+      re.splice(Q, 0, re.splice(y, 1)[0]), o(re);
       const be = s(ae) || e;
       if (requestAnimationFrame(() => h.forEach((aa) => {
         aa.style.transition = "";
       })), d) return;
-      const we = be.getBoundingClientRect(), te = Ct.top + Ct.height / 2 - (we.top + we.height / 2);
-      be.classList.add("hcListLanding"), be.animate([{ transform: "translateY(" + te + "px) scale(" + W + ")", filter: "drop-shadow(0 10px 30px rgba(0,0,0,.35))" }, { transform: "none", filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" }], { duration: c.slide, easing: qe.land }).finished.then(() => {
+      const we = be.getBoundingClientRect(), te = At.top + At.height / 2 - (we.top + we.height / 2);
+      be.classList.add("hcListLanding"), be.animate([{ transform: "translateY(" + te + "px) scale(" + q + ")", filter: "drop-shadow(0 10px 30px rgba(0,0,0,.35))" }, { transform: "none", filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" }], { duration: c.slide, easing: qe.land }).finished.then(() => {
         be.classList.remove("hcListLanding"), Cc(be);
       }, () => be.classList.remove("hcListLanding"));
     };
@@ -6749,7 +6750,7 @@ function bb(r, { config: n, getHass: i }) {
   });
   function sm(t) {
     if (!Ma || t.button !== 0 || t.target.closest("[data-board-more],.tfBoardMenu,.tfFavHides")) return;
-    const e = t.target.closest(".tfBoardItem"), a = e && Zr().find((Dt) => Dt.el === e);
+    const e = t.target.closest(".tfBoardItem"), a = e && Zr().find((Tt) => Tt.el === e);
     if (!a || Go.includes(a.key)) return;
     const o = Ur.get(a.key), { w: s } = vr(O.clientWidth);
     if (!o) return;
@@ -6757,52 +6758,52 @@ function bb(r, { config: n, getHass: i }) {
     const c = t.clientX, d = t.clientY;
     let f = !1, h = 0;
     const y = Fe.drag, _ = Ge();
-    let k = 0, C = 0, A = 0, I = 0, q = 0, P = 0, L = _ || y.stick === 0, Q = 0;
-    const R = (Dt, Vt, gt, Ct) => {
-      e.style.transform = "translate(" + A.toFixed(2) + "px," + I.toFixed(2) + "px) rotate(" + Dt.toFixed(2) + "deg) rotate(" + Vt + "rad) scale(" + gt.toFixed(4) + "," + Ct.toFixed(4) + ") rotate(" + -Vt + "rad)";
-    }, W = () => {
-      if (Q = requestAnimationFrame(W), _) {
-        A = k, I = C, R(0, 0, 1, 1);
+    let x = 0, C = 0, A = 0, I = 0, F = 0, P = 0, L = _ || y.stick === 0, at = 0;
+    const H = (Tt, Vt, gt, At) => {
+      e.style.transform = "translate(" + A.toFixed(2) + "px," + I.toFixed(2) + "px) rotate(" + Tt.toFixed(2) + "deg) rotate(" + Vt + "rad) scale(" + gt.toFixed(4) + "," + At.toFixed(4) + ") rotate(" + -Vt + "rad)";
+    }, q = () => {
+      if (at = requestAnimationFrame(q), _) {
+        A = x, I = C, H(0, 0, 1, 1);
         return;
       }
       if (!L) {
-        const ae = Math.min(Math.hypot(k, C) / Math.max(1, y.stick), 1);
-        A = k * 0.35, I = C * 0.35, R(0, Math.atan2(C, k), 1 + 0.155 * ae, 1 - 0.1 * ae);
+        const ae = Math.min(Math.hypot(x, C) / Math.max(1, y.stick), 1);
+        A = x * 0.35, I = C * 0.35, H(0, Math.atan2(C, x), 1 + 0.155 * ae, 1 - 0.1 * ae);
         return;
       }
-      q = _c(q, k - A, y.pull / 100, y.keep / 100), P = _c(P, C - I, y.pull / 100, y.keep / 100), A += q, I += P;
-      const Dt = Math.hypot(q, P), Vt = Math.min(Dt / 48, 1), gt = Math.max(-5, Math.min(y.tilt, q * 0.32)), Ct = 1 + y.lift / 100;
-      R(gt, Math.atan2(P, q), Ct * (1 + 0.1 * Vt), Ct * (1 - 0.063 * Vt));
-    }, ot = (Dt) => {
-      if (k = Dt.clientX - c, C = Dt.clientY - d, !f) {
-        if (Math.hypot(k, C) < 4) return;
-        f = !0, ne = { key: a.key, col: o.col, row: o.row }, e.classList.add("tfDragging", "mvDrag"), Q = requestAnimationFrame(W);
+      F = _c(F, x - A, y.pull / 100, y.keep / 100), P = _c(P, C - I, y.pull / 100, y.keep / 100), A += F, I += P;
+      const Tt = Math.hypot(F, P), Vt = Math.min(Tt / 48, 1), gt = Math.max(-5, Math.min(y.tilt, F * 0.32)), At = 1 + y.lift / 100;
+      H(gt, Math.atan2(P, F), At * (1 + 0.1 * Vt), At * (1 - 0.063 * Vt));
+    }, Q = (Tt) => {
+      if (x = Tt.clientX - c, C = Tt.clientY - d, !f) {
+        if (Math.hypot(x, C) < 4) return;
+        f = !0, ne = { key: a.key, col: o.col, row: o.row }, e.classList.add("tfDragging", "mvDrag"), at = requestAnimationFrame(q);
       }
-      !L && Math.hypot(k, C) > y.stick && (L = !0, q = k * 0.085, P = C * 0.085), ne.col = Math.round((o.x + k) / (s + me)), ne.row = Math.round((o.y + C - br) / Ua), h || (h = requestAnimationFrame(() => {
+      !L && Math.hypot(x, C) > y.stick && (L = !0, F = x * 0.085, P = C * 0.085), ne.col = Math.round((o.x + x) / (s + me)), ne.row = Math.round((o.y + C - br) / Ya), h || (h = requestAnimationFrame(() => {
         h = 0, Qe();
       }));
-    }, Pt = () => {
+    }, Ct = () => {
       var te;
-      if (window.removeEventListener("pointermove", ot), window.removeEventListener("pointerup", Pt), window.removeEventListener("pointercancel", Pt), !f) return;
-      const Dt = (ue) => {
+      if (window.removeEventListener("pointermove", Q), window.removeEventListener("pointerup", Ct), window.removeEventListener("pointercancel", Ct), !f) return;
+      const Tt = (ue) => {
         ue.preventDefault(), ue.stopImmediatePropagation();
       };
-      window.addEventListener("click", Dt, { capture: !0, once: !0 }), setTimeout(() => window.removeEventListener("click", Dt, { capture: !0 }), 300), cancelAnimationFrame(h), cancelAnimationFrame(Q);
+      window.addEventListener("click", Tt, { capture: !0, once: !0 }), setTimeout(() => window.removeEventListener("click", Tt, { capture: !0 }), 300), cancelAnimationFrame(h), cancelAnimationFrame(at);
       const Vt = e.getBoundingClientRect(), gt = a.key;
-      e.style.transition = "none", Qe(), e.classList.remove("tfDragging", "mvDrag"), e.style.transform = "", ne = null, Pn(de(), Kr()), Qe(), Ne();
-      const Ct = (te = Zr().find((ue) => ue.key === gt)) == null ? void 0 : te.el;
+      e.style.transition = "none", Qe(), e.classList.remove("tfDragging", "mvDrag"), e.style.transform = "", ne = null, Pn(le(), Kr()), Qe(), Ne();
+      const At = (te = Zr().find((ue) => ue.key === gt)) == null ? void 0 : te.el;
       if (requestAnimationFrame(() => {
-        e.style.transition = "", Ct && (Ct.style.transition = "");
-      }), !Ct || _) return;
-      Ct.style.transition = "none";
-      const ae = Ct.getBoundingClientRect(), re = Vt.left + Vt.width / 2 - (ae.left + ae.width / 2), be = Vt.top + Vt.height / 2 - (ae.top + ae.height / 2);
-      Ct.style.zIndex = "20", Ct.animate([{ transform: "translate(" + re + "px," + be + "px) scale(" + (1 + y.lift / 100) + ")" }, { transform: "none" }], { duration: y.slide, easing: qe.land }).finished.then(() => {
-        Ct.style.zIndex = "", Cc(Ct);
+        e.style.transition = "", At && (At.style.transition = "");
+      }), !At || _) return;
+      At.style.transition = "none";
+      const ae = At.getBoundingClientRect(), re = Vt.left + Vt.width / 2 - (ae.left + ae.width / 2), be = Vt.top + Vt.height / 2 - (ae.top + ae.height / 2);
+      At.style.zIndex = "20", At.animate([{ transform: "translate(" + re + "px," + be + "px) scale(" + (1 + y.lift / 100) + ")" }, { transform: "none" }], { duration: y.slide, easing: qe.land }).finished.then(() => {
+        At.style.zIndex = "", Cc(At);
       }, () => {
-        Ct.style.zIndex = "";
+        At.style.zIndex = "";
       });
     };
-    window.addEventListener("pointermove", ot), window.addEventListener("pointerup", Pt), window.addEventListener("pointercancel", Pt);
+    window.addEventListener("pointermove", Q), window.addEventListener("pointerup", Ct), window.addEventListener("pointercancel", Ct);
   }
   function tp(t = !1) {
     const e = O == null ? void 0 : O.querySelector(".tfDashGraph svg[data-graph]");
@@ -6820,33 +6821,33 @@ function bb(r, { config: n, getHass: i }) {
   }
   function ep() {
     var h, y, _;
-    Gt = $i.model(i(), { madeUp: !w }), ad(), M = Gt.states, M[(h = St.sources) == null ? void 0 : h.grid] && (Gt.grid = St.sources.grid), M[(y = St.sources) == null ? void 0 : y.alarm] && (Gt.security.alarms = [St.sources.alarm]), No.forEach((k, C) => {
+    Gt = $i.model(i(), { madeUp: !w }), ad(), M = Gt.states, M[(h = St.sources) == null ? void 0 : h.grid] && (Gt.grid = St.sources.grid), M[(y = St.sources) == null ? void 0 : y.alarm] && (Gt.security.alarms = [St.sources.alarm]), No.forEach((x, C) => {
       const A = M[C], I = (A == null ? void 0 : A.attributes) || {};
-      if (!A || Date.now() - k.at > 2 * 60 * 1e3) {
+      if (!A || Date.now() - x.at > 2 * 60 * 1e3) {
         No.delete(C);
         return;
       }
-      k.pos != null && A.state !== "opening" && A.state !== "closing" && Math.abs(ya(C) - k.pos) < 1 && delete k.pos, k.tilt != null && Math.abs((I.current_tilt_position ?? -1) - k.tilt) < 1 && delete k.tilt, k.pos == null && k.tilt == null && No.delete(C);
+      x.pos != null && A.state !== "opening" && A.state !== "closing" && Math.abs(ya(C) - x.pos) < 1 && delete x.pos, x.tilt != null && Math.abs((I.current_tilt_position ?? -1) - x.tilt) < 1 && delete x.tilt, x.pos == null && x.tilt == null && No.delete(C);
     });
     const t = [];
     let e = 0;
     const a = $u();
-    jt = a.filter((k) => k.room).map((k) => k.room), jt.some((k) => k.id === Jt) || (Jt = ((_ = jt[0]) == null ? void 0 : _.id) || null);
-    const o = Me === "weather" ? { key: "weather", name: "Weather" } : Me && a.find((k) => k.key === Me);
-    if (o || (Me = null), u.classList.toggle("tfAreaOpen", !!o), u.classList.toggle("tfWeatherOpen", (o == null ? void 0 : o.key) === "weather"), u.classList.toggle("tfDash", !o), Se = /* @__PURE__ */ new Map(), Gt.rooms.forEach((k) => [...k.actions, ...k.plugs, ...k.readings, ...k.openings, ...k.solar, ...k.plants.flatMap((C) => [C.id, ...C.readings])].forEach((C) => Se.set(C, k.name))), !o) return vf(t, ds());
+    jt = a.filter((x) => x.room).map((x) => x.room), jt.some((x) => x.id === Jt) || (Jt = ((_ = jt[0]) == null ? void 0 : _.id) || null);
+    const o = Me === "weather" ? { key: "weather", name: "Weather" } : Me && a.find((x) => x.key === Me);
+    if (o || (Me = null), u.classList.toggle("tfAreaOpen", !!o), u.classList.toggle("tfWeatherOpen", (o == null ? void 0 : o.key) === "weather"), u.classList.toggle("tfDash", !o), Se = /* @__PURE__ */ new Map(), Gt.rooms.forEach((x) => [...x.actions, ...x.plugs, ...x.readings, ...x.openings, ...x.solar, ...x.plants.flatMap((C) => [C.id, ...C.readings])].forEach((C) => Se.set(C, x.name))), !o) return vf(t, ds());
     if (t.push({ key: "areahead", html: lm(o, ++e) }), o.key === "weather")
       return t.weather = ++e, t;
     const s = o.ids, c = o.room ? o.room.id : o.key, d = o.room;
-    d != null && d.solar.length && t.push({ key: "energy:" + d.id, html: kn(d, ++e) }), d && (d.readings.length || d.power != null) && t.push({ key: "readings:" + d.id, html: li(d, ++e) }), d == null || d.plants.forEach((k) => t.push({ key: "plant:" + k.id, html: Mn(k, ++e) }));
-    const f = [...s, ...((d == null ? void 0 : d.plugs) || []).filter((k) => !s.includes(k))];
-    return f.length && t.push({ key: "block:" + c, order: ++e, tiles: f.map((k) => ({ key: k, html: An(k) })) }), t;
+    d != null && d.solar.length && t.push({ key: "energy:" + d.id, html: kn(d, ++e) }), d && (d.readings.length || d.power != null) && t.push({ key: "readings:" + d.id, html: li(d, ++e) }), d == null || d.plants.forEach((x) => t.push({ key: "plant:" + x.id, html: Mn(x, ++e) }));
+    const f = [...s, ...((d == null ? void 0 : d.plugs) || []).filter((x) => !s.includes(x))];
+    return f.length && t.push({ key: "block:" + c, order: ++e, tiles: f.map((x) => ({ key: x, html: An(x) })) }), t;
   }
-  const lm = (t, e) => '<div class="settingsHeader tfAreaHead" data-tf data-k="areahead" style="order:' + e + '"><button class="back" type="button" data-area-back aria-label="Back to the house">' + Oc + '</button><div class="settingsTitle">' + F(t.name) + "</div></div>";
+  const lm = (t, e) => '<div class="settingsHeader tfAreaHead" data-tf data-k="areahead" style="order:' + e + '"><button class="back" type="button" data-area-back aria-label="Back to the house">' + Oc + '</button><div class="settingsTitle">' + W(t.name) + "</div></div>";
   let ap = 0, op = null;
-  const rp = (t) => t === "weather" ? yo.wx : t.startsWith("room:") && O.querySelector('.tfRoomTile[data-k="' + CSS.escape(t) + '"]') || O.querySelector(".tfAreas");
+  const rp = (t) => t === "weather" ? xo.wx : t.startsWith("room:") && O.querySelector('.tfRoomTile[data-k="' + CSS.escape(t) + '"]') || O.querySelector(".tfAreas");
   function Gl(t) {
     var e, a;
-    Me || (ap = Si().scrollTop, op = ((e = rp(t)) == null ? void 0 : e.getBoundingClientRect().top) ?? null), Me = t, t.startsWith("room:") && (Jt = t.slice(5)), Ka(), Si().scrollTop = 0, (a = O.querySelector("[data-area-back]")) == null || a.focus({ preventScroll: !0 });
+    Me || (ap = Si().scrollTop, op = ((e = rp(t)) == null ? void 0 : e.getBoundingClientRect().top) ?? null), Me = t, t.startsWith("room:") && (Jt = t.slice(5)), Xa(), Si().scrollTop = 0, (a = O.querySelector("[data-area-back]")) == null || a.focus({ preventScroll: !0 });
   }
   let Mi = null;
   function cm(t, e) {
@@ -6868,11 +6869,11 @@ function bb(r, { config: n, getHass: i }) {
   function $l() {
     var a;
     const t = Me;
-    Me = null, Ka(), Si().scrollTop = ap, cm(() => rp(t), op);
-    const e = t.startsWith("room:") ? O.querySelector('.tfRoomTile[data-k="' + CSS.escape(t) + '"]') || O.querySelector('.tfAreaPanel[data-area="' + CSS.escape(t.slice(5)) + '"]') : t === "weather" ? yo.wx.querySelector(".wbOpenPage") : O.querySelector('[data-k="sum:' + CSS.escape(t) + '"]');
+    Me = null, Xa(), Si().scrollTop = ap, cm(() => rp(t), op);
+    const e = t.startsWith("room:") ? O.querySelector('.tfRoomTile[data-k="' + CSS.escape(t) + '"]') || O.querySelector('.tfAreaPanel[data-area="' + CSS.escape(t.slice(5)) + '"]') : t === "weather" ? xo.wx.querySelector(".wbOpenPage") : O.querySelector('[data-k="sum:' + CSS.escape(t) + '"]');
     (a = (e == null ? void 0 : e.querySelector("[data-go]")) || e) == null || a.focus({ preventScroll: !0 });
   }
-  const dm = (t) => t.wrap ? t.wrap(t.tiles.map((e) => e.html).join(""), t) : '<div class="tfBlock" data-tf data-k="' + F(t.key) + '" style="order:' + t.order + '"><div class="tfActions">' + t.tiles.map((e) => e.html).join("") + "</div></div>", np = (t) => t.map((e) => e.key + (e.tiles ? "(" + e.tiles.map((a) => a.key).join(",") + ")" : "")).join(";");
+  const dm = (t) => t.wrap ? t.wrap(t.tiles.map((e) => e.html).join(""), t) : '<div class="tfBlock" data-tf data-k="' + W(t.key) + '" style="order:' + t.order + '"><div class="tfActions">' + t.tiles.map((e) => e.html).join("") + "</div></div>", np = (t) => t.map((e) => e.key + (e.tiles ? "(" + e.tiles.map((a) => a.key).join(",") + ")" : "")).join(";");
   function Si() {
     for (let t = u.parentElement || u.getRootNode().host; t; t = t.parentElement || t.getRootNode().host) {
       const e = getComputedStyle(t).overflowY;
@@ -6889,7 +6890,7 @@ function bb(r, { config: n, getHass: i }) {
     const d = o != null && o.isConnected ? o : s && O.querySelector('[data-k="' + CSS.escape(s) + '"]');
     d != null && d.isConnected && c != null && (e.scrollTop += d.getBoundingClientRect().top - c);
   }
-  function Ka() {
+  function Xa() {
     if (!m || !O) return;
     const t = ep(), e = (s) => {
       var c;
@@ -6903,7 +6904,7 @@ function bb(r, { config: n, getHass: i }) {
       var d;
       const c = !s.firstElementChild && ((d = a.get(e(s))) == null ? void 0 : d.shift());
       c && s.appendChild(c);
-    }), O.append(...o.children), Yi(t.weather), Zi(), Ml.disconnect(), Qe(), ja(O), oc(O), Tt(O), dt(), Tp(), qn(), yp(), bp(), requestAnimationFrame(it);
+    }), O.append(...o.children), Yi(t.weather), Zi(), Ml.disconnect(), Qe(), ja(O), oc(O), Et(O), dt(), Tp(), qn(), yp(), bp(), requestAnimationFrame(it);
   }
   const sp = (t) => {
     var a;
@@ -6941,19 +6942,19 @@ function bb(r, { config: n, getHass: i }) {
     const a = document.createElement("div");
     a.innerHTML = e;
     const o = sp(t), s = Yl(t, a.firstElementChild);
-    ja(s), oc(s), Tt(s), Ul(s, o);
+    ja(s), oc(s), Et(s), Ul(s, o);
   }
   function Ne() {
     !m || !O || ne || ip(pm);
   }
   function pm() {
-    if (wo = !1, !O.querySelector("[data-tf]")) {
-      Ka();
+    if (yo = !1, !O.querySelector("[data-tf]")) {
+      Xa();
       return;
     }
     const t = ep();
     if (np(t) !== ti) {
-      Ka();
+      Xa();
       return;
     }
     const e = (a) => ye().some((o) => {
@@ -6962,8 +6963,8 @@ function bb(r, { config: n, getHass: i }) {
     });
     t.forEach((a) => (a.tiles || [a]).forEach((o) => {
       if (Ta.get(o.key) === o.html) return;
-      if (e(o.key) || o.key === "areas" && oo) {
-        wo = !0;
+      if (e(o.key) || o.key === "areas" && ro) {
+        yo = !0;
         return;
       }
       const s = O.querySelector('[data-k="' + CSS.escape(o.key) + '"]');
@@ -6984,14 +6985,14 @@ function bb(r, { config: n, getHass: i }) {
     water_heater: (t) => [["Current temperature", t.current_temperature != null ? t.current_temperature + " °C" : null], ["Target", t.temperature != null ? t.temperature + " °C" : null], ["Mode", t.operation_mode && zt(t.operation_mode)], ["Away", t.away_mode && zt(t.away_mode)]],
     plant: (t) => [["Moisture", t.moisture + "%"], ["Light", Number(t.brightness).toLocaleString() + " lx"], ["Temperature", ze(t.temperature) + " °C"], ["Fertility", t.conductivity + " µS/cm"], ["Problems", t.problem === "none" ? "None" : zt(t.problem)]],
     weather: (t) => [["Temperature", t.temperature != null ? t.temperature + " " + (t.temperature_unit || "°C") : null], ["Humidity", t.humidity != null ? t.humidity + "%" : null], ["Wind", t.wind_speed != null ? t.wind_speed + " " + (t.wind_speed_unit || "km/h") : null], ["Pressure", t.pressure != null ? t.pressure + " " + (t.pressure_unit || "hPa") : null]]
-  }, hm = (t) => mo(t) ? '<div class="tfMoreNote">Made up for this page</div>' : "";
+  }, hm = (t) => go(t) ? '<div class="tfMoreNote">Made up for this page</div>' : "";
   function um(t, e = {}, a = !1) {
-    return '<div class="tfMoreList">' + t.map((o) => '<div class="tfMoreGroup"><div class="tfMoreGroupName">' + F(o.name) + '</div><div class="tfMoreTiles' + (a ? " single" : "") + '">' + o.ids.map((s) => rl(s, e)).join("") + "</div></div>").join("") + "</div>";
+    return '<div class="tfMoreList">' + t.map((o) => '<div class="tfMoreGroup"><div class="tfMoreGroupName">' + W(o.name) + '</div><div class="tfMoreTiles' + (a ? " single" : "") + '">' + o.ids.map((s) => rl(s, e)).join("") + "</div></div>").join("") + "</div>";
   }
   const _t = document.createElement("div");
   _t.className = "tfMoreBackdrop", _t.hidden = !0, u.appendChild(_t);
-  const ho = document.createElement("div");
-  ho.className = "tfMoreBackdrop tfMoreUnder", ho.hidden = !0, u.insertBefore(ho, _t);
+  const uo = document.createElement("div");
+  uo.className = "tfMoreBackdrop tfMoreUnder", uo.hidden = !0, u.insertBefore(uo, _t);
   const Zl = (t, e) => {
     for (let a = t; a && a !== _t; a = a.parentElement) {
       const o = getComputedStyle(a).overflowY;
@@ -7064,42 +7065,42 @@ function bb(r, { config: n, getHass: i }) {
   let To = [];
   const mm = (t) => t === "favourites" || t.startsWith("summary:") || t.startsWith("group:");
   function gm(t) {
-    const e = (P, L = "") => '<div class="tfMoreHead">' + (ht != null && ht.back ? '<button class="tfBack" type="button" data-more-back aria-label="Back">' + Fh + "</button>" : "") + '<div class="activityTitle" id="tfMoreTitle">' + F(P) + "</div>" + L + '<button class="tfBack" type="button" data-more-close aria-label="Close">' + Nc + "</button></div>", a = (P, L) => '<div class="tfMoreNow"><div class="tfMoreState">' + F(P) + "</div></div>", o = um;
+    const e = (P, L = "") => '<div class="tfMoreHead">' + (ht != null && ht.back ? '<button class="tfBack" type="button" data-more-back aria-label="Back">' + Fh + "</button>" : "") + '<div class="activityTitle" id="tfMoreTitle">' + W(P) + "</div>" + L + '<button class="tfBack" type="button" data-more-close aria-label="Close">' + Nc + "</button></div>", a = (P, L) => '<div class="tfMoreNow"><div class="tfMoreState">' + W(P) + "</div></div>", o = um;
     if (t === "favourites") {
-      const P = ia(), L = new Set(P), Q = [{ name: "Starred", ids: P }, { name: "Home", ids: Gt.homeVacuums }, { name: "Security", ids: [...Gt.security.alarms, ...Gt.security.locks] }, ...Gt.rooms.map((R) => ({ name: R.name, ids: [...R.actions, ...R.plugs] }))].map((R, W) => W ? { ...R, ids: R.ids.filter((ot) => !L.has(ot)) } : R).filter((R) => R.ids.length);
-      return [e("Favourites"), a(P.length ? P.length + " starred" : "None starred"), o(Q, { star: !0 }, !0)];
+      const P = ia(), L = new Set(P), at = [{ name: "Starred", ids: P }, { name: "Home", ids: Gt.homeVacuums }, { name: "Security", ids: [...Gt.security.alarms, ...Gt.security.locks] }, ...Gt.rooms.map((H) => ({ name: H.name, ids: [...H.actions, ...H.plugs] }))].map((H, q) => q ? { ...H, ids: H.ids.filter((Q) => !L.has(Q)) } : H).filter((H) => H.ids.length);
+      return [e("Favourites"), a(P.length ? P.length + " starred" : "None starred"), o(at, { star: !0 }, !0)];
     }
-    const s = (P, { name: L = "", alert: Q = !1, plain: R = !1 } = {}) => {
-      const W = R ? [] : P.filter((Dt) => Un.includes(Dt.split(".")[0])), ot = P.filter((Dt) => !W.includes(Dt)), Pt = (Dt) => Dt.startsWith("vacuum.") && $t(Dt).battery_level != null ? $t(Dt).battery_level + "%" : null;
-      return '<div class="tfMoreGroup">' + (L ? '<div class="tfMoreGroupName">' + F(L) + "</div>" : "") + '<div class="tfMoreActions">' + W.map((Dt) => An(Dt, !0)).join("") + ot.map((Dt) => rl(Dt, { plain: R, alert: Q, say: R ? Pt(Dt) : null })).join("") + "</div></div>";
+    const s = (P, { name: L = "", alert: at = !1, plain: H = !1 } = {}) => {
+      const q = H ? [] : P.filter((Tt) => Un.includes(Tt.split(".")[0])), Q = P.filter((Tt) => !q.includes(Tt)), Ct = (Tt) => Tt.startsWith("vacuum.") && $t(Tt).battery_level != null ? $t(Tt).battery_level + "%" : null;
+      return '<div class="tfMoreGroup">' + (L ? '<div class="tfMoreGroupName">' + W(L) + "</div>" : "") + '<div class="tfMoreActions">' + q.map((Tt) => An(Tt, !0)).join("") + Q.map((Tt) => rl(Tt, { plain: H, alert: at, say: H ? Ct(Tt) : null })).join("") + "</div></div>";
     };
     if (t.startsWith("summary:")) {
-      const P = ds().find((W) => W.key === t.slice(8));
+      const P = ds().find((q) => q.key === t.slice(8));
       if (!P) return null;
-      const L = P.key === "light" ? (P.groups || []).flatMap((W) => W.ids) : [], Q = L.some((W) => {
-        var ot;
-        return ((ot = M[W]) == null ? void 0 : ot.state) === "on";
-      }), R = L.length ? '<button class="primary" type="button" data-acts="' + Vr(L.map((W) => ["light", Q ? "turn_off" : "turn_on", W])) + '">' + (Q ? "Turn all off" : "Turn all on") + "</button>" : "";
-      return [e(P.name), '<div class="tfMoreNowRow">' + a(P.value) + R + "</div>", ...(P.groups || []).map((W) => s(W.ids, { name: W.name === P.name ? "" : W.name, alert: W.alert, plain: P.plain }))];
+      const L = P.key === "light" ? (P.groups || []).flatMap((q) => q.ids) : [], at = L.some((q) => {
+        var Q;
+        return ((Q = M[q]) == null ? void 0 : Q.state) === "on";
+      }), H = L.length ? '<button class="primary" type="button" data-acts="' + Vr(L.map((q) => ["light", at ? "turn_off" : "turn_on", q])) + '">' + (at ? "Turn all off" : "Turn all on") + "</button>" : "";
+      return [e(P.name), '<div class="tfMoreNowRow">' + a(P.value) + H + "</div>", ...(P.groups || []).map((q) => s(q.ids, { name: q.name === P.name ? "" : q.name, alert: q.alert, plain: P.plain }))];
     }
     if (t.startsWith("group:")) {
-      const [, P, L] = t.split(":"), Q = Gt.rooms.find((ot) => ot.id === P), R = Q && qt(Q).find((ot) => ot.key === L);
-      if (!R) return null;
-      const W = R.acts ? '<button class="primary" type="button" data-acts="' + Vr(R.acts) + '">' + (R.on ? "Turn all off" : "Turn all on") + "</button>" : "";
-      return [e(Q.name + " " + R.label.toLowerCase()), '<div class="tfMoreNowRow">' + a(R.value) + W + "</div>", s(Le(Q, L))];
+      const [, P, L] = t.split(":"), at = Gt.rooms.find((Q) => Q.id === P), H = at && qt(at).find((Q) => Q.key === L);
+      if (!H) return null;
+      const q = H.acts ? '<button class="primary" type="button" data-acts="' + Vr(H.acts) + '">' + (H.on ? "Turn all off" : "Turn all on") + "</button>" : "";
+      return [e(at.name + " " + H.label.toLowerCase()), '<div class="tfMoreNowRow">' + a(H.value) + q + "</div>", s(Le(at, L))];
     }
     const c = t.split(".")[0], d = M[t], f = Un.includes(c) || Oi.includes(c) ? ft(t) : Xl(t), h = Nm(t), y = [...h ? h.pages.map((P) => ({ name: P.name, svg: P.svg, tabs: P.tabs, html: P.space + '<div class="tfMoreCtl"' + ur(t).replace(" data-light", "") + ">" + P.rows.filter(Boolean).join("") + "</div>" })) : [{ name: "Control", svg: la, ...yr(t) ? { tabs: fp() } : {}, html: ym(t) + (yr(t) ? Ms(t) : "") + (c === "plant" ? Um(t).join("") : "") + f.sections.filter(Boolean).join("") }], { name: "Info", svg: Vc, html: jm(t) }];
     ht && ht.page == null && (ht.page = 0), ht && (ht.pages = y.length);
-    const _ = (ht == null ? void 0 : ht.page) || 0, k = (ht == null ? void 0 : ht.mode) || "", C = y.length - 1, A = !!(h != null && h.infoButton), I = y.flatMap((P, L) => (A && L === C ? [] : P.tabs || [{ name: P.name, svg: P.svg }]).map((Q) => ({ ...Q, page: L }))), q = (P) => P.page === _ && (P.mode == null || P.mode === k);
+    const _ = (ht == null ? void 0 : ht.page) || 0, x = (ht == null ? void 0 : ht.mode) || "", C = y.length - 1, A = !!(h != null && h.infoButton), I = y.flatMap((P, L) => (A && L === C ? [] : P.tabs || [{ name: P.name, svg: P.svg }]).map((at) => ({ ...at, page: L }))), F = (P) => P.page === _ && (P.mode == null || P.mode === x);
     return [
       vm(t, f),
-      '<div class="tfMorePages' + (h ? " tfMorePop" : "") + (k && _ === 0 ? " tfMoreHold" : "") + '" data-more-pages>' + y.map((P) => '<section class="tfMorePage" aria-label="' + P.name + '" data-mode="' + k + '">' + P.html + "</section>").join("") + "</div>",
+      '<div class="tfMorePages' + (h ? " tfMorePop" : "") + (x && _ === 0 ? " tfMoreHold" : "") + '" data-more-pages>' + y.map((P) => '<section class="tfMorePage" aria-label="' + P.name + '" data-mode="' + x + '">' + P.html + "</section>").join("") + "</div>",
       // the pages' icons in place of their dots (Matt, 12 Nov): Control's sliders and Info's (i); a light's Colour its palette first
       // a light's switch at the foot's left, opposite its (i) (Matt, 2 Dec); the head's icon still turns it on and off too
-      (A ? '<div class="tfMoreFoot">' + (c === "light" ? '<button class="switch tfMoreFootSwitch' + ((d == null ? void 0 : d.state) === "on" ? " on" : "") + '" type="button" role="switch" aria-checked="' + ((d == null ? void 0 : d.state) === "on") + '" aria-label="' + F(wt(t)) + '" data-act="' + Rt("light", "toggle", t) + '"></button>' : '<span class="tfMoreFootGap"></span>') : "") + (I.length ? '<div class="tfMoreDots tfMorePageIcons" data-n="' + I.length + '" role="tablist" aria-label="' + (A ? "Views" : "Pages") + '"><div class="rubberIndicator" aria-hidden="true"></div>' + I.map((P) => '<button type="button" role="tab" aria-selected="' + q(P) + '" aria-label="' + P.name + '" title="' + P.name + '" data-more-page="' + P.page + '"' + (P.mode != null ? ' data-more-mode="' + P.mode + '"' : "") + (q(P) ? "" : ' tabindex="-1"') + ">" + P.svg + "</button>").join("") + "</div>" : "") + /* when the tabs don't fit the foot (a phone, four views): one button shows the view you're on, and a menu rises
+      (A ? '<div class="tfMoreFoot">' + (c === "light" ? '<button class="switch tfMoreFootSwitch' + ((d == null ? void 0 : d.state) === "on" ? " on" : "") + '" type="button" role="switch" aria-checked="' + ((d == null ? void 0 : d.state) === "on") + '" aria-label="' + W(wt(t)) + '" data-act="' + Rt("light", "toggle", t) + '"></button>' : '<span class="tfMoreFootGap"></span>') : "") + (I.length ? '<div class="tfMoreDots tfMorePageIcons" data-n="' + I.length + '" role="tablist" aria-label="' + (A ? "Views" : "Pages") + '"><div class="rubberIndicator" aria-hidden="true"></div>' + I.map((P) => '<button type="button" role="tab" aria-selected="' + F(P) + '" aria-label="' + P.name + '" title="' + P.name + '" data-more-page="' + P.page + '"' + (P.mode != null ? ' data-more-mode="' + P.mode + '"' : "") + (F(P) ? "" : ' tabindex="-1"') + ">" + P.svg + "</button>").join("") + "</div>" : "") + /* when the tabs don't fit the foot (a phone, four views): one button shows the view you're on, and a menu rises
          from it with each view's icon and name (Matt, 3 Dec: "a drop-up menu where you click on it and it would show
          the options"). CSS picks the pill or this by the foot's width */
-      (I.length > 2 ? '<div class="tfMoreDrop" data-n="' + I.length + '"><button class="tfMoreDropBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="' + (A ? "Views" : "Pages") + '"><span class="tfMoreDropNow">' + (I.find(q) || I[0]).svg + "</span>" + db + '</button><div class="tfMoreDropMenu" role="listbox" aria-label="' + (A ? "Views" : "Pages") + '">' + I.map((P) => '<button type="button" role="option" aria-selected="' + q(P) + '" data-more-page="' + P.page + '"' + (P.mode != null ? ' data-more-mode="' + P.mode + '"' : "") + ">" + P.svg + "<span>" + F(P.name) + "</span></button>").join("") + "</div></div>" : "") + (A ? '<button class="tfMoreInfoBtn" type="button" aria-label="Info" title="Info" aria-pressed="' + (_ === C) + '" data-more-page="' + C + '" data-more-toggle>' + Vc + "</button></div>" : "")
+      (I.length > 2 ? '<div class="tfMoreDrop" data-n="' + I.length + '"><button class="tfMoreDropBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="' + (A ? "Views" : "Pages") + '"><span class="tfMoreDropNow">' + (I.find(F) || I[0]).svg + "</span>" + db + '</button><div class="tfMoreDropMenu" role="listbox" aria-label="' + (A ? "Views" : "Pages") + '">' + I.map((P) => '<button type="button" role="option" aria-selected="' + F(P) + '" data-more-page="' + P.page + '"' + (P.mode != null ? ' data-more-mode="' + P.mode + '"' : "") + ">" + P.svg + "<span>" + W(P.name) + "</span></button>").join("") + "</div></div>" : "") + (A ? '<button class="tfMoreInfoBtn" type="button" aria-label="Info" title="Info" aria-pressed="' + (_ === C) + '" data-more-page="' + C + '" data-more-toggle>' + Vc + "</button></div>" : "")
     ];
   }
   const bm = (t, e) => {
@@ -7110,8 +7111,8 @@ function bb(r, { config: n, getHass: i }) {
   };
   function vm(t, e, a) {
     var d, f, h, y, _;
-    const o = (d = Gt.areaOf) == null ? void 0 : d.call(Gt, t), s = o && (((f = Gt.rooms.find((k) => k.id === o)) == null ? void 0 : f.name) || ((_ = (y = (h = i()) == null ? void 0 : h.areas) == null ? void 0 : y[o]) == null ? void 0 : _.name)) || "", c = e.button ? Cn(t, e) : '<div class="tfIcon"' + ke(t, e.icon) + "></div>";
-    return '<div class="tfMoreHead tfMoreTileHead' + (e.on ? " on" : "") + '"' + (e.tone ? ' data-tone="' + e.tone + '"' : "") + ur(t) + ">" + (ht != null && ht.back ? '<button class="tfBack" type="button" data-more-back aria-label="Back">' + Fh + "</button>" : "") + c + '<div class="tfName"><span class="activityRowName" id="tfMoreTitle">' + F(wt(t)) + '</span><span class="activityRowMeta">' + F(bm(t, s)) + '</span></div><button class="tfBack" type="button" data-more-close aria-label="Close">' + Nc + "</button></div>";
+    const o = (d = Gt.areaOf) == null ? void 0 : d.call(Gt, t), s = o && (((f = Gt.rooms.find((x) => x.id === o)) == null ? void 0 : f.name) || ((_ = (y = (h = i()) == null ? void 0 : h.areas) == null ? void 0 : y[o]) == null ? void 0 : _.name)) || "", c = e.button ? Cn(t, e) : '<div class="tfIcon"' + ke(t, e.icon) + "></div>";
+    return '<div class="tfMoreHead tfMoreTileHead' + (e.on ? " on" : "") + '"' + (e.tone ? ' data-tone="' + e.tone + '"' : "") + ur(t) + ">" + (ht != null && ht.back ? '<button class="tfBack" type="button" data-more-back aria-label="Back">' + Fh + "</button>" : "") + c + '<div class="tfName"><span class="activityRowName" id="tfMoreTitle">' + W(wt(t)) + '</span><span class="activityRowMeta">' + W(bm(t, s)) + '</span></div><button class="tfBack" type="button" data-more-close aria-label="Close">' + Nc + "</button></div>";
   }
   const wm = ["lock", "alarm_control_panel", "switch", "input_boolean", "fan", "valve", "media_player", "automation", "script", "scene", "button"];
   function Xl(t) {
@@ -7125,25 +7126,25 @@ function bb(r, { config: n, getHass: i }) {
       const s = Un.includes(e) ? ft(t) : Xl(t);
       return s != null && s.button ? '<div class="tfMoreSpace tfMoreSwitch' + (s.on ? " on" : "") + '"' + (s.tone ? ' data-tone="' + s.tone + '"' : "") + ur(t) + ">" + Cn(t, s) + "</div>" : "";
     }
-    if (e === "cover") return '<div class="tfMoreSpace tfMoreFill"><div data-cover-art="' + F(t) + '"></div></div>';
-    if (e === "light" && J(t)) return '<div class="tfMoreSpace tfMoreFill"><div class="tfDacPad" data-dac="more:' + F(t) + '"></div></div>';
+    if (e === "cover") return '<div class="tfMoreSpace tfMoreFill"><div data-cover-art="' + W(t) + '"></div></div>';
+    if (e === "light" && J(t)) return '<div class="tfMoreSpace tfMoreFill"><div class="tfDacPad" data-dac="more:' + W(t) + '"></div></div>';
     const { big: a, lines: o } = Vm(t);
-    return '<div class="tfMoreSpace"><div class="tfMoreBig' + (Et("pos", t) != null ? " live" : "") + '"><span class="tfMoreNum">' + F(a[0]) + "</span>" + (a[1] ? '<span class="tfMoreUnit">' + F(a[1]) + "</span>" : "") + '</div><div class="tfMoreFacts">' + o.map(([s, c]) => '<div class="tfMoreFact"><span>' + F(s) + "</span><span>" + F(c) + "</span></div>").join("") + "</div></div>";
+    return '<div class="tfMoreSpace"><div class="tfMoreBig' + (Bt("pos", t) != null ? " live" : "") + '"><span class="tfMoreNum">' + W(a[0]) + "</span>" + (a[1] ? '<span class="tfMoreUnit">' + W(a[1]) + "</span>" : "") + '</div><div class="tfMoreFacts">' + o.map(([s, c]) => '<div class="tfMoreFact"><span>' + W(s) + "</span><span>" + W(c) + "</span></div>").join("") + "</div></div>";
   }
-  const xm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg>', km = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z"/></svg>', Mm = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>', Sm = ["light", "climate", "fan", "humidifier", "water_heater", "alarm_control_panel", "cover", "lock", "valve", "switch", "input_boolean"], Do = (t, e) => '<div class="tfMoreField"><div class="tfMoreLabel">' + F(t) + "</div>" + e + "</div>", Xa = (t, e) => Ea("tfSeg", t, e), Jl = (t, e, a, o, s, c) => '<div class="tfBar tfPopBar ' + t + '" role="slider" tabindex="0" aria-label="' + F(o) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(a) + '" aria-valuetext="' + F(s) + '" data-drag="' + F(t + "|" + e) + '"><i style="width:' + Math.max(0, Math.min(100, a)) + '%"><output class="tfBarVal">' + F(s) + "</output></i>" + (c ? '<span class="tfBarIcon"' + ke("", c, o) + "></span>" : "") + "</div>", Fn = (t, e) => '<div class="tfMoreSpace tfMoreSwitch' + (e.on ? " on" : "") + '"' + (e.tone ? ' data-tone="' + e.tone + '"' : "") + ur(t) + ">" + Cn(t, e) + "</div>", Ql = (t, e, a) => '<div class="tfMoreSpace"><div class="tfMoreBig"><span class="tfMoreNum">' + F(t) + "</span>" + (e ? '<span class="tfMoreUnit">' + F(e) + "</span>" : "") + '</div><div class="tfMoreFacts">' + a.filter(([, o]) => o != null && o !== "").map(([o, s]) => '<div class="tfMoreFact"><span>' + F(o) + "</span><span>" + F(s) + "</span></div>").join("") + "</div></div>", dp = () => '<input class="tfMoreCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code" aria-label="Code" data-code value="' + F((ht == null ? void 0 : ht.code) || "") + '">', ks = (t, e, a, o, s) => ({ label: o, pressed: s, html: null, coded: [t, e, a].join("|") }), pp = (t, e) => '<div class="tfSeg" role="group" aria-label="' + F(t) + '">' + e.map((a) => '<button type="button" data-coded="' + F(a.coded) + '" aria-pressed="' + !!a.pressed + '">' + F(a.label) + "</button>").join("") + "</div>", hp = (t, e, a) => Xa(wt(t), [{ label: "Off", act: Rt(e, "turn_off", t), pressed: !a }, { label: "On", act: Rt(e, "turn_on", t), pressed: a }]), wr = /* @__PURE__ */ new Map(), _m = [0, 33, 67, 100], Cm = [{ label: "Off", a: 180 }, { label: "Low", a: 240 }, { label: "Medium", a: 300 }, { label: "High", a: 360 }];
+  const xm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg>', km = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,9A1.5,1.5 0 0,1 19,10.5A1.5,1.5 0 0,1 17.5,12M14.5,8A1.5,1.5 0 0,1 13,6.5A1.5,1.5 0 0,1 14.5,5A1.5,1.5 0 0,1 16,6.5A1.5,1.5 0 0,1 14.5,8M9.5,8A1.5,1.5 0 0,1 8,6.5A1.5,1.5 0 0,1 9.5,5A1.5,1.5 0 0,1 11,6.5A1.5,1.5 0 0,1 9.5,8M6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A1.5,1.5 0 0,0 13.5,19.5C13.5,19.11 13.35,18.76 13.11,18.5C12.88,18.23 12.73,17.88 12.73,17.5A1.5,1.5 0 0,1 14.23,16H16A5,5 0 0,0 21,11C21,6.58 16.97,3 12,3Z"/></svg>', Mm = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/></svg>', Sm = ["light", "climate", "fan", "humidifier", "water_heater", "alarm_control_panel", "cover", "lock", "valve", "switch", "input_boolean"], Do = (t, e) => '<div class="tfMoreField"><div class="tfMoreLabel">' + W(t) + "</div>" + e + "</div>", Ja = (t, e) => Ea("tfSeg", t, e), Jl = (t, e, a, o, s, c) => '<div class="tfBar tfPopBar ' + t + '" role="slider" tabindex="0" aria-label="' + W(o) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(a) + '" aria-valuetext="' + W(s) + '" data-drag="' + W(t + "|" + e) + '"><i style="width:' + Math.max(0, Math.min(100, a)) + '%"><output class="tfBarVal">' + W(s) + "</output></i>" + (c ? '<span class="tfBarIcon"' + ke("", c, o) + "></span>" : "") + "</div>", Fn = (t, e) => '<div class="tfMoreSpace tfMoreSwitch' + (e.on ? " on" : "") + '"' + (e.tone ? ' data-tone="' + e.tone + '"' : "") + ur(t) + ">" + Cn(t, e) + "</div>", Ql = (t, e, a) => '<div class="tfMoreSpace"><div class="tfMoreBig"><span class="tfMoreNum">' + W(t) + "</span>" + (e ? '<span class="tfMoreUnit">' + W(e) + "</span>" : "") + '</div><div class="tfMoreFacts">' + a.filter(([, o]) => o != null && o !== "").map(([o, s]) => '<div class="tfMoreFact"><span>' + W(o) + "</span><span>" + W(s) + "</span></div>").join("") + "</div></div>", dp = () => '<input class="tfMoreCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code" aria-label="Code" data-code value="' + W((ht == null ? void 0 : ht.code) || "") + '">', ks = (t, e, a, o, s) => ({ label: o, pressed: s, html: null, coded: [t, e, a].join("|") }), pp = (t, e) => '<div class="tfSeg" role="group" aria-label="' + W(t) + '">' + e.map((a) => '<button type="button" data-coded="' + W(a.coded) + '" aria-pressed="' + !!a.pressed + '">' + W(a.label) + "</button>").join("") + "</div>", hp = (t, e, a) => Ja(wt(t), [{ label: "Off", act: Rt(e, "turn_off", t), pressed: !a }, { label: "On", act: Rt(e, "turn_on", t), pressed: a }]), wr = /* @__PURE__ */ new Map(), _m = [0, 33, 67, 100], Cm = [{ label: "Off", a: 180 }, { label: "Low", a: 240 }, { label: "Medium", a: 300 }, { label: "High", a: 360 }];
   function yr(t, e = "phys") {
     if (!E || !M[t]) return null;
     const a = t.split(".")[0], o = M[t].attributes, s = N === "rocker" ? "rocker" : "toggle";
     return a === "light" ? e === "physon" ? s : Hr(t).some((c) => c !== "onoff") ? "lightdial" : s : a === "climate" ? Number.isFinite(Number(o.temperature)) ? "dial" : null : a === "fan" ? o.percentage != null ? "rotary" : s : ["switch", "input_boolean", "lock", "automation", "siren"].includes(a) ? s : a === "cover" ? o.current_position == null ? s : null : a === "valve" ? "guarded" : a === "scene" || a === "script" || a === "button" ? "push" : null;
   }
-  const Ms = (t, e = "phys") => '<div class="tfMoreSpace tfPhys" data-pv="' + e + '" data-phys="' + F(t) + '"></div>', tc = (t) => {
+  const Ms = (t, e = "phys") => '<div class="tfMoreSpace tfPhys" data-pv="' + e + '" data-phys="' + W(t) + '"></div>', tc = (t) => {
     const e = t.split(".")[0], a = M[t].state;
     return e === "lock" ? a === "locked" : e === "cover" ? a !== "closed" : a === "on";
   }, up = (t, e, a) => (t === "lock" ? Ye("lock", a ? "lock" : "unlock", e) : t === "cover" ? Ye("cover", a ? "open_cover" : "close_cover", e) : Ye(t, a ? "turn_on" : "turn_off", e)).catch(() => {
   }), Am = (t) => t === "lock" ? ["Locked", "Unlocked"] : t === "cover" ? ["Open", "Closed"] : ["On", "Off"], Lm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5M12,4.15L6.04,7.5L12,10.85L17.96,7.5L12,4.15M5,15.91L11,19.29V12.58L5,9.21V15.91M19,15.91V9.21L13,12.58V19.29L19,15.91Z"/></svg>', fp = (t) => [{ name: "Physical", svg: Lm, mode: "phys" }, ...t != null && t.length ? t : [{ name: "Control", svg: la, mode: "" }]], Tm = (t) => t <= 0 ? 0 : t <= 33 ? 1 : t <= 67 ? 2 : 3;
   function Ci(t, e) {
     const a = M[t], o = a.attributes, s = a.state === "on";
-    return e === "fader" ? [s ? ro(a) / 100 : 0] : e === "dial" ? [Number(o.temperature), Number.isFinite(Number(o.current_temperature)) ? Number(o.current_temperature) : null] : e === "rotary" ? [s ? Tm(Number(o.percentage) || 0) : 0] : e === "guarded" ? [a.state === "open" || a.state === "opening"] : [tc(t)];
+    return e === "fader" ? [s ? no(a) / 100 : 0] : e === "dial" ? [Number(o.temperature), Number.isFinite(Number(o.current_temperature)) ? Number(o.current_temperature) : null] : e === "rotary" ? [s ? Tm(Number(o.percentage) || 0) : 0] : e === "guarded" ? [a.state === "open" || a.state === "opening"] : [tc(t)];
   }
   function Dm(t, e, a = "phys") {
     const o = document.createElement("div");
@@ -7159,8 +7160,8 @@ function bb(r, { config: n, getHass: i }) {
     }
     if (e === "fader" && (d.ctl = new Yg(o, { ...h, value: Ci(t, e)[0], onChange: (C) => f(() => (Math.round(C * 100) ? Ye("light", "turn_on", t, { brightness_pct: Math.round(C * 100) }) : Ye("light", "turn_off", t)).catch(() => {
     })) })), e === "dial") {
-      const [C, A] = Ci(t, e), I = Number(c.min_temp), q = Number(c.max_temp);
-      d.ctl = new Eh(o, { ...h, value: C, now: A ?? C, min: Number.isFinite(I) ? I : 7, max: Number.isFinite(q) ? q : 35, onChange: (P) => f(() => Ye("climate", "set_temperature", t, { temperature: P }).catch(() => {
+      const [C, A] = Ci(t, e), I = Number(c.min_temp), F = Number(c.max_temp);
+      d.ctl = new Eh(o, { ...h, value: C, now: A ?? C, min: Number.isFinite(I) ? I : 7, max: Number.isFinite(F) ? F : 35, onChange: (P) => f(() => Ye("climate", "set_temperature", t, { temperature: P }).catch(() => {
       }), 450) });
     }
     e === "rotary" && (d.ctl = new Zg(o, { ...h, positions: Cm, index: Ci(t, e)[0], onChange: (C) => f(() => (C ? Ye("fan", "set_percentage", t, { percentage: _m[C] }) : Ye("fan", "turn_off", t)).catch(() => {
@@ -7175,10 +7176,10 @@ function bb(r, { config: n, getHass: i }) {
     o.addEventListener("pointerdown", () => {
       pa.add(_), Wt(_);
     });
-    const k = () => {
-      pa.has(_) && (pa.delete(_), wo && Ne());
+    const x = () => {
+      pa.has(_) && (pa.delete(_), yo && Ne());
     };
-    return o.addEventListener("pointerup", k), o.addEventListener("pointercancel", k), d;
+    return o.addEventListener("pointerup", x), o.addEventListener("pointercancel", x), d;
   }
   function mp(t) {
     t.querySelectorAll("[data-phys]").forEach((e) => {
@@ -7203,7 +7204,7 @@ function bb(r, { config: n, getHass: i }) {
     bright: () => ({ min: 0, max: 100, step: 1, tick: 2, major: 25, now: 0, labelOf: (t) => t % 50 === 0 ? t + "%" : null, title: "Brightness" }),
     colour: () => ({ min: 0, max: 360, step: 5, tick: 10, major: 3, tint: (t) => "hsl(" + t + ",100%,55%)", labelOf: () => null, title: "Colour" }),
     warm: (t) => {
-      const [e, a] = ko(t);
+      const [e, a] = Mo(t);
       return { min: e, max: a, step: 50, tick: 100, major: 5, tint: Om, labelOf: () => null, title: "Tone", reverse: !0 };
     }
     // white on the left to orange on the right // no numbers on it (Matt, 25 Nov): the colours say it
@@ -7211,24 +7212,24 @@ function bb(r, { config: n, getHass: i }) {
   function vp(t, e, a, o) {
     const s = a ? Hr(a) : ["hs", "color_temp"], c = s.some((I) => Va.includes(I)), d = s.includes("color_temp"), f = (I) => {
       if (!a) return { bright: 64, colour: 30, warm: 3e3 }[I];
-      const [q, , P, L] = Hm(a);
-      return I === "bright" ? Math.round(q * 100) : I === "colour" ? P ?? 30 : L ?? Math.round(ko(a).reduce((Q, R) => Q + R) / 2);
+      const [F, , P, L] = Hm(a);
+      return I === "bright" ? Math.round(F * 100) : I === "colour" ? P ?? 30 : L ?? Math.round(Mo(a).reduce((at, H) => at + H) / 2);
     };
     let h = c ? "colour" : d ? "warm" : null;
     const y = (I) => ({ ...Em[I](a), value: f(I) }), _ = document.createElement("div");
     _.className = "tfPhysLightDial", t.appendChild(_);
-    const k = document.createElement("div");
-    k.className = "tfPhysCell dial", _.appendChild(k);
-    const C = new Xg(k, {
+    const x = document.createElement("div");
+    x.className = "tfPhysCell dial", _.appendChild(x);
+    const C = new Xg(x, {
       ...e,
       bright: y("bright"),
       second: h ? y(h) : null,
-      onChange: (I, q) => o(I === "bright" ? "bright" : h, q)
+      onChange: (I, F) => o(I === "bright" ? "bright" : h, F)
     }), A = [C];
     if (c && d) {
       const I = document.createElement("div");
       I.className = "tfPhysCell mini", _.appendChild(I);
-      const q = new Hc(I, {
+      const F = new Hc(I, {
         ...e,
         label: "Outer ring sets colour or tone",
         on: !0,
@@ -7239,7 +7240,7 @@ function bb(r, { config: n, getHass: i }) {
           h = P ? "colour" : "warm", C.setSecond(y(h));
         }
       });
-      A.push(q);
+      A.push(F);
     }
     return { ctls: A, sync: () => {
       a && (C.show("bright", f("bright")), h && C.show("second", f(h)));
@@ -7250,7 +7251,7 @@ function bb(r, { config: n, getHass: i }) {
     return e === "bright" ? a ? Ye("light", "turn_on", t, { brightness_pct: a }) : Ye("light", "turn_off", t) : e === "colour" ? Ye("light", "turn_on", t, { hs_color: [a % 360, ((o = M[t].attributes.hs_color) == null ? void 0 : o[1]) || 100] }) : Ye("light", "turn_on", t, { color_temp_kelvin: a });
   }, Pm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20a10 10 0 0 1 0-20Zm0 3a7 7 0 1 0 0 14a7 7 0 0 0 0-14Zm-1 2h2v5h-2Z"/></svg>', Rm = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15h12a3 3 0 0 1 0 6H6a3 3 0 0 1 0-6Zm5-11h2v10h-2Zm1-2a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0-5Z"/></svg>', Hm = (t) => {
     const e = M[t], a = e.attributes, o = e.state === "on", s = a.hs_color ? Math.round(a.hs_color[0] / 5) * 5 : null, c = a.color_temp_kelvin ? Math.round(a.color_temp_kelvin / 50) * 50 : null;
-    return [ro(e) / 100, o, s, c];
+    return [no(e) / 100, o, s, c];
   }, Om = (t) => {
     const e = t / 100, a = (d) => Math.max(0, Math.min(255, Math.round(d))), o = e <= 66 ? 255 : 329.698727446 * Math.pow(e - 60, -0.1332047592), s = e <= 66 ? 99.4708025861 * Math.log(e) - 161.1195681661 : 288.1221695283 * Math.pow(e - 60, -0.0755148492), c = e >= 66 ? 255 : e <= 19 ? 0 : 138.5177312231 * Math.log(e - 10) - 305.0447927307;
     return "rgb(" + a(o) + "," + a(s) + "," + a(c) + ")";
@@ -7288,7 +7289,7 @@ function bb(r, { config: n, getHass: i }) {
     var f;
     const e = $t(t), a = ((f = M[t]) == null ? void 0 : f.state) === "on", o = (e.effect_list || []).filter((h) => h && !/^(none|off)$/i.test(h)), s = Object.keys(M).filter((h) => h.startsWith("scene.") && ($t(h).entity_id || []).includes(t)).sort((h, y) => wt(h).localeCompare(wt(y)));
     if (!o.length && !s.length) return "";
-    const c = (h, y, _, k, C) => '<button class="tfFx" type="button" aria-pressed="' + C + '" data-act="' + k + '"><span class="tfIcon"' + ke(_, y, h) + '></span><span class="tfFxName">' + F(h) + "</span></button>", d = (h, y) => '<div class="tfFxGroup"><div class="tfMoreGroupName">' + h + '</div><div class="tfFxGrid">' + y.join("") + "</div></div>";
+    const c = (h, y, _, x, C) => '<button class="tfFx" type="button" aria-pressed="' + C + '" data-act="' + x + '"><span class="tfIcon"' + ke(_, y, h) + '></span><span class="tfFxName">' + W(h) + "</span></button>", d = (h, y) => '<div class="tfFxGroup"><div class="tfMoreGroupName">' + h + '</div><div class="tfFxGrid">' + y.join("") + "</div></div>";
     return '<div class="tfFxSpace">' + (o.length ? d("Effects", o.map((h) => c(h, Fm(h), "", Rt("light", "turn_on", t, { effect: h }), a && e.effect === h))) : "") + (s.length ? d("Scenes", s.map((h) => c(wt(h), $t(h).icon || "mdi:palette", h, Rt("scene", "turn_on", h), !1))) : "") + "</div>";
   }
   function Wm(t) {
@@ -7297,13 +7298,13 @@ function bb(r, { config: n, getHass: i }) {
     if (!Sm.includes(e)) return null;
     const s = Un.includes(e) || Oi.includes(e) ? ft(t) : Xl(t);
     if (e === "light") {
-      const h = a.state === "on", y = Hr(t), [_, k] = ko(t), C = Et("bright", t, h ? ro(a) : 0), A = Et("ctf", t, h && o.color_mode === "color_temp" ? o.color_temp_kelvin : null), I = Et("huev", t, h && Va.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null), q = y.includes("color_temp"), P = y.some((fa) => Va.includes(fa)), L = J(t), Q = (fa, Eo, xr, Ti) => '<div class="tfBar tfVBar ' + fa + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + F(wt(t) + " " + Eo.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(xr) + '" data-drag="' + fa + "|" + F(t) + '">' + Ti + "</div>", R = (fa, Eo, xr = "") => '<div class="tfVCol' + xr + '">' + Eo + "</div>", W = !h && $a[t] != null ? '<span class="tfVWas" aria-hidden="true" style="bottom:' + $a[t] + '%"></span>' : "", ot = R("Brightness", Q("bright", "Brightness", C, '<i style="height:' + C + '%"></i>' + W + '<span class="tfBarIcon"' + ke("", "mdi:white-balance-sunny", "Brightness") + "></span>"));
-      h && so(t, o.color_mode === "color_temp" ? o.color_temp_kelvin : null, Va.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null);
-      const Pt = Sn[t] || {}, Dt = A ?? Pt.k ?? Math.round((_ + k) / 2), Vt = I ?? Pt.h ?? 0, gt = Math.max(0, Math.min(1, (Dt - _) / Math.max(1, k - _))), Ct = (fa, Eo, xr, Ti, uo) => '<div class="tfBar tfVBar tfWheel ' + fa + (uo ? "" : " tfWheelOff") + '" style="--f:' + Math.round(xr * 1e4) / 1e4 + ";--pick:" + jo(fa, xr) + ";background-image:" + gr(fa) + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + F(wt(t) + " " + Eo.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(Ti) + '" data-drag="' + fa + "|" + F(t) + '"><b></b></div>', ae = q ? R("Warmth", Ct("ctf", "Warmth", gt, gt * 100, h && A != null), " tfVWarm") : "", re = P ? R("Colour", Ct("huev", "Colour", Vt / 360, Vt / 3.6, h && I != null), " tfVColour") : "", be = '<div class="tfVCols">' + ot + (ae || re ? '<div class="tfVSwap">' + ae + re + "</div>" : "") + "</div>", we = L ? '<div class="tfLightPad"><div class="tfDacPad" data-dac="more:' + F(t) + '"></div></div>' : "", te = [P && { name: "Colour", svg: km, mode: "colour" }, L && { name: "Dual Axis Controller", svg: Mm, mode: "dac" }, { name: "Sliders", svg: la, mode: "" }].filter(Boolean), ue = qm(t), aa = { name: "Control", svg: la, space: '<div class="tfMoreSpace tfLightSpace">' + be + we + "</div>", rows: [], tabs: te.length > 1 || ue ? te : [] };
+      const h = a.state === "on", y = Hr(t), [_, x] = Mo(t), C = Bt("bright", t, h ? no(a) : 0), A = Bt("ctf", t, h && o.color_mode === "color_temp" ? o.color_temp_kelvin : null), I = Bt("huev", t, h && Va.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null), F = y.includes("color_temp"), P = y.some((fa) => Va.includes(fa)), L = J(t), at = (fa, Eo, xr, Ti) => '<div class="tfBar tfVBar ' + fa + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + W(wt(t) + " " + Eo.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(xr) + '" data-drag="' + fa + "|" + W(t) + '">' + Ti + "</div>", H = (fa, Eo, xr = "") => '<div class="tfVCol' + xr + '">' + Eo + "</div>", q = !h && $a[t] != null ? '<span class="tfVWas" aria-hidden="true" style="bottom:' + $a[t] + '%"></span>' : "", Q = H("Brightness", at("bright", "Brightness", C, '<i style="height:' + C + '%"></i>' + q + '<span class="tfBarIcon"' + ke("", "mdi:white-balance-sunny", "Brightness") + "></span>"));
+      h && lo(t, o.color_mode === "color_temp" ? o.color_temp_kelvin : null, Va.includes(o.color_mode) && o.hs_color ? o.hs_color[0] : null);
+      const Ct = Sn[t] || {}, Tt = A ?? Ct.k ?? Math.round((_ + x) / 2), Vt = I ?? Ct.h ?? 0, gt = Math.max(0, Math.min(1, (Tt - _) / Math.max(1, x - _))), At = (fa, Eo, xr, Ti, fo) => '<div class="tfBar tfVBar tfWheel ' + fa + (fo ? "" : " tfWheelOff") + '" style="--f:' + Math.round(xr * 1e4) / 1e4 + ";--pick:" + jo(fa, xr) + ";background-image:" + gr(fa) + '" data-axis="y" role="slider" tabindex="0" aria-orientation="vertical" aria-label="' + W(wt(t) + " " + Eo.toLowerCase()) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(Ti) + '" data-drag="' + fa + "|" + W(t) + '"><b></b></div>', ae = F ? H("Warmth", At("ctf", "Warmth", gt, gt * 100, h && A != null), " tfVWarm") : "", re = P ? H("Colour", At("huev", "Colour", Vt / 360, Vt / 3.6, h && I != null), " tfVColour") : "", be = '<div class="tfVCols">' + Q + (ae || re ? '<div class="tfVSwap">' + ae + re + "</div>" : "") + "</div>", we = L ? '<div class="tfLightPad"><div class="tfDacPad" data-dac="more:' + W(t) + '"></div></div>' : "", te = [P && { name: "Colour", svg: km, mode: "colour" }, L && { name: "Dual Axis Controller", svg: Mm, mode: "dac" }, { name: "Sliders", svg: la, mode: "" }].filter(Boolean), ue = qm(t), aa = { name: "Control", svg: la, space: '<div class="tfMoreSpace tfLightSpace">' + be + we + "</div>", rows: [], tabs: te.length > 1 || ue ? te : [] };
       return { infoButton: !0, pages: ue ? [aa, { name: "Effects", svg: xm, space: ue, rows: [] }] : [aa] };
     }
     if (e === "climate") {
-      const h = o.target_temp_step || 0.5, y = Number(o.temperature), _ = Number(o.target_temp_low), k = Number(o.target_temp_high), C = (P) => Rt("climate", "set_temperature", t, P), A = (P, L, Q, R, W) => (L == null ? void 0 : L.length) && Do(P, Xa(P, L.map((ot) => ({ label: zt(ot), act: Rt("climate", R, t, { [W]: ot }), pressed: (Q === "state" ? a.state : o[Q]) === ot })))), I = Number.isFinite(_) && Number.isFinite(k) && Do("Range", '<div class="tfMoreRange">' + xa("Low", ze(_) + " °C", C({ target_temp_low: _ - h, target_temp_high: k }), C({ target_temp_low: _ + h, target_temp_high: k })) + xa("High", ze(k) + " °C", C({ target_temp_low: _, target_temp_high: k - h }), C({ target_temp_low: _, target_temp_high: k + h })) + "</div>"), q = Number(o.humidity);
+      const h = o.target_temp_step || 0.5, y = Number(o.temperature), _ = Number(o.target_temp_low), x = Number(o.target_temp_high), C = (P) => Rt("climate", "set_temperature", t, P), A = (P, L, at, H, q) => (L == null ? void 0 : L.length) && Do(P, Ja(P, L.map((Q) => ({ label: zt(Q), act: Rt("climate", H, t, { [q]: Q }), pressed: (at === "state" ? a.state : o[at]) === Q })))), I = Number.isFinite(_) && Number.isFinite(x) && Do("Range", '<div class="tfMoreRange">' + xa("Low", ze(_) + " °C", C({ target_temp_low: _ - h, target_temp_high: x }), C({ target_temp_low: _ + h, target_temp_high: x })) + xa("High", ze(x) + " °C", C({ target_temp_low: _, target_temp_high: x - h }), C({ target_temp_low: _, target_temp_high: x + h })) + "</div>"), F = Number(o.humidity);
       return { pages: [{
         name: "Control",
         svg: la,
@@ -7315,45 +7316,45 @@ function bb(r, { config: n, getHass: i }) {
           A("Fan", o.fan_modes, "fan_mode", "set_fan_mode", "fan_mode"),
           A("Swing", o.swing_modes, "swing_mode", "set_swing_mode", "swing_mode"),
           A("Preset", o.preset_modes, "preset_mode", "set_preset_mode", "preset_mode"),
-          Number.isFinite(q) && o.min_humidity != null && Do("Humidity", xa("Target humidity", q + "%", Rt("climate", "set_humidity", t, { humidity: q - 1 }), Rt("climate", "set_humidity", t, { humidity: q + 1 })))
+          Number.isFinite(F) && o.min_humidity != null && Do("Humidity", xa("Target humidity", F + "%", Rt("climate", "set_humidity", t, { humidity: F - 1 }), Rt("climate", "set_humidity", t, { humidity: F + 1 })))
         ]
       }] };
     }
     if (e === "fan") {
-      const h = a.state === "on", y = Et("fan", t, h && Number(o.percentage) || 0), _ = o.percentage != null;
+      const h = a.state === "on", y = Bt("fan", t, h && Number(o.percentage) || 0), _ = o.percentage != null;
       return { pages: [{ name: "Control", svg: la, space: Fn(t, s), rows: _ ? [
         Jl("fan", t, y, wt(t) + " speed", y + "%", "mdi:fan"),
-        o.oscillating != null && Do("Oscillate", Xa("Oscillate", [{ label: "Off", act: Rt("fan", "oscillate", t, { oscillating: !1 }), pressed: !o.oscillating }, { label: "On", act: Rt("fan", "oscillate", t, { oscillating: !0 }), pressed: !!o.oscillating }])),
-        o.direction && Do("Direction", Xa("Direction", [["forward", "Forward"], ["reverse", "Reverse"]].map(([k, C]) => ({ label: C, act: Rt("fan", "set_direction", t, { direction: k }), pressed: o.direction === k })))),
-        ((c = o.preset_modes) == null ? void 0 : c.length) && Do("Preset", Xa("Preset", o.preset_modes.map((k) => ({ label: zt(k), act: Rt("fan", "set_preset_mode", t, { preset_mode: k }), pressed: o.preset_mode === k }))))
+        o.oscillating != null && Do("Oscillate", Ja("Oscillate", [{ label: "Off", act: Rt("fan", "oscillate", t, { oscillating: !1 }), pressed: !o.oscillating }, { label: "On", act: Rt("fan", "oscillate", t, { oscillating: !0 }), pressed: !!o.oscillating }])),
+        o.direction && Do("Direction", Ja("Direction", [["forward", "Forward"], ["reverse", "Reverse"]].map(([x, C]) => ({ label: C, act: Rt("fan", "set_direction", t, { direction: x }), pressed: o.direction === x })))),
+        ((c = o.preset_modes) == null ? void 0 : c.length) && Do("Preset", Ja("Preset", o.preset_modes.map((x) => ({ label: zt(x), act: Rt("fan", "set_preset_mode", t, { preset_mode: x }), pressed: o.preset_mode === x }))))
       ] : [hp(t, "fan", h)] }] };
     }
     if (e === "humidifier") {
       const h = Number(o.humidity);
       return { pages: [{ name: "Control", svg: la, space: Ql(String(o.current_humidity), "%", [["Target", Number.isFinite(h) ? h + "%" : null], ["Action", o.action && zt(o.action)]]), rows: [
         Number.isFinite(h) && xa("Target humidity", h + "%", Rt("humidifier", "set_humidity", t, { humidity: h - 1 }), Rt("humidifier", "set_humidity", t, { humidity: h + 1 })),
-        ((d = o.available_modes) == null ? void 0 : d.length) && Do("Mode", Xa("Mode", o.available_modes.map((y) => ({ label: zt(y), act: Rt("humidifier", "set_mode", t, { mode: y }), pressed: o.mode === y }))))
+        ((d = o.available_modes) == null ? void 0 : d.length) && Do("Mode", Ja("Mode", o.available_modes.map((y) => ({ label: zt(y), act: Rt("humidifier", "set_mode", t, { mode: y }), pressed: o.mode === y }))))
       ] }] };
     }
     if (e === "water_heater") {
       const h = Number(o.temperature), y = o.target_temp_step || 1;
       return { pages: [{ name: "Control", svg: la, space: Ql(ze(o.current_temperature).replace(/\.0$/, ""), "°C", [["Target", Number.isFinite(h) ? String(h).replace(/\.0$/, "") + " °C" : null], ["Mode", zt(o.operation_mode || a.state)]]), rows: [
         Number.isFinite(h) && xa("Target temperature", h + " °C", Rt("water_heater", "set_temperature", t, { temperature: h - y }), Rt("water_heater", "set_temperature", t, { temperature: h + y })),
-        ((f = o.operation_list) == null ? void 0 : f.length) && Do("Mode", Xa("Mode", o.operation_list.map((_) => ({ label: zt(_), act: Rt("water_heater", "set_operation_mode", t, { operation_mode: _ }), pressed: (o.operation_mode || a.state) === _ })))),
-        o.away_mode != null && Do("Away", Xa("Away", [{ label: "Off", act: Rt("water_heater", "set_away_mode", t, { away_mode: !1 }), pressed: o.away_mode !== "on" }, { label: "On", act: Rt("water_heater", "set_away_mode", t, { away_mode: !0 }), pressed: o.away_mode === "on" }]))
+        ((f = o.operation_list) == null ? void 0 : f.length) && Do("Mode", Ja("Mode", o.operation_list.map((_) => ({ label: zt(_), act: Rt("water_heater", "set_operation_mode", t, { operation_mode: _ }), pressed: (o.operation_mode || a.state) === _ })))),
+        o.away_mode != null && Do("Away", Ja("Away", [{ label: "Off", act: Rt("water_heater", "set_away_mode", t, { away_mode: !1 }), pressed: o.away_mode !== "on" }, { label: "On", act: Rt("water_heater", "set_away_mode", t, { away_mode: !0 }), pressed: o.away_mode === "on" }]))
       ] }] };
     }
     if (e === "alarm_control_panel") {
-      const h = [...eu, ["armed_vacation", "Vacation", "alarm_arm_vacation", 32]].filter(([, , , k]) => !k || xe(t, k)), y = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "clear", "0", "back"], _ = '<div class="tfMoreSpace tfMoreKeypad">' + dp() + '<div class="tfKeypad">' + y.map((k) => '<button type="button" data-key="' + k + '"' + (k === "back" ? ' aria-label="Delete"' : "") + ">" + (k === "clear" ? "Clear" : k === "back" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,3H7C6.31,3 5.77,3.35 5.41,3.88L0,12L5.41,20.11C5.77,20.64 6.31,21 7,21H22A2,2 0 0,0 24,19V5A2,2 0 0,0 22,3M22,19H7.07L2.4,12L7.06,5H22V19M10.41,17L14,13.41L17.59,17L19,15.59L15.41,12L19,8.41L17.59,7L14,10.59L10.41,7L9,8.41L12.59,12L9,15.59L10.41,17Z"/></svg>' : k) + "</button>").join("") + "</div></div>";
-      return { pages: [{ name: "Control", svg: la, space: _, rows: [pp(wt(t), h.map(([k, C, A]) => ks("alarm_control_panel", A, t, C, a.state === k)))] }] };
+      const h = [...eu, ["armed_vacation", "Vacation", "alarm_arm_vacation", 32]].filter(([, , , x]) => !x || xe(t, x)), y = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "clear", "0", "back"], _ = '<div class="tfMoreSpace tfMoreKeypad">' + dp() + '<div class="tfKeypad">' + y.map((x) => '<button type="button" data-key="' + x + '"' + (x === "back" ? ' aria-label="Delete"' : "") + ">" + (x === "clear" ? "Clear" : x === "back" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,3H7C6.31,3 5.77,3.35 5.41,3.88L0,12L5.41,20.11C5.77,20.64 6.31,21 7,21H22A2,2 0 0,0 24,19V5A2,2 0 0,0 22,3M22,19H7.07L2.4,12L7.06,5H22V19M10.41,17L14,13.41L17.59,17L19,15.59L15.41,12L19,8.41L17.59,7L14,10.59L10.41,7L9,8.41L12.59,12L9,15.59L10.41,17Z"/></svg>' : x) + "</button>").join("") + "</div></div>";
+      return { pages: [{ name: "Control", svg: la, space: _, rows: [pp(wt(t), h.map(([x, C, A]) => ks("alarm_control_panel", A, t, C, a.state === x)))] }] };
     }
     if (e === "cover") {
-      if (o.current_position == null) return { pages: [{ name: "Control", svg: la, space: Fn(t, s), rows: [Xa(wt(t), [{ label: "Open", act: Rt("cover", "open_cover", t), pressed: a.state !== "closed" }, { label: "Close", act: Rt("cover", "close_cover", t), pressed: a.state === "closed" }])] }] };
+      if (o.current_position == null) return { pages: [{ name: "Control", svg: la, space: Fn(t, s), rows: [Ja(wt(t), [{ label: "Open", act: Rt("cover", "open_cover", t), pressed: a.state !== "closed" }, { label: "Close", act: Rt("cover", "close_cover", t), pressed: a.state === "closed" }])] }] };
       const h = a.state === "opening" || a.state === "closing", y = Ir(t), _ = Fr(t);
-      return { pages: [{ name: "Control", svg: la, space: '<div class="tfMoreSpace tfMoreArt"><div data-cover-art="' + F(t) + '"></div></div>', rows: [
+      return { pages: [{ name: "Control", svg: la, space: '<div class="tfMoreSpace tfMoreArt"><div data-cover-art="' + W(t) + '"></div></div>', rows: [
         xe(t, Ic) && zo(t, y),
-        _ != null && Do("Tilt", Jl("tiltp", t, Et("tiltp", t, _), wt(t) + " tilt", Math.round(Et("tiltp", t, _)) + "%")),
-        Xa(wt(t), [xe(t, Gh) && { label: "Open", act: Rt("cover", "open_cover", t), disabled: y >= 100 && !h }, xe(t, Uh) && { label: "Stop", act: Rt("cover", "stop_cover", t) }, xe(t, $h) && { label: "Close", act: Rt("cover", "close_cover", t), disabled: y <= 0 && !h }])
+        _ != null && Do("Tilt", Jl("tiltp", t, Bt("tiltp", t, _), wt(t) + " tilt", Math.round(Bt("tiltp", t, _)) + "%")),
+        Ja(wt(t), [xe(t, Gh) && { label: "Open", act: Rt("cover", "open_cover", t), disabled: y >= 100 && !h }, xe(t, Uh) && { label: "Stop", act: Rt("cover", "stop_cover", t) }, xe(t, $h) && { label: "Close", act: Rt("cover", "close_cover", t), disabled: y <= 0 && !h }])
       ] }] };
     }
     if (e === "lock")
@@ -7363,40 +7364,40 @@ function bb(r, { config: n, getHass: i }) {
       ] }] };
     if (e === "valve") {
       const h = a.state === "open";
-      if (o.current_position == null) return { pages: [{ name: "Control", svg: la, space: Fn(t, s), rows: [Xa(wt(t), [{ label: "Open", act: Rt("valve", "open_valve", t), pressed: h }, { label: "Close", act: Rt("valve", "close_valve", t), pressed: !h }])] }] };
-      const y = Et("valve", t, Number(o.current_position) || 0);
+      if (o.current_position == null) return { pages: [{ name: "Control", svg: la, space: Fn(t, s), rows: [Ja(wt(t), [{ label: "Open", act: Rt("valve", "open_valve", t), pressed: h }, { label: "Close", act: Rt("valve", "close_valve", t), pressed: !h }])] }] };
+      const y = Bt("valve", t, Number(o.current_position) || 0);
       return { pages: [{ name: "Control", svg: la, space: Fn(t, s), rows: [
         Jl("valve", t, y, wt(t) + " position", Math.round(y) + "%", "mdi:valve"),
-        Xa(wt(t), [{ label: "Open", act: Rt("valve", "open_valve", t) }, xe(t, 8) && { label: "Stop", act: Rt("valve", "stop_valve", t) }, { label: "Close", act: Rt("valve", "close_valve", t) }])
+        Ja(wt(t), [{ label: "Open", act: Rt("valve", "open_valve", t) }, xe(t, 8) && { label: "Stop", act: Rt("valve", "stop_valve", t) }, { label: "Close", act: Rt("valve", "close_valve", t) }])
       ] }] };
     }
     return { pages: [{ name: "Control", svg: la, space: Fn(t, s), rows: [hp(t, e, a.state === "on")] }] };
   }
   function Vm(t) {
     var _;
-    const e = M[t], a = $t(t), o = t.split(".")[0], s = (((_ = In[o]) == null ? void 0 : _.call(In, a)) || []).filter(([, k]) => k != null && k !== ""), c = (k) => {
-      const C = s.findIndex(([A]) => A === k);
+    const e = M[t], a = $t(t), o = t.split(".")[0], s = (((_ = In[o]) == null ? void 0 : _.call(In, a)) || []).filter(([, x]) => x != null && x !== ""), c = (x) => {
+      const C = s.findIndex(([A]) => A === x);
       return C < 0 ? null : s.splice(C, 1)[0][1];
-    }, d = (k) => {
-      const C = String(k).match(/^(-?[\d.,]+)\s*(.*)$/);
-      return C ? [C[1], C[2]] : [String(k), ""];
+    }, d = (x) => {
+      const C = String(x).match(/^(-?[\d.,]+)\s*(.*)$/);
+      return C ? [C[1], C[2]] : [String(x), ""];
     }, f = () => [zt(String(e.state).replace(/_/g, " ")), ""];
     let h;
-    o === "light" ? (c("Brightness"), h = e.state === "on" && qo(t) ? [String(ro(e)), "%"] : f()) : o === "climate" ? h = d(c("Current temperature") || ze(a.current_temperature) + " °C") : o === "cover" ? (c("Position"), h = a.current_position != null ? [String(ya(t)), "%"] : f()) : o === "humidifier" ? h = d(c("Current humidity") || e.state) : o === "vacuum" ? h = d(c("Battery") || e.state) : o === "plant" ? h = d(c("Moisture") || e.state) : ["media_player", "lock", "alarm_control_panel", "valve"].includes(o) ? h = f() : h = d(e.state + (a.unit_of_measurement ? " " + a.unit_of_measurement : ""));
+    o === "light" ? (c("Brightness"), h = e.state === "on" && qo(t) ? [String(no(e)), "%"] : f()) : o === "climate" ? h = d(c("Current temperature") || ze(a.current_temperature) + " °C") : o === "cover" ? (c("Position"), h = a.current_position != null ? [String(ya(t)), "%"] : f()) : o === "humidifier" ? h = d(c("Current humidity") || e.state) : o === "vacuum" ? h = d(c("Battery") || e.state) : o === "plant" ? h = d(c("Moisture") || e.state) : ["media_player", "lock", "alarm_control_panel", "valve"].includes(o) ? h = f() : h = d(e.state + (a.unit_of_measurement ? " " + a.unit_of_measurement : ""));
     const y = s.length ? s.slice(0, 4) : [["State", We(t)]];
     return { big: h, lines: y };
   }
   function jm(t) {
-    var y, _, k, C, A, I, q;
-    const e = M[t], a = i(), o = (y = a == null ? void 0 : a.entities) == null ? void 0 : y[t], s = o != null && o.device_id ? (_ = a == null ? void 0 : a.devices) == null ? void 0 : _[o.device_id] : null, c = '<div class="tfMoreGraph"><div class="tfMoreGroupName">Last 24 hours</div><svg class="tfGraph tfDay" data-day="' + F(t) + '" role="img" aria-label="' + F(wt(t)) + ', last 24 hours"></svg></div>', d = (k = Gt.areaOf) == null ? void 0 : k.call(Gt, t), f = d && (((C = Gt.rooms.find((P) => P.id === d)) == null ? void 0 : C.name) || ((I = (A = a == null ? void 0 : a.areas) == null ? void 0 : A[d]) == null ? void 0 : I.name)) || "", h = [
-      ...((q = In[t.split(".")[0]]) == null ? void 0 : q.call(In, $t(t))) || [],
+    var y, _, x, C, A, I, F;
+    const e = M[t], a = i(), o = (y = a == null ? void 0 : a.entities) == null ? void 0 : y[t], s = o != null && o.device_id ? (_ = a == null ? void 0 : a.devices) == null ? void 0 : _[o.device_id] : null, c = '<div class="tfMoreGraph"><div class="tfMoreGroupName">Last 24 hours</div><svg class="tfGraph tfDay" data-day="' + W(t) + '" role="img" aria-label="' + W(wt(t)) + ', last 24 hours"></svg></div>', d = (x = Gt.areaOf) == null ? void 0 : x.call(Gt, t), f = d && (((C = Gt.rooms.find((P) => P.id === d)) == null ? void 0 : C.name) || ((I = (A = a == null ? void 0 : a.areas) == null ? void 0 : A[d]) == null ? void 0 : I.name)) || "", h = [
+      ...((F = In[t.split(".")[0]]) == null ? void 0 : F.call(In, $t(t))) || [],
       ["Changed", e.last_changed && ri(Date.parse(e.last_changed))],
       ["Area", f],
       ["Device", s && (s.name_by_user || s.name)],
       ["Integration", (o == null ? void 0 : o.platform) && zt(o.platform.replace(/_/g, " "))],
       ["Entity", t]
     ].filter(([, P]) => P != null && P !== "");
-    return c + '<div class="tfMoreRows">' + h.map(([P, L]) => '<div class="tfMoreRow"><span>' + F(P) + "</span><span>" + F(L) + "</span></div>").join("") + "</div>" + hm(t) + (s ? '<button class="tfDetailsBtn tfMoreLink" type="button" data-path="/config/devices/device/' + F(o.device_id) + '"><span>Device page</span>' + jc + "</button>" : "");
+    return c + '<div class="tfMoreRows">' + h.map(([P, L]) => '<div class="tfMoreRow"><span>' + W(P) + "</span><span>" + W(L) + "</span></div>").join("") + "</div>" + hm(t) + (s ? '<button class="tfDetailsBtn tfMoreLink" type="button" data-path="/config/devices/device/' + W(o.device_id) + '"><span>Device page</span>' + jc + "</button>" : "");
   }
   const zm = () => "";
   let ec = "";
@@ -7431,7 +7432,7 @@ function bb(r, { config: n, getHass: i }) {
       return;
     }
     if (ye().some((f) => f.endsWith("|" + ht.id))) {
-      wo = !0, rc();
+      yo = !0, rc();
       return;
     }
     const t = gm(ht.id), e = _t.querySelector(".tfMore");
@@ -7442,7 +7443,7 @@ function bb(r, { config: n, getHass: i }) {
     const a = sp(_t), o = zm(ht.id), s = ht.frame ? ht.frame.wide : ht.id.startsWith("summary:") || ht.id.startsWith("group:");
     if (_t.hidden || !e || t.length !== To.length || e.classList.contains("wide") !== s) {
       const f = lc ? ht.scroll || 0 : !_t.hidden && e ? e.scrollTop : 0;
-      if (_t.innerHTML = '<div class="tfMorePair' + (_t.hidden ? "" : " still") + '" role="dialog" aria-modal="true" aria-labelledby="tfMoreTitle"><section class="tfMore' + (s ? " wide" : "") + '"' + (ht.frame ? ' style="height:' + ht.frame.h + 'px"' : "") + ' tabindex="-1">' + t.join("") + "</section></div>", ec = o, _t.classList.toggle("wide", s), _t.hidden = !1, Kl(), oc(_t), mp(_t), Tt(_t), ja(_t), _t.querySelectorAll("[data-day]").forEach((h) => Cp(h.dataset.day, h, ht.at)), Mp(_t), f && (_t.querySelector(".tfMore").scrollTop = f), xp(), Ul(_t, a), !_t.contains(r.activeElement)) {
+      if (_t.innerHTML = '<div class="tfMorePair' + (_t.hidden ? "" : " still") + '" role="dialog" aria-modal="true" aria-labelledby="tfMoreTitle"><section class="tfMore' + (s ? " wide" : "") + '"' + (ht.frame ? ' style="height:' + ht.frame.h + 'px"' : "") + ' tabindex="-1">' + t.join("") + "</section></div>", ec = o, _t.classList.toggle("wide", s), _t.hidden = !1, Kl(), oc(_t), mp(_t), Et(_t), ja(_t), _t.querySelectorAll("[data-day]").forEach((h) => Cp(h.dataset.day, h, ht.at)), Mp(_t), f && (_t.querySelector(".tfMore").scrollTop = f), xp(), Ul(_t, a), !_t.contains(r.activeElement)) {
         const h = _t.querySelector("[data-more-close]");
         (c = h != null && h.offsetParent ? h : _t.querySelector(".tfMore")) == null || c.focus({ preventScroll: !0 });
       }
@@ -7451,15 +7452,15 @@ function bb(r, { config: n, getHass: i }) {
         var C, A;
         if (f === To[h] || f.includes("data-cover-art") || e.children[h].contains((A = (C = r.activeElement) == null ? void 0 : C.matches) != null && A.call(C, "input,select") ? r.activeElement : null)) return;
         if (ye().some((I) => e.children[h].querySelector('[data-drag="' + CSS.escape(I) + '"]'))) {
-          wo = !0;
+          yo = !0;
           return;
         }
         const y = document.createElement("div");
         y.innerHTML = f;
-        const _ = [...e.children[h].querySelectorAll(".tfMoreCtl,.tfMorePage")].map((I) => I.scrollTop), k = Yl(e.children[h], y.firstElementChild);
-        k.querySelectorAll(".tfMoreCtl,.tfMorePage").forEach((I, q) => {
-          _[q] && (I.scrollTop = _[q]);
-        }), ja(k), Mp(k), mp(k), Tt(k);
+        const _ = [...e.children[h].querySelectorAll(".tfMoreCtl,.tfMorePage")].map((I) => I.scrollTop), x = Yl(e.children[h], y.firstElementChild);
+        x.querySelectorAll(".tfMoreCtl,.tfMorePage").forEach((I, F) => {
+          _[F] && (I.scrollTop = _[F]);
+        }), ja(x), Mp(x), mp(x), Et(x);
       }), o !== ec) {
         const f = _t.querySelector(".tfMoreSideBody");
         f && (f.innerHTML = o), ec = o;
@@ -7565,7 +7566,7 @@ function bb(r, { config: n, getHass: i }) {
     const a = !!(ht && e && _t.contains(e)), o = a && _t.querySelector(".tfMore");
     if (a && (ht.scroll = o.scrollTop), a && !ht.under) {
       const d = _t.querySelector(".tfMorePair"), f = { more: ht, parts: To, opener: e };
-      d.classList.add("still"), d.style.transform = "", d.inert = !0, ho.innerHTML = "", ho.appendChild(d), ho.classList.toggle("wide", _t.classList.contains("wide")), ho.hidden = !1, _t.hidden = !0, _t.innerHTML = "", ht = { id: t, opener: e, back: null, frame: null, under: f, at: Number((s = e == null ? void 0 : e.dataset) == null ? void 0 : s.at) || null, mode: yr(t) ? "phys" : "" }, cc();
+      d.classList.add("still"), d.style.transform = "", d.inert = !0, uo.innerHTML = "", uo.appendChild(d), uo.classList.toggle("wide", _t.classList.contains("wide")), uo.hidden = !1, _t.hidden = !0, _t.innerHTML = "", ht = { id: t, opener: e, back: null, frame: null, under: f, at: Number((s = e == null ? void 0 : e.dataset) == null ? void 0 : s.at) || null, mode: yr(t) ? "phys" : "" }, cc();
       return;
     }
     ht = { id: t, opener: a ? ht.opener : e, back: a ? ht : null, frame: a ? ht.frame || { wide: o.classList.contains("wide"), h: o.offsetHeight } : null, under: a ? ht.under : null, at: Number((c = e == null ? void 0 : e.dataset) == null ? void 0 : c.at) || null, mode: yr(t) ? "phys" : "" }, cc();
@@ -7586,15 +7587,15 @@ function bb(r, { config: n, getHass: i }) {
   function dc() {
     var o, s, c, d, f, h, y, _;
     const t = ht == null ? void 0 : ht.opener, e = ht == null ? void 0 : ht.under;
-    ht = null, qa.forEach((k, C) => {
-      _t.contains(k.el) && (k.destroy(), qa.delete(C));
-    }), B.forEach((k, C) => {
+    ht = null, qa.forEach((x, C) => {
+      _t.contains(x.el) && (x.destroy(), qa.delete(C));
+    }), B.forEach((x, C) => {
       /^more2?:/.test(C) && B.delete(C);
     }), _t.hidden = !0, _t.innerHTML = "";
     const a = { preventScroll: !0 };
     if (e) {
-      const k = ho.firstElementChild;
-      ht = e.more, To = e.parts, k && (k.inert = !1, _t.appendChild(k)), _t.classList.toggle("wide", ho.classList.contains("wide")), ho.hidden = !0, ho.innerHTML = "", _t.hidden = !1;
+      const x = uo.firstElementChild;
+      ht = e.more, To = e.parts, x && (x.inert = !1, _t.appendChild(x)), _t.classList.toggle("wide", uo.classList.contains("wide")), uo.hidden = !0, uo.innerHTML = "", _t.hidden = !1;
       const C = _t.querySelector(".tfMore");
       C && (C.scrollTop = ht.scroll || 0), qn(), (s = (o = e.opener) != null && o.isConnected ? e.opener : _t.querySelector("[data-more-close]")) == null || s.focus(a);
       return;
@@ -7608,16 +7609,16 @@ function bb(r, { config: n, getHass: i }) {
       const c = $m[o], d = a + c;
       if (!c || !M[d] || !dn[c]) return "";
       const f = $t(d).unit_of_measurement || "", [h, y] = dn[c], _ = s === "low";
-      return '<div class="tfMoreGroup tfPlantProblem"><div class="tfMoreGroupName">' + F(wt(d)) + '</div><svg class="tfGraph tfPlantGraph" data-plant-graph="' + F(d) + '" data-guide="' + (_ ? h : y) + '" data-guide-word="' + F("Wants " + (_ ? "" : "up to ") + (_ ? h : y).toLocaleString() + (f === "%" ? "%" : f ? " " + f : "") + (_ ? " or more" : "")) + '" role="img" aria-label="' + F(wt(d)) + ', last 24 hours"></svg></div>';
+      return '<div class="tfMoreGroup tfPlantProblem"><div class="tfMoreGroupName">' + W(wt(d)) + '</div><svg class="tfGraph tfPlantGraph" data-plant-graph="' + W(d) + '" data-guide="' + (_ ? h : y) + '" data-guide-word="' + W("Wants " + (_ ? "" : "up to ") + (_ ? h : y).toLocaleString() + (f === "%" ? "%" : f ? " " + f : "") + (_ ? " or more" : "")) + '" role="img" aria-label="' + W(wt(d)) + ', last 24 hours"></svg></div>';
     }).filter(Boolean);
   }
   const Mp = (t) => t.querySelectorAll("[data-plant-graph]").forEach((e) => Lp(e.dataset.plantGraph, e, { guide: Number(e.dataset.guide), guideWord: e.dataset.guideWord }).then(() => fd(e)));
   function pc(t, e, a, o = {}) {
-    const s = e.map((P) => P[1]).concat(o.guide != null ? [o.guide] : []), c = o.zero ? 0 : Math.min(...s), d = Math.max(...s), f = Math.max(120, t.clientWidth || 260), h = Math.max(60, t.clientHeight || 130), y = 8, _ = h - 20, k = Date.now() - 24 * 3600 * 1e3, C = 24 * 3600 * 1e3, A = (P) => Math.max(0, Math.min(f, (P - k) / C * f)), I = (P) => d === c ? (y + _) / 2 : _ - (P - c) / (d - c) * (_ - y);
-    let q = "M" + A(e[0][0]).toFixed(1) + " " + I(e[0][1]).toFixed(1);
-    if (e.length > 2) q = ku(e.map((P) => [A(P[0]), I(P[1])]));
-    else for (let P = 1; P < e.length; P++) q += o.smooth ? "L" + A(e[P][0]).toFixed(1) + " " + I(e[P][1]).toFixed(1) : "H" + A(e[P][0]).toFixed(1) + "V" + I(e[P][1]).toFixed(1);
-    t.setAttribute("viewBox", "0 0 " + f + " " + h), t.setAttribute("aria-label", a), t.innerHTML = Mu(f, y, _) + '<path d="' + q + "V" + _ + "H" + A(e[0][0]).toFixed(1) + 'Z" fill="' + (o.colour || "var(--primary)") + '" fill-opacity=".14"/><path d="' + q + '" fill="none" stroke="' + (o.colour || "var(--primary)") + '" stroke-width="' + Fe.graphs.weight + '" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="' + (h - 4) + '">24 h ago</text><text x="' + f + '" y="' + (h - 4) + '" text-anchor="end">Now</text>' + (o.guide != null ? '<line class="tfGuide" x1="0" x2="' + f + '" y1="' + I(o.guide).toFixed(1) + '" y2="' + I(o.guide).toFixed(1) + '"/><text class="tfGuideWord" x="' + f + '" y="' + (I(o.guide) < 20 ? I(o.guide) + 14 : I(o.guide) - 5).toFixed(1) + '" text-anchor="end">' + F(o.guideWord || "") + "</text>" : "");
+    const s = e.map((P) => P[1]).concat(o.guide != null ? [o.guide] : []), c = o.zero ? 0 : Math.min(...s), d = Math.max(...s), f = Math.max(120, t.clientWidth || 260), h = Math.max(60, t.clientHeight || 130), y = 8, _ = h - 20, x = Date.now() - 24 * 3600 * 1e3, C = 24 * 3600 * 1e3, A = (P) => Math.max(0, Math.min(f, (P - x) / C * f)), I = (P) => d === c ? (y + _) / 2 : _ - (P - c) / (d - c) * (_ - y);
+    let F = "M" + A(e[0][0]).toFixed(1) + " " + I(e[0][1]).toFixed(1);
+    if (e.length > 2) F = ku(e.map((P) => [A(P[0]), I(P[1])]));
+    else for (let P = 1; P < e.length; P++) F += o.smooth ? "L" + A(e[P][0]).toFixed(1) + " " + I(e[P][1]).toFixed(1) : "H" + A(e[P][0]).toFixed(1) + "V" + I(e[P][1]).toFixed(1);
+    t.setAttribute("viewBox", "0 0 " + f + " " + h), t.setAttribute("aria-label", a), t.innerHTML = Mu(f, y, _) + '<path d="' + F + "V" + _ + "H" + A(e[0][0]).toFixed(1) + 'Z" fill="' + (o.colour || "var(--primary)") + '" fill-opacity=".14"/><path d="' + F + '" fill="none" stroke="' + (o.colour || "var(--primary)") + '" stroke-width="' + Fe.graphs.weight + '" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="' + (h - 4) + '">24 h ago</text><text x="' + f + '" y="' + (h - 4) + '" text-anchor="end">Now</text>' + (o.guide != null ? '<line class="tfGuide" x1="0" x2="' + f + '" y1="' + I(o.guide).toFixed(1) + '" y2="' + I(o.guide).toFixed(1) + '"/><text class="tfGuideWord" x="' + f + '" y="' + (I(o.guide) < 20 ? I(o.guide) + 14 : I(o.guide) - 5).toFixed(1) + '" text-anchor="end">' + W(o.guideWord || "") + "</text>" : "");
   }
   const Sp = { lock: ["unlocked", "open", "opening"], cover: ["open", "opening", "closing"], valve: ["open", "opening", "closing"], vacuum: ["cleaning", "returning"] }, Ym = (t, e) => {
     const a = t.split(".")[0];
@@ -7632,7 +7633,7 @@ function bb(r, { config: n, getHass: i }) {
     let e = _p.get(t);
     if (!e || Date.now() - e.at > 60 * 1e3) {
       let c = [];
-      if (mo(t) && Number.isFinite(Number((s = M[t]) == null ? void 0 : s.state))) c = Ap(t).map(([d, f]) => [d, String(f)]);
+      if (go(t) && Number.isFinite(Number((s = M[t]) == null ? void 0 : s.state))) c = Ap(t).map(([d, f]) => [d, String(f)]);
       else try {
         const d = await Y({ type: "history/history_during_period", start_time: new Date(Date.now() - 864e5).toISOString(), entity_ids: [t], minimal_response: !0, no_attributes: !0, significant_changes_only: !1 });
         c = ((d == null ? void 0 : d[t]) || []).map((f) => [f.lu != null ? f.lu * 1e3 : Date.parse(f.last_updated || f.last_changed), String(f.s ?? f.state)]).filter(([f]) => Number.isFinite(f));
@@ -7646,28 +7647,28 @@ function bb(r, { config: n, getHass: i }) {
   async function Cp(t, e, a) {
     const o = await Xm(t);
     if (!e.isConnected) return;
-    const s = o.map(([R, W]) => [R, Number(W)]);
-    if (o.length > 1 && s.every(([, R]) => Number.isFinite(R))) {
+    const s = o.map(([H, q]) => [H, Number(q)]);
+    if (o.length > 1 && s.every(([, H]) => Number.isFinite(H))) {
       pc(e, s, wt(t) + ", last 24 hours");
       return;
     }
-    const c = Date.now(), d = c - 864e5, f = Math.max(200, e.clientWidth || 360), h = 62, y = (R) => Math.max(0, Math.min(f, (R - d) / 864e5 * f)), _ = [];
-    let k = null;
-    o.forEach(([R, W]) => {
-      const ot = Ym(t, W);
-      ot && k == null ? k = Math.max(R, d) : !ot && k != null && (_.push([k, Math.max(R, d)]), k = null);
-    }), k != null && _.push([k, c]);
-    const C = cl(t) ? "var(--danger)" : t.startsWith("light.") ? "#ffaa00" : "var(--primary)", A = Zm(t), I = "tfDayClip" + ++Km, q = _.map(([R, W]) => A + (W >= c - 1e3 && R <= d + 1e3 ? " all day" : W >= c - 1e3 ? " since " + wa(R) : R <= d + 1e3 ? " until " + wa(W) : " " + wa(R) + "–" + wa(W)));
+    const c = Date.now(), d = c - 864e5, f = Math.max(200, e.clientWidth || 360), h = 62, y = (H) => Math.max(0, Math.min(f, (H - d) / 864e5 * f)), _ = [];
+    let x = null;
+    o.forEach(([H, q]) => {
+      const Q = Ym(t, q);
+      Q && x == null ? x = Math.max(H, d) : !Q && x != null && (_.push([x, Math.max(H, d)]), x = null);
+    }), x != null && _.push([x, c]);
+    const C = cl(t) ? "var(--danger)" : t.startsWith("light.") ? "#ffaa00" : "var(--primary)", A = Zm(t), I = "tfDayClip" + ++Km, F = _.map(([H, q]) => A + (q >= c - 1e3 && H <= d + 1e3 ? " all day" : q >= c - 1e3 ? " since " + wa(H) : H <= d + 1e3 ? " until " + wa(q) : " " + wa(H) + "–" + wa(q)));
     let P = "", L = -1 / 0;
-    _.forEach(([R], W) => {
-      const ot = q[W].length * 5.4, Pt = Math.min(y(R), f - ot);
-      Pt < L + 8 || (P += '<text x="' + Pt.toFixed(1) + '" y="10">' + F(q[W]) + "</text>", L = Pt + ot);
+    _.forEach(([H], q) => {
+      const Q = F[q].length * 5.4, Ct = Math.min(y(H), f - Q);
+      Ct < L + 8 || (P += '<text x="' + Ct.toFixed(1) + '" y="10">' + W(F[q]) + "</text>", L = Ct + Q);
     });
-    let Q = '<text x="' + f + '" y="' + (h - 2) + '" text-anchor="end">Now</text>';
-    [0, 6, 12, 18].forEach((R) => {
-      let W = new Date(c).setHours(R, 0, 0, 0);
-      W > c && (W -= 864e5), y(W) > 8 && y(W) < f - 34 && (Q += '<text x="' + y(W).toFixed(1) + '" y="' + (h - 2) + '" text-anchor="middle">' + String(R).padStart(2, "0") + "</text>");
-    }), e.setAttribute("viewBox", "0 0 " + f + " " + h), e.setAttribute("aria-label", wt(t) + ", last 24 hours: " + (q.length ? q.join(", ") : "no changes")), e.innerHTML = '<clipPath id="' + I + '"><rect x="0" y="18" width="' + f + '" height="26" rx="8"/></clipPath>' + P + '<rect x="0" y="18" width="' + f + '" height="26" rx="8" fill="var(--text)" fill-opacity=".1"/><g clip-path="url(#' + I + ')">' + _.map(([R, W]) => '<rect x="' + y(R).toFixed(1) + '" y="18" width="' + Math.max(2, y(W) - y(R)).toFixed(1) + '" height="26" fill="' + C + '"/>').join("") + "</g>" + (a && a >= d ? '<line x1="' + y(a).toFixed(1) + '" x2="' + y(a).toFixed(1) + '" y1="13" y2="49" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/>' : "") + Q;
+    let at = '<text x="' + f + '" y="' + (h - 2) + '" text-anchor="end">Now</text>';
+    [0, 6, 12, 18].forEach((H) => {
+      let q = new Date(c).setHours(H, 0, 0, 0);
+      q > c && (q -= 864e5), y(q) > 8 && y(q) < f - 34 && (at += '<text x="' + y(q).toFixed(1) + '" y="' + (h - 2) + '" text-anchor="middle">' + String(H).padStart(2, "0") + "</text>");
+    }), e.setAttribute("viewBox", "0 0 " + f + " " + h), e.setAttribute("aria-label", wt(t) + ", last 24 hours: " + (F.length ? F.join(", ") : "no changes")), e.innerHTML = '<clipPath id="' + I + '"><rect x="0" y="18" width="' + f + '" height="26" rx="8"/></clipPath>' + P + '<rect x="0" y="18" width="' + f + '" height="26" rx="8" fill="var(--text)" fill-opacity=".1"/><g clip-path="url(#' + I + ')">' + _.map(([H, q]) => '<rect x="' + y(H).toFixed(1) + '" y="18" width="' + Math.max(2, y(q) - y(H)).toFixed(1) + '" height="26" fill="' + C + '"/>').join("") + "</g>" + (a && a >= d ? '<line x1="' + y(a).toFixed(1) + '" x2="' + y(a).toFixed(1) + '" y1="13" y2="49" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/>' : "") + at;
   }
   function Ap(t) {
     var o;
@@ -7676,8 +7677,8 @@ function bb(r, { config: n, getHass: i }) {
       const s = (/* @__PURE__ */ new Date()).setHours(0, 0, 0, 0), c = Math.max(1, a - s);
       return [...Array(49)].map((d, f) => s + c * f / 48).map((d) => [d, Math.round(e * Math.pow((d - s) / c, 1.3) * 100) / 100]);
     }
-    if (mo(t) && t.endsWith("_moisture")) return [...Array(48)].map((s, c) => [a - (48 - c) * 30 * 60 * 1e3, Math.round((e + 22 * Math.pow(1 - c / 48, 1.2)) * 10) / 10]);
-    if (mo(t) && t.endsWith("_light")) {
+    if (go(t) && t.endsWith("_moisture")) return [...Array(48)].map((s, c) => [a - (48 - c) * 30 * 60 * 1e3, Math.round((e + 22 * Math.pow(1 - c / 48, 1.2)) * 10) / 10]);
+    if (go(t) && t.endsWith("_light")) {
       const s = (d) => {
         const f = new Date(d).getHours() + new Date(d).getMinutes() / 60;
         return Math.max(0, Math.sin((f - 6) / 14 * Math.PI));
@@ -7687,14 +7688,14 @@ function bb(r, { config: n, getHass: i }) {
     return [...Array(48)].map((s, c) => [a - (48 - c) * 30 * 60 * 1e3, Math.round(e * (0.96 + 0.04 * Math.sin(c / 6)) * 10) / 10]);
   }
   async function Lp(t, e, a = {}) {
-    var I, q;
+    var I, F;
     let o = Dr.get(t);
     if (t.endsWith("_solar_power")) o = { at: Date.now(), points: jp() };
-    else if (mo(t)) o = { at: Date.now(), points: Ap(t) };
+    else if (go(t)) o = { at: Date.now(), points: Ap(t) };
     else if (!o || Date.now() - o.at > 5 * 60 * 1e3) {
       try {
-        const P = new Date(Date.now() - 864e5).toISOString(), L = await Y({ type: "history/history_during_period", start_time: P, entity_ids: [t], minimal_response: !0, no_attributes: !0, significant_changes_only: !1 }), Q = ((L == null ? void 0 : L[t]) || []).map((R) => [R.lu != null ? R.lu * 1e3 : Date.parse(R.last_updated || R.last_changed), Number(R.s ?? R.state)]).filter(([R, W]) => Number.isFinite(R) && Number.isFinite(W));
-        o = { at: Date.now(), points: Q };
+        const P = new Date(Date.now() - 864e5).toISOString(), L = await Y({ type: "history/history_during_period", start_time: P, entity_ids: [t], minimal_response: !0, no_attributes: !0, significant_changes_only: !1 }), at = ((L == null ? void 0 : L[t]) || []).map((H) => [H.lu != null ? H.lu * 1e3 : Date.parse(H.last_updated || H.last_changed), Number(H.s ?? H.state)]).filter(([H, q]) => Number.isFinite(H) && Number.isFinite(q));
+        o = { at: Date.now(), points: at };
       } catch {
         o = { at: Date.now(), points: [] };
       }
@@ -7707,8 +7708,8 @@ function bb(r, { config: n, getHass: i }) {
       s.setAttribute("aria-label", wt(t) + ": no history for the last 24 hours"), s.innerHTML = '<text x="0" y="16">No history for the last 24 hours</text>';
       return;
     }
-    const y = f.map((P) => P[1]), _ = Math.min(...y), k = Math.max(...y), C = (P) => P.toLocaleString(void 0, { maximumFractionDigits: Math.abs(P) >= 100 ? 0 : 1 }), A = ((q = c == null ? void 0 : c.attributes) == null ? void 0 : q.state_class) === "total_increasing";
-    pc(s, f, wt(t) + ", last 24 hours: " + (A ? "+" + C(y[y.length - 1] - y[0]) : _ === k ? C(_) : C(_) + " to " + C(k)) + (d ? " " + d : ""), { smooth: t.endsWith("_solar_power"), zero: t.endsWith("_solar_power"), ...a });
+    const y = f.map((P) => P[1]), _ = Math.min(...y), x = Math.max(...y), C = (P) => P.toLocaleString(void 0, { maximumFractionDigits: Math.abs(P) >= 100 ? 0 : 1 }), A = ((F = c == null ? void 0 : c.attributes) == null ? void 0 : F.state_class) === "total_increasing";
+    pc(s, f, wt(t) + ", last 24 hours: " + (A ? "+" + C(y[y.length - 1] - y[0]) : _ === x ? C(_) : C(_) + " to " + C(x)) + (d ? " " + d : ""), { smooth: t.endsWith("_solar_power"), zero: t.endsWith("_solar_power"), ...a });
   }
   function Tp() {
     const t = O == null ? void 0 : O.querySelector("[data-solar]");
@@ -7748,9 +7749,9 @@ function bb(r, { config: n, getHass: i }) {
     return o == null ? null : Math.max(0, Math.min(100, Math.round(o)));
   };
   function t0(t, e) {
-    var q;
+    var F;
     const a = t.dataset.blocks;
-    (q = t.setPointerCapture) == null || q.call(t, e.pointerId), pa.add("pos|" + a), C("pos|" + a);
+    (F = t.setPointerCapture) == null || F.call(t, e.pointerId), pa.add("pos|" + a), C("pos|" + a);
     const o = (P) => {
       const L = t.getBoundingClientRect();
       return Math.max(0, Math.min(100, (P.clientX - L.left) / L.width * 100));
@@ -7758,10 +7759,10 @@ function bb(r, { config: n, getHass: i }) {
     let d = !1, f = Ir(a), h = s, y = 0;
     const _ = () => {
       f = Math.abs(h - f) < 0.2 ? h : f + (h - f) * 0.14, Ai(a, f), y = requestAnimationFrame(_);
-    }, k = () => {
+    }, x = () => {
       d || (d = !0, t.classList.add("fine"), y = requestAnimationFrame(_));
-    }, C = setTimeout(k, 350), A = (P) => {
-      h = o(P), Math.abs(P.clientX - c) > 6 && (clearTimeout(C), k());
+    }, C = setTimeout(x, 350), A = (P) => {
+      h = o(P), Math.abs(P.clientX - c) > 6 && (clearTimeout(C), x());
     }, I = () => {
       clearTimeout(C), cancelAnimationFrame(y), t.removeEventListener("pointermove", A), t.removeEventListener("pointerup", I), t.removeEventListener("pointercancel", I), t.classList.remove("fine"), pa.delete("pos|" + a), Ai(a, d ? Math.round(f) : (Math.min(3, Math.floor(s / 25)) + 1) * 25), Vn("pos", a);
     };
@@ -7783,8 +7784,8 @@ function bb(r, { config: n, getHass: i }) {
     const d = Tn(e.style.order || 1);
     Ta.set("areas", d), lp(e, d);
     const f = O.querySelector('.tfAreas[data-k="areas"] .tfAreaStage'), h = f == null ? void 0 : f.querySelector(":scope>.tfRoomTile");
-    !f || Ge() || (f.style.setProperty("--dir", c), o && (o.classList.add("tfAreaGoing"), o.inert = !0, o.setAttribute("aria-hidden", "true"), f.appendChild(o), setTimeout(() => o.remove(), 340), clearTimeout(oo), oo = setTimeout(() => {
-      oo = 0, wo && Ne();
+    !f || Ge() || (f.style.setProperty("--dir", c), o && (o.classList.add("tfAreaGoing"), o.inert = !0, o.setAttribute("aria-hidden", "true"), f.appendChild(o), setTimeout(() => o.remove(), 340), clearTimeout(ro), ro = setTimeout(() => {
+      ro = 0, yo && Ne();
     }, 340)), h && (h.classList.add("tfAreaLand"), h.addEventListener("animationend", () => h.classList.remove("tfAreaLand"), { once: !0 })));
   }
   const e0 = 40;
@@ -7800,10 +7801,10 @@ function bb(r, { config: n, getHass: i }) {
       removeEventListener("pointermove", c, !0), removeEventListener("pointerup", d, !0), removeEventListener("pointercancel", d, !0);
       const _ = y.clientX - e;
       if (y.type !== "pointerup" || s !== "x" || Math.abs(_) < e0) return;
-      const k = (I) => {
+      const x = (I) => {
         I.stopPropagation(), I.preventDefault();
       };
-      r.addEventListener("click", k, { capture: !0, once: !0 }), setTimeout(() => r.removeEventListener("click", k, !0), 400);
+      r.addEventListener("click", x, { capture: !0, once: !0 }), setTimeout(() => r.removeEventListener("click", x, !0), 400);
       const C = Pa(), A = C[C.findIndex((I) => I.id === Jt) + (_ < 0 ? 1 : -1)];
       A && Bp(A.id);
     };
@@ -7812,7 +7813,7 @@ function bb(r, { config: n, getHass: i }) {
   const an = {
     bright: { value: (t, e) => Math.round(e * 100), text: (t, e) => e ? e + "%" : "Off", send: (t, e) => e > 0 ? ["light", "turn_on", { brightness_pct: e }] : ["light", "turn_off", {}] },
     ct: { value: (t, e) => {
-      const [a, o] = ko(t);
+      const [a, o] = Mo(t);
       return Math.round(a + e * (o - a));
     }, text: (t, e) => e.toLocaleString() + "k", send: (t, e) => ["light", "turn_on", { color_temp_kelvin: e }] },
     hue: { value: (t, e) => Math.round(e * 360), text: () => "Colour", send: (t, e) => {
@@ -7826,7 +7827,7 @@ function bb(r, { config: n, getHass: i }) {
     // cover's tilt as a level
     ctf: {
       value: (t, e) => {
-        const [a, o] = ko(t);
+        const [a, o] = Mo(t);
         return Math.round(a + Gr(e) * (o - a));
       },
       /* the wheel: 0 the warmest, 1 the coolest, 2 the warmest again */
@@ -7849,18 +7850,18 @@ function bb(r, { config: n, getHass: i }) {
     const d = e + "|" + a;
     pa.add(d), Wt(d);
     const f = Number(t.style.getPropertyValue("--f")) || 0, h = -Math.log(0.9) / 16, y = performance.now(), _ = Math.max(0, Math.log(Math.abs(o) / 0.02) / h);
-    let k = !1, C = f;
+    let x = !1, C = f;
     const A = () => {
-      k || (k = !0, t._stopCoast = null, clearTimeout(q), pa.delete(d), Vn(e, a));
+      x || (x = !0, t._stopCoast = null, clearTimeout(F), pa.delete(d), Vn(e, a));
     };
     t._stopCoast = () => {
-      k = !0, clearTimeout(q), pa.delete(d), t._stopCoast = null;
+      x = !0, clearTimeout(F), pa.delete(d), t._stopCoast = null;
     };
     const I = (P) => {
-      if (k) return;
+      if (x) return;
       const L = Math.min(_, P - y);
       C = c(f + o / h * (1 - Math.exp(-h * L)) / s), t.isConnected && Li(t, e, a, C), L >= _ || !t.isConnected ? A() : requestAnimationFrame(I);
-    }, q = setTimeout(() => I(y + _), _ + 50);
+    }, F = setTimeout(() => I(y + _), _ + 50);
     requestAnimationFrame(I);
   }
   function Li(t, e, a, o) {
@@ -7870,23 +7871,23 @@ function bb(r, { config: n, getHass: i }) {
     const c = Math.round(o * 100) + "%", d = t.querySelector("i");
     if (e === "tilt") {
       d.style.width = "calc((100% - 8px) * " + o + ")";
-      const [k, C] = t.querySelectorAll("span");
-      k.classList.toggle("lit", o > 0.08), C.classList.toggle("lit", o > 0.92), Ta.delete(a), To = To.map(() => ""), wp(a).forEach((A) => A.update(Ss(a)));
+      const [x, C] = t.querySelectorAll("span");
+      x.classList.toggle("lit", o > 0.08), C.classList.toggle("lit", o > 0.92), Ta.delete(a), To = To.map(() => ""), wp(a).forEach((A) => A.update(Ss(a)));
     } else if (t.classList.contains("tfWheel")) {
       t.style.setProperty("--f", String(Math.round(o * 1e4) / 1e4)), t.style.setProperty("--pick", jo(e, o)), t.classList.remove("tfWheelOff"), t.setAttribute("aria-valuenow", String(Math.round((e === "ctf" ? Gr(o) : (o % 1 + 1) % 1) * 100)));
-      const k = (y = t.closest(".tfMore")) == null ? void 0 : y.querySelector(".tfMoreState");
-      k && (k.textContent = an[e].text(a, s));
+      const x = (y = t.closest(".tfMore")) == null ? void 0 : y.querySelector(".tfMoreState");
+      x && (x.textContent = an[e].text(a, s));
       return;
     } else if (t.dataset.axis === "y")
       if (d) d.style.height = c;
       else {
-        let k = t.querySelector("b");
-        k || (k = document.createElement("b"), t.appendChild(k)), k.style.top = Math.round((1 - o) * 1e3) / 10 + "%";
+        let x = t.querySelector("b");
+        x || (x = document.createElement("b"), t.appendChild(x)), x.style.top = Math.round((1 - o) * 1e3) / 10 + "%";
       }
     else if (d) d.style.width = c;
     else {
-      let k = t.querySelector("b");
-      k || (k = document.createElement("b"), t.appendChild(k)), k.style.left = c;
+      let x = t.querySelector("b");
+      x || (x = document.createElement("b"), t.appendChild(x)), x.style.left = c;
     }
     t.setAttribute("aria-valuenow", String(Math.round(o * 100)));
     const f = t.querySelector(".tfBarVal");
@@ -7934,15 +7935,15 @@ function bb(r, { config: n, getHass: i }) {
         return;
       }
       if (e.key === "Escape" && Me && t === O && (e.preventDefault(), $l()), (h = a.dataset) != null && h.blocks) {
-        const _ = a.dataset.blocks, k = Qm(e, Math.round(Ir(_)));
-        if (k == null) return;
-        e.preventDefault(), Ai(_, k), clearTimeout(zi.get(_)), zi.set(_, setTimeout(() => Vn("pos", _), 500));
+        const _ = a.dataset.blocks, x = Qm(e, Math.round(Ir(_)));
+        if (x == null) return;
+        e.preventDefault(), Ai(_, x), clearTimeout(zi.get(_)), zi.set(_, setTimeout(() => Vn("pos", _), 500));
         return;
       }
       if ((y = a.dataset) != null && y.drag && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
         e.preventDefault();
-        const [_, k] = a.dataset.drag.split("|"), C = a.classList.contains("tfWheel") ? Number(a.style.getPropertyValue("--f")) || 0 : null, A = C == null ? Number(a.getAttribute("aria-valuenow")) / 100 : _ === "ctf" ? Gr(C) : C, I = e.key === "ArrowLeft" || e.key === "ArrowDown" ? -0.05 : 0.05, q = e.key === "Home" ? 0 : e.key === "End" ? 1 : _ === "huev" ? A + I : Math.max(0, Math.min(1, A + I));
-        Li(a, _, k, q), Vn(_, k);
+        const [_, x] = a.dataset.drag.split("|"), C = a.classList.contains("tfWheel") ? Number(a.style.getPropertyValue("--f")) || 0 : null, A = C == null ? Number(a.getAttribute("aria-valuenow")) / 100 : _ === "ctf" ? Gr(C) : C, I = e.key === "ArrowLeft" || e.key === "ArrowDown" ? -0.05 : 0.05, F = e.key === "Home" ? 0 : e.key === "End" ? 1 : _ === "huev" ? A + I : Math.max(0, Math.min(1, A + I));
+        Li(a, _, x, F), Vn(_, x);
       }
     }), t.addEventListener("pointerdown", (e) => {
       var be, we;
@@ -7960,34 +7961,34 @@ function bb(r, { config: n, getHass: i }) {
       }
       const h = o.classList.contains("tfWheel"), y = h;
       (be = o._stopCoast) == null || be.call(o);
-      const _ = (s === "bright" || h) && ((we = M[c]) == null ? void 0 : we.state) !== "on", k = s + "|" + c;
-      pa.add(k), Wt(k);
-      const C = s === "tilt" ? 4 : 0, A = o.dataset.axis === "y", I = () => A ? o.getBoundingClientRect().height * (h ? 2 : 1) : o.getBoundingClientRect().width - C * 2, q = (te) => y ? te : Math.max(0, Math.min(1, te));
-      let P = e.clientY, L = performance.now(), Q = 0;
-      const R = (te) => {
+      const _ = (s === "bright" || h) && ((we = M[c]) == null ? void 0 : we.state) !== "on", x = s + "|" + c;
+      pa.add(x), Wt(x);
+      const C = s === "tilt" ? 4 : 0, A = o.dataset.axis === "y", I = () => A ? o.getBoundingClientRect().height * (h ? 2 : 1) : o.getBoundingClientRect().width - C * 2, F = (te) => y ? te : Math.max(0, Math.min(1, te));
+      let P = e.clientY, L = performance.now(), at = 0;
+      const H = (te) => {
         const ue = o.getBoundingClientRect();
         return Math.max(0, Math.min(1, A ? 1 - (te.clientY - ue.top) / I() : (te.clientX - ue.left - C) / I()));
       };
-      let W = f ? "waiting" : _ || h ? "pressed" : "dragging", ot = 0;
-      const Pt = e.clientX, Dt = e.clientY, Vt = (te, ue) => Math.hypot(te.clientX - Pt, te.clientY - Dt) > ue, gt = () => {
+      let q = f ? "waiting" : _ || h ? "pressed" : "dragging", Q = 0;
+      const Ct = e.clientX, Tt = e.clientY, Vt = (te, ue) => Math.hypot(te.clientX - Ct, te.clientY - Tt) > ue, gt = () => {
         try {
           o.setPointerCapture(e.pointerId);
         } catch {
         }
       };
-      f || (e.preventDefault(), gt()), W === "dragging" && Li(o, s, c, R(e));
-      const Ct = () => {
+      f || (e.preventDefault(), gt()), q === "dragging" && Li(o, s, c, H(e));
+      const At = () => {
         var te, ue;
-        W = "sliding", fn = o, o.classList.add("held"), gt(), (te = navigator.userActivation) != null && te.hasBeenActive && ((ue = navigator.vibrate) == null || ue.call(navigator, 8)), ot = h ? Number(o.style.getPropertyValue("--f")) || 0 : _ ? ($a[c] ?? 100) / 100 : Number(o.getAttribute("aria-valuenow")) / 100;
+        q = "sliding", fn = o, o.classList.add("held"), gt(), (te = navigator.userActivation) != null && te.hasBeenActive && ((ue = navigator.vibrate) == null || ue.call(navigator, 8)), Q = h ? Number(o.style.getPropertyValue("--f")) || 0 : _ ? ($a[c] ?? 100) / 100 : Number(o.getAttribute("aria-valuenow")) / 100;
       }, ae = (te) => {
-        if (W === "waiting" && Vt(te, ji) ? !d && (A ? Math.abs(te.clientY - Dt) > Math.abs(te.clientX - Pt) : Math.abs(te.clientX - Pt) > Math.abs(te.clientY - Dt)) ? Ct() : W = "gone" : W === "pressed" && Vt(te, 4) && (h ? Ct() : W = "dragging"), h) {
+        if (q === "waiting" && Vt(te, ji) ? !d && (A ? Math.abs(te.clientY - Tt) > Math.abs(te.clientX - Ct) : Math.abs(te.clientX - Ct) > Math.abs(te.clientY - Tt)) ? At() : q = "gone" : q === "pressed" && Vt(te, 4) && (h ? At() : q = "dragging"), h) {
           const ue = performance.now();
-          ue > L && (Q = Q * 0.4 + (P - te.clientY) / (ue - L) * 0.6), P = te.clientY, L = ue;
+          ue > L && (at = at * 0.4 + (P - te.clientY) / (ue - L) * 0.6), P = te.clientY, L = ue;
         }
-        W === "sliding" ? Li(o, s, c, (h ? q : (ue) => Math.max(0, Math.min(1, ue)))(ot + (A ? Dt - te.clientY : te.clientX - Pt) / I())) : W === "dragging" && Li(o, s, c, R(te));
+        q === "sliding" ? Li(o, s, c, (h ? F : (ue) => Math.max(0, Math.min(1, ue)))(Q + (A ? Tt - te.clientY : te.clientX - Ct) / I())) : q === "dragging" && Li(o, s, c, H(te));
       }, re = (te) => {
-        ["pointermove", "pointerup", "pointercancel"].forEach((ue, aa) => o.removeEventListener(ue, aa ? re : ae)), o.classList.remove("held"), fn === o && (fn = null), pa.delete(k), W === "sliding" && h && Math.abs(Q) > 0.25 && performance.now() - L < 80 && !Ge() ? o0(o, s, c, Q, I(), q) : W === "sliding" || W === "dragging" ? Vn(s, c) : te.type === "pointerup" && d ? hc(Rt("light", "toggle", c)) : te.type === "pointerup" && _ && (W === "waiting" || W === "pressed") && Ye("light", "turn_on", c, h ? an[s].send(c, an[s].value(c, Number(o.style.getPropertyValue("--f")) || 0))[2] : void 0).catch(() => {
-        }), wo && W !== "sliding" && W !== "dragging" && Ne();
+        ["pointermove", "pointerup", "pointercancel"].forEach((ue, aa) => o.removeEventListener(ue, aa ? re : ae)), o.classList.remove("held"), fn === o && (fn = null), pa.delete(x), q === "sliding" && h && Math.abs(at) > 0.25 && performance.now() - L < 80 && !Ge() ? o0(o, s, c, at, I(), F) : q === "sliding" || q === "dragging" ? Vn(s, c) : te.type === "pointerup" && d ? hc(Rt("light", "toggle", c)) : te.type === "pointerup" && _ && (q === "waiting" || q === "pressed") && Ye("light", "turn_on", c, h ? an[s].send(c, an[s].value(c, Number(o.style.getPropertyValue("--f")) || 0))[2] : void 0).catch(() => {
+        }), yo && q !== "sliding" && q !== "dragging" && Ne();
       };
       o.addEventListener("pointermove", ae), o.addEventListener("pointerup", re), o.addEventListener("pointercancel", re);
     }), t.addEventListener("touchmove", (e) => {
@@ -8031,9 +8032,9 @@ function bb(r, { config: n, getHass: i }) {
     update(t) {
       if (!m) return;
       const e = !Object.keys(M).length;
-      M = { ...Object.fromEntries(Object.entries(M).filter(([o]) => mo(o))), ...t || {} };
-      for (const o in M) o.startsWith("light.") && M[o].state === "on" && qo(o) && zr(o, ro(M[o]));
-      e ? Ka() : Ne();
+      M = { ...Object.fromEntries(Object.entries(M).filter(([o]) => go(o))), ...t || {} };
+      for (const o in M) o.startsWith("light.") && M[o].state === "on" && qo(o) && zr(o, no(M[o]));
+      e ? Xa() : Ne();
     },
     // the bento's animation runs while it's mounted, so it goes while the card is away
     suspend() {
