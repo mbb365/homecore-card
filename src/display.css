@@ -706,12 +706,19 @@ button.tfAreaIcon{cursor:pointer}
 .tfRoomDevName>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"]){flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}
 #app.tfBoard .tfRoomTile[data-rows="1"]:not([data-cols="1"])>.tfActionHead{flex:1;margin-bottom:0}
-/* XS shows the callout or the devices' icons, picked in the ⋯ (Matt, 8 Dec): devices, the icons on the right of the
-   head at any width, as many as fit; callout, the reading in the head and no icons */
-#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"]{flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}
-#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"]>.tfActionHead{flex:1 1 0;min-width:72px;margin-bottom:0}
-#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"] .tfActionHead .activityRowMeta{display:none}
-#app.tfBoard .tfRoomTile[data-rows="1"][data-xs="devices"] .tfRoomDevices{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;height:var(--chip-size);overflow:hidden;min-width:var(--chip-size)}
+/* the callout (the big reading) or the devices' icons in its place, picked in the ⋯ (Matt, 8 Dec). Devices: at XS the
+   icons on the right of the head; narrow, the icons in one row where the reading was, as many as fit; wide, the head
+   without its reading (its devices are the tiles under it) */
+#app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"]{flex-direction:row;align-items:center;gap:var(--ha-space-3, 12px)}
+#app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"]>.tfActionHead{flex:1 1 0;min-width:72px;margin-bottom:0}
+#app.tfBoard .tfRoomTile[data-show="devices"] .tfActionHead .activityRowMeta,#app.tfBoard .tfRoomTile[data-show="devices"] .tfRoomReading{display:none}
+#app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"] .tfRoomDevices{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;height:var(--chip-size);overflow:hidden;min-width:var(--chip-size)}
+#app.tfBoard .tfRoomTile[data-cols="1"][data-show="devices"]:not([data-rows="1"]) .tfRoomDevices{display:flex;flex-wrap:wrap;height:var(--chip-size);overflow:hidden;margin-top:auto}
+#app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACMain{display:none}
+#app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ha-space-1, 4px);width:100%;height:28px;min-height:0;margin-top:0;overflow:hidden}
+#app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTile{display:grid;width:auto;height:auto}
+/* four across a folded room (Matt, 8 Dec): 28 icons, 4 apart, glyph 20, corner 12, on the 4 grid (124 in a 134 card) */
+#app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTile .tfIcon{width:28px;height:28px;border-radius:12px;--mdc-icon-size:20px;--glyph-size:20px}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomDevices{display:none}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-rows="1"]) .tfRoomHeads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #app.tfBoard .tfRoomTile:not([data-cols="1"]):not([data-cols="2"]):not([data-rows="1"]) .tfRoomHeads{grid-template-columns:repeat(4,minmax(0,1fr))}

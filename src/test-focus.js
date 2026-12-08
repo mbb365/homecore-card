@@ -2302,8 +2302,9 @@ export function mountTestFocus(root, { config, getHass }) {
       // one column wide on a board of more (not a phone's single column): the card's narrow version (Matt, 6 Nov)
       it.el.toggleAttribute('data-narrow', !phone && p.cols === 1 && n > 1);
       it.el.dataset.cols = p.cols; // how many columns it spans (a room's tile lays out by it)
-      // a room's tile at XS shows its callout or its devices' icons, picked in its ⋯ (Matt, 8 Dec)
-      if (isRoomKey(it.key)) it.el.dataset.xs = dashPrefs().opts[it.key]?.xs || 'callout';
+      // a room's tile, and the Areas card's folded rooms, show their callout (the big reading) or their devices' icons in
+      // its place, picked in the ⋯ (Matt, 8 Dec)
+      if (isRoomKey(it.key) || it.key === 'areas') it.el.dataset.show = dashPrefs().opts[it.key]?.show || 'callout';
       // a DAC's pad takes what its cells leave under its name
       if (it.el.classList.contains('tfDac')) it.el.style.setProperty('--tf-dac-pad', (p.h - DAC_CHROME) + 'px');
       if (it === dragged && !drag.fromTray) return; // the dragged card follows the pointer; where it lands shows instead
@@ -2718,10 +2719,11 @@ export function mountTestFocus(root, { config, getHass }) {
     // the Rain radar's source as a list, the chosen one marked (Matt, 16 Nov)
     const source = key === 'radar' ? '<div class="tfHeight tfSource" role="group" aria-label="Source"><span class="tfHeightLabel" aria-hidden="true">Source</span><div class="tfSourceList">' +
       radarSources().map(([v, label]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === radarSource()) + '" data-board-act="src:' + esc(v) + '">' + esc(label) + '</button>').join('') + '</div></div>' : '';
-    // a room's tile at XS: its callout or its devices' icons (Matt, 8 Dec)
-    const xs = isRoomKey(key) && now === 1 ? dash.opts[key]?.xs || 'callout' : null;
+    // a room's tile or the Areas card: the callout or the devices' icons in its place (Matt, 8 Dec: "a tab slider like
+    // we have for the width and the height"); the Areas card at XS has neither
+    const xs = isRoomKey(key) || (key === 'areas' && now > 1) ? dash.opts[key]?.show || 'callout' : null;
     const show = xs ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Show"><span class="tfHeightLabel" aria-hidden="true">Show</span><div class="tfHeightTabs">' +
-      [['callout', 'Callout'], ['devices', 'Devices']].map(([v, label]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === xs) + '" data-board-act="xs:' + v + '">' + label + '</button>').join('') + '</div></div>' : '';
+      [['callout', 'Callout'], ['devices', 'Devices']].map(([v, label]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === xs) + '" data-board-act="show:' + v + '">' + label + '</button>').join('') + '</div></div>' : '';
     menu.innerHTML = height + width + show + source +
       (key === 'energy' ? item('graph', (dash.opts.energy?.graph || 'above') === 'above' ? 'Graph below' : 'Graph above') : '') +
       item('left', 'Move left', full || p.col === 0) + item('right', 'Move right', full || p.col + p.cols >= n) +
@@ -2746,7 +2748,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const before = prefs, dash = dashPrefs(), cells = cellsNow(), here = cells[key] || { col: 0, row: 0 };
     if (act.startsWith('w:')) dash.spans = { ...dash.spans, [key]: act === 'w:full' ? 'full' : Number(act.slice(2)) };
     if (act.startsWith('h:')) dash.opts = { ...dash.opts, [key]: { ...(dash.opts[key] || {}), h: Number(act.slice(2)), tall: undefined } };
-    if (act.startsWith('xs:')) dash.opts = { ...dash.opts, [key]: { ...(dash.opts[key] || {}), xs: act.slice(3) } };
+    if (act.startsWith('show:')) dash.opts = { ...dash.opts, [key]: { ...(dash.opts[key] || {}), show: act.slice(5) } };
     if (act.startsWith('src:')) dash.opts = { ...dash.opts, radar: { ...(dash.opts.radar || {}), source: act.slice(4) } };
     if (act === 'graph') dash.opts = { ...dash.opts, energy: { ...(dash.opts.energy || {}), graph: (dash.opts.energy?.graph || 'above') === 'above' ? 'below' : 'above' } };
     if (act === 'left') cells[key] = { ...here, col: here.col - 1 };
@@ -2759,7 +2761,7 @@ export function mountTestFocus(root, { config, getHass }) {
     saveCells(dash, cells);
     if (drag) { layoutBoard(); drag = null; saveCells(dashPrefs(), cellsNow()); }
     // a size: the menu stays while its highlight stretches across to the new one (the Motion Lab's tabs), then goes
-    const tab = /^([hw]|xs):/.test(act) && !reduced() && boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]');
+    const tab = /^([hw]|show):/.test(act) && !reduced() && boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]');
     if (tab) {
       const open = boardOpen;
       tab.parentElement.querySelectorAll('[aria-checked]').forEach((b) => b.setAttribute('aria-checked', String(b === tab)));
