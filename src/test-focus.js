@@ -1955,7 +1955,7 @@ export function mountTestFocus(root, { config, getHass }) {
   let dashPicks = null, dashColsSeen = 0;
   // the dashboard shows only these rooms' lights (anything else passes)
   const dashLight = (id) => !id.startsWith('light.') || DASH_LIGHT_ROOMS.includes((whereIs.get(id) || '').toLowerCase());
-  const dashCols = () => Math.max(2, pegsFor(grid?.clientWidth || 0).n);
+  const dashCols = () => Math.max(2, boardPegs(grid?.clientWidth || 0).n);
   // a tile on the dashboard shows one control more for each row past its head: at XS none, at S its first (a light's
   // brightness, a thermostat's target, a cover's position…), at M its first two, and so on
   const controlsOf = (id) => { const s = specFor(id); return s.sections.map((sec, i) => sec && (s.parts || [])[i]).filter(Boolean); };
@@ -2088,6 +2088,17 @@ export function mountTestFocus(root, { config, getHass }) {
     const n = Math.max(1, Math.floor((W + PEG_GAP) / (PEG_MIN + PEG_GAP)));
     return { n, w: Math.max(1, Math.min(PEG_MAX, Math.floor((W - (n - 1) * PEG_GAP) / n))) };
   };
+  /* the custom dashboard's columns as Home Assistant's sections (Matt, 8 Dec: "the sizing should be more what Home
+     Assistant currently is"): as many sections as fit at 320 or wider, 32 apart, four at most, and each column half of
+     one, 8 apart, so Narrow is a half-width card (6 of a section's 12), Wide a whole section (two columns and the 8) and
+     Really wide two (four columns). Its rows are unchanged; the Weather page and the overview keep their own */
+  const COL_GAP = 8, SECTION_MIN = 320, SECTION_GAP = 32, HALF_MAX = 246;
+  const boardPegs = (W) => {
+    const n = 2 * Math.max(1, Math.min(4, Math.floor((W + SECTION_GAP) / (SECTION_MIN + SECTION_GAP))));
+    return { n, w: Math.max(1, Math.min(HALF_MAX, Math.floor((W - (n - 1) * COL_GAP) / n))) };
+  };
+  // a width's columns: Narrow 1, Wide 2, Really wide 4
+  const spanCols = (s) => (s >= 3 ? 4 : s);
   // a card the page hasn't offered before starts off the board, waiting in the edit tray (known: the ones it has)
   // the overview's board is always the same: Favourites and each area's card, every one XL, nothing hidden but the
   // rest, and nothing saved
@@ -2122,12 +2133,13 @@ export function mountTestFocus(root, { config, getHass }) {
     // board's edge from where they sit; the rooms that don't fit scroll
     if (it.span === 'areas') {
       // the open area two columns wide, whatever the card's width (Matt, 17 Nov: it took all the spare room, 2.7 wide)
-      const open = 2 * w + PEG_GAP;
+      const g = overview ? PEG_GAP : COL_GAP, open = 2 * w + g;
       it.el.style.setProperty('--area-open', open + 'px');
-      const need = Math.ceil((open + Math.max(0, areasShown().length - 1) * (AREA_FOLDED + PEG_GAP) + PEG_GAP) / (w + PEG_GAP));
+      const need = Math.ceil((open + Math.max(0, areasShown().length - 1) * (AREA_FOLDED + PEG_GAP) + g) / (w + g));
       return Math.max(Math.min(n, 2), Math.min(need, n - (dashPrefs().cells.areas?.col || 0)));
     }
-    return Math.min(n, dashPrefs().spans[it.key] ?? it.span);
+    const span = dashPrefs().spans[it.key] ?? it.span;
+    return Math.min(n, overview ? span : spanCols(span));
   };
   // a card's rows: its height's
   const rowsOf = (it) => sizeOf(it.key);
@@ -2221,7 +2233,7 @@ export function mountTestFocus(root, { config, getHass }) {
     if (was && was !== root.activeElement && was.isConnected) was.focus({ preventScroll: true });
   }
   // saves where every card is, with the board's width in pegs so a phone can read them in the same order
-  const saveCells = (dash, cells) => saveDash({ ...dash, cells, pegs: pegsFor(grid.clientWidth).n });
+  const saveCells = (dash, cells) => saveDash({ ...dash, cells, pegs: boardPegs(grid.clientWidth).n });
   // lays the board out on its cells: the name and the summaries first, then the cards (placeCards)
   // the Areas card shows all of its open area: scrolled just enough when it's cut off at an edge (Matt, 17 Nov)
   function showOpenArea(smooth) {
@@ -2239,11 +2251,12 @@ export function mountTestFocus(root, { config, getHass }) {
     const W = grid.clientWidth, phone = W < 2 * PEG + PEG_GAP, board = app.classList.contains('tfDash');
     if (overview) editing = false; // the overview isn't edited
     app.classList.toggle('tfOverview', overview);
-    const { n, w } = phone ? { n: 2, w: Math.floor((W - PEG_GAP) / 2) } : pegsFor(W);
-    // the Weather page is laid on the same board, its columns the dashboard's (Matt, 1 Nov: one rule set)
+    const wxPegs = phone ? { n: 2, w: Math.floor((W - PEG_GAP) / 2) } : pegsFor(W);
+    const gapX = phone ? PEG_GAP : COL_GAP, { n, w } = phone ? wxPegs : boardPegs(W);
+    // the Weather page keeps its own columns, 16 apart
     bentoBox.classList.add('tfPegs');
-    bentoBox.style.setProperty('--peg-n', n);
-    bentoBox.style.setProperty('--peg-w', w + 'px');
+    bentoBox.style.setProperty('--peg-n', wxPegs.n);
+    bentoBox.style.setProperty('--peg-w', wxPegs.w + 'px');
     const off = new Set(dashPrefs().hidden);
     NEW_CARDS.forEach((k) => dashBoxes[k]?.classList.toggle('tfNotAdded', off.has(k) && !(drag?.fromTray && drag.key === k)));
     mountWidgets();
@@ -2267,7 +2280,7 @@ export function mountTestFocus(root, { config, getHass }) {
     if (overview) { layoutHome(items, W, phone); alignHomeClock(); requestAnimationFrame(alignHomeClock); return; }
     grid.style.setProperty('--peg-w', w + 'px');
     // a card being dragged out of the edit tray shows where it would land
-    const hidden = new Set(dashPrefs().hidden), pitch = w + PEG_GAP;
+    const hidden = new Set(dashPrefs().hidden), pitch = w + gapX;
     if (drag?.fromTray) hidden.delete(drag.key);
     items.forEach((it) => it.el.classList.toggle('tfBoardHidden', hidden.has(it.key)));
     const shown = items.filter((it) => !hidden.has(it.key) && getComputedStyle(it.el).display !== 'none');
@@ -2289,7 +2302,7 @@ export function mountTestFocus(root, { config, getHass }) {
     cards.forEach((it) => {
       it.cols = colsOf(it, n, w);
       it.el.classList.add('tfBoardItem');
-      it.el.style.width = (it.cols === n ? W : it.cols * w + (it.cols - 1) * PEG_GAP) + 'px';
+      it.el.style.width = (it.cols === n ? W : it.cols * w + (it.cols - 1) * gapX) + 'px';
       it.el.style.height = '';
       it.rows = rowsOf(it) ?? Math.max(1, Math.ceil((it.el.offsetHeight + PEG_GAP - 6) / ROW_PITCH));
       if (it.key === 'areas' && PHONE_AREAS.matches) it.rows = phoneAreaRows(parseFloat(it.el.style.width));
@@ -2297,7 +2310,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const dragged = drag && cards.find((it) => it.key === drag.key);
     const order = phone && phoneCards().map((it) => it.key), seq = (it) => (order.includes(it.key) ? order.indexOf(it.key) : -1);
     const placed = phone ? placeInOrder([...cards].sort((a, b) => seq(a) - seq(b)), n) : placeCards(cards, n, dragged);
-    placed.forEach((p) => Object.assign(p, { x: p.cols === n ? 0 : p.col * pitch, y: boardTop + p.row * ROW_PITCH, w: p.cols === n ? W : p.cols * w + (p.cols - 1) * PEG_GAP, h: p.rows * ROW_PITCH - PEG_GAP }));
+    placed.forEach((p) => Object.assign(p, { x: p.cols === n ? 0 : p.col * pitch, y: boardTop + p.row * ROW_PITCH, w: p.cols === n ? W : p.cols * w + (p.cols - 1) * gapX, h: p.rows * ROW_PITCH - PEG_GAP }));
     cards.forEach((it) => {
       const p = placed.get(it.key);
       it.el.style.height = p.h + 'px';
@@ -2647,16 +2660,16 @@ export function mountTestFocus(root, { config, getHass }) {
      four of them; the dots run through the same points, a quarter of a row apart down and about as far across (each
      column step split evenly), so they line up with the cards too */
   function gridMarks(n, rows, w) {
-    const P = w + PEG_GAP, W = n * w + (n - 1) * PEG_GAP, H = rows * ROW_PITCH - PEG_GAP, half = PEG_GAP / 2;
+    const P = w + COL_GAP, W = n * w + (n - 1) * COL_GAP, H = rows * ROW_PITCH - PEG_GAP, half = PEG_GAP / 2, halfX = COL_GAP / 2;
     const dx = P / Math.max(1, Math.round(P / (ROW_PITCH / 4))), dy = ROW_PITCH / 4, arm = 6;
     let x = '';
     for (let i = 0; i <= n; i++) for (let j = 0; j <= rows; j++) {
-      const cx = i * P - half, cy = j * ROW_PITCH - half;
+      const cx = i * P - halfX, cy = j * ROW_PITCH - half;
       x += 'M' + (cx - arm) + ' ' + cy + 'H' + (cx + arm) + 'M' + cx + ' ' + (cy - arm) + 'V' + (cy + arm);
     }
-    return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><defs><pattern id="tfGridDots" patternUnits="userSpaceOnUse" x="' + (-half) + '" y="' + (-half) + '" width="' + dx.toFixed(3) + '" height="' + dy + '">' +
+    return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><defs><pattern id="tfGridDots" patternUnits="userSpaceOnUse" x="' + (-halfX) + '" y="' + (-half) + '" width="' + dx.toFixed(3) + '" height="' + dy + '">' +
       '<circle cx="0" cy="0" r="1.4"></circle><circle cx="' + dx.toFixed(3) + '" cy="0" r="1.4"></circle><circle cx="0" cy="' + dy + '" r="1.4"></circle><circle cx="' + dx.toFixed(3) + '" cy="' + dy + '" r="1.4"></circle></pattern></defs>' +
-      '<rect class="tfGridDots" x="' + (-half) + '" y="' + (-half) + '" width="' + (W + PEG_GAP) + '" height="' + (H + PEG_GAP) + '" fill="url(#tfGridDots)"></rect><path class="tfGridCross" d="' + x + '"></path></svg>';
+      '<rect class="tfGridDots" x="' + (-halfX) + '" y="' + (-half) + '" width="' + (W + COL_GAP) + '" height="' + (H + PEG_GAP) + '" fill="url(#tfGridDots)"></rect><path class="tfGridCross" d="' + x + '"></path></svg>';
   }
   function editTools(on, shown = [], placed = new Map(), height = 0, n = 1, w = PEG) {
     grid.querySelectorAll('.tfEditChips').forEach((c) => { if (!on || !c.closest('.tfBoardItem')) c.remove(); });
@@ -2709,7 +2722,7 @@ export function mountTestFocus(root, { config, getHass }) {
   // graph, and hide; a tile is removed instead (Matt, 29 Oct), and added again from the edit tray
   function openBoardMenu(key, opener) {
     closeBoardMenu();
-    const p = lastPlaced.get(key), { n } = pegsFor(grid.clientWidth), dash = dashPrefs(), span = dash.spans[key] ?? (isRoomKey(key) ? 1 : 2);
+    const p = lastPlaced.get(key), { n } = boardPegs(grid.clientWidth), dash = dashPrefs(), span = dash.spans[key] ?? (isRoomKey(key) ? 1 : 2);
     if (!p) return;
     const full = p.cols >= n, item = (act, label, off) => '<button type="button" role="menuitem" data-board-act="' + act + '"' + (off ? ' disabled' : '') + '>' + label + '</button>';
     const menu = Object.assign(document.createElement('div'), { className: 'tfBoardMenu' });
@@ -2724,7 +2737,7 @@ export function mountTestFocus(root, { config, getHass }) {
     // the areas have none (Matt, 11 Nov): they're as wide as they need
     // a room's tile too (Matt, 6 Nov): narrow, wide or really wide, like the cards
     const width = RESIZABLE.includes(key) || isRoomKey(key) ? '<div class="tfHeight tfWidth" role="group" aria-label="Width"><span class="tfHeightLabel" aria-hidden="true">Width</span><div class="tfHeightTabs">' +
-      WIDTH_NAMES.map((name, i) => '<button type="button" role="menuitemradio" aria-checked="' + (i + 1 === Math.min(span, n)) + '" aria-label="' + name + ', ' + (i + 1) + (i ? ' columns' : ' column') + '" data-board-act="w:' + (i + 1) + '"' + (i < n ? '' : ' disabled') + '>' + name + '</button>').join('') + '</div></div>' : '';
+      WIDTH_NAMES.map((name, i) => '<button type="button" role="menuitemradio" aria-checked="' + (i + 1 === span) + '" aria-label="' + name + ', ' + spanCols(i + 1) + (i ? ' columns' : ' column') + '" data-board-act="w:' + (i + 1) + '"' + (spanCols(i + 1) <= n ? '' : ' disabled') + '>' + name + '</button>').join('') + '</div></div>' : '';
     // the Rain radar's source as a list, the chosen one marked (Matt, 16 Nov)
     const source = key === 'radar' ? '<div class="tfHeight tfSource" role="group" aria-label="Source"><span class="tfHeightLabel" aria-hidden="true">Source</span><div class="tfSourceList">' +
       radarSources().map(([v, label]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === radarSource()) + '" data-board-act="src:' + esc(v) + '">' + esc(label) + '</button>').join('') + '</div></div>' : '';
@@ -2755,6 +2768,8 @@ export function mountTestFocus(root, { config, getHass }) {
       savePrefs();
       refresh();
       layoutBoard();
+      openBoardMenu(key, opener); // it stays open
+      boardOpen?.menu.querySelector('[data-callout-area]')?.focus();
     });
     // beside the card, not over it (Matt, 8 Dec): to its right where there's room, else its left, its top level with
     // the card's
@@ -2796,17 +2811,22 @@ export function mountTestFocus(root, { config, getHass }) {
     saveCells(dash, cells);
     if (drag) { layoutBoard(); drag = null; saveCells(dashPrefs(), cellsNow()); }
     // a size: the menu stays while its highlight stretches across to the new one (the Motion Lab's tabs), then goes
-    const tab = /^([hw]|show|status):/.test(act) && !reduced() && boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]');
+    // a choice (a height, a width, Show, Status, a source, the graph) keeps the menu open, drawn again where the card now
+    // is with what it now offers (Matt, 8 Dec: "it shouldn't close like that"); a move or a hide closes it
+    const keep = /^([hw]|show|status|src):/.test(act) || act === 'graph', opener = boardOpen?.opener;
+    const tab = keep && !reduced() && boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]');
     if (tab) {
       const open = boardOpen;
       tab.parentElement.querySelectorAll('[aria-checked]').forEach((b) => b.setAttribute('aria-checked', String(b === tab)));
-      setTimeout(() => { if (boardOpen === open) closeBoardMenu(); }, M.tabs.dur);
+      setTimeout(() => { if (boardOpen === open) { openBoardMenu(key, opener); boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]')?.focus(); } }, M.tabs.dur);
     } else closeBoardMenu();
     if (act === 'graph') { units.delete('dash:energy'); refresh(); }
     if (act.startsWith('src:')) { dashBentos?.get('radar')?.refresh(); bento?.refresh(); }
     if (act.startsWith('h:') && key.includes('.')) refresh(); // a room's tile shows what fits by its height alone // a tile's controls change with its height
     layoutBoard();
-    if (act !== 'hide') grid.querySelector('[data-board-more="' + CSS.escape(key) + '"]')?.focus();
+    if (keep && !tab) { openBoardMenu(key, opener); boardOpen?.menu.querySelector('[data-board-act="' + CSS.escape(act) + '"]')?.focus(); }
+    else if (keep) { /* drawn again once its highlight has moved */ }
+    else if (act !== 'hide') grid.querySelector('[data-board-more="' + CSS.escape(key) + '"]')?.focus();
     else toast(boardName(key) + ' hidden', undoTo(before));
   }
   // a card back from the edit tray: put back, or added if it's never been on the board
@@ -2978,8 +2998,8 @@ export function mountTestFocus(root, { config, getHass }) {
   function clearOfTray(key) {
     const p = lastPlaced.get(key);
     if (!p || !tray.classList.contains('open') || trayTucked) return false;
-    const { n, w } = pegsFor(grid.clientWidth), edge = tray.getBoundingClientRect().left - grid.getBoundingClientRect().left;
-    const clear = (c) => c * (w + PEG_GAP) + p.cols * w + (p.cols - 1) * PEG_GAP <= edge;
+    const { n, w } = boardPegs(grid.clientWidth), edge = tray.getBoundingClientRect().left - grid.getBoundingClientRect().left;
+    const clear = (c) => c * (w + COL_GAP) + p.cols * w + (p.cols - 1) * COL_GAP <= edge;
     if (clear(p.col)) return false;
     const taken = new Set();
     lastPlaced.forEach((q, k) => { if (k !== key) for (let y = q.row; y < q.row + q.rows; y++) for (let x = q.col; x < q.col + q.cols; x++) taken.add(x + ',' + y); });
@@ -3407,9 +3427,9 @@ export function mountTestFocus(root, { config, getHass }) {
       ghost.style.transform = 'translate(' + (e.clientX - 24) + 'px,' + (e.clientY - 24) + 'px)';
       const overTray = !trayTucked && e.clientX >= tray.getBoundingClientRect().left;
       if (kind === 'card') {
-        const r = grid.getBoundingClientRect(), { w } = pegsFor(grid.clientWidth);
+        const r = grid.getBoundingClientRect(), { w } = boardPegs(grid.clientWidth);
         drag = !overTray && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top + boardTop
-          ? { key, col: Math.max(0, Math.floor((e.clientX - r.left) / (w + PEG_GAP))), row: Math.max(0, Math.floor((e.clientY - r.top - boardTop) / ROW_PITCH)), fromTray: true } : null;
+          ? { key, col: Math.max(0, Math.floor((e.clientX - r.left) / (w + COL_GAP))), row: Math.max(0, Math.floor((e.clientY - r.top - boardTop) / ROW_PITCH)), fromTray: true } : null;
         if (!raf) raf = requestAnimationFrame(() => { raf = 0; layoutBoard(); });
         return;
       }
@@ -3620,7 +3640,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const el = ev.target.closest('.tfBoardItem');
     const it = el && boardItems().find((x) => x.el === el);
     if (!it || HEAD.includes(it.key)) return;
-    const p = lastPlaced.get(it.key), { w } = pegsFor(grid.clientWidth);
+    const p = lastPlaced.get(it.key), { w } = boardPegs(grid.clientWidth);
     if (!p) return;
     ev.preventDefault();
     closeBoardMenu();
@@ -3644,7 +3664,7 @@ export function mountTestFocus(root, { config, getHass }) {
       dx = e.clientX - x0; dy = e.clientY - y0;
       if (!started) { if (Math.hypot(dx, dy) < 4) return; started = true; drag = { key: it.key, col: p.col, row: p.row }; el.classList.add('tfDragging', 'mvDrag'); spring = requestAnimationFrame(frame); }
       if (!free && Math.hypot(dx, dy) > D.stick) { free = true; vx = dx * 0.085; vy = dy * 0.085; }
-      drag.col = Math.round((p.x + dx) / (w + PEG_GAP));
+      drag.col = Math.round((p.x + dx) / (w + COL_GAP));
       drag.row = Math.round((p.y + dy - boardTop) / ROW_PITCH);
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; layoutBoard(); });
     };
