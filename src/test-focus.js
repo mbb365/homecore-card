@@ -1409,7 +1409,10 @@ export function mountTestFocus(root, { config, getHass }) {
       ' aria-label="' + esc(name + ' is unavailable. ' + (path ? 'Open its device page' : 'More info')) + '"><span class="tfRoomBig">' + BANG + '</span>' + (sub ? '<span class="tfRoomSub">' + esc(sub) + '</span>' : '') + '</button>';
   };
   // a room's main: its temperature, else its first reading, else its first device
-  const mainOf = (r) => r.readings.find((id) => attr(id).device_class === 'temperature') || [...r.readings, ...r.solar, ...r.openings, ...r.actions, ...r.plugs].find((id) => states[id]) || null;
+  // an area's devices and readings, any of which can be its callout
+  const areaEntities = (r) => [...new Set([...r.readings, ...r.solar, ...r.openings, ...r.actions, ...r.plugs])].filter((id) => states[id]);
+  // the callout picked for the area in a card's ⋯ (Matt, 8 Dec), else the first that fits
+  const mainOf = (r) => (prefs.areaMain?.[r.id] && states[prefs.areaMain[r.id]] ? prefs.areaMain[r.id] : null) || r.readings.find((id) => attr(id).device_class === 'temperature') || [...r.readings, ...r.solar, ...r.openings, ...r.actions, ...r.plugs].find((id) => states[id]) || null;
   // a name without its room's ("Living room humidity" in the living room is "Humidity")
   const inRoom = (r, id) => { const n = nameOf(id); return n.toLowerCase().startsWith(r.name.toLowerCase() + ' ') ? cap(n.slice(r.name.length + 1)) : n; };
   // the main as a headline: a number and its unit, or a word
@@ -2734,11 +2737,25 @@ export function mountTestFocus(root, { config, getHass }) {
     const st = xs === 'devices' && isRoomKey(key) ? dash.opts[key]?.status || 'off' : null;
     const status = st ? '<div class="tfHeight tfWidth tfShow" role="group" aria-label="Status"><span class="tfHeightLabel" aria-hidden="true">Status</span><div class="tfHeightTabs">' +
       [['off', 'Off'], ['on', 'On']].map(([v, label]) => '<button type="button" role="menuitemradio" aria-checked="' + (v === st) + '" data-board-act="status:' + v + '">' + label + '</button>').join('') + '</div></div>' : '';
-    menu.innerHTML = height + width + show + status + source +
+    // with its callout showing, which of the area's entities it is (Matt, 8 Dec: "a field drop down where they can choose
+    // what entities are inside that area"); Automatic is the first that fits
+    const area = xs === 'callout' && isRoomKey(key) ? roomOf(key) : null, picked = area && prefs.areaMain?.[area.id];
+    const callout = area ? '<div class="tfHeight tfWidth" role="group" aria-label="Callout"><span class="tfHeightLabel" aria-hidden="true">Callout</span>' +
+      '<select class="settingsSelect tfCalloutPick" aria-label="' + esc(area.name) + ' callout" data-callout-area="' + esc(area.id) + '"><option value="">Automatic</option>' +
+      areaEntities(area).map((id) => '<option value="' + esc(id) + '"' + (id === picked ? ' selected' : '') + '>' + esc(inRoom(area, id) + ' · ' + valueOf(id)) + '</option>').join('') + '</select></div>' : '';
+    menu.innerHTML = height + width + show + callout + status + source +
       (key === 'energy' ? item('graph', (dash.opts.energy?.graph || 'above') === 'above' ? 'Graph below' : 'Graph above') : '') +
       item('left', 'Move left', full || p.col === 0) + item('right', 'Move right', full || p.col + p.cols >= n) +
       item('up', 'Move up', p.row <= 0) + item('down', 'Move down') + (tile ? item('remove', 'Remove') : item('hide', 'Hide'));
     grid.appendChild(menu);
+    menu.querySelector('[data-callout-area]')?.addEventListener('change', (ev) => {
+      const sel = ev.target, areaMain = { ...(prefs.areaMain || {}) };
+      if (sel.value) areaMain[sel.dataset.calloutArea] = sel.value; else delete areaMain[sel.dataset.calloutArea];
+      prefs = { ...prefs, areaMain };
+      savePrefs();
+      refresh();
+      layoutBoard();
+    });
     // beside the card, not over it (Matt, 8 Dec): to its right where there's room, else its left, its top level with
     // the card's
     // (its room stops at the edit tray when the tray is out, as the toast's does)
