@@ -713,7 +713,7 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"]>.tfActionHead{flex:1 1 0;min-width:72px;margin-bottom:0}
 #app.tfBoard .tfRoomTile[data-show="devices"] .tfActionHead .activityRowMeta,#app.tfBoard .tfRoomTile[data-show="devices"] .tfRoomReading{display:none}
 #app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"] .tfRoomDevices{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;height:var(--chip-size);overflow:hidden;min-width:var(--chip-size)}
-#app.tfBoard .tfRoomTile[data-cols="1"][data-show="devices"]:not([data-rows="1"]) .tfRoomDevices{display:flex;flex-wrap:wrap;gap:var(--ha-space-1, 4px);height:var(--chip-size);overflow:hidden;margin-top:auto}
+#app.tfBoard .tfRoomTile[data-cols="1"][data-show="devices"]:not([data-rows="1"]) .tfRoomDevices{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--ha-space-1, 4px);height:var(--chip-size);overflow:hidden;margin-top:auto}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACMain{display:none}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ha-space-1, 4px);width:100%;height:var(--chip-size);min-height:0;margin-top:0;overflow:hidden}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTile{display:grid;width:auto;height:auto}
