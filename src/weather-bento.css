@@ -459,7 +459,7 @@
 .wbZoned{gap:var(--ha-space-4, 16px)}
 /* the zone itself has no fill or edge (Matt, 9 Nov): only a widget whose design fills it shows one (the Sun's sky);
    its corner still clips what fills it */
-.wbZone{position:relative;flex:none;height:198px;display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden}
+.wbZone{position:relative;flex:0 1 198px;min-height:0;height:auto;display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden}
 .wbCallouts{display:none;flex-direction:column;gap:var(--ha-space-1, 4px);margin-top:calc(var(--ha-space-2, 8px) * -1)}
 .wbCallout{display:flex;justify-content:space-between;gap:var(--ha-space-3, 12px);color:var(--muted);font:400 14px/20px var(--font)}
 .wbCallout>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
