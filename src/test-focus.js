@@ -1226,13 +1226,16 @@ export function mountTestFocus(root, { config, getHass }) {
     if (d === 'light') {
       // brightness, then warm to cool, then colour, each only if the light can do it
       const on = st.state === 'on', modes = modesOf(id), [kMin, kMax] = kelvinRange(id), b = held('bright', id, brightnessOf(st));
-      if (on) noteBright(id, brightnessOf(st));
+      if (on) { noteBright(id, brightnessOf(st)); noteLook(id, a.color_mode === 'color_temp' ? a.color_temp_kelvin : null, COLOUR_MODES.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null); }
       const k = held('ct', id, on && a.color_mode === 'color_temp' ? a.color_temp_kelvin : null);
       const hue = held('hue', id, on && COLOUR_MODES.includes(a.color_mode) && a.hs_color ? a.hs_color[0] : null);
+      // off, warmth and colour keep a faint line where they were last set, as brightness does (Matt, 8 Dec)
+      const was = on ? {} : lastLook[id] || {}, pctOf = (x) => Math.round(Math.max(0, Math.min(1, x)) * 100);
+      const ctWas = was.k != null ? pctOf((was.k - kMin) / Math.max(1, kMax - kMin)) : null, hueWas = was.h != null ? pctOf(was.h / 360) : null;
       return { on, button: toggle('light', 'Turn ' + nameOf(id) + (on ? ' off' : ' on')), parts: ['bright', 'ct', 'hue'], sections: [
         dimmable(id) && bar('bright', id, b / 100, nameOf(id) + ' brightness', b + '%', false, on ? null : lastBright[id] ?? null),
-        modes.includes('color_temp') && bar('ct', id, k == null ? null : (k - kMin) / (kMax - kMin), nameOf(id) + ' warm to cool', k == null ? '' : Math.round(k) + ' kelvin', true),
-        modes.some((m) => COLOUR_MODES.includes(m)) && bar('hue', id, hue == null ? null : hue / 360, nameOf(id) + ' colour', '', true),
+        modes.includes('color_temp') && bar('ct', id, k == null ? null : (k - kMin) / (kMax - kMin), nameOf(id) + ' warm to cool', k == null ? '' : Math.round(k) + ' kelvin', true, k == null ? ctWas : null),
+        modes.some((m) => COLOUR_MODES.includes(m)) && bar('hue', id, hue == null ? null : hue / 360, nameOf(id) + ' colour', '', true, hue == null ? hueWas : null),
       ] };
     }
     if (d === 'climate') {
