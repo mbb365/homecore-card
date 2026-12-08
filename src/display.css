@@ -1518,5 +1518,8 @@ button.tfAreaIcon{cursor:pointer}
 #app .tfVBar.tfWheelOff b{opacity:.6}
 /* off, Brightness keeps a thin line where it was */
 .tfVBar .tfVWas{position:absolute;left:12px;right:12px;height:3px;margin-bottom:-1.5px;border-radius:2px;background:var(--text);opacity:.28;pointer-events:none}
+/* and Warmth's across the middle of its marker; turning the wheel lights it again and the line goes */
+#app .tfVBar.tfWheel .tfVWasWheel{z-index:2;bottom:50%}
+#app .tfVBar.tfWheel:not(.tfWheelOff) .tfVWasWheel{display:none}
 /* a light's switch at the foot's left, opposite its (i) */
 .tfMoreFoot>.tfMoreFootSwitch{flex:none}
