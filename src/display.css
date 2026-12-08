@@ -648,6 +648,7 @@ button.tfAreaIcon{cursor:pointer}
 .tfShow .tfHeightTabs{grid-template-columns:repeat(2,1fr)}
 .tfBoardMenu .tfCalloutPick{width:100%;max-width:240px}
 .tfSlots{gap:var(--ha-space-1, 4px)}
+.tfSlotRow{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:var(--ha-space-2, 8px);padding:0 var(--ha-space-2, 8px);color:var(--text);font:500 13px/16px var(--font)}
 .tfBoardMenu{max-height:calc(100vh - 32px);overflow-y:auto}
 /* the Rain radar's sources as rows, the chosen one filled (Matt, 16 Nov) */
 .tfSourceList{display:grid;gap:2px}
@@ -691,7 +692,7 @@ button.tfAreaIcon{cursor:pointer}
 /* narrow (one column): all four devices in one row along the foot, 12 apart, as the Figma draws them (Width=1, Size=M,
    L, XL: 954:6202, 954:6233, 954:6265; the demo's since 18 Nov), the reading big above them. A card too narrow for four
    in a row (a phone's) takes them onto a second */
-#app.tfBoard .tfRoomTile[data-cols="1"]:is([data-rows="3"],[data-rows="4"],[data-rows="5"]) .tfRoomDevices{display:flex;flex-wrap:wrap}
+#app.tfBoard .tfRoomTile[data-cols="1"]:is([data-rows="3"],[data-rows="4"],[data-rows="5"]) .tfRoomDevices{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:0;row-gap:var(--ha-space-2, 8px)} /* (four 40s fill a narrow 166 with the spare between them) */
 /* a room's tile wide (2 columns) or really wide (3+; Matt, 6 Nov; Figma 954:6297): its devices as heads (icon, name,
    state) in place of buttons, wide two by two, really wide in one row. XS the buttons on the right of the head; wide S
    (its first two) and M, and really wide S, have the reading in the head */
@@ -721,7 +722,8 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfBoard .tfRoomTile[data-show="devices"][data-status="on"] .tfActionHead .activityRowMeta{display:block}
 #app.tfBoard .tfRoomTile[data-show="devices"][data-status="on"] .tfRoomInline{display:inline}
 #app.tfBoard .tfRoomTile[data-rows="1"][data-show="devices"] .tfRoomDevices{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;height:var(--chip-size);overflow:hidden;min-width:var(--chip-size)}
-#app.tfBoard .tfRoomTile[data-cols="1"][data-show="devices"]:not([data-rows="1"]) .tfRoomDevices{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--ha-space-1, 4px);height:var(--chip-size);overflow:hidden;margin-top:auto}
+#app.tfBoard .tfRoomTile[data-cols="1"][data-show="devices"]:not([data-rows="1"]) .tfRoomDevices{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:0;row-gap:var(--ha-space-2, 8px);height:var(--chip-size);overflow:hidden;margin-top:auto}
+#app.tfBoard .tfRoomTile[data-cols="1"]:is([data-rows="4"],[data-rows="5"]) .tfRoomDevices,#app.tfBoard .tfRoomTile[data-cols="1"][data-show="devices"]:is([data-rows="4"],[data-rows="5"]) .tfRoomDevices{height:auto;row-gap:var(--ha-space-2, 8px)} /* L and XL: two rows of four (their eight slots) */
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACMain{display:none}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTiles{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ha-space-1, 4px);width:100%;height:var(--chip-size);min-height:0;margin-top:0;overflow:hidden}
 #app.tfBoard .tfAreas[data-show="devices"]:not([data-rows="1"]) .tfACTile{display:grid;width:auto;height:auto}
