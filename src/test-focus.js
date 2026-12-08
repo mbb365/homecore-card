@@ -2739,8 +2739,15 @@ export function mountTestFocus(root, { config, getHass }) {
       item('left', 'Move left', full || p.col === 0) + item('right', 'Move right', full || p.col + p.cols >= n) +
       item('up', 'Move up', p.row <= 0) + item('down', 'Move down') + (tile ? item('remove', 'Remove') : item('hide', 'Hide'));
     grid.appendChild(menu);
-    const left = Math.min(p.x + p.w - menu.offsetWidth, grid.clientWidth - menu.offsetWidth);
-    Object.assign(menu.style, { left: Math.max(0, left) + 'px', top: (p.y + 28) + 'px' });
+    // beside the card, not over it (Matt, 8 Dec): to its right where there's room, else its left, its top level with
+    // the card's
+    // (its room stops at the edit tray when the tray is out, as the toast's does)
+    const gb = grid.getBoundingClientRect(), trayOut = tray.classList.contains('open') && !trayTucked;
+    const mw = menu.offsetWidth, gapM = 8, room = trayOut ? Math.min(grid.clientWidth, tray.getBoundingClientRect().left - gb.left - gapM) : grid.clientWidth;
+    const right = p.x + p.w + gapM + mw <= room, leftSide = p.x - gapM - mw >= 0;
+    // neither side (a wide card): just under it, at its right end
+    const left = right ? p.x + p.w + gapM : leftSide ? p.x - gapM - mw : Math.min(p.x + p.w - mw, room - mw);
+    Object.assign(menu.style, { left: Math.max(0, left) + 'px', top: (right || leftSide ? p.y : p.y + p.h + gapM) + 'px' });
     boardOpen = { key, menu, opener };
     menu.querySelector('button:not([disabled])')?.focus();
   }
