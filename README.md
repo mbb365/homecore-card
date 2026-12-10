@@ -1,14 +1,8 @@
-# HomeCore
+# My HomeCore
 
-A test setup for HomeCore.
+THIS IS MY PERSONAL SPACE FOR TESTING AND CREATING INTERACTIONS.
 
-This is being used for live testing of (but not limited to...) spacing / padding / colour / interaction / motion.
-
-CURRENT KEY FEEDBACK NEEDED IN - 
-What happens on the 'more info' popups. I am looking for how to display the generic data about an entity, and how to display a binary action.
-
-
-
+Please use it, but be aware that it isn't Home Assistant as you know it, or even want it :) It's my playground.
 
 ## Install HomeCore, step by step
 
