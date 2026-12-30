@@ -1530,3 +1530,36 @@ button.tfAreaIcon{cursor:pointer}
 #app .tfVBar.tfWheel:not(.tfWheelOff) .tfVWasWheel{display:none}
 /* a light's switch at the foot's left, opposite its (i) */
 .tfMoreFoot>.tfMoreFootSwitch{flex:none}
+
+/* ---------- the pet feeder (Matt, 30 Dec 2026): the cat in the tile's space and the popup's; Feed now, the serving,
+   the next meal; the meal times' rows; the fortnight's bars ---------- */
+/* the feeder's drawing fills the whole space (Matt, 30 Dec: not stuck to a rectangle): in a tile the stretch between
+   the head and the controls, in the popup the space's full height; the drawing itself extends its sky and ground to
+   whatever shape it's given */
+.tfAction>.tfFeederArt{flex:1 1 0px;display:block;width:100%;height:auto;min-height:64px;margin:calc(var(--ha-space-1, 4px) * -1) 0}
+.tfAction.tfFeeder>.tfActionHead{margin-bottom:0}
+.tfFeedSpace.tfMoreSpace.tfMoreFill{display:flex;flex-direction:column;height:224px;min-height:224px;padding:0;border-radius:16px;background:var(--tile);overflow:hidden}
+.tfMoreSpace.tfMoreFill>.tfFeederArt{display:block;flex:1 1 0px;align-self:stretch;width:100%;height:100%;min-height:0}
+#app .tfMoreBackdrop:not(.wide) .tfFeedSpace.tfMoreSpace.tfMoreFill{height:auto;min-height:224px;flex:1 1 auto}
+.tfFeedNext{display:flex;align-items:center;gap:var(--ha-space-3, 12px);height:56px;padding:0 var(--ha-space-2, 8px) 0 var(--ha-space-3, 12px);border:0;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:500 14px/20px var(--font-tile);text-align:left;cursor:pointer}
+.tfFeedNext .tfFeedNextWords{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tfFeedNext .tfFeedNextLabel{color:var(--muted);font:400 12px/14px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tfFeedNext .tfFeedNextText{font:500 20px/22px var(--font-tile)}
+.tfFeedNext .tfFeedNextIcon{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--muted);--mdc-icon-size:22px}
+.tfFeedNext .tfFeedNextIcon svg{width:22px;height:22px;fill:currentColor}
+.tfFeedNext .tfFeedNextText{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.tfFeedNext>svg{flex:none;width:20px;height:20px;fill:currentColor;color:var(--muted)}
+.tfFeedMeal{display:flex;flex-direction:column;gap:var(--ha-space-2, 8px)}
+.tfFeedMealTop{display:flex;align-items:center;gap:var(--ha-space-2, 8px)}
+.tfFeedTime,.tfFeedDays{box-sizing:border-box;height:44px;margin:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:500 16px/20px var(--font-tile);font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+.tfFeedTime{flex:0 0 auto;width:auto;min-width:0}
+.tfFeedDays{flex:1 1 auto;min-width:0;padding-right:var(--ha-space-8, 32px);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 18px center,right 13px center;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.tfFeedDel{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--muted);cursor:pointer}
+.tfFeedDel svg{width:22px;height:22px;fill:currentColor}
+.tfFeedGraphSpace.tfMoreSpace{justify-content:flex-start;gap:var(--ha-space-2, 8px)}
+.tfFeedGraphSpace .tfGraph.tfFeedGraph{flex:1 1 auto;width:100%;height:auto;min-height:120px}
+.tfFeedGraph rect{transform-box:fill-box;transform-origin:50% 100%}
+.tfFeedRows:empty{display:none}
+.tfFeedPet{box-sizing:border-box;width:100%;height:44px;margin:0;padding:0 var(--ha-space-3, 12px);border:0;border-radius:16px;background:var(--tile);box-shadow:var(--hc-hair-all);color:var(--text);font:500 16px/20px var(--font-tile);-webkit-appearance:none;appearance:none}
+.tfFeedAlert.tfMoreNote{color:var(--danger);font:500 14px/20px var(--font)}
+.tfAction.tfAlert .tfActionHead .activityRowMeta{color:var(--danger)}

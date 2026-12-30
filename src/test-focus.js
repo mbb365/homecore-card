@@ -7,7 +7,8 @@
 //   Claude Design's "Covers design": four blocks, a tilt bar and Open/Stop/Close on the tile, and the cover drawn in
 //   its window in more-info. The normal Home never shows any of this.
 // - Show density: every display card's height, and how many readings fit on the screen.
-import { createHouse, isMadeUp, solarHistory, PLANT_RANGE } from './house.js';
+import { createHouse, isMadeUp, isFeederKey, solarHistory, PLANT_RANGE } from './house.js';
+import { createFeederArt } from './feeder-art.js';
 import { ICONS as HC_ICONS, svg as hcSvg } from './hc-icons.js';
 import { mountWeatherBento } from './weather-bento.js';
 import { wbSmoothIcon } from './weather-bento-art.js';
@@ -830,6 +831,10 @@ export function mountTestFocus(root, { config, getHass }) {
   const dimmable = (id) => { const m = modesOf(id); return m.length ? m.some((x) => x !== 'onoff') : attr(id).brightness != null; };
   const kelvinRange = (id) => [attr(id).min_color_temp_kelvin || 2000, attr(id).max_color_temp_kelvin || 6500];
   const clock = (t) => new Date(t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  // the same, short, for a tile's line ("Fed 2 h ago")
+  const agoShort = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 120 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  // the same in hours and minutes, for the popup's big Last fed figure
+  const agoFigure = (t, ago = ' ago') => { if (!t) return 'Never'; const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'Just now'; if (m < 60) return m + ' min' + ago; if (m < 1440) { const h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + r + ' min' : '') + ago; } return Math.round(m / 1440) + ' d' + ago; };
   function ago(t) {
     const s = Math.max(1, Math.round((Date.now() - t) / 1000));
     if (s < 10) return 'Just now';
@@ -850,6 +855,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const st = states[id];
     if (!st) return 'Not found';
     if (st.state === 'unavailable') return 'Unavailable';
+    if (isFeeder(id)) { const t = lastFedOf(id), bad = alertOf(id); return isFeeding(id) ? 'Feeding ' + petOf(id) + '…' : bad ? bad.text + (t ? ' · fed ' + agoShort(t) : '') : (t ? 'Fed ' + agoShort(t) : 'Not fed yet') + ' · ' + todayGrams(id) + ' g today'; }
     const a = st.attributes, d = id.split('.')[0];
     if (d === 'light') {
       if (st.state !== 'on') return 'Off';
@@ -1011,6 +1017,76 @@ export function mountTestFocus(root, { config, getHass }) {
   const lightIcon = (id) => (id.startsWith('light.') && states[id] && !attr(id).icon && !getHass()?.entities?.[id]?.icon ? 'mdi:lightbulb' : '');
   const iconSlot = (id, icon, letter) => { icon = icon || lightIcon(id); return ' data-icon-for="' + esc(id) + '"' + (icon ? ' data-icon-name="' + esc(icon) + '"' : '') + (letter ? ' data-letter="' + esc(letter) + '"' : ''); };
   const iconFor = (id) => (id.endsWith('_solar_power') ? 'mdi:solar-power-variant' : attr(id).rang ? 'mdi:doorbell' : '');
+  /* ---------- the pet feeder (Matt, 30 Dec 2026) ----------
+     The Aqara feeder as Zigbee2MQTT gives it to Home Assistant: a Feed button (or a select with START), the serving
+     size and portion weight numbers, today's portions and grams, how the last feed came, and its mode. The Feed
+     button's id is the feeder's key; the rest are found beside it. One tile: Feed now, the serving, the next meal;
+     the cat in its space from M. Its popup: Control (the cat and the same controls), Meal times (the schedule, kept
+     by the card since the device only takes it), Eaten (a fortnight's bars), Info */
+  const isFeeder = (id) => isFeederKey(id, states);
+  const hasSpec = (id) => { const d = id.split('.')[0]; return ACTION_DOMAINS.includes(d) || TOGGLES.includes(d) || isFeeder(id); };
+  const feederOf = (key) => {
+    const b = key.slice(key.indexOf('.') + 1, -5), s = (d, k) => (states[d + '.' + b + '_' + k] ? d + '.' + b + '_' + k : null);
+    return { key, source: s('sensor', 'feeding_source'), size: s('sensor', 'feeding_size'), portions: s('sensor', 'portions_per_day'), weight: s('sensor', 'weight_per_day'),
+      mode: s('select', 'mode'), serving: s('number', 'serving_size'), gram: s('number', 'portion_weight'), error: s('binary_sensor', 'error'), lock: s('switch', 'child_lock'), led: s('switch', 'led_indicator') };
+  };
+  const feedNum = (id, fallback) => { const v = Number(states[id]?.state); return Number.isFinite(v) ? v : fallback; };
+  const feedPrefs = (key) => prefs.feeders?.[key] || {};
+  const setFeedPrefs = (key, patch) => { prefs = { ...prefs, feeders: { ...(prefs.feeders || {}), [key]: { ...feedPrefs(key), ...patch } } }; savePrefs(); };
+  const petOf = (key) => feedPrefs(key).pet || attr(key).pet || 'Vanya';
+  const servingOf = (key) => { const f = feederOf(key); return { n: Math.max(1, Math.round(feedNum(f.serving, 1))), g: Math.max(1, Math.round(feedNum(f.gram, 8))) }; };
+  // when the pet was last fed: the button's last press, or the last time the day's portions went up
+  const lastFedOf = (key) => {
+    const f = feederOf(key), ts = [Date.parse(states[key]?.state), f.portions && feedNum(f.portions, 0) > 0 ? Date.parse(states[f.portions].last_changed) : NaN].filter(Number.isFinite);
+    return ts.length ? Math.max(...ts) : null;
+  };
+  const todayGrams = (key) => { const f = feederOf(key); return Math.round(f.weight ? feedNum(f.weight, 0) : feedNum(f.portions, 0) * servingOf(key).g); };
+  // how full the pet is, for the drawing: full just fed, empty again about seven hours on
+  const fullnessOf = (key) => { const t = lastFedOf(key); if (!t) return 0.1; return Math.max(0.08, Math.min(1, 1 - (Date.now() - t) / 36e5 / 7)); };
+  const FEED_SHOW = 7000; // the cat eats for this long after a feed
+  const feeding = new Map(); // feeder key → when its last feed was noticed
+  const feedSeen = new Map(); // feeder key → its last feed, as last seen
+  const isFeeding = (key) => Date.now() - (feeding.get(key) || 0) < FEED_SHOW;
+  // how hungry the cat looks (Matt, 30 Dec: very hungry after 1.5 hours without food): nothing for the first half hour
+  // after a feed, then growing, starving from 1.5 hours on
+  const hungerOf = (key) => { const t = lastFedOf(key); if (!t) return 1; return Math.max(0, Math.min(1, ((Date.now() - t) / 36e5 - 0.5) / 1)); };
+  // and furious (Matt, 30 Dec: from 2 hours the sky turns red, the cat angry, the sun sad), fully so an hour later
+  const rageOf = (key) => { const t = lastFedOf(key); if (!t) return 0; return Math.max(0, Math.min(1, (Date.now() - t) / 36e5 - 2)); };
+  // the drawing's words (Matt, 30 Dec: Last fed and the amount today painted in the sky, quite large)
+  const feederView = (key) => { const t = lastFedOf(key); return { pet: petOf(key), feeding: isFeeding(key), fullness: fullnessOf(key), hunger: hungerOf(key), rage: rageOf(key), hungry: alertOf(key)?.kind === 'missed', fed: t ? agoFigure(t) : 'Not yet', today: todayGrams(key) + ' g' }; };
+  // the feeds given, newest first: what the card has noted (and the made-up feeder's own list)
+  const logOf = (key) => { const seen = new Set(); return [...(feedPrefs(key).log || []), ...(Array.isArray(attr(key).feeds) ? attr(key).feeds : [])].filter((x) => x && Number.isFinite(x.at) && !seen.has(x.at) && seen.add(x.at)).sort((a, b) => b.at - a.at); };
+  // something wrong: the feeder's own error, or a meal time on the schedule gone by without a feed (20 minutes on, for
+  // up to 12 hours); the tile's line turns red and the cat's ears go down
+  function alertOf(key) {
+    const f = feederOf(key);
+    if (f.error && states[f.error].state === 'on') return { kind: 'error', text: 'Feeder error' };
+    if (f.mode && states[f.mode].state === 'manual') return null;
+    const now = Date.now(), fed = lastFedOf(key) || 0, day = new Date();
+    for (const back of [0, 1]) {
+      for (const m of mealsSorted(mealsOf(key))) {
+        if (!onDay(m.days, (day.getDay() + 7 - back) % 7)) continue;
+        const [h, mi] = m.time.split(':').map(Number), at = new Date(day.getFullYear(), day.getMonth(), day.getDate() - back, h, mi).getTime();
+        if (now - at > 20 * 60000 && now - at < 12 * 3600000 && fed < at) return { kind: 'missed', text: 'Missed the ' + m.time + ' meal', at };
+      }
+    }
+    return null;
+  }
+  // a feed that just happened (the day's portions went up, or the button was pressed, here or anywhere): every drawing
+  // of it eats, and its tile says so for a moment
+  function noteFeeds() {
+    for (const key in states) {
+      if (!isFeeder(key)) continue;
+      const t = lastFedOf(key), was = feedSeen.get(key);
+      feedSeen.set(key, t);
+      if (was === undefined || t == null || t === was || Date.now() - t > 60000) continue;
+      feeding.set(key, Date.now());
+      const f = feederOf(key);
+      if (!logOf(key).some((x) => Math.abs(x.at - t) < 5000)) setFeedPrefs(key, { log: [...(feedPrefs(key).log || []), { at: t, portions: Math.round(feedNum(f.size, servingOf(key).n)), by: states[f.source]?.state || 'button' }].slice(-60) });
+      artsOf(key).forEach((art) => art.feed?.(servingOf(key).n));
+      setTimeout(() => { refresh(); if (more?.id === key) renderMore(); }, FEED_SHOW + 50);
+    }
+  }
   // a service call on a button: domain|service|entity|data
   const act = (domain, service, id, data) => esc([domain, service, id, data ? JSON.stringify(data) : ''].join('|'));
   // several at once (an area's lights): a JSON list of [domain, service, entity, data]
@@ -1126,7 +1202,7 @@ export function mountTestFocus(root, { config, getHass }) {
     has(id, STOP) && ['stop', 'Stop', 'stop_cover', false],
     has(id, CLOSE_COVER) && ['close', 'Close', 'close_cover', v <= 0 && !moving],
   ].filter(Boolean).map(([icon, label, service, off]) => '<button type="button" data-act="' + act('cover', service, id) + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + '>' + COVER_BUTTONS[icon] + '</button>').join('') + '</div>';
-  const iconButton = (id, s) => '<button class="tfIcon' + (s.art ? ' art' : '') + '" type="button" data-act="' + s.button.act + '" aria-label="' + esc(s.button.label) + '"' +
+  const iconButton = (id, s) => '<button class="tfIcon' + (s.art ? ' art' : '') + '" type="button" ' + (s.button.more ? 'data-more="' + esc(id) + '"' : 'data-act="' + s.button.act + '"') + ' aria-label="' + esc(s.button.label) + '"' +
     (s.art ? ' style="background-image:url(&quot;' + esc(s.art) + '&quot;)"' : iconSlot(id, s.icon)) + '></button>';
   // the name and value open more-info
   const nameButton = (id) => '<button class="tfName" type="button" data-more="' + esc(id) + '" aria-label="' + esc(nameOf(id) + ', ' + valueOf(id) + '. More info') + '"><span class="activityRowName">' + esc(nameOf(id)) + '</span><span class="activityRowMeta">' + esc(valueOf(id)) + '</span></button>';
@@ -1141,11 +1217,13 @@ export function mountTestFocus(root, { config, getHass }) {
     // a Dual Axis Controller on the dashboard is its pad from M; at S its brightness only, as a light of bars, and at
     // XS its head (Matt, 2 Nov)
     const s = specFor(id), dac = id.startsWith('light.') && dacFor(id) && !(only && sizeOf(id) < 3), keep = only || (inDialog && id.startsWith('light.') ? ['bright'] : null);
+    const feedArt = isFeeder(id) && !inDialog && (!only || sizeOf(id) >= 3) ? '<div class="tfFeedArt" data-feed-art="' + esc(id) + '" data-art-key="' + (only ? 'dash:' : 'tile:') + esc(id) + '"></div>' : '';
+    // with the cat in its space, the cat is the Feed button (Matt, 30 Dec)
     const sections = dac ? ['<div class="tfDacPad" data-dac="' + (inDialog ? 'more:' : only ? 'dash:' : 'tile:') + esc(id) + '"></div>']
-      : s.sections.map((sec, i) => (sec && (!keep || keep.includes((s.parts || [])[i])) ? sec : '')).filter(Boolean);
+      : s.sections.map((sec, i) => (sec && (!keep || keep.includes((s.parts || [])[i])) && !(feedArt && (s.parts || [])[i] === 'feed') ? sec : '')).filter(Boolean);
     // a tile that's only its head (a plug, a switch) stays its own height on an area page rather than its row's
-    return '<div class="tfAction' + (dac ? ' tfDac' : '') + (s.on ? ' on' : '') + (!dac && !sections.length ? ' tfHeadOnly' : '') + '" data-k="' + esc(id) + '"' + (s.tone ? ' data-tone="' + s.tone + '"' : '') + lightAttrs(id) + '>' +
-      '<div class="tfActionHead">' + iconButton(id, s) + nameButton(id) + '</div>' + sections.join('') + '</div>';
+    return '<div class="tfAction' + (dac ? ' tfDac' : '') + (s.on ? ' on' : '') + (!dac && !sections.length && !feedArt ? ' tfHeadOnly' : '') + (feedArt ? ' tfFeeder' : '') + (s.alert ? ' tfAlert' : '') + '" data-k="' + esc(id) + '"' + (s.tone ? ' data-tone="' + s.tone + '"' : '') + lightAttrs(id) + '>' +
+      '<div class="tfActionHead">' + iconButton(id, s) + nameButton(id) + '</div>' + feedArt + sections.join('') + '</div>';
   }
   /* the Dual Axis Controller (Matt's HACS card, custom:dual-controller-v3): when Settings picks it, every light is its
      tile, with its own pad and controller. It comes with HomeCore (Matt, 28 Oct: people install one thing): the first
@@ -1223,6 +1301,7 @@ export function mountTestFocus(root, { config, getHass }) {
   function specFor(id) {
     const st = states[id], a = st.attributes, d = id.split('.')[0];
     const toggle = (domain, label) => ({ act: act(domain, 'toggle', id), label });
+    if (isFeeder(id)) return feederSpec(id);
     if (d === 'light') {
       // brightness, then warm to cool, then colour, each only if the light can do it
       const on = st.state === 'on', modes = modesOf(id), [kMin, kMax] = kelvinRange(id), b = held('bright', id, brightnessOf(st));
@@ -1603,7 +1682,7 @@ export function mountTestFocus(root, { config, getHass }) {
   function deviceRow(id, { area = false, star = false, plain = false, say = null, alert = false } = {}) {
     const dev = plain && getHass()?.devices?.[getHass()?.entities?.[id]?.device_id];
     const name = (dev && (dev.name_by_user || dev.name)) || nameOf(id);
-    const d = id.split('.')[0], spec = !plain && ACTION_DOMAINS.includes(d) ? specFor(id) : null;
+    const d = id.split('.')[0], spec = !plain && (ACTION_DOMAINS.includes(d) || isFeeder(id)) ? specFor(id) : null;
     const on = spec ? spec.on : ['on', 'open', 'playing'].includes(states[id]?.state);
     const button = plain ? null : spec ? spec.button
       : TOGGLES.includes(d) ? { act: act(d, 'toggle', id), label: 'Turn ' + nameOf(id) + (on ? ' off' : ' on') }
@@ -1752,7 +1831,7 @@ export function mountTestFocus(root, { config, getHass }) {
     ]);
     // edit mode's old choices (sections, order, sizes…) are left behind: the page is laid out as Home Assistant has it
     const v = mine?.value || {};
-    prefs = { favourites: v.favourites ?? null, sources: v.sources, hiddenSums: v.hiddenSums, shownSums: v.shownSums, home: v.home, dash: v.dash, named: v.named, favHidden: v.favHidden, suggest: v.suggest, favSeeded: v.favSeeded, favsTitle: v.favsTitle, areaOrder: v.areaOrder, areaMain: v.areaMain, areaSlots: v.areaSlots };
+    prefs = { favourites: v.favourites ?? null, sources: v.sources, hiddenSums: v.hiddenSums, shownSums: v.shownSums, home: v.home, dash: v.dash, named: v.named, favHidden: v.favHidden, suggest: v.suggest, favSeeded: v.favSeeded, favsTitle: v.favsTitle, areaOrder: v.areaOrder, areaMain: v.areaMain, areaSlots: v.areaSlots, feeders: v.feeders };
     haHome = home?.value || {};
     haSecurity = security?.value || {};
     predicted = Array.isArray(usage?.entities) ? usage.entities : [];
@@ -1984,7 +2063,7 @@ export function mountTestFocus(root, { config, getHass }) {
   // a tile on the dashboard shows one control more for each row past its head: at XS none, at S its first (a light's
   // brightness, a thermostat's target, a cover's position…), at M its first two, and so on
   const controlsOf = (id) => { const s = specFor(id); return s.sections.map((sec, i) => sec && (s.parts || [])[i]).filter(Boolean); };
-  const dashControl = (id) => controlsOf(id).slice(0, sizeOf(id) - 1);
+  const dashControl = (id) => (isFeeder(id) && sizeOf(id) >= 3 ? controlsOf(id).filter((p) => p !== 'feed').slice(0, sizeOf(id) - 2) : controlsOf(id).slice(0, sizeOf(id) - 1));
   function dashTileIds(n) {
     const own = dashPrefs().tiles;
     if (own) return own.filter((id) => states[id] || roomOf(id));
@@ -1995,8 +2074,8 @@ export function mountTestFocus(root, { config, getHass }) {
         climates: model.rooms.flatMap((r) => r.actions.filter((id) => id.startsWith('climate.'))),
       };
     }
-    const climates = dashPicks.climates.filter((id) => states[id]).slice(0, n > 3 ? 2 : 1);
-    return [...dashPicks.lights.filter((id) => states[id]).slice(0, Math.max(0, n - climates.length)), ...climates];
+    const climates = dashPicks.climates.filter((id) => states[id]).slice(0, n > 3 ? 2 : 1), feeders = Object.keys(states).filter(isFeeder).slice(0, 1);
+    return [...dashPicks.lights.filter((id) => states[id]).slice(0, Math.max(0, n - climates.length - feeders.length)), ...climates, ...feeders];
   }
   /* the overview's welcome message (as the demo's Home, 12 Nov): the time of day's greeting and your name, above the
      home's name */
@@ -2094,7 +2173,7 @@ export function mountTestFocus(root, { config, getHass }) {
   const WIDTH_NAMES = ['Narrow', 'Wide', 'Really wide'];
   const SIZES = { wx: 5, areas: 5, favs: 5, act: 5, energy: 4, avg: 4, aq: 4, pollen: 4, radar: 4, hourly: 4, sun: 4, moon: 4, uv: 4, humidity: 4, pressure: 4, wind: 4, visibility: 4 };
   // a tile whose entity isn't in the states yet keeps its saved height (it can't be measured, and must never stop the board)
-  const mostRows = (key) => (!key.includes('.') || !states[key] || (key.startsWith('light.') && wantsDac(key)) ? ROWS_MOST : Math.min(ROWS_MOST, controlsOf(key).length + 1));
+  const mostRows = (key) => (!key.includes('.') || !states[key] || (key.startsWith('light.') && wantsDac(key)) || isFeeder(key) ? ROWS_MOST : Math.min(ROWS_MOST, controlsOf(key).length + 1));
   const sizeOf = (key) => {
     const o = dashPrefs().opts[key] || {}, most = mostRows(key), h = Number(o.h) || (o.tall ? 5 : SIZES[key] || TILE_ROWS);
     return Math.max(1, Math.min(most, h));
@@ -3367,7 +3446,7 @@ export function mountTestFocus(root, { config, getHass }) {
     trayPut('favs', ids.map((id) => favRow(id, hidden.has(id), stars.includes(id))).join('') || '<li class="tfTrayNote">No favourites yet.</li>');
     tray.querySelector('[data-pick="tiles"]').hidden = !tilePicking;
     tray.querySelector('[data-tile-add]').setAttribute('aria-expanded', String(tilePicking));
-    if (tilePicking) trayPut('tilepick', pickHtml(tray.querySelector('[data-tile-search]').value, (id) => ACTION_DOMAINS.includes(id.split('.')[0]), new Set(tilesNow()), 'data-tile-pick'));
+    if (tilePicking) trayPut('tilepick', pickHtml(tray.querySelector('[data-tile-search]').value, (id) => ACTION_DOMAINS.includes(id.split('.')[0]) || isFeeder(id), new Set(tilesNow()), 'data-tile-pick'));
     // the rooms not on the board yet, in the Areas card's order
     tray.querySelector('[data-tray="roompick"]').hidden = !roomPicking;
     tray.querySelector('[data-room-add]').setAttribute('aria-expanded', String(roomPicking));
@@ -3769,6 +3848,7 @@ export function mountTestFocus(root, { config, getHass }) {
     model = house.model(getHass(), { madeUp: !overview }); // the overview has only the house's own devices
     seedFavourites();
     states = model.states;
+    noteFeeds();
     // Settings → Sources: the grid's power and the alarm, when picked
     if (states[prefs.sources?.grid]) model.grid = prefs.sources.grid;
     if (states[prefs.sources?.alarm]) model.security.alarms = [prefs.sources.alarm];
@@ -4122,7 +4202,7 @@ export function mountTestFocus(root, { config, getHass }) {
     // controls, then readings as tiles of the same width. Plain (Maintenance): every device is a reading, and a vacuum
     // says only its battery
     const groupGrid = (ids, { name = '', alert = false, plain = false } = {}) => {
-      const tiles = plain ? [] : ids.filter((x) => ACTION_DOMAINS.includes(x.split('.')[0])), rows = ids.filter((x) => !tiles.includes(x));
+      const tiles = plain ? [] : ids.filter((x) => ACTION_DOMAINS.includes(x.split('.')[0]) || isFeeder(x)), rows = ids.filter((x) => !tiles.includes(x));
       const battery = (x) => (x.startsWith('vacuum.') && attr(x).battery_level != null ? attr(x).battery_level + '%' : null);
       return '<div class="tfMoreGroup">' + (name ? '<div class="tfMoreGroupName">' + esc(name) + '</div>' : '') + '<div class="tfMoreActions">' +
         tiles.map((x) => actionTile(x, true)).join('') + rows.map((x) => deviceRow(x, { plain, alert, say: plain ? battery(x) : null })).join('') + '</div></div>';
@@ -4150,7 +4230,7 @@ export function mountTestFocus(root, { config, getHass }) {
        Controller; a cover's drawing; a media player's artwork) and the tile's controls; Info, its details, when it
        changed, its area, entity, device and integration, and its device page */
     const d = id.split('.')[0], st = states[id];
-    const s = ACTION_DOMAINS.includes(d) || TOGGLES.includes(d) ? specFor(id) : quickSpec(id);
+    const s = hasSpec(id) ? specFor(id) : quickSpec(id);
     const pop = popOf(id);
     // its pages: the drawn ones (a light's Colour and Control) or Control as it was, then Info
     const pages = [...(pop ? pop.pages.map((pg) => ({ name: pg.name, svg: pg.svg, tabs: pg.tabs, html: pg.space + '<div class="tfMoreCtl"' + lightAttrs(id).replace(' data-light', '') + '>' + pg.rows.filter(Boolean).join('') + '</div>' }))
@@ -4183,6 +4263,7 @@ export function mountTestFocus(root, { config, getHass }) {
   const headLine = (id, areaName) => {
     const d = id.split('.')[0], st = states[id], a = st.attributes;
     if (d === 'light') return valueOf(id);
+    if (isFeeder(id)) { const t = lastFedOf(id), bad = alertOf(id); return [areaName, isFeeding(id) ? 'Feeding' : bad ? bad.text : t ? 'Fed ' + agoFigure(t).toLowerCase() : 'Not fed yet'].filter(Boolean).join(' · '); }
     const word = d === 'climate' ? cap(a.hvac_action || st.state) : d === 'humidifier' ? cap(a.action || st.state) : d === 'water_heater' ? cap(a.operation_mode || st.state)
       : d === 'fan' && st.state === 'on' && a.percentage != null ? a.percentage + '%' : (d === 'valve' || d === 'cover') && a.current_position != null && st.state !== 'closed' ? a.current_position + '%' : valueOf(id);
     return [areaName, word].filter(Boolean).join(' · ');
@@ -4432,8 +4513,9 @@ export function mountTestFocus(root, { config, getHass }) {
   }
   function popOfDrawn(id) {
     const d = id.split('.')[0], st = states[id], a = st.attributes;
+    if (isFeeder(id)) return feederPop(id);
     if (!POP_DOMAINS.includes(d)) return null;
-    const s = ACTION_DOMAINS.includes(d) || TOGGLES.includes(d) ? specFor(id) : quickSpec(id);
+    const s = hasSpec(id) ? specFor(id) : quickSpec(id);
     if (d === 'light') {
       /* the light, as Home Assistant's more-info has it (Matt, 17 Nov; Figma Popup · Light 1187:5847): the space is two
          vertical sliders, Brightness and Warmth, each named above; the pill picks the view: Sliders, Colour (the
@@ -4565,6 +4647,129 @@ export function mountTestFocus(root, { config, getHass }) {
     return { big, lines };
   }
   // Info: the device's details, when it changed, where it is and what it is, and the way to its device page
+  // the feeder's tile: Feed now (HA blue, as a pick; "Feeding…" for a moment after), the serving as a stepper, the
+  // next meal (opens Meal times). Its head's icon opens more-info: a press there must never be a feed
+  // the feed itself: the button's press, or START on the select
+  const feedActOf = (id) => (id.startsWith('select.') ? ['select', 'select_option', id, JSON.stringify({ option: 'START' })] : ['button', 'press', id, '']).join('|');
+  function feederSpec(id) {
+    const f = feederOf(id), { n, g } = servingOf(id), busy = isFeeding(id), next = nextMealText(id);
+    return { on: false, alert: Boolean(alertOf(id)), icon: 'mdi:cat', button: { more: true, label: nameOf(id) + '. More info' }, parts: ['feed', 'serving', 'next'], sections: [
+      buttons('tfSeg tfFeedNow', 'Feed ' + petOf(id), [{ label: busy ? 'Feeding…' : 'Feed now', act: esc(feedActOf(id)), pressed: true, disabled: busy }]),
+      f.serving && stepper('Serving', n + ' × ' + g + ' g', act('number', 'set_value', f.serving, { value: Math.max(1, n - 1) }), act('number', 'set_value', f.serving, { value: Math.min(10, n + 1) })),
+      // the next meal, a row (56) with the time big, opening Meal times (Matt, 30 Dec: bigger, under the serving)
+      '<button class="tfFeedNext" type="button" data-feed-page="' + esc(id) + '" aria-label="' + esc(next.label + ': ' + next.text) + '. Meal times"><span class="tfFeedNextIcon"' + iconSlot('', 'mdi:clock-outline') + '></span>' +
+        '<span class="tfFeedNextWords"><span class="tfFeedNextLabel">' + esc(next.label) + '</span><span class="tfFeedNextText">' + esc(next.text) + '</span></span>' + CHEVRON + '</button>',
+    ] };
+  }
+  const MEAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/></svg>';
+  const EATEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/></svg>';
+  const COG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/></svg>';
+  const DAYS_WORDS = { everyday: 'Every day', workdays: 'Weekdays', weekend: 'Weekends' };
+  const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const onDay = (days, day) => days === 'everyday' || (days === 'workdays' && day >= 1 && day <= 5) || (days === 'weekend' && (day === 0 || day === 6)) || String(days || '').split('-').includes(DAY_KEYS[day]);
+  const mealTime = (m) => String(m.hour).padStart(2, '0') + ':' + String(m.minute).padStart(2, '0');
+  // the meal times: the card's own copy (the device only takes them), else what the device says it has
+  const mealsOf = (key) => feedPrefs(key).meals || (Array.isArray(attr(key).schedule) ? attr(key).schedule : []).map((m) => ({ time: mealTime(m), size: Number(m.size) || 1, days: m.days || 'everyday' }));
+  const mealsSorted = (meals) => [...meals].sort((a, b) => a.time.localeCompare(b.time));
+  function nextMealOf(key) {
+    const meals = mealsSorted(mealsOf(key)), now = new Date();
+    for (let d = 0; d < 8; d++) {
+      for (const m of meals) {
+        if (!onDay(m.days, (now.getDay() + d) % 7)) continue;
+        const [h, mi] = m.time.split(':').map(Number), at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, h, mi);
+        if (at > now) return { ...m, at: +at, inDays: d };
+      }
+    }
+    return null;
+  }
+  const portionsWord = (n) => n + (n === 1 ? ' portion' : ' portions');
+  function nextMealText(key) {
+    const f = feederOf(key), n = nextMealOf(key);
+    if (f.mode && states[f.mode].state === 'manual') return { label: 'Meal times', text: 'By hand only' };
+    if (!n) return { label: 'Meal times', text: 'None yet' };
+    return { label: n.inDays === 0 ? 'Next meal' : n.inDays === 1 ? 'Next meal, tomorrow' : 'Next meal, ' + new Date(n.at).toLocaleDateString(undefined, { weekday: 'long' }), text: n.time + ' · ' + portionsWord(n.size) };
+  }
+  // the meal times go to the device: the made-up one keeps them; the real one takes them over MQTT (Zigbee2MQTT's
+  // schedule is write-only), at zigbee2mqtt/<its device name>/set unless the feeder's prefs name another topic
+  function pushMeals(key, meals) {
+    const list = mealsSorted(meals);
+    setFeedPrefs(key, { meals: list });
+    const schedule = list.map((m) => { const [h, mi] = m.time.split(':').map(Number); return { days: m.days, hour: h, minute: mi, size: m.size }; });
+    if (!house?.call('feeder', 'set_schedule', { entity_id: key, schedule })) {
+      const h = getHass(), dev = h?.devices?.[h?.entities?.[key]?.device_id], topic = feedPrefs(key).topic || 'zigbee2mqtt/' + (dev?.name_by_user || dev?.name || nameOf(key)) + '/set';
+      Promise.resolve().then(() => callService('mqtt', 'publish', { topic, payload: JSON.stringify({ schedule }) })).catch(() => {});
+    }
+    refresh();
+    renderMore();
+  }
+  function feederPop(id) {
+    const s = feederSpec(id), f = feederOf(id), { g } = servingOf(id), meals = mealsSorted(mealsOf(id)), mode = f.mode ? states[f.mode].state : 'schedule', pet = petOf(id);
+    const space = '<div class="tfMoreSpace tfMoreFill tfFeedSpace"><div data-feed-art="' + esc(id) + '" data-art-key="more:' + esc(id) + '"></div></div>';
+    const modeSeg = f.mode ? popSeg('Meals', [{ label: 'On a schedule', act: act('select', 'select_option', f.mode, { option: 'schedule' }), pressed: mode === 'schedule' },
+      { label: 'Only by hand', act: act('select', 'select_option', f.mode, { option: 'manual' }), pressed: mode === 'manual' }]) : '';
+    const mealRow = (m, i) => '<div class="tfFeedMeal" role="group" aria-label="Meal ' + (i + 1) + '">' +
+      '<div class="tfFeedMealTop"><input class="tfFeedTime" type="time" value="' + esc(m.time) + '" data-feed-time="' + i + '" aria-label="Meal ' + (i + 1) + ' time">' +
+      '<select class="tfFeedDays" data-feed-days-of="' + i + '" aria-label="Meal ' + (i + 1) + ' days">' + Object.entries(DAYS_WORDS).map(([k, w]) => '<option value="' + k + '"' + (m.days === k ? ' selected' : '') + '>' + w + '</option>').join('') +
+      (DAYS_WORDS[m.days] ? '' : '<option value="' + esc(m.days) + '" selected>' + esc(cap(m.days)) + '</option>') + '</select>' +
+      '<button class="tfFeedDel" type="button" data-meal="del|' + i + '" aria-label="Remove meal ' + (i + 1) + '">' + CROSS + '</button></div>' +
+      '<div class="tfStep" role="group" aria-label="Meal ' + (i + 1) + ' portions"><button type="button" data-meal="size|' + i + '|' + (m.size - 1) + '" aria-label="Fewer portions"' + (m.size <= 1 ? ' disabled' : '') + '>' + STEP.down +
+      '</button><output>' + m.size + ' × ' + g + ' g</output><button type="button" data-meal="size|' + i + '|' + (m.size + 1) + '" aria-label="More portions"' + (m.size >= 10 ? ' disabled' : '') + '>' + STEP.up + '</button></div></div>';
+    const portions = meals.reduce((sum, m) => sum + m.size, 0);
+    const note = mode === 'manual' ? pet + ' is only fed when someone presses Feed.' : meals.length ? 'On the schedule ' + pet + ' gets ' + (meals.every((m) => m.days === 'everyday') ? '' : 'up to ') + portionsWord(portions) + ' a day, ' + portions * g + ' g.' : 'No meal times yet: ' + pet + ' is fed by hand until you add one.';
+    const add = '<button class="tfDetailsBtn tfMoreLink tfFeedAdd" type="button" data-meal="add"><span>Add a meal time</span>' + PLUS + '</button>';
+    const bad = alertOf(id), alertNote = bad ? '<div class="tfMoreNote tfFeedAlert" role="status">' + esc(bad.kind === 'missed' ? pet + ' missed the ' + bad.text.slice(11) + '. Feed now?' : 'The feeder reports an error. Check it has food and nothing is stuck.') + '</div>' : '';
+    const sw = (sid, label) => sid && popField(label, onOff(sid, 'switch', states[sid].state === 'on'));
+    const petField = popField('Pet', '<input class="tfFeedPet" type="text" maxlength="24" autocomplete="off" value="' + esc(pet) + '" data-feed-pet aria-label="Pet name" placeholder="Name">');
+    const BY = { schedule: 'Schedule', manual: 'Button on the feeder', remote: 'App', button: 'Here' };
+    const dayWord = (t) => { const d0 = startOfDay(Date.now()), d = startOfDay(t); return d === d0 ? 'Today' : d === d0 - 864e5 ? 'Yesterday' : new Date(t).toLocaleDateString(undefined, { weekday: 'long' }); };
+    const feeds = logOf(id).slice(0, 8);
+    const feedRows = feeds.length ? '<div class="tfMoreGroupName">Feeds</div><div class="tfMoreRows">' + feeds.map((x) => '<div class="tfMoreRow"><span>' + esc(dayWord(x.at) + ' ' + clock(x.at)) + '</span><span>' + esc(portionsWord(x.portions) + ' · ' + (BY[x.by] || cap(x.by))) + '</span></div>').join('') + '</div>' : '';
+    const eaten = '<div class="tfMoreSpace tfFeedGraphSpace"><div class="tfMoreGroupName">Eaten each day</div><svg class="tfGraph tfFeedGraph" data-feed-days="' + esc(id) + '" role="img" aria-label="' + esc(pet) + ', eaten each day"></svg></div>';
+    return { pages: [
+      { name: 'Control', svg: TUNE_SVG, space, rows: [alertNote, s.sections[1] && popField('Serving', s.sections[1]), s.sections[2]] },
+      { name: 'Meal times', svg: MEAL_SVG, space: '', rows: [modeSeg, ...(mode === 'manual' ? [] : meals.map(mealRow)), mode === 'manual' ? '' : add, '<div class="tfMoreNote">' + esc(note) + '</div>'] },
+      { name: 'Eaten', svg: EATEN_SVG, space: eaten, rows: [feedRows, '<div class="tfMoreGroupName">Each day</div><div class="tfMoreRows tfFeedRows" data-feed-rows="' + esc(id) + '"></div>'] },
+      { name: 'Settings', svg: COG_SVG, space: '', rows: [sw(f.lock, 'Child lock'), sw(f.led, 'Light on the feeder'), petField] },
+    ] };
+  }
+  // a fortnight of what was eaten: the made-up feeder's own history, else each day's top of the weight and portions
+  // sensors (they count up through the day) from the recorder, today's from the sensors themselves
+  const feedDaysCache = new Map(); // key → { at, rows }
+  const startOfDay = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  async function feedDaysOf(key) {
+    const f = feederOf(key), hist = f.weight && attr(f.weight).history, today = startOfDay(Date.now());
+    const days = (byDay) => [...Array(14)].map((_, i) => { const day = today - (13 - i) * 864e5; return { day, g: byDay[day]?.g || 0, portions: byDay[day]?.portions || 0 }; });
+    if (Array.isArray(hist)) return days(Object.fromEntries(hist.map(([day, g, portions]) => [day, { g, portions }])));
+    const c = feedDaysCache.get(key);
+    if (c && Date.now() - c.at < 5 * 60000) return c.rows;
+    const ids = [f.weight, f.portions].filter(Boolean), byDay = {};
+    if (ids.length) {
+      const res = await Promise.resolve().then(() => callWS({ type: 'recorder/statistics_during_period', start_time: new Date(today - 13 * 864e5).toISOString(), statistic_ids: ids, period: 'day', types: ['max'] })).catch(() => null);
+      const take = (id, k) => (res?.[id] || []).forEach((r) => { (byDay[startOfDay(r.start)] ||= {})[k] = Number(r.max) || 0; });
+      if (f.weight) take(f.weight, 'g');
+      if (f.portions) take(f.portions, 'portions');
+    }
+    byDay[today] = { g: Math.max(byDay[today]?.g || 0, todayGrams(key)), portions: Math.max(byDay[today]?.portions || 0, feedNum(f.portions, 0)) };
+    const rows = days(byDay);
+    feedDaysCache.set(key, { at: Date.now(), rows });
+    return rows;
+  }
+  async function drawFeedDays(svg) {
+    const key = svg.dataset.feedDays, rows = await feedDaysOf(key);
+    if (!svg.isConnected || !isFeeder(key)) return;
+    const W = Math.max(200, svg.clientWidth || 376), H = Math.max(80, svg.clientHeight || 150), top = 18, base = H - 18, slot = W / rows.length, bw = Math.min(28, slot * 0.6);
+    const max = Math.max(1, ...rows.map((r) => r.g)), y = (v) => base - (v / max) * (base - top), last = rows.length - 1;
+    const before = rows.slice(0, -1).filter((r) => r.g > 0), avg = before.length ? before.reduce((sum, r) => sum + r.g, 0) / before.length : 0;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = [top, (top + base) / 2, base].map((ly) => '<line x1="0" x2="' + W + '" y1="' + ly + '" y2="' + ly + '" stroke="var(--line)" stroke-width="1"/>').join('') +
+      rows.map((r, i) => (r.g > 0 ? '<rect x="' + (i * slot + (slot - bw) / 2).toFixed(1) + '" y="' + y(r.g).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (base - y(r.g)).toFixed(1) + '" rx="3" fill="' + (i === last ? 'var(--primary)' : 'var(--text)') + '"/>' : '')).join('') +
+      rows.map((r, i) => '<text x="' + (i * slot + slot / 2).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle">' + new Date(r.day).toLocaleDateString(undefined, { weekday: 'narrow' }) + '</text>').join('') +
+      '<text x="0" y="11">Today ' + rows[last].g + ' g' + (avg ? ' · ' + Math.round(avg) + ' g a day before' : '') + '</text>';
+    rise(svg);
+    const list = svg.closest('.tfMorePage')?.querySelector('[data-feed-rows="' + CSS.escape(key) + '"]');
+    if (list) list.innerHTML = [...rows].reverse().slice(0, 7).map((r, i) => '<div class="tfMoreRow"><span>' + (i === 0 ? 'Today' : i === 1 ? 'Yesterday' : new Date(r.day).toLocaleDateString(undefined, { weekday: 'long' })) + '</span><span>' +
+      (r.portions ? portionsWord(r.portions) + ' · ' : '') + Math.round(r.g) + ' g</span></div>').join('');
+  }
   function infoOf(id) {
     const st = states[id], h = getHass(), ent = h?.entities?.[id], dev = ent?.device_id ? h?.devices?.[ent.device_id] : null;
     const graph = '<div class="tfMoreGraph"><div class="tfMoreGroupName">Last 24 hours</div><svg class="tfGraph tfDay" data-day="' + esc(id) + '" role="img" aria-label="' + esc(nameOf(id)) + ', last 24 hours"></svg></div>';
@@ -4589,6 +4794,7 @@ export function mountTestFocus(root, { config, getHass }) {
   };
   // a cover's drawing in each place it's drawn (its tile, the dialog), kept across redraws so it can keep moving
   function mountArt(scope) {
+    mountFeedArt(scope);
     scope.querySelectorAll('[data-cover-art]').forEach((slot) => {
       const id = slot.dataset.coverArt, key = slot.dataset.artKey || 'more:' + id;
       let art = arts.get(key);
@@ -4597,8 +4803,18 @@ export function mountTestFocus(root, { config, getHass }) {
       art.update(coverView(id));
     });
   }
+  // the feeder's cat in each place it's drawn, the same way
+  function mountFeedArt(scope) {
+    scope.querySelectorAll('[data-feed-art]').forEach((slot) => {
+      const id = slot.dataset.feedArt, key = slot.dataset.artKey || 'more:' + id;
+      let art = arts.get(key);
+      if (!art) { art = createFeederArt({ onFeed: () => { if (!isFeeding(id)) run(feedActOf(id)); } }); art.coverId = id; art.feeder = true; arts.set(key, art); }
+      slot.replaceWith(art.el);
+      art.update(feederView(id));
+    });
+  }
   const artsOf = (id) => [...arts.values()].filter((art) => art.coverId === id);
-  const syncArts = () => arts.forEach((art) => { if (states[art.coverId]) art.update(coverView(art.coverId)); });
+  const syncArts = () => arts.forEach((art) => { if (states[art.coverId]) art.update(art.feeder ? feederView(art.coverId) : coverView(art.coverId)); });
   // a drawing no longer on the page (its dialog closed, or its tile stopped showing it) stops
   const tidyArts = () => { arts.forEach((art, key) => { if (!art.el.isConnected) { art.destroy(); arts.delete(key); } }); syncArts(); };
   function renderMore() {
@@ -4625,6 +4841,7 @@ export function mountTestFocus(root, { config, getHass }) {
       mountDacs(sheet);
       fillIcons(sheet);
       sheet.querySelectorAll('[data-day]').forEach((svg) => drawDay(svg.dataset.day, svg, more.at));
+      sheet.querySelectorAll('[data-feed-days]').forEach((svg) => drawFeedDays(svg));
       drawPlantGraphs(sheet);
       if (keep) sheet.querySelector('.tfMore').scrollTop = keep;
       settlePages();
@@ -4646,7 +4863,9 @@ export function mountTestFocus(root, { config, getHass }) {
         drawPlantGraphs(next);
         mountPhys(next);
         mountDacs(next);
+        mountFeedArt(next); // the cat is the same drawing, moved into the new part
       });
+      box.querySelectorAll('[data-feed-days]').forEach((svg) => { if (!svg.innerHTML) drawFeedDays(svg); });
       if (side !== moreSide) { const body = sheet.querySelector('.tfMoreSideBody'); if (body) body.innerHTML = side; moreSide = side; }
       // a day graph swapped in empty (its page redrawn for a new reading) is drawn again
       box.querySelectorAll('[data-day]').forEach((svg) => { if (!svg.innerHTML) drawDay(svg.dataset.day, svg, more.at); });
@@ -4744,6 +4963,33 @@ export function mountTestFocus(root, { config, getHass }) {
     openDrop(false); // a view picked, or a tap anywhere else
   }, true);
   sheet.addEventListener('input', (ev) => { if (ev.target.matches?.('[data-code]') && more) more.code = ev.target.value; });
+  // the feeder's meal times: a time or its days changed, its portions stepped, one removed or added
+  const setMeal = (key, i, patch) => { const meals = mealsOf(key).map((m) => ({ ...m })); if (!meals[i]) return; meals[i] = { ...meals[i], ...patch }; pushMeals(key, meals); };
+  sheet.addEventListener('change', (ev) => {
+    const t = ev.target, key = more?.id;
+    if (!key || !isFeeder(key) || !t.matches?.('[data-feed-time],[data-feed-days-of],[data-feed-pet]')) return;
+    if (t.hasAttribute('data-feed-pet')) { setFeedPrefs(key, { pet: t.value.trim() || undefined }); refresh(); renderMore(); return; }
+    if (t.dataset.feedTime != null && /^\d\d:\d\d$/.test(t.value)) setMeal(key, Number(t.dataset.feedTime), { time: t.value });
+    if (t.dataset.feedDaysOf != null) setMeal(key, Number(t.dataset.feedDaysOf), { days: t.value });
+  });
+  sheet.addEventListener('click', (ev) => {
+    const b = ev.target.closest?.('[data-meal]'), key = more?.id;
+    if (!b || !key || !isFeeder(key)) return;
+    const [what, i, v] = b.dataset.meal.split('|'), meals = mealsOf(key).map((m) => ({ ...m }));
+    if (what === 'add') meals.push({ time: meals.length ? '18:00' : '07:00', size: servingOf(key).n, days: 'everyday' });
+    else if (what === 'del') meals.splice(Number(i), 1);
+    else if (what === 'size') { if (!meals[Number(i)]) return; meals[Number(i)].size = Math.max(1, Math.min(10, Number(v))); }
+    pushMeals(key, meals);
+  });
+  // the tile's next meal opens the popup on Meal times
+  root.addEventListener('click', (ev) => {
+    const b = ev.target.closest?.('[data-feed-page]');
+    if (!b) return;
+    ev.preventDefault();
+    const key = b.dataset.feedPage;
+    openMore(key, b);
+    if (more?.id === key) { more.page = 1; renderMore(); }
+  });
   sheet.addEventListener('click', (ev) => {
     const key = ev.target.closest('[data-key]'), send1 = ev.target.closest('[data-coded]');
     if (!more || !(key || send1)) return;
@@ -5383,6 +5629,7 @@ export function mountTestFocus(root, { config, getHass }) {
       // in between finds a made-up tile with no state and the board's layout stops halfway (Matt, 5 Nov)
       const madeUp = Object.fromEntries(Object.entries(states).filter(([id]) => isMadeUp(id)));
       states = { ...madeUp, ...(next || {}) };
+      noteFeeds();
       // every dimmable light that's on, remembered at its brightness for when it next comes on (not only those drawn)
       for (const id in states) if (id.startsWith('light.') && states[id].state === 'on') {
         if (dimmable(id)) noteBright(id, brightnessOf(states[id]));
