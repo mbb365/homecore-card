@@ -8,7 +8,9 @@
 // line down into its stomach, a patch on its belly that fills. The drawing fills whatever box it's given (Matt: the
 // whole usable area): the figures stay put and the colour extends to the box's shape, the words keep to its margins.
 // One drawing per place it's shown (a tile, the popup), kept across redraws so the food keeps moving; `update` takes
-// the view, `feed` the portions just given. The cat itself is the Feed button (Matt: tap the cat inside the image):
+// the view (which may carry `photos`, a hungry and a fed picture of someone else's pet in place of Vanya: the fed one
+// shows once the pet has eaten, and the painted eyes stay off since they are drawn for Vanya's face), `feed` the
+// portions just given. The cat itself is the Feed button (Matt: tap the cat inside the image):
 // `onFeed` is called when it's tapped or pressed with Enter or Space.
 import vanya from './art/vanya.png';
 
@@ -60,6 +62,7 @@ const STYLE = `
 .fdArt .fdPellet{fill:var(--fd-brown);offset-rotate:0deg}
 .fdArt .fdEyes{opacity:0;transition:opacity .5s}
 .fdArt.starving .fdEyes,.fdArt.hungry .fdEyes{opacity:1}
+.fdArt.ownPet .fdEyes,.fdArt.ownPet .fdAngry,.fdArt.ownPet .fdGrumble{display:none}
 .fdArt .fdEye{transform-box:fill-box;transform-origin:50% 60%;animation:fdBlink 4.2s ease-in-out infinite}
 .fdArt .fdGrumble{fill:none;stroke:var(--fd-white);stroke-width:1.6;stroke-linecap:round;opacity:0}
 .fdArt.starving .fdGrumble{animation:fdRumble 1.8s ease-in-out infinite}
@@ -181,7 +184,8 @@ export function createFeederArt({ onFeed } = {}) {
   cat.addEventListener('keydown', tap);
   const timers = new Set();
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
-  let view = { pet: 'the cat', fullness: 0, hunger: 0, rage: 0, feeding: false, hungry: false, fed: '', today: '' };
+  let view = { pet: 'the cat', fullness: 0, hunger: 0, rage: 0, feeding: false, hungry: false, fed: '', today: '', photos: null };
+  const photo = el.querySelector('.fdPhoto');
   let busy = 0; // pellets still on their way
   let shown = 0; // the fullness drawn (a rise waits for the food to arrive)
 
@@ -241,7 +245,7 @@ export function createFeederArt({ onFeed } = {}) {
   // facts' figures
   function layWords() {
     const starving = el.classList.contains('starving'), furious = el.classList.contains('furious'), hunger = view.hunger || 0;
-    const lines = view.feeding || busy ? ['Nom', 'nom', 'nom.'] : furious ? ['Feed', 'the cat', 'now!'] : starving || view.hungry ? ['Feed', 'the', 'cat.'] : hunger >= 0.4 ? ['Not', 'quite', 'yet.'] : ['Just', 'eaten.', 'Not yet.'];
+    const lines = view.feeding || busy ? ['Yum,', 'thank', 'you.'] : furious ? ['Feed', 'the cat', 'now!'] : starving || view.hungry ? ['Feed', 'the', 'cat.'] : hunger >= 0.4 ? ['Not', 'quite', 'yet.'] : ['Just', 'eaten.', 'Not yet.'];
     titleLines.forEach((t, i) => { if (t.textContent !== lines[i]) t.textContent = lines[i]; });
     const fed = view.fed || '', today = view.today || '';
     if (factFed.lastElementChild.textContent !== fed) factFed.lastElementChild.textContent = fed;
@@ -265,6 +269,11 @@ export function createFeederArt({ onFeed } = {}) {
     el.style.setProperty('--fd-rage', (furious ? 0.35 + rage * 0.6 : 0).toFixed(2));
     el.classList.toggle('starving', starving);
     el.classList.toggle('furious', furious);
+    // someone else's pet: their fed picture once it has eaten (or is eating), their hungry one otherwise
+    const own = view.photos && (view.photos.hungry || view.photos.fed), full = Boolean(view.feeding || busy) || hunger < 0.4;
+    const href = own ? (full ? view.photos.fed || view.photos.hungry : view.photos.hungry || view.photos.fed) : vanya;
+    if (photo.getAttribute('href') !== href) photo.setAttribute('href', href);
+    el.classList.toggle('ownPet', Boolean(own));
     el.classList.toggle('eating', Boolean(view.feeding) || busy > 0);
     el.classList.toggle('hungry', Boolean(view.hungry) && !view.feeding && !busy);
     layWords();
