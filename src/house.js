@@ -20,6 +20,11 @@ const MADE_UP = {
 export const PLANT_RANGE = { moisture: [40, 70], light: [1500, 60000], temperature: [10, 32], fertility: [350, 2000] };
 const PREFIX = 'made_up_';
 export const isMadeUp = (id) => String(id).split('.')[1]?.startsWith(PREFIX);
+// A pet feeder (the Aqara feeder through Zigbee2MQTT): known by its Feed button (or select) with its serving size
+// number beside it (button.x_feed, number.x_serving_size, sensor.x_portions_per_day…). The button's id is the feeder's key
+export const isFeederKey = (id, states) => { const m = /^(button|select)\.(.+)_feed$/.exec(String(id)); return Boolean(m && states?.['number.' + m[2] + '_serving_size']); };
+const FEEDER = PREFIX + 'feeder';
+const dayStart = (t) => new Date(new Date(t).getFullYear(), new Date(t).getMonth(), new Date(t).getDate()).getTime();
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 
 // Balcony panels: nothing at night, about 2.4 kW at 13:30
@@ -47,7 +52,7 @@ export function createHouse({ onChange }) {
   // a made-up device's next state; last_changed moves only when the state does, as in Home Assistant
   const put = (id, state, attrs) => {
     const old = fake[id], next = state ?? old.state;
-    fake[id] = { ...old, state: next, attributes: { ...old.attributes, ...attrs }, last_changed: next === old.state ? old.last_changed : new Date().toISOString() };
+    fake[id] = { ...old, state: next, attributes: { ...old.attributes, ...attrs }, last_changed: next === old.state ? old.last_changed : new Date().toISOString(), last_updated: new Date().toISOString() };
   };
   const opening = (a, name, cls, open) => add('binary_sensor.' + PREFIX + (a ? a + '_' : '') + slug(name), a, open ? 'on' : 'off', { friendly_name: name, device_class: cls });
 
@@ -89,6 +94,29 @@ export function createHouse({ onChange }) {
       add('plant.' + p, a, problems.length ? 'problem' : 'ok', { friendly_name: name, moisture, brightness: light, temperature, conductivity: fertility, problem: problems.join(', ') || 'none' });
     }
   });
+  // the kitchen's pet feeder (Matt, 30 Dec: the Aqara feeder, as Zigbee2MQTT gives it to Home Assistant): Feed, the
+  // serving (portions of so many grams), today's portions and grams, how the last feed came, its mode, and 14 days of
+  // what was eaten for its graph. Its meal times live on the Feed button; the real device only takes them (write-only)
+  {
+    const fed = Date.now() - 150 * 60 * 1000, // two and a half hours ago: the cat is furious (Matt, 30 Dec)
+      today = dayStart(Date.now());
+    const history = [...Array(14)].map((_, i) => { const day = today - (13 - i) * 864e5, portions = i === 13 ? 3 : 3 + ((i * 7) % 3); return [day, portions * 8, portions]; });
+    const feederAttr = (name, extra) => ({ friendly_name: name, ...extra });
+    add('button.' + FEEDER + '_feed', 'kitchen', new Date(fed).toISOString(), feederAttr('Feeder', { icon: 'mdi:cat', pet: 'Vanya', schedule: [{ days: 'everyday', hour: 7, minute: 0, size: 2 }, { days: 'everyday', hour: 18, minute: 0, size: 2 }] }));
+    add('number.' + FEEDER + '_serving_size', 'kitchen', '2', feederAttr('Serving size', { min: 1, max: 10, step: 1, unit_of_measurement: 'portion' }));
+    add('number.' + FEEDER + '_portion_weight', 'kitchen', '8', feederAttr('Portion weight', { min: 1, max: 20, step: 1, unit_of_measurement: 'g' }));
+    add('select.' + FEEDER + '_mode', 'kitchen', 'schedule', feederAttr('Mode', { options: ['schedule', 'manual'] }));
+    add('sensor.' + FEEDER + '_feeding_source', 'kitchen', 'schedule', feederAttr('Feeding source', {}));
+    add('sensor.' + FEEDER + '_feeding_size', 'kitchen', '1', feederAttr('Feeding size', { unit_of_measurement: 'portion' }));
+    add('sensor.' + FEEDER + '_portions_per_day', 'kitchen', '3', feederAttr('Portions per day', { state_class: 'measurement', unit_of_measurement: 'portion' }));
+    add('sensor.' + FEEDER + '_weight_per_day', 'kitchen', '24', feederAttr('Weight per day', { state_class: 'measurement', unit_of_measurement: 'g', history }));
+    add('switch.' + FEEDER + '_child_lock', 'kitchen', 'off', feederAttr('Child lock', {}));
+    add('switch.' + FEEDER + '_led_indicator', 'kitchen', 'on', feederAttr('Light', {}));
+    fake['sensor.' + FEEDER + '_portions_per_day'].last_changed = new Date(fed).toISOString();
+    // the feeds it has given lately (the real device doesn't say; the card keeps its own log)
+    const at = (daysAgo, h, m) => today - daysAgo * 864e5 + (h * 60 + m) * 60000;
+    fake['button.' + FEEDER + '_feed'].attributes.feeds = [{ at: at(1, 7, 0), portions: 2, by: 'schedule' }, { at: at(1, 18, 0), portions: 2, by: 'schedule' }, { at: at(0, 7, 0), portions: 2, by: 'schedule' }, { at: fed, portions: 1, by: 'remote' }].filter((x) => x.at < Date.now());
+  }
   // the whole house
   // its code on a keypad (any code does here), and Vacation (Matt, 17 Nov)
   add('alarm_control_panel.' + PREFIX + 'house', null, 'disarmed', { friendly_name: 'Alarm', supported_features: 1 | 2 | 4 | 32, code_format: 'number', code_arm_required: false, changed_by: 'Matt' });
@@ -96,6 +124,20 @@ export function createHouse({ onChange }) {
   opening(null, 'Smoke alarm', 'smoke', false);
   add('sensor.' + PREFIX + 'doorbell', null, '', { friendly_name: 'Doorbell', device_class: 'timestamp', rang: Date.now() - 47 * 60 * 1000 });
 
+  // the feeder gives a serving: the day's portions and grams go up (a new day starts them again), the last feed's size
+  // and how it came are noted, and the Feed button's state is the time, as Home Assistant's buttons are
+  const autoFed = new Set(); // 'YYYY-M-D|hour:minute' meal times already given today
+  function feed(portions, source) {
+    const key = 'button.' + FEEDER + '_feed', gram = Number(fake['number.' + FEEDER + '_portion_weight'].state) || 8;
+    const perDay = 'sensor.' + FEEDER + '_portions_per_day', weight = 'sensor.' + FEEDER + '_weight_per_day', today = dayStart(Date.now());
+    const hist = fake[weight].attributes.history.filter(([d]) => d !== today), was = fake[weight].attributes.history.find(([d]) => d === today) || [today, 0, 0];
+    const next = [today, was[1] + portions * gram, was[2] + portions];
+    put(perDay, String(next[2]));
+    put(weight, String(next[1]), { history: [...hist, next].slice(-14) });
+    put('sensor.' + FEEDER + '_feeding_size', String(portions));
+    put('sensor.' + FEEDER + '_feeding_source', source);
+    put(key, new Date().toISOString(), { feeds: [...(fake[key].attributes.feeds || []), { at: Date.now(), portions, by: source }].slice(-40) });
+  }
   const target = {}; // cover id → position it's moving to
   const tiltTarget = {}; // venetian blinds: the slats' tilt they're turning to
   let arming = null; // { mode, at }
@@ -151,6 +193,15 @@ export function createHouse({ onChange }) {
     if (v.state === 'returning') set(v.entity_id, 'docked', {});
     if (v.state === 'docked' && va.battery_level < 100) set(v.entity_id, null, { battery_level: Math.min(100, va.battery_level + 2) });
     if (arming && Date.now() - arming.at > 5000) { set('alarm_control_panel.' + PREFIX + 'house', 'armed_' + arming.mode, {}); arming = null; }
+    // a meal time comes round (on the schedule, and only once a day each)
+    if (slow && fake['select.' + FEEDER + '_mode'].state === 'schedule') {
+      const now = new Date(), day = now.getDay(), stamp = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate() + '|';
+      const onDay = (days) => days === 'everyday' || (days === 'workdays' && day >= 1 && day <= 5) || (days === 'weekend' && (day === 0 || day === 6)) || String(days).split('-').includes(['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][day]);
+      (fake['button.' + FEEDER + '_feed'].attributes.schedule || []).forEach((m) => {
+        const k = stamp + m.hour + ':' + m.minute;
+        if (m.hour === now.getHours() && m.minute === now.getMinutes() && onDay(m.days) && !autoFed.has(k)) { autoFed.add(k); feed(m.size, 'schedule'); changed = true; }
+      });
+    }
     if (changed) onChange();
   }
   const clock = setInterval(tick, 1000);
@@ -213,6 +264,13 @@ export function createHouse({ onChange }) {
       if (['open_valve', 'close_valve', 'toggle'].includes(service)) set(open ? 'open' : 'closed', a.current_position != null ? { current_position: open ? 100 : 0 } : {});
       if (service === 'set_valve_position') set(data.position > 0 ? 'open' : 'closed', { current_position: data.position });
     }
+    // the feeder: Feed now (its button, or START on its select), the serving and portion weight, its mode, and its meal
+    // times (the real device takes them over MQTT; see the card)
+    if ((domain === 'button' && service === 'press') || (domain === 'select' && service === 'select_option' && data.option === 'START')) { if (id.endsWith('_feed')) feed(Number(fake['number.' + FEEDER + '_serving_size'].state) || 1, 'remote'); }
+    if (domain === 'number' && service === 'set_value') set(String(Math.max(a.min ?? -Infinity, Math.min(a.max ?? Infinity, Number(data.value)))));
+    if (domain === 'select' && service === 'select_option' && data.option !== 'START') set(data.option);
+    if (domain === 'feeder' && service === 'set_schedule') set(null, { schedule: data.schedule });
+    if (domain === 'switch') set(service === 'toggle' ? (s.state === 'on' ? 'off' : 'on') : service === 'turn_on' ? 'on' : 'off');
     if (domain === 'alarm_control_panel') {
       if (service === 'alarm_disarm') { arming = null; set('disarmed', { changed_by: 'Matt' }); }
       const mode = { alarm_arm_home: 'home', alarm_arm_away: 'away', alarm_arm_night: 'night', alarm_arm_vacation: 'vacation' }[service];
@@ -261,7 +319,8 @@ export function createHouse({ onChange }) {
         plugs: of('switch'),
         lights: of('light'),
         actions: [...of('light'), ...pick(of('climate'), (id) => id.startsWith('climate.')), ...pick(of('cover'), (id) => id.startsWith('cover.')), ...pick(of('humidifier'), (id) => id.startsWith('humidifier.')), ...pick(of('valve'), (id) => id.startsWith('valve.')), ...of('media_player'), ...of('vacuum'), ...(realVacuums.length ? [] : mine((id) => id.startsWith('vacuum.'))),
-          ...of('fan'), ...mine((id) => id.startsWith('fan.')), ...of('water_heater'), ...mine((id) => id.startsWith('water_heater.'))],
+          ...of('fan'), ...mine((id) => id.startsWith('fan.')), ...of('water_heater'), ...mine((id) => id.startsWith('water_heater.')),
+          ...pick([...of('button'), ...of('select')].filter((id) => isFeederKey(id, states)), (id) => isFeederKey(id, states))],
         solar: mine((id) => id.includes('_solar_')),
         plants,
         openings,
