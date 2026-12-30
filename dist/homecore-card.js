@@ -8577,7 +8577,7 @@ function nw(n, { config: r, getHass: i }) {
     }
   };
 }
-const iw = "0.26.0";
+const iw = "0.27.0";
 function sw() {
   if (document.getElementById("homecore-fonts")) return;
   const n = document.createElement("link");
